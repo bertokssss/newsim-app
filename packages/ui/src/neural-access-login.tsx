@@ -143,12 +143,19 @@ const NeuralAccessLogin: React.FC<{
                 .header h1 {
                     font-family: var(--font-heading, 'League Spartan', sans-serif);
                     font-weight: 800;
-                    font-size: clamp(2rem, 7.5vw, 3rem);
-                    line-height: 0.95;
-                    letter-spacing: -1.5px;
-                    margin-left: -2px;
+                    font-size: clamp(1.85rem, 6.5vw, 2.75rem);
+                    line-height: 1;
+                    letter-spacing: -1.25px;
+                    margin-left: -1px;
                     margin-top: 0;
-                    word-break: break-word;
+                    white-space: nowrap;
+                    word-break: keep-all;
+                    overflow-wrap: normal;
+                }
+
+                .header h1.title-long {
+                    font-size: clamp(1.45rem, 4.8vw, 2.15rem);
+                    letter-spacing: -1px;
                 }
 
                 @media (max-width: 640px) {
@@ -163,7 +170,11 @@ const NeuralAccessLogin: React.FC<{
                         margin-bottom: 32px;
                     }
                     .header h1 {
-                        font-size: clamp(1.85rem, 6.5vw, 2.4rem);
+                        font-size: clamp(1.65rem, 6vw, 2.25rem);
+                        letter-spacing: -0.5px;
+                    }
+                    .header h1.title-long {
+                        font-size: clamp(1.35rem, 5vw, 1.85rem);
                         letter-spacing: -0.5px;
                     }
                 }
@@ -347,7 +358,11 @@ const NeuralAccessLogin: React.FC<{
                         <span className="w-1 h-1 rounded-full bg-[var(--accent)]/30" />
                         <span className="font-mono text-xs tracking-[2px] uppercase text-[var(--accent)]/80">Maritime Training Center</span>
                     </div>
-                    <h1>{title}<br/>{subtitle}</h1>
+                    <h1 className={(title?.length || 0) > 10 ? 'title-long' : undefined}>
+                        {title}
+                        <br />
+                        {subtitle}
+                    </h1>
                 </header>
                 {children}
             </main>
