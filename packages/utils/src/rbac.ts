@@ -729,6 +729,7 @@ const ROUTE_PERMISSION_MAP: Record<PortalType, Array<{ prefix: string; permissio
     { prefix: '/admin/courses', permission: 'COURSE_VIEW' },
     { prefix: '/admin/batches', permission: 'COURSE_VIEW' },
     { prefix: '/admin/enrollments', permission: 'ENROLLMENT_VIEW' },
+    { prefix: '/admin/walk-in', permission: 'PAYMENT_VIEW' },
     { prefix: '/admin/grading-policies', permission: 'ASSESSMENT_VIEW' },
     { prefix: '/admin/assessments', permission: 'ASSESSMENT_VIEW' },
     { prefix: '/admin/attendance', permission: 'ATTENDANCE_VIEW' },

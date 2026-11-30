@@ -1,21 +1,26 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  CreditCard,
   Search,
   CheckCircle2,
   XCircle,
-  Clock,
   Download,
-  AlertTriangle,
   X,
-  QrCode,
-  Building2,
-  ShieldCheck
+  ShieldCheck,
+  Store,
+  CreditCard,
 } from 'lucide-react';
-import { UserAvatar } from '@newsim/ui';
+import {
+  DataTable,
+  type DataTableColumn,
+  StatusBadge,
+  UserAvatar,
+  toast,
+  confirmDialog,
+} from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -23,64 +28,222 @@ export default function PaymentsClient() {
   const [payments, setPayments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [methodFilter, setMethodFilter] = useState('ALL');
+  const [channelFilter, setChannelFilter] = useState('ALL');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [totalItems, setTotalItems] = useState(0);
+  const [sortBy, setSortBy] = useState<string | null>('createdAt');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
+
   const [selectedPayment, setSelectedPayment] = useState<any | null>(null);
   const [verifyModalOpen, setVerifyModalOpen] = useState(false);
   const [remarks, setRemarks] = useState('');
-  const [successBanner, setSuccessBanner] = useState('');
-  const [errorBanner, setErrorBanner] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const fetchPayments = async () => {
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(search), 300);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch, statusFilter, methodFilter, channelFilter, pageSize]);
+
+  const fetchPayments = useCallback(async () => {
     try {
       setLoading(true);
       const query = new URLSearchParams();
-      if (search) query.set('search', search);
+      if (debouncedSearch) query.set('search', debouncedSearch);
       if (statusFilter !== 'ALL') query.set('status', statusFilter);
       if (methodFilter !== 'ALL') query.set('method', methodFilter);
+      if (channelFilter !== 'ALL') query.set('channel', channelFilter);
+      query.set('page', String(page));
+      query.set('pageSize', String(pageSize));
+      if (sortBy) query.set('sortBy', sortBy);
+      query.set('sortOrder', sortOrder);
 
-      const res = await fetch(`/api/admin/payments?${query.toString()}`);
+      const res = await fetch(`/api/admin/payments?${query.toString()}`, { cache: 'no-store' });
       const json = await res.json();
       if (json.success) {
-        setPayments(json.data);
+        setPayments(json.data || []);
+        setTotalItems(json.pagination?.total ?? (json.data?.length || 0));
+      } else {
+        toast.error(json.error || 'Failed to load payment records.');
       }
     } catch (err) {
       console.error(err);
+      toast.error('Network error while loading payments.');
     } finally {
       setLoading(false);
     }
-  };
+  }, [debouncedSearch, statusFilter, methodFilter, channelFilter, page, pageSize, sortBy, sortOrder]);
 
   useEffect(() => {
-    fetchPayments();
-  }, [search, statusFilter, methodFilter]);
+    void fetchPayments();
+  }, [fetchPayments]);
+
+  const handleSortChange = (key: string) => {
+    if (sortBy === key) {
+      setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortBy(key);
+      setSortOrder('desc');
+    }
+  };
 
   const handleVerify = async (status: 'VERIFIED' | 'REJECTED') => {
     if (!selectedPayment) return;
+
+    const ok = await confirmDialog({
+      title: status === 'VERIFIED' ? 'Approve Payment & Activate Enrollment?' : 'Reject Payment & Flag Refundable?',
+      message:
+        status === 'VERIFIED'
+          ? `Approve payment ${selectedPayment.paymentNo} (₱${Number(selectedPayment.amount || 0).toLocaleString()}) for ${selectedPayment.traineeName}? This will immediately mark the trainee as ENROLLED.`
+          : `Reject payment ${selectedPayment.paymentNo} for ${selectedPayment.traineeName}? The enrollment will be rejected and the transaction marked REFUNDABLE.`,
+      confirmText: status === 'VERIFIED' ? 'Approve & Enroll' : 'Reject Payment',
+      cancelText: 'Cancel',
+      variant: status === 'VERIFIED' ? 'primary' : 'danger',
+    });
+    if (!ok) return;
+
     try {
+      setSubmitting(true);
       const res = await fetch(`/api/admin/payments/${selectedPayment.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status, remarks, action: status === 'VERIFIED' ? 'APPROVE' : 'REJECT' }),
+        body: JSON.stringify({
+          status,
+          remarks,
+          action: status === 'VERIFIED' ? 'APPROVE' : 'REJECT',
+        }),
       });
       const json = await res.json();
       if (json.success) {
-        setSuccessBanner(
+        toast.success(
           status === 'VERIFIED'
-            ? `Payment ${selectedPayment.paymentNo} approved successfully! Trainee has been marked as ENROLLED.`
-            : `Payment ${selectedPayment.paymentNo} has been rejected and flagged as REFUNDABLE.`
+            ? `Payment ${selectedPayment.paymentNo} approved! Trainee has been marked as ENROLLED.`
+            : `Payment ${selectedPayment.paymentNo} rejected and flagged as REFUNDABLE.`
         );
         setVerifyModalOpen(false);
-        fetchPayments();
-        setTimeout(() => setSuccessBanner(''), 6000);
+        setSelectedPayment(null);
+        setRemarks('');
+        void fetchPayments();
       } else {
-        setErrorBanner(json.error || 'Failed to update payment');
+        toast.error(json.error || 'Failed to update payment status.');
       }
     } catch (err: any) {
       console.error(err);
-      setErrorBanner(err?.message || 'Network error while processing payment');
+      toast.error(err?.message || 'Network error while processing payment.');
+    } finally {
+      setSubmitting(false);
     }
   };
+
+  const columns: DataTableColumn<any>[] = [
+    {
+      key: 'paymentNo',
+      header: 'Reference & Receipt',
+      render: (p) => (
+        <div className="space-y-0.5">
+          <div className="font-mono font-bold text-[var(--color-heading)]">{p.paymentNo}</div>
+          {p.receiptNumber && (
+            <div className="text-[11px] font-mono text-[#1F5F8B] dark:text-[#5FA8D3]">
+              {p.receiptNumber}
+            </div>
+          )}
+          <div className="text-[10px] text-[var(--color-text-muted)]">
+            {p.createdAt ? new Date(p.createdAt).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : '—'}
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: 'traineeName',
+      header: 'Trainee',
+      sortable: true,
+      render: (p) => (
+        <div className="flex items-center gap-2.5 min-w-0">
+          <UserAvatar
+            src={p.traineeAvatarUrl}
+            name={p.traineeName}
+            alt={p.traineeName || 'Trainee'}
+            className="w-8 h-8 rounded-full shrink-0"
+          />
+          <div className="min-w-0">
+            <div className="font-semibold text-[var(--color-heading)] truncate">{p.traineeName}</div>
+            <div className="text-[11px] text-[var(--color-text-muted)] truncate">{p.traineeEmail}</div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: 'courseTitle',
+      header: 'Course / Program',
+      render: (p) => (
+        <div className="max-w-[220px]">
+          <div className="font-semibold text-[var(--color-text-primary)] truncate">{p.courseTitle}</div>
+          {p.courseCode && (
+            <div className="text-[11px] font-space-grotesk text-[var(--color-text-muted)]">{p.courseCode}</div>
+          )}
+        </div>
+      ),
+    },
+    {
+      key: 'method',
+      header: 'Channel & Method',
+      sortable: true,
+      render: (p) => (
+        <div className="flex flex-col items-start gap-1">
+          <StatusBadge
+            status={(p.paymentChannel || 'ONLINE') === 'WALK_IN' ? 'ACTIVE' : 'PENDING'}
+            label={(p.paymentChannel || 'ONLINE') === 'WALK_IN' ? 'WALK-IN' : 'ONLINE'}
+          />
+          <span className="text-[11px] font-space-grotesk font-semibold text-[var(--color-text-secondary)]">
+            {p.method}
+          </span>
+        </div>
+      ),
+    },
+    {
+      key: 'amount',
+      header: 'Amount',
+      sortable: true,
+      align: 'right',
+      render: (p) => (
+        <span className="font-space-grotesk font-bold text-[var(--color-heading)]">
+          ₱{Number(p.amount || 0).toLocaleString('en-PH', { minimumFractionDigits: 2 })}
+        </span>
+      ),
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      sortable: true,
+      render: (p) => <StatusBadge status={p.status} dot />,
+    },
+    {
+      key: 'actions',
+      header: 'Action',
+      align: 'right',
+      render: (p) => (
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedPayment(p);
+            setRemarks(p.notes || '');
+            setVerifyModalOpen(true);
+          }}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button border border-[var(--color-border)] bg-[var(--color-muted-surface)] hover:bg-[var(--color-hover-bg)] text-xs font-semibold text-[var(--color-text-primary)] cursor-pointer"
+        >
+          <ShieldCheck className="w-3.5 h-3.5 text-[#1F5F8B] dark:text-[#5FA8D3]" />
+          <span>{p.status === 'PENDING' ? 'Verify' : 'Inspect'}</span>
+        </button>
+      ),
+    },
+  ];
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
@@ -89,296 +252,233 @@ export default function PaymentsClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs"
       >
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-space-grotesk font-bold uppercase tracking-wider bg-[#1F5F8B]/12 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/25">
                 Financial Operations
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-[#F8FAFC] tracking-tight font-heading">
-              Payment Processing & Verification
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--color-heading)] tracking-tight font-heading">
+              Payment Processing &amp; Verification
             </h1>
-            <p className="text-sm text-slate-600 dark:text-[#CBD5E1] max-w-xl">
-              Inspect QR Ph transaction references, reconcile digital wallet receipts, verify course tuition settlements, and activate trainee enrollment badges.
+            <p className="text-sm text-[var(--color-text-secondary)] max-w-2xl">
+              Verify Online (PayMongo GCash/PayMaya) and Walk-In (Cash, GCash, PayMaya) tuition transactions, inspect receipts, and activate trainee enrollments.
             </p>
           </div>
 
-          <a
-            href="/api/admin/reports?type=PAYMENTS&format=csv"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.98] shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700"
-          >
-            <Download className="w-4 h-4 text-emerald-500" />
-            <span>Export Transactions CSV</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Link
+              href="/admin/walk-in"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#194E72] dark:bg-[#D8C4A5] dark:hover:bg-[#cbb28d] text-white dark:text-[#07111C] font-semibold text-xs shadow-xs transition-all"
+            >
+              <Store className="w-4 h-4" />
+              <span>Walk-In Payment Kiosk</span>
+            </Link>
+            <a
+              href="/api/admin/reports?type=PAYMENTS&format=csv"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-[var(--color-muted-surface)] border border-[var(--color-border)] hover:bg-[var(--color-hover-bg)] text-[var(--color-text-primary)] font-semibold text-xs transition-all"
+            >
+              <Download className="w-4 h-4 text-[#1F5F8B] dark:text-[#5FA8D3]" />
+              <span>Export CSV</span>
+            </a>
+          </div>
         </div>
       </motion.div>
 
-      {/* Banners */}
-      {successBanner && (
-        <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-bold flex items-center justify-between shadow-xs">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-            <span>{successBanner}</span>
-          </div>
-          <button onClick={() => setSuccessBanner('')} className="p-1 hover:opacity-75">
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-      )}
-
-      {errorBanner && (
-        <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-mono font-bold flex items-center justify-between shadow-xs">
-          <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0" />
-            <span>{errorBanner}</span>
-          </div>
-          <button onClick={() => setErrorBanner('')} className="p-1 hover:opacity-75">
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-      )}
-
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="relative w-full sm:w-96">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+      <div className="p-4 rounded-panel bg-[var(--color-surface)] border border-[var(--color-border)] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+        <div className="relative w-full lg:w-80">
+          <Search className="w-4 h-4 text-[var(--color-text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search payment number, reference, trainee..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-emerald-500/50 transition-colors"
+            placeholder="Search payment no., receipt, reference, trainee..."
+            className="w-full pl-9 pr-4 py-2 rounded-search bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] outline-none focus:border-[#1F5F8B]"
           />
         </div>
 
-        <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
-          {['ALL', 'PENDING', 'VERIFIED', 'REJECTED'].map((st) => (
-            <button
-              key={st}
-              onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
-                statusFilter === st
-                  ? 'bg-sky-600 text-white shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {st}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1">
+            {['ALL', 'PENDING', 'VERIFIED', 'REJECTED'].map((st) => (
+              <button
+                key={st}
+                type="button"
+                onClick={() => setStatusFilter(st)}
+                className={`px-2.5 py-1.5 rounded-button text-xs font-space-grotesk font-semibold uppercase cursor-pointer transition-colors ${
+                  statusFilter === st
+                    ? 'bg-[#1F5F8B] text-white dark:bg-[#D8C4A5] dark:text-[#07111C]'
+                    : 'bg-[var(--color-muted-surface)] text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)]'
+                }`}
+              >
+                {st}
+              </button>
+            ))}
+          </div>
+
+          <select
+            value={channelFilter}
+            onChange={(e) => setChannelFilter(e.target.value)}
+            aria-label="Filter by enrollment channel"
+            className="px-2.5 py-1.5 rounded-dropdown bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-xs text-[var(--color-text-primary)] outline-none"
+          >
+            <option value="ALL">All Channels</option>
+            <option value="ONLINE">Online Enrollment</option>
+            <option value="WALK_IN">Walk-In Kiosk</option>
+          </select>
+
+          <select
+            value={methodFilter}
+            onChange={(e) => setMethodFilter(e.target.value)}
+            aria-label="Filter by payment method"
+            className="px-2.5 py-1.5 rounded-dropdown bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-xs text-[var(--color-text-primary)] outline-none"
+          >
+            <option value="ALL">All Methods</option>
+            <option value="CASH">Cash</option>
+            <option value="GCASH">GCash</option>
+            <option value="PAYMAYA">PayMaya / Maya</option>
+            <option value="QR_PH">QR Ph</option>
+          </select>
         </div>
       </div>
 
-      {/* Payments Table */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.35, ease: easeCurve }}
-        className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
-      >
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50/80 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-[#CBD5E1] font-mono uppercase tracking-wider text-[11px]">
-              <tr>
-                <th className="py-3.5 px-4 font-bold">Payment No</th>
-                <th className="py-3.5 px-4 font-bold">Seafarer Trainee</th>
-                <th className="py-3.5 px-4 font-bold">Course Item</th>
-                <th className="py-3.5 px-4 font-bold">Amount</th>
-                <th className="py-3.5 px-4 font-bold">Method &amp; Ref</th>
-                <th className="py-3.5 px-4 font-bold">Payment Status</th>
-                <th className="py-3.5 px-4 font-bold text-right">Approval &amp; Enrollment</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-white/5">
-              {loading ? (
-                [1, 2, 3, 4, 5].map((i) => (
-                  <tr key={i} className="animate-pulse">
-                    <td className="py-4 px-4"><div className="h-4 w-24 bg-slate-200 dark:bg-slate-800 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-4 w-36 bg-slate-200 dark:bg-slate-800 rounded mb-1" /><div className="h-3 w-44 bg-slate-100 dark:bg-slate-800/60 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-4 w-40 bg-slate-200 dark:bg-slate-800 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-4 w-20 bg-slate-200 dark:bg-slate-800 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-5 w-16 bg-slate-100 dark:bg-slate-800/70 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-full" /></td>
-                    <td className="py-4 px-4 text-right"><div className="h-7 w-24 bg-slate-100 dark:bg-slate-800 rounded-lg ml-auto" /></td>
-                  </tr>
-                ))
-              ) : payments.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="py-12 text-center text-slate-400 font-mono">
-                    No transactions found.
-                  </td>
-                </tr>
-              ) : (
-                payments.map((p) => (
-                  <tr key={p.id} className="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
-                    <td className="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                      {p.paymentNo}
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <div className="flex items-center gap-3">
-                        <UserAvatar
-                          src={p.traineeAvatarUrl}
-                          name={p.traineeName}
-                          className="w-8 h-8 rounded-xl text-[11px]"
-                          fallbackClassName="bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-mono font-bold"
-                        />
-                        <div className="min-w-0">
-                          <div className="font-bold text-slate-900 dark:text-[#F8FAFC] truncate">{p.traineeName}</div>
-                          <div className="text-[11px] text-slate-400 font-mono truncate">{p.traineeEmail}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-3.5 px-4 font-medium text-slate-800 dark:text-slate-200">
-                      {p.courseTitle}
-                    </td>
-                    <td className="py-3.5 px-4 font-mono font-extrabold text-slate-900 dark:text-[#F8FAFC]">
-                      ₱{p.amount.toLocaleString()}
-                    </td>
-                    <td className="py-3.5 px-4 font-mono text-[11px]">
-                      <div className="font-bold text-teal-600 dark:text-teal-400">{p.method}</div>
-                      <div className="text-slate-400">{p.referenceNumber}</div>
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold ${
-                        p.status === 'VERIFIED'
-                          ? 'bg-emerald-500/15 text-emerald-600 border border-emerald-500/30'
-                          : p.status === 'PENDING'
-                          ? 'bg-amber-500/15 text-amber-600 border border-amber-500/30'
-                          : 'bg-rose-500/15 text-rose-600 border border-rose-500/30'
-                      }`}>
-                        {p.status}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-4 text-right">
-                      {p.status === 'PENDING' ? (
-                        <button
-                          onClick={() => {
-                            setSelectedPayment(p);
-                            setRemarks('');
-                            setVerifyModalOpen(true);
-                          }}
-                          className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-mono text-[11px] font-bold shadow-md shadow-emerald-500/20 flex items-center gap-1.5 ml-auto cursor-pointer transition-all active:scale-95"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Approve &amp; Enroll</span>
-                        </button>
-                      ) : p.status === 'VERIFIED' ? (
-                        <div className="flex flex-col items-end">
-                          <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
-                            <CheckCircle2 className="w-3.5 h-3.5" /> Approved &amp; Enrolled
-                          </span>
-                          {p.verifiedBy && (
-                            <span className="text-[10px] text-slate-400 font-mono">By Admin</span>
-                          )}
-                        </div>
-                      ) : (
-                        <span className="text-[11px] font-mono text-rose-500 font-bold flex items-center gap-1 justify-end">
-                          <XCircle className="w-3.5 h-3.5" /> Rejected (Refundable)
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </motion.div>
+      {/* Paginated DataTable */}
+      <DataTable
+        columns={columns}
+        data={payments}
+        rowKey={(p) => p.id}
+        loading={loading}
+        sortBy={sortBy}
+        sortOrder={sortOrder}
+        onSortChange={handleSortChange}
+        page={page}
+        pageSize={pageSize}
+        totalItems={totalItems}
+        onPageChange={setPage}
+        onPageSizeChange={(size) => {
+          setPageSize(size);
+          setPage(1);
+        }}
+        itemLabel="payments"
+        emptyTitle="No payment transactions found"
+        emptyDescription="Try clearing filters or process a new walk-in settlement using the Walk-In Payment Kiosk."
+        emptyIcon={<CreditCard className="w-5 h-5" />}
+      />
 
-      {/* Verify & Approve Modal */}
+      {/* Payment Inspection & Verification Modal */}
       <AnimatePresence>
         {verifyModalOpen && selectedPayment && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setVerifyModalOpen(false)} />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-emerald-500" />
-                  <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">Review Payment &amp; Approve Enrollment</h3>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setVerifyModalOpen(false)}
+            />
+            <motion.div
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              className="relative w-full max-w-lg bg-[var(--color-surface)] border border-[var(--color-border)] rounded-modal p-6 shadow-2xl z-10 space-y-4"
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-[var(--color-border)]">
+                <div>
+                  <h3 className="text-base font-bold text-[var(--color-heading)] font-heading">
+                    Payment Transaction Review
+                  </h3>
+                  <p className="text-xs font-mono text-[var(--color-text-muted)]">
+                    {selectedPayment.paymentNo}
+                    {selectedPayment.receiptNumber ? ` • ${selectedPayment.receiptNumber}` : ''}
+                  </p>
                 </div>
-                <button onClick={() => setVerifyModalOpen(false)} className="text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <button
+                  type="button"
+                  onClick={() => setVerifyModalOpen(false)}
+                  className="p-1.5 rounded-button text-[var(--color-text-muted)] hover:bg-[var(--color-hover-bg)] cursor-pointer"
+                >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              {/* Informational Callout */}
-              <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-mono space-y-1">
-                <div className="flex items-center gap-1.5 font-bold text-[11px] uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                  <span>Automatic Enrollment Activation</span>
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="p-3 rounded-panel bg-[var(--color-muted-surface)] border border-[var(--color-border)]">
+                  <span className="text-[10px] uppercase text-[var(--color-text-muted)] block">Trainee</span>
+                  <strong className="text-[var(--color-heading)]">{selectedPayment.traineeName}</strong>
+                  <div className="text-[11px] text-[var(--color-text-muted)] truncate">
+                    {selectedPayment.traineeEmail}
+                  </div>
                 </div>
-                <p className="text-[11px] leading-relaxed text-emerald-700/90 dark:text-emerald-300/90">
-                  Approving this payment verifies the tuition settlement and automatically marks the seafarer as <strong>ENROLLED</strong>, unlocking their training curriculum modules.
-                </p>
+                <div className="p-3 rounded-panel bg-[var(--color-muted-surface)] border border-[var(--color-border)]">
+                  <span className="text-[10px] uppercase text-[var(--color-text-muted)] block">Amount</span>
+                  <strong className="text-base font-space-grotesk text-[#1F5F8B] dark:text-[#D8C4A5]">
+                    ₱{Number(selectedPayment.amount || 0).toLocaleString('en-PH', { minimumFractionDigits: 2 })}
+                  </strong>
+                  <div className="text-[11px] text-[var(--color-text-muted)]">
+                    {selectedPayment.method} • {selectedPayment.paymentChannel || 'ONLINE'}
+                  </div>
+                </div>
               </div>
 
-              <div className="space-y-3 text-xs">
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 space-y-2 font-mono">
+              <div className="p-3 rounded-panel bg-[var(--color-muted-surface)] border border-[var(--color-border)] text-xs space-y-1">
+                <div className="flex justify-between">
+                  <span className="text-[var(--color-text-muted)]">Course / Program:</span>
+                  <strong className="text-[var(--color-heading)]">{selectedPayment.courseTitle}</strong>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[var(--color-text-muted)]">Status:</span>
+                  <StatusBadge status={selectedPayment.status} dot />
+                </div>
+                {selectedPayment.referenceNumber && (
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Transaction No:</span>
-                    <span className="font-bold text-slate-900 dark:text-[#F8FAFC]">{selectedPayment.paymentNo}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-400">Trainee:</span>
-                    <span className="flex items-center gap-2 font-bold text-slate-900 dark:text-[#F8FAFC]">
-                      <UserAvatar
-                        src={selectedPayment.traineeAvatarUrl}
-                        name={selectedPayment.traineeName}
-                        className="w-6 h-6 rounded-lg text-[10px]"
-                        fallbackClassName="bg-sky-500/15 text-sky-700 dark:text-sky-300 font-mono font-bold"
-                      />
-                      <span>{selectedPayment.traineeName}</span>
+                    <span className="text-[var(--color-text-muted)]">Gateway / Counter Ref:</span>
+                    <span className="font-mono text-[var(--color-text-primary)]">
+                      {selectedPayment.referenceNumber}
                     </span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Course:</span>
-                    <span className="font-bold text-slate-900 dark:text-[#F8FAFC]">{selectedPayment.courseTitle}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Amount:</span>
-                    <span className="font-extrabold text-emerald-600 dark:text-emerald-400 text-sm">₱{selectedPayment.amount.toLocaleString()}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Method:</span>
-                    <span className="font-bold text-teal-600 dark:text-teal-400">{selectedPayment.method}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Reference ID:</span>
-                    <span className="font-bold text-slate-900 dark:text-[#F8FAFC]">{selectedPayment.referenceNumber}</span>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-slate-600 dark:text-[#CBD5E1] font-mono uppercase text-[10px] mb-1">Approval Remarks / Notes</label>
-                  <textarea
-                    rows={2}
-                    value={remarks}
-                    onChange={(e) => setRemarks(e.target.value)}
-                    placeholder="e.g. Tuition settlement verified. Enrollment approved."
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
-                  />
-                </div>
-
-                <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleVerify('REJECTED')}
-                    className="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-semibold border border-rose-500/20 cursor-pointer"
-                  >
-                    Reject Payment
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleVerify('VERIFIED')}
-                    className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold shadow-md cursor-pointer transition-all active:scale-95"
-                  >
-                    Approve Payment &amp; Enroll Trainee
-                  </button>
-                </div>
+                )}
               </div>
+
+              {selectedPayment.status === 'PENDING' && (
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-[10px] font-bold uppercase text-[var(--color-text-muted)] mb-1">
+                      Verification Remarks (Optional)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={remarks}
+                      onChange={(e) => setRemarks(e.target.value)}
+                      placeholder="Enter verification notes or rejection reason..."
+                      className="w-full p-2.5 rounded-input bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-xs text-[var(--color-text-primary)] outline-none focus:border-[#1F5F8B]"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => void handleVerify('REJECTED')}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                    >
+                      <XCircle className="w-3.5 h-3.5" />
+                      <span>Reject (Refundable)</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={submitting}
+                      onClick={() => void handleVerify('VERIFIED')}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>Approve &amp; Enroll</span>
+                    </button>
+                  </div>
+                </div>
+              )}
             </motion.div>
           </div>
         )}
@@ -386,4 +486,3 @@ export default function PaymentsClient() {
     </div>
   );
 }
-

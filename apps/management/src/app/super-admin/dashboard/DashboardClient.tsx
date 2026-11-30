@@ -165,37 +165,37 @@ export default function DashboardClient() {
     return (
       <div className="space-y-6 sm:space-y-8 xl:space-y-10 animate-pulse pb-8">
         {/* 1. Immersive Command Header */}
-        <div className="p-6 rounded-3xl bg-white/75 dark:bg-[#0c1a2c] backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 h-32">
+        <div className="p-6 rounded-card bg-white/75 dark:bg-[#0c1a2c] backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 h-32">
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-slate-200 dark:bg-slate-800" />
           <div className="relative z-10 w-full">
-            <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-full mb-3" />
-            <div className="h-10 w-3/4 max-w-lg bg-slate-200 dark:bg-slate-800 rounded-lg mb-3" />
-            <div className="h-4 w-1/2 bg-slate-200 dark:bg-slate-800 rounded-lg" />
+            <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-badge mb-3" />
+            <div className="h-10 w-3/4 max-w-lg bg-slate-200 dark:bg-slate-800 rounded-input mb-3" />
+            <div className="h-4 w-1/2 bg-slate-200 dark:bg-slate-800 rounded-input" />
           </div>
           <div className="w-full sm:w-auto shrink-0 mt-4 md:mt-0 flex gap-2">
-            <div className="h-10 w-48 bg-slate-200 dark:bg-slate-800 rounded-2xl" />
-            <div className="h-10 w-24 bg-slate-200 dark:bg-slate-800 rounded-xl" />
+            <div className="h-10 w-48 bg-slate-200 dark:bg-slate-800 rounded-panel" />
+            <div className="h-10 w-24 bg-slate-200 dark:bg-slate-800 rounded-button" />
           </div>
         </div>
 
         {/* 2. Top Tier Metrics Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 xl:gap-8 min-h-[22rem]">
-          <div className="lg:col-span-7 p-6 sm:p-8 xl:p-10 rounded-3xl bg-white/80 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col">
+          <div className="lg:col-span-7 p-6 sm:p-8 xl:p-10 rounded-card bg-white/80 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col">
             <div className="flex justify-between items-center mb-10">
-              <div className="h-5 w-40 bg-slate-200 dark:bg-slate-800 rounded-md" />
-              <div className="h-6 w-16 bg-slate-200 dark:bg-slate-800 rounded-full" />
+              <div className="h-5 w-40 bg-slate-200 dark:bg-slate-800 rounded-badge" />
+              <div className="h-6 w-16 bg-slate-200 dark:bg-slate-800 rounded-badge" />
             </div>
-            <div className="h-16 w-64 bg-slate-200 dark:bg-slate-800 rounded-xl mb-6" />
-            <div className="h-10 w-48 bg-slate-200 dark:bg-slate-800 rounded-xl mb-auto" />
-            <div className="h-32 w-full bg-slate-200/50 dark:bg-slate-800/50 rounded-xl mt-8" />
+            <div className="h-16 w-64 bg-slate-200 dark:bg-slate-800 rounded-panel mb-6" />
+            <div className="h-10 w-48 bg-slate-200 dark:bg-slate-800 rounded-panel mb-auto" />
+            <div className="h-32 w-full bg-slate-200/50 dark:bg-slate-800/50 rounded-panel mt-8" />
           </div>
 
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 sm:gap-6 xl:gap-8">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="p-5 xl:p-6 rounded-2xl bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col justify-center space-y-3 h-full min-h-[120px]">
-                <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-md" />
-                <div className="h-10 w-24 bg-slate-200 dark:bg-slate-800 rounded-lg" />
-                <div className="h-4 w-40 bg-slate-200 dark:bg-slate-800 rounded-md mt-2" />
+              <div key={i} className="p-5 xl:p-6 rounded-card bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col justify-center space-y-3 h-full min-h-[120px]">
+                <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-badge" />
+                <div className="h-10 w-24 bg-slate-200 dark:bg-slate-800 rounded-input" />
+                <div className="h-4 w-40 bg-slate-200 dark:bg-slate-800 rounded-badge mt-2" />
               </div>
             ))}
           </div>
@@ -204,17 +204,17 @@ export default function DashboardClient() {
         {/* 3. Operational Focus Zones */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 xl:gap-8 min-h-80">
           {[1, 2].map((i) => (
-            <div key={i} className="p-6 sm:p-8 rounded-3xl bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800">
+            <div key={i} className="p-6 sm:p-8 rounded-card bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800">
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded-lg mb-2" />
-                  <div className="h-4 w-64 bg-slate-200 dark:bg-slate-800 rounded-md" />
+                  <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded-input mb-2" />
+                  <div className="h-4 w-64 bg-slate-200 dark:bg-slate-800 rounded-badge" />
                 </div>
-                <div className="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-full" />
+                <div className="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-icon" />
               </div>
               <div className="space-y-4">
                 {[1, 2, 3].map((j) => (
-                  <div key={j} className="h-12 w-full bg-slate-200/50 dark:bg-slate-800/50 rounded-xl" />
+                  <div key={j} className="h-12 w-full bg-slate-200/50 dark:bg-slate-800/50 rounded-panel" />
                 ))}
               </div>
             </div>
@@ -223,17 +223,17 @@ export default function DashboardClient() {
 
 
         {/* 5. Governance Audit Ledger Skeleton */}
-        <div className="rounded-2xl bg-white/80 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div className="rounded-table bg-white/80 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 overflow-hidden">
           <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
             <div className="space-y-2">
-              <div className="h-5 w-64 bg-slate-200 dark:bg-slate-800 rounded-md" />
-              <div className="h-3.5 w-80 bg-slate-200 dark:bg-slate-800 rounded-md" />
+              <div className="h-5 w-64 bg-slate-200 dark:bg-slate-800 rounded-badge" />
+              <div className="h-3.5 w-80 bg-slate-200 dark:bg-slate-800 rounded-badge" />
             </div>
-            <div className="h-4 w-28 bg-slate-200 dark:bg-slate-800 rounded-md" />
+            <div className="h-4 w-28 bg-slate-200 dark:bg-slate-800 rounded-badge" />
           </div>
           <div className="p-4 space-y-3">
             {[1, 2, 3, 4].map((row) => (
-              <div key={row} className="h-10 w-full bg-slate-200/50 dark:bg-slate-800/50 rounded-xl" />
+              <div key={row} className="h-10 w-full bg-slate-200/50 dark:bg-slate-800/50 rounded-panel" />
             ))}
           </div>
         </div>
@@ -257,7 +257,7 @@ export default function DashboardClient() {
     const traineeItem = payload.find((p: any) => p.dataKey === 'trainees');
     const enrollmentItem = payload.find((p: any) => p.dataKey === 'enrollments' || p.dataKey === 'totalEnrollments');
     return (
-      <div className="p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md shadow-xl text-xs space-y-2 min-w-[190px]">
+      <div className="p-3.5 rounded-tooltip border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md shadow-xl text-xs space-y-2 min-w-[190px]">
         <div className="font-mono font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px] pb-1 border-b border-slate-100 dark:border-slate-800">
           {label}
         </div>
@@ -292,17 +292,17 @@ export default function DashboardClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
+        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
       >
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/80">
+            <span className="px-2.5 py-0.5 rounded-badge text-xs font-mono font-medium bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/80">
               Executive Governance
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2.5">
             <span>Executive Command & Analytics</span>
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
               ENTERPRISE
             </span>
           </h1>
@@ -316,7 +316,7 @@ export default function DashboardClient() {
 
         <div className="flex flex-wrap items-center gap-2.5 relative z-10 shrink-0 w-full lg:w-auto">
           {/* Time range selector */}
-          <div className="flex w-full sm:w-auto justify-between sm:justify-start bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 p-1 rounded-xl">
+          <div className="flex w-full sm:w-auto justify-between sm:justify-start bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 p-1 rounded-panel">
             {[
               { label: '7D', value: '7d' },
               { label: '30D', value: '30d' },
@@ -326,7 +326,7 @@ export default function DashboardClient() {
               <button
                 key={item.value}
                 onClick={() => setTimeRange(item.value)}
-                className={`flex-1 sm:flex-initial text-center px-3.5 py-1 text-xs font-mono rounded-lg font-medium transition-all cursor-pointer ${
+                className={`flex-1 sm:flex-initial text-center px-3.5 py-1 text-xs font-mono rounded-button font-medium transition-all cursor-pointer ${
                   timeRange === item.value
                     ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs font-semibold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -339,14 +339,14 @@ export default function DashboardClient() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center gap-2 w-full lg:w-auto">
             <Link href="/super-admin/admins" className="w-full lg:w-auto">
-              <button className="w-full justify-center h-9 px-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer">
+              <button className="w-full justify-center h-9 px-3.5 rounded-button bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer">
                 <PlusCircle className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
                 <span>Provision Admin</span>
               </button>
             </Link>
 
             <Link href="/super-admin/reports" className="w-full lg:w-auto">
-              <button className="w-full justify-center h-9 px-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-all flex items-center gap-1.5 shadow-xs cursor-pointer">
+              <button className="w-full justify-center h-9 px-3.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-all flex items-center gap-1.5 shadow-xs cursor-pointer">
                 <Download className="w-3.5 h-3.5" />
                 <span>Export Reports</span>
               </button>
@@ -365,18 +365,18 @@ export default function DashboardClient() {
             viewport={{ once: true, margin: '-20px' }}
             onViewportEnter={() => setPrimaryChartInView(true)}
             transition={{ duration: 0.45, ease: easeOutCurve }}
-            className="w-full h-full relative p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col justify-between space-y-4 group"
+            className="w-full h-full relative p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col justify-between space-y-4 group"
           >
             <div className="flex justify-between items-center relative z-10">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider">
                 Total Platform Seafarers
               </span>
               <div className="flex items-center gap-2">
-                <div className="flex items-center bg-slate-100 dark:bg-slate-800/80 p-0.5 rounded-lg border border-slate-200/80 dark:border-slate-700/80 text-[10px] font-mono">
+                <div className="flex items-center bg-slate-100 dark:bg-slate-800/80 p-0.5 rounded-panel border border-slate-200/80 dark:border-slate-700/80 text-[10px] font-mono">
                   <button
                     type="button"
                     onClick={() => setPrimaryGraphType('line')}
-                    className={`px-2 py-0.5 rounded transition-all cursor-pointer flex items-center gap-1 ${
+                    className={`px-2 py-0.5 rounded-button transition-all cursor-pointer flex items-center gap-1 ${
                       primaryGraphType === 'line'
                         ? 'bg-white dark:bg-slate-700 font-bold text-sky-600 dark:text-sky-400 shadow-2xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -389,7 +389,7 @@ export default function DashboardClient() {
                   <button
                     type="button"
                     onClick={() => setPrimaryGraphType('bar')}
-                    className={`px-2 py-0.5 rounded transition-all cursor-pointer flex items-center gap-1 ${
+                    className={`px-2 py-0.5 rounded-button transition-all cursor-pointer flex items-center gap-1 ${
                       primaryGraphType === 'bar'
                         ? 'bg-white dark:bg-slate-700 font-bold text-sky-600 dark:text-sky-400 shadow-2xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -400,7 +400,7 @@ export default function DashboardClient() {
                     <span>Bar</span>
                   </button>
                 </div>
-                <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 text-[10px] font-mono font-medium text-emerald-700 dark:text-emerald-400">
+                <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-badge bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 text-[10px] font-mono font-medium text-emerald-700 dark:text-emerald-400">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   LIVE
                 </span>
@@ -412,7 +412,7 @@ export default function DashboardClient() {
                 {kpis.totalAccounts || kpis.activeTrainees || 0}
               </div>
               <div className="flex flex-wrap items-center gap-2 mt-3">
-                <div className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-semibold font-mono tabular-nums leading-tight bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-800/60 inline-flex w-fit">
+                <div className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-semibold font-mono tabular-nums leading-tight bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-badge border border-emerald-200 dark:border-emerald-800/60 inline-flex w-fit">
                   <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                   <span>{kpis.activeTrainees || 0} Active Cohort Seafarers</span>
                 </div>
@@ -424,7 +424,7 @@ export default function DashboardClient() {
               <div className="h-36 sm:h-44 xl:h-48 w-full mt-4 -mx-2 relative overflow-hidden">
                 {!mounted || (!data && loading) ? (
                   <div className="w-full h-full flex items-end px-2 pb-2">
-                    <div className="w-full h-24 sm:h-28 rounded-xl bg-gradient-to-t from-sky-500/15 via-sky-500/5 to-transparent animate-pulse flex items-center justify-center">
+                    <div className="w-full h-24 sm:h-28 rounded-panel bg-gradient-to-t from-sky-500/15 via-sky-500/5 to-transparent animate-pulse flex items-center justify-center">
                       <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-sky-400/30 to-transparent" />
                     </div>
                   </div>
@@ -463,7 +463,7 @@ export default function DashboardClient() {
                               if (!active || !payload?.length) return null;
                               const pt = payload[0];
                               return (
-                                <div className="px-3 py-2 rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md shadow-xl text-[11px] font-mono space-y-0.5">
+                                <div className="px-3 py-2 rounded-tooltip border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md shadow-xl text-[11px] font-mono space-y-0.5">
                                   <span className="text-slate-400 block text-[10px] font-bold">{pt.payload?.name}</span>
                                   <span className="text-sky-600 dark:text-sky-400 font-bold tabular-nums">{Number(pt.value || 0).toLocaleString()} Registered Trainees</span>
                                 </div>
@@ -497,7 +497,7 @@ export default function DashboardClient() {
                               if (!active || !payload?.length) return null;
                               const pt = payload[0];
                               return (
-                                <div className="px-3 py-2 rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md shadow-xl text-[11px] font-mono space-y-0.5">
+                                <div className="px-3 py-2 rounded-tooltip border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md shadow-xl text-[11px] font-mono space-y-0.5">
                                   <span className="text-slate-400 block text-[10px] font-bold">{pt.payload?.name}</span>
                                   <span className="text-sky-600 dark:text-sky-400 font-bold tabular-nums">{Number(pt.value || 0).toLocaleString()} Registered Trainees</span>
                                 </div>
@@ -555,7 +555,7 @@ export default function DashboardClient() {
               key={kpi.title}
               variants={cascadeItem}
               whileHover={{ x: -2, transition: { duration: 0.2 } }}
-              className="relative p-5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col justify-center space-y-2"
+              className="relative p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col justify-center space-y-2"
             >
               <span className="relative z-10 text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider">
                 {kpi.title}
@@ -582,13 +582,13 @@ export default function DashboardClient() {
         viewport={{ once: true, margin: '-20px' }}
         onViewportEnter={() => setTrajectoryChartInView(true)}
         transition={{ duration: 0.45, ease: easeOutCurve }}
-        className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 relative overflow-hidden"
+        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 relative overflow-hidden"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800/80 pb-4">
           <div>
             <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-heading flex items-center gap-2.5">
               <span>Platform Cohort & Enrollment Trajectory</span>
-              <span className="px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 text-[10px] font-mono border border-sky-200 dark:border-sky-800/60 font-semibold">
+              <span className="px-2 py-0.5 rounded-badge bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 text-[10px] font-mono border border-sky-200 dark:border-sky-800/60 font-semibold">
                 RECORDED LIVE
               </span>
             </h3>
@@ -600,11 +600,11 @@ export default function DashboardClient() {
           {/* Interactive Metric Controls & Legends */}
           <div className="flex flex-wrap items-center gap-3">
             {/* Metric Mode Selector */}
-            <div className="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 text-xs font-mono">
+            <div className="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-panel border border-slate-200/80 dark:border-slate-700 text-xs font-mono">
               <button
                 type="button"
                 onClick={() => setChartMode('COMBINED')}
-                className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                   chartMode === 'COMBINED'
                     ? 'bg-white dark:bg-slate-700 font-bold text-slate-900 dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -615,7 +615,7 @@ export default function DashboardClient() {
               <button
                 type="button"
                 onClick={() => setChartMode('TRAINEES')}
-                className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                   chartMode === 'TRAINEES'
                     ? 'bg-white dark:bg-slate-700 font-bold text-sky-600 dark:text-sky-400 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -626,7 +626,7 @@ export default function DashboardClient() {
               <button
                 type="button"
                 onClick={() => setChartMode('ENROLLMENTS')}
-                className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                   chartMode === 'ENROLLMENTS'
                     ? 'bg-white dark:bg-slate-700 font-bold text-teal-600 dark:text-teal-400 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -637,11 +637,11 @@ export default function DashboardClient() {
             </div>
 
             {/* Graph Type Option: Line | Bar */}
-            <div className="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700 text-xs font-mono">
+            <div className="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-panel border border-slate-200/80 dark:border-slate-700 text-xs font-mono">
               <button
                 type="button"
                 onClick={() => setTrajectoryGraphType('line')}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-button transition-all cursor-pointer ${
                   trajectoryGraphType === 'line'
                     ? 'bg-white dark:bg-slate-700 font-bold text-slate-900 dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -654,7 +654,7 @@ export default function DashboardClient() {
               <button
                 type="button"
                 onClick={() => setTrajectoryGraphType('bar')}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-button transition-all cursor-pointer ${
                   trajectoryGraphType === 'bar'
                     ? 'bg-white dark:bg-slate-700 font-bold text-slate-900 dark:text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -673,7 +673,7 @@ export default function DashboardClient() {
                   onMouseEnter={() => setHoveredTrajectorySeries('trainees')}
                   onMouseLeave={() => setHoveredTrajectorySeries(null)}
                   onClick={() => setChartMode(chartMode === 'TRAINEES' ? 'COMBINED' : 'TRAINEES')}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-button border transition-all cursor-pointer ${
                     chartMode === 'TRAINEES'
                       ? 'bg-sky-500/15 border-sky-500/40 text-sky-600 dark:text-sky-400 font-bold'
                       : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80'
@@ -689,7 +689,7 @@ export default function DashboardClient() {
                   onMouseEnter={() => setHoveredTrajectorySeries('enrollments')}
                   onMouseLeave={() => setHoveredTrajectorySeries(null)}
                   onClick={() => setChartMode(chartMode === 'ENROLLMENTS' ? 'COMBINED' : 'ENROLLMENTS')}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-button border transition-all cursor-pointer ${
                     chartMode === 'ENROLLMENTS'
                       ? 'bg-teal-500/15 border-teal-500/40 text-teal-600 dark:text-teal-400 font-bold'
                       : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80'
@@ -905,7 +905,7 @@ export default function DashboardClient() {
           viewport={{ once: true, margin: '-20px' }}
           onViewportEnter={() => setCampusChartInView(true)}
           transition={{ duration: 0.45, ease: easeOutCurve }}
-          className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4"
         >
           <div className="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
@@ -917,11 +917,11 @@ export default function DashboardClient() {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <div className="flex items-center bg-slate-100 dark:bg-slate-800/80 p-0.5 rounded-lg border border-slate-200/80 dark:border-slate-700/80 text-[10px] font-mono">
+              <div className="flex items-center bg-slate-100 dark:bg-slate-800/80 p-0.5 rounded-panel border border-slate-200/80 dark:border-slate-700/80 text-[10px] font-mono">
                 <button
                   type="button"
                   onClick={() => setCampusGraphType('list')}
-                  className={`px-2 py-0.5 rounded transition-all cursor-pointer flex items-center gap-1 ${
+                  className={`px-2 py-0.5 rounded-button transition-all cursor-pointer flex items-center gap-1 ${
                     campusGraphType === 'list'
                       ? 'bg-white dark:bg-slate-700 font-bold text-sky-600 dark:text-sky-400 shadow-2xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -934,7 +934,7 @@ export default function DashboardClient() {
                 <button
                   type="button"
                   onClick={() => setCampusGraphType('bar')}
-                  className={`px-2 py-0.5 rounded transition-all cursor-pointer flex items-center gap-1 ${
+                  className={`px-2 py-0.5 rounded-button transition-all cursor-pointer flex items-center gap-1 ${
                     campusGraphType === 'bar'
                       ? 'bg-white dark:bg-slate-700 font-bold text-sky-600 dark:text-sky-400 shadow-2xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -980,7 +980,7 @@ export default function DashboardClient() {
                           if (!active || !payload?.length) return null;
                           const c = payload[0]?.payload || {};
                           return (
-                            <div className="rounded-xl bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3 shadow-xl text-xs font-mono space-y-1">
+                            <div className="rounded-tooltip bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3 shadow-xl text-xs font-mono space-y-1">
                               <div className="font-bold text-slate-900 dark:text-white">{c.center} ({c.code})</div>
                               <div className="text-sky-600 dark:text-sky-400 font-bold">{c.traineesCount ?? 0} Seafarers Enrolled</div>
                               <div className="text-slate-500">{c.activeCoursesCount ?? 0} Active Courses</div>
@@ -1021,11 +1021,11 @@ export default function DashboardClient() {
                         key={c.center}
                         variants={cascadeItem}
                         whileHover={{ x: 2 }}
-                        className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between transition-colors"
+                        className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between transition-colors"
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="px-1.5 py-0.5 rounded text-[10px] bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800/60 font-bold font-mono">
+                            <span className="px-1.5 py-0.5 rounded-badge text-[10px] bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800/60 font-bold font-mono">
                               {c.code}
                             </span>
                             <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
@@ -1059,7 +1059,7 @@ export default function DashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-20px' }}
           transition={{ duration: 0.4, delay: 0.05, ease: easeCurve }}
-          className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4"
         >
           <div className="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
@@ -1071,7 +1071,7 @@ export default function DashboardClient() {
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-semibold border border-emerald-200 dark:border-emerald-800/80 uppercase">
+              <span className="px-2.5 py-0.5 rounded-badge bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-semibold border border-emerald-200 dark:border-emerald-800/80 uppercase">
                 {securityOverview.status || 'OPERATIONAL'}
               </span>
               <ShieldCheck className="w-4 h-4 text-sky-500 shrink-0" />
@@ -1080,12 +1080,12 @@ export default function DashboardClient() {
 
           <div className="min-h-[180px]">
             <div className="grid grid-cols-2 gap-3 pt-1">
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+              <div className="p-4 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
                     MFA Coverage
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/60 font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-badge bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/60 font-semibold">
                     TOTP
                   </span>
                 </div>
@@ -1099,12 +1099,12 @@ export default function DashboardClient() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+              <div className="p-4 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
                     Active Sessions
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-badge bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 font-semibold">
                     Live
                   </span>
                 </div>
@@ -1118,12 +1118,12 @@ export default function DashboardClient() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+              <div className="p-4 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
                     Audit Events
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-50 dark:bg-sky-500/15 text-purple-700 dark:text-purple-400 border border-purple-200 dark:border-purple-800/60 font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-badge bg-purple-50 dark:bg-sky-500/15 text-purple-700 dark:text-purple-400 border border-purple-200 dark:border-purple-800/60 font-semibold">
                     Immutable
                   </span>
                 </div>
@@ -1137,12 +1137,12 @@ export default function DashboardClient() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
+              <div className="p-4 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
                     Cluster Health
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-badge bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60 font-semibold">
                     Optimal
                   </span>
                 </div>
@@ -1168,7 +1168,7 @@ export default function DashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-20px' }}
           transition={{ duration: 0.4, ease: easeCurve }}
-          className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 relative overflow-hidden"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 relative overflow-hidden"
         >
           <div className="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800">
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Trainee Conversion Funnel</h3>
@@ -1190,7 +1190,7 @@ export default function DashboardClient() {
                   onMouseEnter={() => setHoveredFunnelStage(idx)}
                   onMouseLeave={() => setHoveredFunnelStage(null)}
                   whileHover={{ x: 3 }}
-                  className={`p-2 -mx-2 rounded-xl transition-colors cursor-pointer space-y-1.5 ${
+                  className={`p-2 -mx-2 rounded-panel transition-colors cursor-pointer space-y-1.5 ${
                     isHovered ? 'bg-slate-50 dark:bg-slate-800/60' : ''
                   }`}
                 >
@@ -1226,24 +1226,24 @@ export default function DashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-20px' }}
           transition={{ duration: 0.4, delay: 0.05, ease: easeCurve }}
-          className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between relative overflow-hidden"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between relative overflow-hidden"
         >
           <div>
             <div className="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
               <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Security & Platform Health</h3>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-semibold border border-emerald-200 dark:border-emerald-800/80 uppercase">
+              <span className="px-2.5 py-0.5 rounded-badge bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-semibold border border-emerald-200 dark:border-emerald-800/80 uppercase">
                 {securityOverview.status || 'OPERATIONAL'}
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3 mb-4">
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-center">
+              <div className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-center">
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase font-semibold block">MFA Compliance</span>
                 <span className="text-lg xl:text-xl font-bold text-slate-900 dark:text-white font-mono mt-1 block">
                   {securityOverview.mfaCoverage || '0%'} Enrolled
                 </span>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-center">
+              <div className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-center">
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase font-semibold block">Active Sessions</span>
                 <span className="text-lg xl:text-xl font-bold text-slate-900 dark:text-white font-mono mt-1 block">
                   {securityOverview.activeSessionsCount || 0} Verified
@@ -1274,7 +1274,7 @@ export default function DashboardClient() {
           </div>
 
           <Link href="/super-admin/security">
-            <button className="w-full py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-all flex items-center justify-center gap-1.5 mt-3 shadow-2xs cursor-pointer">
+            <button className="w-full py-2.5 px-3 rounded-button bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-all flex items-center justify-center gap-1.5 mt-3 shadow-2xs cursor-pointer">
               <ShieldCheck className="w-4 h-4 text-sky-600 dark:text-sky-400" />
               <span>Inspect Security Center</span>
             </button>
@@ -1289,7 +1289,7 @@ export default function DashboardClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs relative"
+        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs relative"
       >
         <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-[#0c1a2c]">
           <div>
@@ -1325,7 +1325,7 @@ export default function DashboardClient() {
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="h-5 w-28 bg-slate-200 dark:bg-slate-800 rounded-full" />
+                      <div className="h-5 w-28 bg-slate-200 dark:bg-slate-800 rounded-badge" />
                     </td>
                     <td className="py-3.5 px-4">
                       <div className="h-3.5 w-24 bg-slate-200 dark:bg-slate-800 rounded" />
@@ -1367,7 +1367,7 @@ export default function DashboardClient() {
                     </td>
 
                     <td className="py-3 px-4 font-mono font-medium text-slate-800 dark:text-slate-200">
-                      <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] border border-slate-200 dark:border-slate-700">
+                      <span className="px-2 py-0.5 rounded-badge bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] border border-slate-200 dark:border-slate-700">
                         {act.action}
                       </span>
                     </td>

@@ -397,37 +397,37 @@ export default function DashboardClient() {
     return (
       <div className="space-y-6 sm:space-y-8 xl:space-y-10 animate-pulse pb-8">
         {/* 1. Immersive Command Header */}
-        <div className="p-6 rounded-3xl bg-white/75 dark:bg-[#0c1a2c] backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 h-32">
+        <div className="p-6 rounded-card bg-white/75 dark:bg-[#0c1a2c] backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 h-32">
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-slate-200 dark:bg-slate-800" />
           <div className="relative z-10 w-full">
-            <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-full mb-3" />
-            <div className="h-10 w-3/4 max-w-lg bg-slate-200 dark:bg-slate-800 rounded-lg mb-3" />
-            <div className="h-4 w-1/2 bg-slate-200 dark:bg-slate-800 rounded-lg" />
+            <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-badge mb-3" />
+            <div className="h-10 w-3/4 max-w-lg bg-slate-200 dark:bg-slate-800 rounded-panel mb-3" />
+            <div className="h-4 w-1/2 bg-slate-200 dark:bg-slate-800 rounded-panel" />
           </div>
           <div className="w-full sm:w-auto shrink-0 mt-4 md:mt-0 flex gap-2">
-            <div className="h-10 w-48 bg-slate-200 dark:bg-slate-800 rounded-2xl" />
-            <div className="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-lg" />
+            <div className="h-10 w-48 bg-slate-200 dark:bg-slate-800 rounded-button" />
+            <div className="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-button" />
           </div>
         </div>
 
         {/* 2. Top Tier Metrics Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 xl:gap-8 min-h-[22rem]">
-          <div className="lg:col-span-7 p-6 sm:p-8 xl:p-10 rounded-3xl bg-white/80 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col">
+          <div className="lg:col-span-7 p-6 sm:p-8 xl:p-10 rounded-card bg-white/80 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col">
             <div className="flex justify-between items-center mb-10">
-              <div className="h-5 w-40 bg-slate-200 dark:bg-slate-800 rounded-md" />
-              <div className="h-6 w-16 bg-slate-200 dark:bg-slate-800 rounded-full" />
+              <div className="h-5 w-40 bg-slate-200 dark:bg-slate-800 rounded-panel" />
+              <div className="h-6 w-16 bg-slate-200 dark:bg-slate-800 rounded-badge" />
             </div>
-            <div className="h-16 w-64 bg-slate-200 dark:bg-slate-800 rounded-xl mb-6" />
-            <div className="h-10 w-48 bg-slate-200 dark:bg-slate-800 rounded-xl mb-auto" />
-            <div className="h-32 w-full bg-slate-200/50 dark:bg-slate-800/50 rounded-xl mt-8" />
+            <div className="h-16 w-64 bg-slate-200 dark:bg-slate-800 rounded-panel mb-6" />
+            <div className="h-10 w-48 bg-slate-200 dark:bg-slate-800 rounded-panel mb-auto" />
+            <div className="h-32 w-full bg-slate-200/50 dark:bg-slate-800/50 rounded-panel mt-8" />
           </div>
 
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 sm:gap-6 xl:gap-8">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="p-5 xl:p-6 rounded-2xl bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col justify-center space-y-3 h-full min-h-[120px]">
-                <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-md" />
-                <div className="h-10 w-24 bg-slate-200 dark:bg-slate-800 rounded-lg" />
-                <div className="h-4 w-40 bg-slate-200 dark:bg-slate-800 rounded-md mt-2" />
+              <div key={i} className="p-5 xl:p-6 rounded-card bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col justify-center space-y-3 h-full min-h-[120px]">
+                <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-panel" />
+                <div className="h-10 w-24 bg-slate-200 dark:bg-slate-800 rounded-panel" />
+                <div className="h-4 w-40 bg-slate-200 dark:bg-slate-800 rounded-panel mt-2" />
               </div>
             ))}
           </div>
@@ -436,17 +436,17 @@ export default function DashboardClient() {
         {/* 3. Operational Focus Zones */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 xl:gap-8 min-h-80">
           {[1, 2].map((i) => (
-            <div key={i} className="p-6 sm:p-8 rounded-3xl bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800">
+            <div key={i} className="p-6 sm:p-8 rounded-card bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800">
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded-lg mb-2" />
-                  <div className="h-4 w-64 bg-slate-200 dark:bg-slate-800 rounded-md" />
+                  <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded-panel mb-2" />
+                  <div className="h-4 w-64 bg-slate-200 dark:bg-slate-800 rounded-panel" />
                 </div>
-                <div className="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-full" />
+                <div className="h-10 w-10 bg-slate-200 dark:bg-slate-800 rounded-icon" />
               </div>
               <div className="space-y-4">
                 {[1, 2, 3].map((j) => (
-                  <div key={j} className="h-12 w-full bg-slate-200/50 dark:bg-slate-800/50 rounded-xl" />
+                  <div key={j} className="h-12 w-full bg-slate-200/50 dark:bg-slate-800/50 rounded-panel" />
                 ))}
               </div>
             </div>
@@ -458,7 +458,7 @@ export default function DashboardClient() {
 
   if (error) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center space-y-4 rounded-3xl border border-red-200 bg-white/50 p-8 backdrop-blur-sm dark:border-red-900/30 dark:bg-slate-900/60">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center space-y-4 rounded-card border border-red-200 bg-white/50 p-8 backdrop-blur-sm dark:border-red-900/30 dark:bg-slate-900/60">
         <AlertCircle className="h-12 w-12 text-red-500" />
 
         <h3 className="font-heading text-lg font-bold text-slate-900 dark:text-white">
@@ -472,7 +472,7 @@ export default function DashboardClient() {
         <button
           type="button"
           onClick={() => void loadDashboardData()}
-          className="mt-4 rounded-xl bg-emerald-500 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-600"
+          className="mt-4 rounded-button bg-emerald-500 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-600"
         >
           Retry Connection
         </button>
@@ -609,7 +609,7 @@ export default function DashboardClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-300 dark:border-slate-800 dark:bg-[#0c1a2c] sm:p-8"
+        className="relative overflow-hidden rounded-card border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-300 dark:border-slate-800 dark:bg-[#0c1a2c] sm:p-8"
       >
         <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-2xl space-y-2">
@@ -630,7 +630,7 @@ export default function DashboardClient() {
             {data?.hasFinancialAccess !== false && canRoute('/admin/payments') ? (
               <Link
                 href="/admin/payments"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-[0.98] dark:bg-blue-600 dark:hover:bg-blue-500"
+                className="inline-flex items-center justify-center gap-2 rounded-button bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-[0.98] dark:bg-blue-600 dark:hover:bg-blue-500"
               >
                 <CreditCard className="h-4 w-4 text-white" />
                 <span>
@@ -640,7 +640,7 @@ export default function DashboardClient() {
             ) : canRoute('/admin/enrollments') ? (
               <Link
                 href="/admin/enrollments"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-[0.98] dark:bg-blue-600 dark:hover:bg-blue-500"
+                className="inline-flex items-center justify-center gap-2 rounded-button bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-[0.98] dark:bg-blue-600 dark:hover:bg-blue-500"
               >
                 <FileSpreadsheet className="h-4 w-4 text-white" />
                 <span>Review Enrollments</span>
@@ -667,7 +667,7 @@ export default function DashboardClient() {
               y: -4,
               transition: { duration: 0.2 },
             }}
-            className="group relative flex min-h-[380px] xl:min-h-[440px] 2xl:min-h-[460px] w-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-300 hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-[#0c1a2c] xl:p-8 2xl:p-10"
+            className="group relative flex min-h-[380px] xl:min-h-[440px] 2xl:min-h-[460px] w-full flex-col overflow-hidden rounded-card border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-300 hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-[#0c1a2c] xl:p-8 2xl:p-10"
           >
             {/* Ambient Background Glows */}
             <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-emerald-400/10 blur-[80px] transition-colors duration-500 group-hover:bg-emerald-400/20 dark:bg-emerald-500/10" />
@@ -679,18 +679,18 @@ export default function DashboardClient() {
                 <span className="font-mono text-sm font-bold uppercase tracking-widest text-slate-500 dark:text-[#CBD5E1] xl:text-base">
                   Total Gross Revenue
                 </span>
-                <span className="rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="rounded-badge border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
                   Gross Collections
                 </span>
               </div>
 
               {/* Interactive Channel Filter Tabs */}
               <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+                <div className="flex items-center gap-1 p-1 rounded-panel bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
                   <button
                     type="button"
                     onClick={() => setPaymentChannelFilter('ALL')}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-button text-[11px] font-mono font-bold transition-all cursor-pointer ${
                       paymentChannelFilter === 'ALL'
                         ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -701,7 +701,7 @@ export default function DashboardClient() {
                   <button
                     type="button"
                     onClick={() => setPaymentChannelFilter('GCASH')}
-                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-button text-[11px] font-mono font-bold transition-all cursor-pointer ${
                       paymentChannelFilter === 'GCASH'
                         ? 'bg-[#007DFE] text-white shadow-xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-[#007DFE]'
@@ -713,7 +713,7 @@ export default function DashboardClient() {
                   <button
                     type="button"
                     onClick={() => setPaymentChannelFilter('MAYA')}
-                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-button text-[11px] font-mono font-bold transition-all cursor-pointer ${
                       paymentChannelFilter === 'MAYA'
                         ? 'bg-[#00D664] text-slate-950 shadow-xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-[#00D664]'
@@ -725,12 +725,12 @@ export default function DashboardClient() {
                 </div>
 
                 {/* Area / Bar Mode Switch */}
-                <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+                <div className="flex items-center gap-1 p-1 rounded-panel bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
                   <button
                     type="button"
                     onClick={() => setRevenueGraphType('area')}
                     title="Smooth Curve View"
-                    className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                    className={`p-1.5 rounded-button transition-all cursor-pointer ${
                       revenueGraphType === 'area'
                         ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                         : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -742,7 +742,7 @@ export default function DashboardClient() {
                     type="button"
                     onClick={() => setRevenueGraphType('bar')}
                     title="Bar Comparison View"
-                    className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                    className={`p-1.5 rounded-button transition-all cursor-pointer ${
                       revenueGraphType === 'bar'
                         ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                         : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -776,7 +776,7 @@ export default function DashboardClient() {
                 <button
                   type="button"
                   onClick={() => setPaymentChannelFilter(paymentChannelFilter === 'GCASH' ? 'ALL' : 'GCASH')}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-semibold transition-all cursor-pointer active:scale-95 ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-button border font-semibold transition-all cursor-pointer active:scale-95 ${
                     paymentChannelFilter === 'GCASH'
                       ? 'bg-[#007DFE] text-white border-[#007DFE] shadow-sm shadow-[#007DFE]/25'
                       : 'bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800/60 text-[#007DFE] dark:text-sky-400 hover:border-[#007DFE]'
@@ -791,7 +791,7 @@ export default function DashboardClient() {
                 <button
                   type="button"
                   onClick={() => setPaymentChannelFilter(paymentChannelFilter === 'MAYA' ? 'ALL' : 'MAYA')}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-semibold transition-all cursor-pointer active:scale-95 ${
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-button border font-semibold transition-all cursor-pointer active:scale-95 ${
                     paymentChannelFilter === 'MAYA'
                       ? 'bg-[#00D664] text-slate-950 border-[#00D664] shadow-sm shadow-[#00D664]/25'
                       : 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-600 dark:text-emerald-400 hover:border-[#00D664]'
@@ -884,10 +884,10 @@ export default function DashboardClient() {
                           const mayaShare = totalVal > 0 ? Math.round((mayaVal / totalVal) * 100) : 0;
 
                           return (
-                            <div className="rounded-2xl bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[195px]">
+                            <div className="rounded-panel bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[195px]">
                               <div className="font-bold text-slate-900 dark:text-slate-100 pb-1.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                                 <span>{label} Collections</span>
-                                <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400">Live</span>
+                                <span className="text-[10px] px-1.5 py-0.5 rounded-badge bg-sky-500/10 text-sky-600 dark:text-sky-400">Live</span>
                               </div>
                               {(paymentChannelFilter === 'ALL' || paymentChannelFilter === 'GCASH') && (
                                 <div className="flex items-center justify-between text-[#007DFE] dark:text-sky-400 gap-3">
@@ -993,7 +993,7 @@ export default function DashboardClient() {
                           const mayaVal = Number(dataItem.maya || 0);
                           const totalVal = gcashVal + mayaVal;
                           return (
-                            <div className="rounded-2xl bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[185px]">
+                            <div className="rounded-panel bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[185px]">
                               <div className="font-bold text-slate-900 dark:text-slate-100 pb-1.5 border-b border-slate-100 dark:border-slate-800">
                                 {label} Collections
                               </div>
@@ -1122,7 +1122,7 @@ export default function DashboardClient() {
                   x: -4,
                   transition: { duration: 0.2 },
                 }}
-                className="relative flex flex-col justify-center space-y-3 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all duration-300 hover:border-sky-500/50 hover:shadow-md dark:border-slate-800 dark:bg-[#0c1a2c] xl:p-6"
+                className="relative flex flex-col justify-center space-y-3 overflow-hidden rounded-card border border-slate-200/80 bg-white p-5 shadow-xs transition-all duration-300 hover:border-sky-500/50 hover:shadow-md dark:border-slate-800 dark:bg-[#0c1a2c] xl:p-6"
               >
 
                 <span className="relative z-10 font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1] xl:text-sm">
@@ -1165,7 +1165,7 @@ export default function DashboardClient() {
         viewport={{ once: true, margin: '-20px' }}
         onViewportEnter={() => setThroughputChartInView(true)}
         transition={{ duration: 0.45, ease: easeOutCurve }}
-        className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#0c1a2c]"
+        className="relative overflow-hidden rounded-card border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#0c1a2c]"
       >
         <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 dark:border-slate-800 sm:flex-row sm:items-center">
           <div>
@@ -1174,7 +1174,7 @@ export default function DashboardClient() {
                 Operational Trainee Throughput &amp; Completions
               </h2>
 
-              <span className="rounded border border-sky-400/40 bg-sky-500/10 dark:bg-sky-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-600 dark:text-sky-400">
+              <span className="rounded-badge border border-sky-400/40 bg-sky-500/10 dark:bg-sky-500/20 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-600 dark:text-sky-400">
                 Live Telemetry
               </span>
             </div>
@@ -1187,7 +1187,7 @@ export default function DashboardClient() {
 
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
             {/* Series Filter Pills */}
-            <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+            <div className="flex items-center gap-1 p-1 rounded-panel bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
               {([
                 { id: 'ALL', label: 'Combined' },
                 { id: 'ENROLLMENTS', label: 'Enrollments' },
@@ -1197,7 +1197,7 @@ export default function DashboardClient() {
                   key={tab.id}
                   type="button"
                   onClick={() => setThroughputFilter(tab.id)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-button text-[11px] font-mono font-bold transition-all cursor-pointer ${
                     throughputFilter === tab.id
                       ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -1209,12 +1209,12 @@ export default function DashboardClient() {
             </div>
 
             {/* Area / Bar Mode Switch */}
-            <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
+            <div className="flex items-center gap-1 p-1 rounded-panel bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80">
               <button
                 type="button"
                 onClick={() => setThroughputGraphType('area')}
                 title="Smooth Area Curve"
-                className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`p-1.5 rounded-button transition-all cursor-pointer ${
                   throughputGraphType === 'area'
                     ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                     : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -1226,7 +1226,7 @@ export default function DashboardClient() {
                 type="button"
                 onClick={() => setThroughputGraphType('bar')}
                 title="Bar Comparison"
-                className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`p-1.5 rounded-button transition-all cursor-pointer ${
                   throughputGraphType === 'bar'
                     ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                     : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
@@ -1349,10 +1349,10 @@ export default function DashboardClient() {
                     const convRate = enrollmentsVal > 0 ? Math.round((completionsVal / enrollmentsVal) * 100) : 0;
 
                     return (
-                      <div className="rounded-2xl bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[195px]">
+                      <div className="rounded-panel bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[195px]">
                         <div className="font-bold text-slate-900 dark:text-slate-100 pb-1.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                           <span>{label} Cohort</span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-badge bg-sky-500/10 text-sky-600 dark:text-sky-400">
                             {convRate}% Certified
                           </span>
                         </div>
@@ -1458,10 +1458,10 @@ export default function DashboardClient() {
                     const convRate = enrollmentsVal > 0 ? Math.round((completionsVal / enrollmentsVal) * 100) : 0;
 
                     return (
-                      <div className="rounded-2xl bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[195px]">
+                      <div className="rounded-panel bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[195px]">
                         <div className="font-bold text-slate-900 dark:text-slate-100 pb-1.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                           <span>{label} Cohort</span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-badge bg-sky-500/10 text-sky-600 dark:text-sky-400">
                             {convRate}% Certified
                           </span>
                         </div>
@@ -1520,7 +1520,7 @@ export default function DashboardClient() {
               onMouseEnter={() => setHoveredThroughputSeries('enrollments')}
               onMouseLeave={() => setHoveredThroughputSeries(null)}
               onClick={() => setThroughputFilter(throughputFilter === 'ENROLLMENTS' ? 'ALL' : 'ENROLLMENTS')}
-              className={`flex items-center gap-2 px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-2.5 py-1 rounded-button border transition-all cursor-pointer ${
                 throughputFilter === 'ENROLLMENTS'
                   ? 'bg-sky-500/15 border-sky-500/40 text-sky-600 dark:text-sky-400 font-bold'
                   : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80'
@@ -1538,7 +1538,7 @@ export default function DashboardClient() {
               onMouseEnter={() => setHoveredThroughputSeries('completions')}
               onMouseLeave={() => setHoveredThroughputSeries(null)}
               onClick={() => setThroughputFilter(throughputFilter === 'COMPLETIONS' ? 'ALL' : 'COMPLETIONS')}
-              className={`flex items-center gap-2 px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-2.5 py-1 rounded-button border transition-all cursor-pointer ${
                 throughputFilter === 'COMPLETIONS'
                   ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-600 dark:text-emerald-400 font-bold'
                   : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80'
@@ -1572,14 +1572,14 @@ export default function DashboardClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -2 }}
-          className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
+          className="relative flex flex-col justify-between overflow-hidden rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
         >
           <div className="absolute left-0 right-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500" />
 
           <div>
             <div className="mb-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/15 to-teal-500/15 text-emerald-600 shadow-inner dark:text-emerald-400">
+                <div className="flex h-8 w-8 items-center justify-center rounded-icon border border-emerald-500/20 bg-gradient-to-br from-emerald-500/15 to-teal-500/15 text-emerald-600 shadow-inner dark:text-emerald-400">
                   <Calendar className="h-4 w-4" />
                 </div>
 
@@ -1610,7 +1610,7 @@ export default function DashboardClient() {
             </div>
 
             {/* ATTENDANCE SUMMARY */}
-            <div className="my-3 flex items-center justify-between gap-3 rounded-2xl border border-emerald-500/15 bg-gradient-to-br from-emerald-500/5 via-teal-500/5 to-transparent p-3.5">
+            <div className="my-3 flex items-center justify-between gap-3 rounded-panel border border-emerald-500/15 bg-gradient-to-br from-emerald-500/5 via-teal-500/5 to-transparent p-3.5">
               <div className="flex items-center gap-3">
                 <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
                   <svg
@@ -1707,7 +1707,7 @@ export default function DashboardClient() {
                 onMouseEnter={() => setActiveAttendanceSegment('PRESENT')}
                 onMouseLeave={() => setActiveAttendanceSegment(null)}
                 whileHover={{ x: 2 }}
-                className="p-1.5 -mx-1.5 rounded-xl hover:bg-emerald-500/5 transition-colors cursor-pointer"
+                className="p-1.5 -mx-1.5 rounded-panel hover:bg-emerald-500/5 transition-colors cursor-pointer"
               >
                 <div className="mb-1 flex justify-between font-mono text-xs text-slate-600 dark:text-[#CBD5E1]">
                   <span className="flex items-center gap-1.5 font-semibold">
@@ -1741,7 +1741,7 @@ export default function DashboardClient() {
                 onMouseEnter={() => setActiveAttendanceSegment('LATE')}
                 onMouseLeave={() => setActiveAttendanceSegment(null)}
                 whileHover={{ x: 2 }}
-                className="p-1.5 -mx-1.5 rounded-xl hover:bg-amber-500/5 transition-colors cursor-pointer"
+                className="p-1.5 -mx-1.5 rounded-panel hover:bg-amber-500/5 transition-colors cursor-pointer"
               >
                 <div className="mb-1 flex justify-between font-mono text-xs text-slate-600 dark:text-[#CBD5E1]">
                   <span className="flex items-center gap-1.5 font-semibold">
@@ -1776,7 +1776,7 @@ export default function DashboardClient() {
                 onMouseEnter={() => setActiveAttendanceSegment('ABSENT')}
                 onMouseLeave={() => setActiveAttendanceSegment(null)}
                 whileHover={{ x: 2 }}
-                className="p-1.5 -mx-1.5 rounded-xl hover:bg-rose-500/5 transition-colors cursor-pointer"
+                className="p-1.5 -mx-1.5 rounded-panel hover:bg-rose-500/5 transition-colors cursor-pointer"
               >
                 <div className="mb-1 flex justify-between font-mono text-xs text-slate-600 dark:text-[#CBD5E1]">
                   <span className="flex items-center gap-1.5 font-semibold">
@@ -1813,7 +1813,7 @@ export default function DashboardClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -2 }}
-          className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
+          className="flex flex-col justify-between rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
         >
           <div>
             <div className="mb-4 flex items-center justify-between">
@@ -1840,9 +1840,9 @@ export default function DashboardClient() {
                 todaySchedules.map((schedule) => (
                   <div
                     key={schedule.id}
-                    className="flex items-start gap-2.5 rounded-xl border border-slate-200/60 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-800"
+                    className="flex items-start gap-2.5 rounded-panel border border-slate-200/60 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-800"
                   >
-                    <div className="mt-0.5 shrink-0 rounded bg-teal-500/10 px-2 py-1 font-mono text-[10px] font-bold text-teal-600 dark:text-teal-400">
+                    <div className="mt-0.5 shrink-0 rounded-badge bg-teal-500/10 px-2 py-1 font-mono text-[10px] font-bold text-teal-600 dark:text-teal-400">
                       {schedule.startTime}
                     </div>
 
@@ -1857,7 +1857,7 @@ export default function DashboardClient() {
                           src={schedule.instructorAvatarUrl}
                           name={schedule.instructorName}
                           alt={schedule.instructorName || 'Instructor'}
-                          className="w-4 h-4 rounded-md"
+                          className="w-4 h-4 rounded-full"
                           fallbackClassName="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[8px] font-bold"
                         />
                         <span className="truncate">{schedule.instructorName}</span>
@@ -1878,7 +1878,7 @@ export default function DashboardClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -2 }}
-          className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
+          className="flex flex-col justify-between rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
         >
           <div>
             {data?.hasFinancialAccess !== false && canRoute('/admin/payments') ? (
@@ -1905,14 +1905,14 @@ export default function DashboardClient() {
                     pendingPaymentsList.map((payment) => (
                       <div
                         key={payment.id}
-                        className="flex items-center justify-between gap-2.5 rounded-xl border border-slate-200/60 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-800"
+                        className="flex items-center justify-between gap-2.5 rounded-panel border border-slate-200/60 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-800"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <UserAvatar
                             src={payment.traineeAvatarUrl}
                             name={payment.traineeName}
                             alt={payment.traineeName || 'Trainee'}
-                            className="w-8 h-8 rounded-xl"
+                            className="w-8 h-8 rounded-full"
                             fallbackClassName="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold"
                           />
                           <div className="min-w-0">
@@ -1931,7 +1931,7 @@ export default function DashboardClient() {
                             ₱{formatAmount(payment.amount)}
                           </div>
 
-                          <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[9px] text-amber-600 dark:text-amber-400">
+                          <span className="rounded-badge bg-amber-500/15 px-1.5 py-0.5 font-mono text-[9px] text-amber-600 dark:text-amber-400">
                             {payment.status}
                           </span>
                         </div>
@@ -1966,27 +1966,27 @@ export default function DashboardClient() {
                 </div>
 
                 <div className="space-y-3">
-                  <div className="rounded-xl border border-slate-200/60 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800">
+                  <div className="rounded-panel border border-slate-200/60 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800">
                     <div className="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200">
                       <span>Formula Breakdown</span>
                       <span className="font-mono text-sky-600 dark:text-sky-400">100% Total</span>
                     </div>
                     <div className="mt-2 grid grid-cols-3 gap-2 text-center text-[11px] font-mono">
-                      <div className="p-1.5 rounded-lg bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                      <div className="p-1.5 rounded-panel bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
                         <div className="font-bold text-slate-900 dark:text-white">10%</div>
                         <div className="text-slate-400 text-[9px]">Attendance</div>
                       </div>
-                      <div className="p-1.5 rounded-lg bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                      <div className="p-1.5 rounded-panel bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
                         <div className="font-bold text-sky-600 dark:text-sky-400">50%</div>
                         <div className="text-slate-400 text-[9px]">Practical</div>
                       </div>
-                      <div className="p-1.5 rounded-lg bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                      <div className="p-1.5 rounded-panel bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
                         <div className="font-bold text-indigo-600 dark:text-indigo-400">40%</div>
                         <div className="text-slate-400 text-[9px]">Quizzes</div>
                       </div>
                     </div>
                   </div>
-                  <div className="rounded-xl border border-slate-200/60 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-800 flex items-center justify-between text-xs">
+                  <div className="rounded-panel border border-slate-200/60 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-800 flex items-center justify-between text-xs">
                     <span className="text-slate-600 dark:text-slate-400">Mandatory Min. Attendance</span>
                     <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">80.0%</span>
                   </div>
@@ -2009,7 +2009,7 @@ export default function DashboardClient() {
             duration: 0.35,
             ease: easeCurve,
           }}
-          className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
+          className="flex flex-col justify-between rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
         >
           <div className="flex items-center gap-2 mb-3">
             <Sparkles className="h-4 w-4 text-emerald-500" />
@@ -2026,10 +2026,10 @@ export default function DashboardClient() {
                 <Link
                   key={act.href}
                   href={act.href}
-                  className={`group flex items-center justify-between rounded-2xl border border-slate-200/60 bg-slate-50 p-3 text-left transition-all dark:border-slate-800 dark:bg-slate-800 ${act.cardHover}`}
+                  className={`group flex items-center justify-between rounded-panel border border-slate-200/60 bg-slate-50 p-3 text-left transition-all dark:border-slate-800 dark:bg-slate-800 ${act.cardHover}`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${act.iconBox} group-hover:scale-105 transition-transform`}>
+                    <div className={`flex h-8 w-8 items-center justify-center rounded-icon ${act.iconBox} group-hover:scale-105 transition-transform`}>
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>

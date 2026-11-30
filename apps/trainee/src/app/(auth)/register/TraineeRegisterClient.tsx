@@ -547,14 +547,14 @@ export default function TraineeRegisterClient() {
               {googleError && (
                 <div
                   role="alert"
-                  className="bg-red-500/10 border border-red-500/20 text-red-500 p-3 rounded-md text-xs flex items-start"
+                  className="bg-red-500/10 border border-red-500/20 text-red-500 p-3 rounded-panel text-xs flex items-start"
                 >
                   <AlertCircle className="w-4 h-4 mr-2 mt-0.5 shrink-0" />
                   <span>{googleError}</span>
                 </div>
               )}
               {googleTermsPrompt && !agreedToTerms && (
-                <div className="rounded-lg border border-[#0B3D91]/25 bg-[#0B3D91]/5 p-3 text-xs text-slate-800 space-y-2.5">
+                <div className="rounded-panel border border-[#0B3D91]/25 bg-[#0B3D91]/5 p-3 text-xs text-slate-800 space-y-2.5">
                   <p className="leading-relaxed">
                     To register with Google, confirm that you agree to the NEWSIM{' '}
                     <Link href="/terms" className="text-[#0B3D91] font-bold underline">Terms and Conditions</Link>
@@ -565,7 +565,7 @@ export default function TraineeRegisterClient() {
                     type="button"
                     onClick={handleAgreeAndGoogleRegister}
                     disabled={authState === "LOADING"}
-                    className="w-full py-2 px-3 rounded-md bg-[#0B3D91] hover:bg-[#092f73] text-white font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                    className="w-full py-2 px-3 rounded-button bg-[#0B3D91] hover:bg-[#092f73] text-white font-semibold transition-colors cursor-pointer disabled:opacity-60"
                   >
                     Agree &amp; Continue with Google
                   </button>
@@ -590,7 +590,7 @@ export default function TraineeRegisterClient() {
                     initial={{ opacity: 0, height: 0, marginBottom: 0 }} 
                     animate={{ opacity: 1, height: "auto", marginBottom: 16 }}
                     exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-                    className="bg-red-500/10 border border-red-500/20 text-red-500 p-3 rounded-md text-sm flex items-start"
+                    className="bg-red-500/10 border border-red-500/20 text-red-500 p-3 rounded-panel text-sm flex items-start"
                   >
                     <AlertCircle className="w-4 h-4 mr-2 mt-0.5 shrink-0" />
                     <span>{error}</span>
@@ -788,13 +788,13 @@ export default function TraineeRegisterClient() {
             </div>
 
             {infoMessage && !error && (
-              <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 p-2.5 rounded-md text-xs text-center">
+              <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 p-2.5 rounded-panel text-xs text-center">
                 {infoMessage}
               </div>
             )}
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-2.5 rounded-md text-xs text-center">
+              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-2.5 rounded-panel text-xs text-center">
                 {error}
               </div>
             )}
@@ -873,7 +873,7 @@ export default function TraineeRegisterClient() {
             className="w-full space-y-5"
           >
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-[#0B3D91]/10 border border-[#0B3D91]/25 flex items-center justify-center">
+              <div className="w-12 h-12 mx-auto mb-3 rounded-icon bg-[#0B3D91]/10 border border-[#0B3D91]/25 flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6 text-[#0B3D91]" />
               </div>
               <h2 className="text-xl font-bold text-[#0B3D91] mb-1.5 font-heading">
@@ -887,13 +887,13 @@ export default function TraineeRegisterClient() {
             </div>
 
             {infoMessage && !error && (
-              <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 p-2.5 rounded-md text-xs text-center">
+              <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 p-2.5 rounded-panel text-xs text-center">
                 {infoMessage}
               </div>
             )}
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-2.5 rounded-md text-xs text-center">
+              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-2.5 rounded-panel text-xs text-center">
                 {error}
               </div>
             )}
@@ -907,7 +907,7 @@ export default function TraineeRegisterClient() {
                     type="button"
                     disabled={authState === "VERIFYING_GOOGLE_MATCH"}
                     onClick={() => handleVerifyGoogleMatch(num)}
-                    className={`h-20 rounded-xl border-2 font-mono text-2xl font-extrabold tracking-wider transition-all flex flex-col items-center justify-center shadow-sm ${
+                    className={`h-20 rounded-button border-2 font-mono text-2xl font-extrabold tracking-wider transition-all flex flex-col items-center justify-center shadow-sm ${
                       isSelected
                         ? "bg-[#0B3D91] text-white border-[#0B3D91] scale-[0.98]"
                         : "bg-white/90 text-[#0B3D91] border-[#0B3D91]/25 hover:border-[#0B3D91] hover:bg-[#0B3D91]/5 cursor-pointer"
@@ -977,7 +977,7 @@ export default function TraineeRegisterClient() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 200, damping: 20 }}
-              className="w-16 h-16 rounded-full bg-emerald-500/20 flex items-center justify-center mb-4 border border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+              className="w-16 h-16 rounded-icon bg-emerald-500/20 flex items-center justify-center mb-4 border border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
             >
               <CheckCircle2 className="text-emerald-500 w-8 h-8" />
             </motion.div>

@@ -24,7 +24,7 @@ import {
   Filter,
   UserCheck
 } from 'lucide-react';
-import { CardGridSkeleton, UserAvatar } from '@newsim/ui';
+import { CardGridSkeleton, UserAvatar, ExamSecurityMonitorPanel, toast, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -75,7 +75,7 @@ interface TraineeEvaluationRow {
 }
 
 export default function AssessmentsClient() {
-  const [activeTab, setActiveTab] = useState<'ASSESSMENTS' | 'RUBRICS'>('ASSESSMENTS');
+  const [activeTab, setActiveTab] = useState<'ASSESSMENTS' | 'RUBRICS' | 'SECURITY'>('ASSESSMENTS');
 
   // Assessments Tab State
   const [assessments, setAssessments] = useState<any[]>([]);
@@ -87,6 +87,8 @@ export default function AssessmentsClient() {
   const [submissions, setSubmissions] = useState<any[]>([]);
   const [submissionModalOpen, setSubmissionModalOpen] = useState(false);
   const [loadingSubmissions, setLoadingSubmissions] = useState(false);
+  const [assessmentsPage, setAssessmentsPage] = useState(1);
+  const [assessmentsPageSize, setAssessmentsPageSize] = useState(10);
 
   // Practical Rubrics Tab State
   const [courses, setCourses] = useState<any[]>([]);
@@ -98,6 +100,8 @@ export default function AssessmentsClient() {
   const [loadingRubrics, setLoadingRubrics] = useState(false);
   const [loadingRoster, setLoadingRoster] = useState(false);
   const [rosterSearch, setRosterSearch] = useState('');
+  const [rosterPage, setRosterPage] = useState(1);
+  const [rosterPageSize, setRosterPageSize] = useState(10);
 
   // Evaluation Grading Modal State
   const [evalModalOpen, setEvalModalOpen] = useState(false);
@@ -135,6 +139,7 @@ export default function AssessmentsClient() {
   };
 
   useEffect(() => {
+    setAssessmentsPage(1);
     fetchAssessments();
   }, [search, typeFilter, inventoryCourseId]);
 
@@ -383,14 +388,19 @@ export default function AssessmentsClient() {
 
       const json = await res.json();
       if (json.success) {
+        toast.success(
+          submitStatus === 'FINALIZED'
+            ? 'Practical evaluation finalized and released.'
+            : 'Practical evaluation draft saved.'
+        );
         setEvalModalOpen(false);
         await fetchTraineeRoster();
       } else {
-        alert(json.error || 'Failed to save practical evaluation');
+        toast.error(json.error || 'Failed to save practical evaluation');
       }
     } catch (err: any) {
       console.error('Failed to save evaluation:', err);
-      alert('Network or server error saving evaluation.');
+      toast.error('Network or server error saving evaluation.');
     } finally {
       setSubmittingEval(false);
     }
@@ -404,6 +414,13 @@ export default function AssessmentsClient() {
       (t.rank || '').toLowerCase().includes(rosterSearch.toLowerCase())
   );
 
+  useEffect(() => {
+    setRosterPage(1);
+  }, [selectedCourseId, selectedRubricId, rosterSearch]);
+
+  const paginatedAssessments = paginateItems(assessments, assessmentsPage, assessmentsPageSize);
+  const paginatedRoster = paginateItems(filteredRoster, rosterPage, rosterPageSize);
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       {/* Header Banner */}
@@ -411,11 +428,11 @@ export default function AssessmentsClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2 max-w-3xl">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
               STCW Practical Rubrics & Testing
             </span>
           </div>
@@ -430,10 +447,10 @@ export default function AssessmentsClient() {
       </motion.div>
 
       {/* Primary Tab Switcher */}
-      <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm w-fit">
+      <div className="flex items-center gap-2 p-1.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm w-fit">
         <button
           onClick={() => setActiveTab('ASSESSMENTS')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-button text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'ASSESSMENTS'
               ? 'bg-sky-600 text-white shadow-sm'
               : 'text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
@@ -445,14 +462,26 @@ export default function AssessmentsClient() {
 
         <button
           onClick={() => setActiveTab('RUBRICS')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-button text-xs font-mono font-bold transition-all cursor-pointer ${
             activeTab === 'RUBRICS'
-              ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm'
+              ? 'bg-[#1F5F8B] text-white dark:bg-[#D8C4A5] dark:text-[#07111C] shadow-xs'
               : 'text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <Compass className="w-4 h-4" />
           <span>Practical Rubric Grading Workspace</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('SECURITY')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-button text-xs font-mono font-bold transition-all cursor-pointer ${
+            activeTab === 'SECURITY'
+              ? 'bg-[#1F5F8B] text-white dark:bg-[#D8C4A5] dark:text-[#07111C] shadow-xs'
+              : 'text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
+          }`}
+        >
+          <ShieldCheck className="w-4 h-4" />
+          <span>Exam Security Monitor</span>
         </button>
       </div>
 
@@ -462,7 +491,7 @@ export default function AssessmentsClient() {
       {activeTab === 'ASSESSMENTS' && (
         <div className="space-y-6">
           {/* Search & Filter Bar */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+          <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
               <div className="relative flex-1 max-w-md">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -471,7 +500,7 @@ export default function AssessmentsClient() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search assessment code, title, course..."
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-sky-500 transition-colors"
+                  className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-sky-500 transition-colors"
                 />
               </div>
 
@@ -482,7 +511,7 @@ export default function AssessmentsClient() {
                 <select
                   value={inventoryCourseId}
                   onChange={(e) => setInventoryCourseId(e.target.value)}
-                  className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-[#F8FAFC] outline-none cursor-pointer"
+                  className="px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-[#F8FAFC] outline-none cursor-pointer"
                 >
                   {courses.length > 1 && <option value="ALL">All Assigned Courses ({courses.length})</option>}
                   {courses.length === 0 ? (
@@ -503,7 +532,7 @@ export default function AssessmentsClient() {
                 <button
                   key={type}
                   onClick={() => setTypeFilter(type)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
+                  className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
                     typeFilter === type
                       ? 'bg-sky-600 text-white shadow-sm'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
@@ -526,7 +555,7 @@ export default function AssessmentsClient() {
                 No assessments found.
               </div>
             ) : (
-              assessments.map((a, idx) => {
+              paginatedAssessments.items.map((a, idx) => {
                 const isModular = a.category === 'MODULAR' || a.type === 'MODULAR_THEORY';
                 const passRate =
                   a.submissionsCount > 0 ? Math.round((a.passedCount / a.submissionsCount) * 100) : 0;
@@ -540,15 +569,15 @@ export default function AssessmentsClient() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.04 }}
                     whileHover={{ y: -2 }}
-                    className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
+                    className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                        <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
                           {a.code}
                         </span>
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider ${
+                          className={`px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider ${
                             isModular
                               ? 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30'
                               : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
@@ -567,13 +596,13 @@ export default function AssessmentsClient() {
 
                       {/* Criteria Container */}
                       <div className="mt-3 grid grid-cols-2 gap-2 text-xs font-mono">
-                        <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
+                        <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                           <span className="text-[10px] text-slate-400 uppercase">Benchmark Pass</span>
                           <div className="font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
                             {a.passingScore} / {a.totalPoints} pts
                           </div>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
+                        <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                           <span className="text-[10px] text-slate-400 uppercase">Duration</span>
                           <div className="font-semibold text-slate-900 dark:text-[#F8FAFC] mt-0.5">
                             {a.durationMinutes} mins
@@ -583,7 +612,7 @@ export default function AssessmentsClient() {
 
                       {/* Score Telemetry Container */}
                       <div
-                        className={`mt-3 p-3.5 rounded-2xl border text-xs font-mono space-y-2 ${
+                        className={`mt-3 p-3.5 rounded-panel border text-xs font-mono space-y-2 ${
                           isModular
                             ? 'bg-blue-50/40 dark:bg-blue-950/20 border-blue-200/60 dark:border-blue-900/40'
                             : 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200/60 dark:border-emerald-900/40'
@@ -594,7 +623,7 @@ export default function AssessmentsClient() {
                             Recorded Score Telemetry
                           </span>
                           <span
-                            className={`px-1.5 py-0.2 rounded text-[9px] font-bold ${
+                            className={`px-1.5 py-0.2 rounded-badge text-[9px] font-bold ${
                               a.submissionsCount === 0
                                 ? 'bg-slate-200 dark:bg-slate-800 text-slate-500'
                                 : avgMeetsPass
@@ -673,10 +702,10 @@ export default function AssessmentsClient() {
 
                       <button
                         onClick={() => handleOpenSubmissions(a)}
-                        className="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-mono text-[11px] font-bold shadow-md shadow-sky-500/20 transition-all flex items-center gap-1.5"
+                        className="px-3.5 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-mono text-[11px] font-bold shadow-md shadow-sky-500/20 transition-all flex items-center gap-1.5"
                       >
                         <span>Submissions</span>
-                        <span className="px-1.5 py-0.2 rounded-full text-[9px] bg-white/20">
+                        <span className="px-1.5 py-0.2 rounded-badge text-[9px] bg-white/20">
                           {a.submissionsCount}
                         </span>
                       </button>
@@ -686,6 +715,23 @@ export default function AssessmentsClient() {
               })
             )}
           </div>
+
+          {!loading && (
+            <div className="rounded-panel overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1a2c] shadow-sm">
+              <PaginationControls
+                page={paginatedAssessments.page}
+                pageSize={assessmentsPageSize}
+                totalItems={paginatedAssessments.totalItems}
+                onPageChange={setAssessmentsPage}
+                onPageSizeChange={(size) => {
+                  setAssessmentsPageSize(size);
+                  setAssessmentsPage(1);
+                }}
+                itemLabel="assessments"
+                className="border-t-0"
+              />
+            </div>
+          )}
         </div>
       )}
 
@@ -695,7 +741,7 @@ export default function AssessmentsClient() {
       {activeTab === 'RUBRICS' && (
         <div className="space-y-6">
           {/* Course & Rubric Selectors Bar */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
                 <label className="text-xs font-mono font-bold uppercase text-slate-400 shrink-0">
@@ -704,7 +750,7 @@ export default function AssessmentsClient() {
                 <select
                   value={selectedCourseId}
                   onChange={(e) => setSelectedCourseId(e.target.value)}
-                  className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-[#F8FAFC] outline-none"
+                  className="px-3 py-1.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-[#F8FAFC] outline-none"
                 >
                   {courses.length === 0 ? (
                     <option value="">No courses assigned</option>
@@ -733,7 +779,7 @@ export default function AssessmentsClient() {
                   <select
                     value={selectedRubricId}
                     onChange={(e) => setSelectedRubricId(e.target.value)}
-                    className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-[#F8FAFC] outline-none"
+                    className="px-3 py-1.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-[#F8FAFC] outline-none"
                   >
                     {loadingRubrics ? (
                       <option value="">Loading course rubrics...</option>
@@ -759,20 +805,20 @@ export default function AssessmentsClient() {
                   value={rosterSearch}
                   onChange={(e) => setRosterSearch(e.target.value)}
                   placeholder="Search trainee name or SRN..."
-                  className="w-full pl-9 pr-4 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none"
+                  className="w-full pl-9 pr-4 py-1.5 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none"
                 />
               </div>
             )}
           </div>
 
           {isSelectedCourseFullModular && (
-            <div className="p-6 rounded-3xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60 shadow-sm space-y-3 font-mono text-xs">
+            <div className="p-6 rounded-card bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60 shadow-sm space-y-3 font-mono text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-indigo-800 dark:text-indigo-200 font-bold text-sm font-heading">
                   <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                   <span>Full Modular / In-House Course — No Practical Rubrics Required</span>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 text-[10px] font-bold uppercase">
+                <span className="px-2.5 py-1 rounded-badge bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 text-[10px] font-bold uppercase">
                   100% Modular Theory • 0 Practical Days
                 </span>
               </div>
@@ -782,7 +828,7 @@ export default function AssessmentsClient() {
               <div className="pt-1 flex flex-wrap items-center gap-3">
                 <Link
                   href="/grades"
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-sm transition-all inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-button bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-sm transition-all inline-flex items-center gap-1.5"
                 >
                   <GraduationCap className="w-4 h-4" />
                   <span>Open Modular Gradebook &amp; Record Review →</span>
@@ -790,7 +836,7 @@ export default function AssessmentsClient() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('ASSESSMENTS')}
-                  className="px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs hover:border-indigo-500 transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-button bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs hover:border-indigo-500 transition-all cursor-pointer"
                 >
                   View 10-Question Modular Quizzes
                 </button>
@@ -803,12 +849,12 @@ export default function AssessmentsClient() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-emerald-200/70 dark:border-emerald-900/50 shadow-sm space-y-4"
+              className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-emerald-200/70 dark:border-emerald-900/50 shadow-sm space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                    <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                       {rubricDetails.stcwReference}
                     </span>
                     <span className="text-xs font-mono text-slate-400">
@@ -821,17 +867,17 @@ export default function AssessmentsClient() {
                 </div>
 
                 <div className="flex items-center gap-2 text-xs font-mono">
-                  <span className="px-3 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-200/50">
+                  <span className="px-3 py-1 rounded-badge bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-200/50">
                     {rubricDetails.criteria.length} Criteria Defined
                   </span>
-                  <span className="px-3 py-1 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-bold border border-rose-200/50">
+                  <span className="px-3 py-1 rounded-badge bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-bold border border-rose-200/50">
                     {rubricDetails.criteria.filter((c) => c.isCritical).length} Critical Safety Items
                   </span>
                 </div>
               </div>
 
               {rubricDetails.instructions && (
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 text-xs font-sans text-slate-600 dark:text-[#CBD5E1] space-y-1">
+                <div className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 text-xs font-sans text-slate-600 dark:text-[#CBD5E1] space-y-1">
                   <span className="font-bold text-slate-900 dark:text-white font-mono text-[10px] uppercase block">
                     Scenario & Assessment Instructions:
                   </span>
@@ -844,7 +890,7 @@ export default function AssessmentsClient() {
                 {rubricDetails.criteria.map((c) => (
                   <div
                     key={c.id}
-                    className={`p-3.5 rounded-2xl border text-xs font-mono space-y-1.5 ${
+                    className={`p-3.5 rounded-panel border text-xs font-mono space-y-1.5 ${
                       c.isCritical
                         ? 'bg-rose-50/40 dark:bg-rose-950/20 border-rose-200/60 dark:border-rose-900/40'
                         : 'bg-slate-50 dark:bg-slate-900/60 border-slate-200/60 dark:border-slate-800'
@@ -884,7 +930,7 @@ export default function AssessmentsClient() {
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+            className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
           >
             <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <div>
@@ -927,7 +973,7 @@ export default function AssessmentsClient() {
                       </td>
                     </tr>
                   ) : (
-                    filteredRoster.map((t) => {
+                    paginatedRoster.items.map((t) => {
                       const isFinalized = t.status === 'FINALIZED';
                       const isDraft = t.status === 'DRAFT';
                       const isCompetent = t.competencyStatus === 'COMPETENT';
@@ -940,7 +986,7 @@ export default function AssessmentsClient() {
                                 src={t.avatarUrl}
                                 name={t.traineeName}
                                 alt={t.traineeName || 'Trainee'}
-                                className="w-8 h-8 rounded-xl"
+                                className="w-8 h-8 rounded-full"
                                 fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold"
                               />
                               <div className="min-w-0">
@@ -956,7 +1002,7 @@ export default function AssessmentsClient() {
                           </td>
                           <td className="py-3.5 px-4">
                             <span
-                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                              className={`px-2.5 py-0.5 rounded-badge text-[10px] font-bold ${
                                 isFinalized
                                   ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
                                   : isDraft
@@ -979,7 +1025,7 @@ export default function AssessmentsClient() {
                           <td className="py-3.5 px-4">
                             {t.competencyStatus && t.competencyStatus !== 'NOT_STARTED' ? (
                               <span
-                                className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                                className={`px-2.5 py-0.5 rounded-badge text-[10px] font-bold ${
                                   isCompetent
                                     ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
                                     : 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
@@ -994,7 +1040,7 @@ export default function AssessmentsClient() {
                           <td className="py-3.5 px-4 pr-6 text-right">
                             <button
                               onClick={() => handleOpenEvaluationModal(t)}
-                              className={`px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold transition-all flex items-center gap-1.5 ml-auto ${
+                              className={`px-3 py-1.5 rounded-button font-mono text-[11px] font-bold transition-all flex items-center gap-1.5 ml-auto ${
                                 isFinalized
                                   ? 'bg-slate-100 dark:bg-white/10 hover:bg-slate-200 text-slate-700 dark:text-white'
                                   : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm'
@@ -1011,9 +1057,35 @@ export default function AssessmentsClient() {
                 </tbody>
               </table>
             </div>
+
+            {!loadingRoster && (
+              <PaginationControls
+                page={paginatedRoster.page}
+                pageSize={rosterPageSize}
+                totalItems={paginatedRoster.totalItems}
+                onPageChange={setRosterPage}
+                onPageSizeChange={(size) => {
+                  setRosterPageSize(size);
+                  setRosterPage(1);
+                }}
+                itemLabel="trainees"
+              />
+            )}
           </motion.div>
           )}
         </div>
+      )}
+
+      {/* ======================================================== */}
+      {/* TAB 3: EXAM SECURITY & ANTI-CHEATING MONITOR */}
+      {/* ======================================================== */}
+      {activeTab === 'SECURITY' && (
+        <ExamSecurityMonitorPanel
+          endpoint="/api/instructor/assessments/security-monitor"
+          title="Instructor Examination Security Monitor"
+          subtitle="Monitor active trainee exam sessions, Alt+Tab / tab-switch violation timestamps, and review flagged attempts for your assigned courses."
+          canReview={true}
+        />
       )}
 
       {/* ======================================================== */}
@@ -1033,13 +1105,13 @@ export default function AssessmentsClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 space-y-5 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-5 max-h-[90vh] overflow-y-auto"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                    <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                       {rubricDetails.stcwReference}
                     </span>
                     <div className="flex items-center gap-2 mt-0.5">
@@ -1047,7 +1119,7 @@ export default function AssessmentsClient() {
                         src={evaluatingTrainee.avatarUrl}
                         name={evaluatingTrainee.traineeName}
                         alt={evaluatingTrainee.traineeName || 'Trainee'}
-                        className="w-6 h-6 rounded-lg"
+                        className="w-6 h-6 rounded-full"
                         fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[9px] font-bold"
                       />
                       <span className="text-xs font-mono text-slate-400">
@@ -1069,7 +1141,7 @@ export default function AssessmentsClient() {
 
               {/* Real-time Telemetry & Critical Safety Banner */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
+                <div className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase">Calculated Score</span>
                   <div className="text-xl font-extrabold text-slate-900 dark:text-[#F8FAFC]">
                     {modalTelemetry.totalScore} / {modalTelemetry.maxScore} pts
@@ -1077,7 +1149,7 @@ export default function AssessmentsClient() {
                   <div className="text-[10px] text-slate-400">{modalTelemetry.percentage}% calculated</div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
+                <div className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase">Passing Threshold</span>
                   <div className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">
                     {rubricDetails.passingScore}%
@@ -1085,7 +1157,7 @@ export default function AssessmentsClient() {
                   <div className="text-[10px] text-slate-400">STCW minimum</div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
+                <div className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase">Projected Competency</span>
                   <div
                     className={`text-sm font-extrabold uppercase mt-1 ${
@@ -1103,7 +1175,7 @@ export default function AssessmentsClient() {
 
               {/* Critical Safety Alert Banner if triggered */}
               {modalTelemetry.criticalFailed && (
-                <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-400 flex items-start gap-2.5">
+                <div className="p-3.5 rounded-panel bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-400 flex items-start gap-2.5">
                   <ShieldAlert className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
                     <div className="font-bold">CRITICAL SAFETY OVERRIDE ACTIVE</div>
@@ -1129,7 +1201,7 @@ export default function AssessmentsClient() {
                     return (
                       <div
                         key={c.id}
-                        className={`p-4 rounded-2xl border space-y-3 transition-colors ${
+                        className={`p-4 rounded-panel border space-y-3 transition-colors ${
                           c.isCritical
                             ? isFailingCrit
                               ? 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-300 dark:border-rose-800'
@@ -1144,7 +1216,7 @@ export default function AssessmentsClient() {
                                 {c.sortOrder}. {c.criterionName}
                               </span>
                               {c.isCritical && (
-                                <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">
+                                <span className="px-2 py-0.5 rounded-badge text-[9px] font-mono font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">
                                   CRITICAL SAFETY
                                 </span>
                               )}
@@ -1181,7 +1253,7 @@ export default function AssessmentsClient() {
                                   setCriteriaScores((prev) => ({ ...prev, [c.id]: val }));
                                   setCriteriaRatings((prev) => ({ ...prev, [c.id]: rating.label }));
                                 }}
-                                className={`px-2.5 py-1 rounded-lg border font-bold transition-all ${
+                                className={`px-2.5 py-1 rounded-button border font-bold transition-all ${
                                   isSelected
                                     ? 'bg-sky-600 dark:bg-sky-600 text-white border-transparent shadow-sm'
                                     : 'bg-white dark:bg-white/5 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100'
@@ -1202,7 +1274,7 @@ export default function AssessmentsClient() {
                               const val = Math.min(c.maxPoints, Math.max(0, Number(e.target.value) || 0));
                               setCriteriaScores((prev) => ({ ...prev, [c.id]: val }));
                             }}
-                            className="w-16 px-2 py-1 rounded-lg bg-white dark:bg-white/5 border border-slate-200 dark:border-slate-800 text-xs font-bold text-center text-slate-900 dark:text-white outline-none ml-2"
+                            className="w-16 px-2 py-1 rounded-input bg-white dark:bg-white/5 border border-slate-200 dark:border-slate-800 text-xs font-bold text-center text-slate-900 dark:text-white outline-none ml-2"
                           />
                         </div>
 
@@ -1214,7 +1286,7 @@ export default function AssessmentsClient() {
                           onChange={(e) =>
                             setCriteriaComments((prev) => ({ ...prev, [c.id]: e.target.value }))
                           }
-                          className="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none"
+                          className="w-full px-3 py-1.5 rounded-input bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none"
                         />
                       </div>
                     );
@@ -1233,7 +1305,7 @@ export default function AssessmentsClient() {
                     value={generalFeedback}
                     onChange={(e) => setGeneralFeedback(e.target.value)}
                     placeholder="Provide overarching commentary on bridge or engine room simulator execution..."
-                    className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none"
+                    className="w-full p-3 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none"
                   />
                 </div>
 
@@ -1247,7 +1319,7 @@ export default function AssessmentsClient() {
                       value={strengths}
                       onChange={(e) => setStrengths(e.target.value)}
                       placeholder="Observed competencies, effective communications, safe maneuvers..."
-                      className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none"
+                      className="w-full p-2.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none"
                     />
                   </div>
 
@@ -1260,7 +1332,7 @@ export default function AssessmentsClient() {
                       value={improvementsRequired}
                       onChange={(e) => setImprovementsRequired(e.target.value)}
                       placeholder="Identified procedural gaps, slow reaction times, radar blindspots..."
-                      className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none"
+                      className="w-full p-2.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none"
                     />
                   </div>
                 </div>
@@ -1274,7 +1346,7 @@ export default function AssessmentsClient() {
                     value={remediationPlan}
                     onChange={(e) => setRemediationPlan(e.target.value)}
                     placeholder="Specific simulator training sessions, coaching drills, or scheduled re-test date..."
-                    className="w-full p-2.5 rounded-xl bg-rose-50/30 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none"
+                    className="w-full p-2.5 rounded-input bg-rose-50/30 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none"
                   />
                 </div>
 
@@ -1289,7 +1361,7 @@ export default function AssessmentsClient() {
                       value={amendmentReason}
                       onChange={(e) => setAmendmentReason(e.target.value)}
                       placeholder="Formal justification for updating a finalized assessment..."
-                      className="w-full p-2.5 rounded-xl bg-amber-50/30 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none"
+                      className="w-full p-2.5 rounded-input bg-amber-50/30 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none"
                     />
                   </div>
                 )}
@@ -1300,7 +1372,7 @@ export default function AssessmentsClient() {
                 <button
                   type="button"
                   onClick={() => setEvalModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                  className="px-4 py-2 rounded-button text-slate-500 hover:text-slate-900 dark:hover:text-white"
                 >
                   Cancel
                 </button>
@@ -1310,7 +1382,7 @@ export default function AssessmentsClient() {
                     type="button"
                     disabled={submittingEval}
                     onClick={() => handleSaveEvaluation('DRAFT')}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white hover:bg-slate-200 font-bold transition-all flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-button bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white hover:bg-slate-200 font-bold transition-all flex items-center gap-1.5"
                   >
                     <Save className="w-4 h-4" />
                     <span>Save Draft</span>
@@ -1320,7 +1392,7 @@ export default function AssessmentsClient() {
                     type="button"
                     disabled={submittingEval}
                     onClick={() => handleSaveEvaluation('FINALIZED')}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all shadow-md flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-button bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all shadow-md flex items-center gap-1.5"
                   >
                     <Send className="w-4 h-4" />
                     <span>Finalize & Submit</span>
@@ -1347,11 +1419,11 @@ export default function AssessmentsClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                  <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
                     {selectedAssessment.code}
                   </span>
                   <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading mt-1">
@@ -1385,14 +1457,14 @@ export default function AssessmentsClient() {
                     {submissions.map((sub: any) => (
                       <div
                         key={sub.id}
-                        className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between gap-4 text-xs font-mono"
+                        className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between gap-4 text-xs font-mono"
                       >
                         <div className="flex items-start gap-2.5">
                           <UserAvatar
                             src={sub.traineeAvatarUrl}
                             name={sub.traineeName}
                             alt={sub.traineeName || 'Trainee'}
-                            className="w-8 h-8 rounded-xl mt-0.5"
+                            className="w-8 h-8 rounded-full mt-0.5"
                             fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
                           />
                           <div className="space-y-0.5">
@@ -1419,7 +1491,7 @@ export default function AssessmentsClient() {
                             {sub.score} / {sub.maxScore} pts
                           </div>
                           <span
-                            className={`px-2 py-0.5 rounded text-[9px] font-bold ${
+                            className={`px-2 py-0.5 rounded-badge text-[9px] font-bold ${
                               sub.result === 'PASSED'
                                 ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                                 : 'bg-rose-500/15 text-rose-600'

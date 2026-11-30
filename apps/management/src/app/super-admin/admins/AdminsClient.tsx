@@ -25,7 +25,7 @@ import {
   Trash2,
   Save,
 } from 'lucide-react';
-import { Button, NeuralInput, PasswordStrength, UserAvatar } from '@newsim/ui';
+import { Button, NeuralInput, PasswordStrength, PaginationControls, UserAvatar, toast } from '@newsim/ui';
 import {
   ADMIN_ROLE_PRESETS,
   getPermissionsCatalogForRole,
@@ -135,7 +135,7 @@ export default function AdminsClient() {
 
   useEffect(() => {
     fetchAdmins();
-  }, [search, statusFilter, pagination.page]);
+  }, [search, statusFilter, pagination.page, pagination.limit]);
 
   const handleAdminAction = async (adminId: string, action: string, extraPayload: any = {}) => {
     try {
@@ -160,7 +160,7 @@ export default function AdminsClient() {
           }
         }
       } else {
-        alert(data.error || 'Failed to update administrator account.');
+        toast.error(data.error || 'Failed to update administrator account.');
       }
     } catch (err) {
       console.error('Failed to update admin', err);
@@ -315,11 +315,11 @@ export default function AdminsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
+        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
       >
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/80">
+            <span className="px-2.5 py-0.5 rounded-badge text-xs font-mono font-medium bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/80">
               Governance Staff
             </span>
           </div>
@@ -334,7 +334,7 @@ export default function AdminsClient() {
         <div className="relative z-10">
           <button
             onClick={() => { setIsCreateOpen(true); resetCreateForm(); }}
-            className="h-9 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+            className="h-9 px-4 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Create Admin Account</span>
@@ -344,7 +344,7 @@ export default function AdminsClient() {
 
       {actionFeedback && (
         <div
-          className={`flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-xs font-medium ${
+          className={`flex items-center justify-between gap-3 px-4 py-3 rounded-panel border text-xs font-medium ${
             actionFeedback.type === 'success'
               ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
               : 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
@@ -361,7 +361,7 @@ export default function AdminsClient() {
           <button
             type="button"
             onClick={() => setActionFeedback(null)}
-            className="p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
+            className="p-1 rounded-button hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
             aria-label="Dismiss message"
           >
             <X className="w-3.5 h-3.5" />
@@ -375,7 +375,7 @@ export default function AdminsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row gap-3 items-center justify-between shadow-xs"
+        className="p-3 sm:p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row gap-3 items-center justify-between shadow-xs"
       >
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -383,8 +383,11 @@ export default function AdminsClient() {
             type="text"
             placeholder="Search by name, email, username..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-2xs"
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPagination((prev) => ({ ...prev, page: 1 }));
+            }}
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-search bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-2xs"
           />
         </div>
 
@@ -392,8 +395,11 @@ export default function AdminsClient() {
           {['ALL', 'ACTIVE', 'PENDING', 'SUSPENDED'].map((status) => (
             <button
               key={status}
-              onClick={() => setStatusFilter(status)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-medium uppercase whitespace-nowrap transition-all cursor-pointer ${
+              onClick={() => {
+                setStatusFilter(status);
+                setPagination((prev) => ({ ...prev, page: 1 }));
+              }}
+              className={`px-3 py-1.5 rounded-button text-xs font-mono font-medium uppercase whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === status
                   ? 'bg-sky-600 text-white shadow-2xs font-semibold'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -411,7 +417,7 @@ export default function AdminsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
+        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-700 dark:text-slate-200">
@@ -431,10 +437,10 @@ export default function AdminsClient() {
                   <tr key={i} className="animate-pulse">
                     <td className="py-4 px-4"><div className="h-4 w-36 bg-slate-200 dark:bg-slate-800 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-28 bg-slate-100 dark:bg-slate-800/70 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-full" /></td>
+                    <td className="py-4 px-4"><div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-badge" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-20 bg-slate-100 dark:bg-slate-800/70 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-24 bg-slate-100 dark:bg-slate-800/70 rounded" /></td>
-                    <td className="py-4 px-4 text-right"><div className="h-7 w-20 bg-slate-100 dark:bg-slate-800 rounded-lg ml-auto" /></td>
+                    <td className="py-4 px-4 text-right"><div className="h-7 w-20 bg-slate-100 dark:bg-slate-800 rounded-button ml-auto" /></td>
                   </tr>
                 ))
               ) : admins.length === 0 ? (
@@ -457,7 +463,7 @@ export default function AdminsClient() {
                           firstName={adm.firstName}
                           lastName={adm.lastName}
                           alt={`${adm.firstName || ''} ${adm.lastName || ''}`.trim() || 'Administrator'}
-                          className="w-8 h-8 rounded-lg border border-sky-200 dark:border-sky-800/80 shadow-2xs"
+                          className="w-8 h-8 rounded-full border border-sky-200 dark:border-sky-800/80 shadow-2xs"
                           fallbackClassName="bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 font-semibold text-xs font-mono"
                         />
                         <div>
@@ -475,17 +481,17 @@ export default function AdminsClient() {
                     <td className="py-3 px-4">
                       <div className="font-medium text-slate-700 dark:text-slate-300 text-xs">{adm.position || '—'}</div>
                       <div className="mt-1 flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-badge bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                           {Array.isArray(adm.permissions) && adm.permissions.length > 0
                             ? `${adm.permissions.length} modules`
                             : 'Default Ops'}
                         </span>
                         {Array.isArray(adm.permissions) && adm.permissions.some((p: string) => isFinancialPermissionId(p)) ? (
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-badge bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
                             Billing
                           </span>
                         ) : (
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-badge bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20">
                             Non-Billing
                           </span>
                         )}
@@ -494,7 +500,7 @@ export default function AdminsClient() {
 
                     <td className="py-3 px-4">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-medium ${
                           adm.status === 'ACTIVE'
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/80'
                             : adm.status === 'PENDING'
@@ -612,31 +618,14 @@ export default function AdminsClient() {
         </div>
 
         {/* Pagination */}
-        <div className="px-4 py-3 bg-slate-50/80 dark:bg-slate-900/60 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-mono">
-          <div>
-            Showing {Math.min((pagination.page - 1) * pagination.limit + 1, pagination.total)} to{' '}
-            {Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total} admins
-          </div>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="secondary" size="sm"
-              disabled={pagination.page <= 1}
-              onClick={() => setPagination((prev) => ({ ...prev, page: prev.page - 1 }))}
-              className="h-7 text-xs px-2 cursor-pointer"
-            >
-              Previous
-            </Button>
-            <span>Page {pagination.page} of {pagination.totalPages}</span>
-            <Button
-              variant="secondary" size="sm"
-              disabled={pagination.page >= pagination.totalPages}
-              onClick={() => setPagination((prev) => ({ ...prev, page: prev.page + 1 }))}
-              className="h-7 text-xs px-2 cursor-pointer"
-            >
-              Next
-            </Button>
-          </div>
-        </div>
+        <PaginationControls
+          page={pagination.page}
+          pageSize={pagination.limit}
+          totalItems={pagination.total}
+          onPageChange={(page) => setPagination((prev) => ({ ...prev, page }))}
+          onPageSizeChange={(limit) => setPagination((prev) => ({ ...prev, limit, page: 1 }))}
+          itemLabel="admins"
+        />
       </motion.div>
 
       {/* ═══════════════════ MODAL: Create Admin ═══════════════════ */}
@@ -644,10 +633,10 @@ export default function AdminsClient() {
         {isCreateOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIsCreateOpen(false)} className="fixed inset-0 bg-black/60 backdrop-blur-sm" />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 p-6 shadow-2xl z-10 text-slate-900 dark:text-slate-100 max-h-[90vh] flex flex-col my-auto">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-2xl rounded-modal bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 p-6 shadow-2xl z-10 text-slate-900 dark:text-slate-100 max-h-[90vh] flex flex-col my-auto">
               <button
                 onClick={() => setIsCreateOpen(false)}
-                className="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer z-30"
+                className="absolute top-5 right-5 w-8 h-8 rounded-button flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer z-30"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />
@@ -656,17 +645,17 @@ export default function AdminsClient() {
               {/* Step indicator */}
               <div className="flex items-center gap-2 mb-8 mt-10 pr-12 sm:pr-14">
                 <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'form' ? 'text-sky-600 dark:text-sky-400' : 'text-slate-400'}`}>
-                  <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono ${createStep === 'form' ? 'bg-sky-500 text-white' : createStep === 'review' || createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>1</span>
+                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'form' ? 'bg-sky-500 text-white' : createStep === 'review' || createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>1</span>
                   Information
                 </div>
                 <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
                 <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'review' ? 'text-sky-600 dark:text-sky-400' : createStep === 'success' ? 'text-emerald-500' : 'text-slate-400'}`}>
-                  <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono ${createStep === 'review' ? 'bg-sky-500 text-white' : createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>2</span>
+                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'review' ? 'bg-sky-500 text-white' : createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>2</span>
                   Review
                 </div>
                 <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
                 <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'success' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
-                  <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono ${createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>3</span>
+                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>3</span>
                   Complete
                 </div>
               </div>
@@ -676,7 +665,7 @@ export default function AdminsClient() {
                 <form onSubmit={handleContinueToReview} className="flex flex-col flex-1 overflow-hidden">
                   <div ref={formScrollRef} className="flex-1 overflow-y-auto pr-1 space-y-5">
                   <div className="flex items-center gap-3 mb-8">
-                    <div className="w-10 h-10 rounded-xl bg-sky-500/10 dark:bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-600 dark:text-sky-400">
+                    <div className="w-10 h-10 rounded-icon bg-sky-500/10 dark:bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-600 dark:text-sky-400">
                       <UserPlus className="w-5 h-5" />
                     </div>
                     <div>
@@ -686,7 +675,7 @@ export default function AdminsClient() {
                   </div>
 
                   {createError && (
-                    <div ref={errorRef} className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-medium">
+                    <div ref={errorRef} className="p-3 rounded-panel bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-medium">
                       {createError}
                     </div>
                   )}
@@ -794,7 +783,7 @@ export default function AdminsClient() {
                   />
 
                   {/* Least-Privilege Admin Module Permissions */}
-                  <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 p-4 space-y-3">
+                  <div className="rounded-panel border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div>
                         <div className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
@@ -823,7 +812,7 @@ export default function AdminsClient() {
                               permissions: [...preset.permissions],
                             }));
                           }}
-                          className="px-2.5 py-1 rounded-lg text-[11px] font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer"
+                          className="px-2.5 py-1 rounded-button text-[11px] font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-400 transition-colors cursor-pointer"
                         >
                           {preset.label}
                         </button>
@@ -845,7 +834,7 @@ export default function AdminsClient() {
                                   : [...prev.permissions, perm.id],
                               }));
                             }}
-                            className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-left text-[11px] transition-colors cursor-pointer ${
+                            className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-button border text-left text-[11px] transition-colors cursor-pointer ${
                               checked
                                 ? 'bg-sky-500/10 border-sky-500/40 text-slate-900 dark:text-white'
                                 : 'bg-white/70 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400'
@@ -853,7 +842,7 @@ export default function AdminsClient() {
                           >
                             <span className="truncate font-medium">{perm.name}</span>
                             {perm.isFinancial && (
-                              <span className="shrink-0 text-[9px] font-mono px-1 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                              <span className="shrink-0 text-[9px] font-mono px-1 py-0.5 rounded-badge bg-amber-500/15 text-amber-700 dark:text-amber-300">
                                 Billing
                               </span>
                             )}
@@ -879,7 +868,7 @@ export default function AdminsClient() {
               {createStep === 'review' && (
                 <div className="space-y-4">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-sky-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                    <div className="w-10 h-10 rounded-icon bg-indigo-500/10 dark:bg-sky-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
                       <Shield className="w-5 h-5" />
                     </div>
                     <div>
@@ -889,12 +878,12 @@ export default function AdminsClient() {
                   </div>
 
                   {createError && (
-                    <div ref={errorRef} className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-medium">
+                    <div ref={errorRef} className="p-3 rounded-panel bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-medium">
                       {createError}
                     </div>
                   )}
 
-                  <div className="rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-white/10">
+                  <div className="rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-white/10">
                     {[
                       ['Full Name', `${createForm.firstName} ${createForm.lastName}`],
                       ['Username', `@${createForm.username}`],
@@ -919,7 +908,7 @@ export default function AdminsClient() {
                     ))}
                   </div>
 
-                  <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-400/30 text-sky-700 dark:text-sky-300 text-xs">
+                  <div className="p-3 rounded-panel bg-sky-500/10 border border-sky-400/30 text-sky-700 dark:text-sky-300 text-xs">
                     <Mail className="w-3.5 h-3.5 inline mr-1.5" />
                     A confirmation email with a <strong>"Confirm Account"</strong> button will be sent to <strong>{createForm.email}</strong>. The account will automatically activate once the email is verified.
                   </div>
@@ -938,8 +927,8 @@ export default function AdminsClient() {
 
               {/* ───── STEP 3: Success ───── */}
               {createStep === 'success' && (
-                <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 text-center space-y-4 my-4">
-                  <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                <div className="p-6 rounded-card bg-emerald-500/10 border border-emerald-400/30 text-center space-y-4 my-4">
+                  <div className="w-12 h-12 rounded-icon bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <h4 className="text-base font-bold text-slate-900 dark:text-[#F7F9FC]">Account Created & Invitation Sent</h4>
@@ -973,7 +962,7 @@ export default function AdminsClient() {
                       firstName={selectedAdmin.firstName}
                       lastName={selectedAdmin.lastName}
                       alt={`${selectedAdmin.firstName || ''} ${selectedAdmin.lastName || ''}`.trim() || 'Administrator'}
-                      className="w-10 h-10 rounded-xl border border-sky-400/40 shadow-sm"
+                      className="w-10 h-10 rounded-full border border-sky-400/40 shadow-sm"
                       fallbackClassName="bg-gradient-to-br from-sky-500/20 to-indigo-500/20 text-sky-600 dark:text-sky-400 font-bold text-sm font-mono"
                     />
                     <div>
@@ -986,7 +975,7 @@ export default function AdminsClient() {
                   </div>
                   <button
                     onClick={() => setIsDetailsOpen(false)}
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer shrink-0 ml-4"
+                    className="w-8 h-8 rounded-button flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer shrink-0 ml-4"
                     aria-label="Close drawer"
                   >
                     <X className="w-5 h-5" />
@@ -995,19 +984,19 @@ export default function AdminsClient() {
 
                 {/* Info Grid */}
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-inner">
+                  <div className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-inner">
                     <span className="text-[10px] text-slate-500 dark:text-[#CBD5E1] font-mono uppercase">Account Status</span>
                     <div className="text-sm font-bold text-slate-900 dark:text-[#F7F9FC] mt-0.5">{selectedAdmin.status}</div>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-inner">
+                  <div className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-inner">
                     <span className="text-[10px] text-slate-500 dark:text-[#CBD5E1] font-mono uppercase">Position</span>
                     <div className="text-sm font-bold text-slate-900 dark:text-[#F7F9FC] mt-0.5">{selectedAdmin.position || '—'}</div>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-inner">
+                  <div className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-inner">
                     <span className="text-[10px] text-slate-500 dark:text-[#CBD5E1] font-mono uppercase">Phone</span>
                     <div className="text-sm font-bold text-slate-900 dark:text-[#F7F9FC] mt-0.5">{selectedAdmin.phone || '—'}</div>
                   </div>
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-inner">
+                  <div className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-inner">
                     <span className="text-[10px] text-slate-500 dark:text-[#CBD5E1] font-mono uppercase">Created</span>
                     <div className="text-sm font-bold text-slate-900 dark:text-[#F7F9FC] mt-0.5">{selectedAdmin.createdAt ? new Date(selectedAdmin.createdAt).toLocaleDateString() : '—'}</div>
                   </div>
@@ -1020,7 +1009,7 @@ export default function AdminsClient() {
                       <Key className="w-3.5 h-3.5 text-sky-500" />
                       Assigned Module Privileges ({editingPermissions.length})
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-badge bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                       {editingPermissions.some((p) => isFinancialPermissionId(p)) ? 'Billing Enabled' : 'Non-Billing'}
                     </span>
                   </div>
@@ -1031,7 +1020,7 @@ export default function AdminsClient() {
                         key={preset.id}
                         type="button"
                         onClick={() => setEditingPermissions([...preset.permissions])}
-                        className="px-2 py-1 rounded-lg text-[10px] font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:border-sky-500/50 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                        className="px-2 py-1 rounded-button text-[10px] font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:border-sky-500/50 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                       >
                         {preset.label}
                       </button>
@@ -1050,7 +1039,7 @@ export default function AdminsClient() {
                               active ? prev.filter((id) => id !== perm.id) : [...prev, perm.id]
                             )
                           }
-                          className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left transition-colors cursor-pointer ${
+                          className={`flex items-center justify-between gap-2 px-3 py-2 rounded-button border text-left transition-colors cursor-pointer ${
                             active
                               ? 'bg-sky-500/10 border-sky-500/40 text-slate-900 dark:text-white'
                               : 'bg-slate-50/60 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400'
@@ -1062,12 +1051,12 @@ export default function AdminsClient() {
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
                             {perm.isFinancial && (
-                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-badge bg-amber-500/15 text-amber-700 dark:text-amber-300">
                                 Billing
                               </span>
                             )}
                             <span
-                              className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold ${
+                              className={`w-4 h-4 rounded-input flex items-center justify-center text-[10px] font-bold ${
                                 active
                                   ? 'bg-sky-500 text-white'
                                   : 'border border-slate-300 dark:border-slate-600'

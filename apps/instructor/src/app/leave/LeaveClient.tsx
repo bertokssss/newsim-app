@@ -16,6 +16,7 @@ import {
   Building2,
   Calendar
 } from 'lucide-react';
+import { toast, confirmDialog, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -50,6 +51,8 @@ export default function LeaveClient() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const [formData, setFormData] = useState(getDefaultLeaveFormData);
 
@@ -115,7 +118,14 @@ export default function LeaveClient() {
   };
 
   const handleCancelLeave = async (leaveId: string) => {
-    if (!confirm('Are you sure you want to cancel this pending leave request?')) return;
+    const confirmed = await confirmDialog({
+      title: 'Cancel Leave Request',
+      message: 'Are you sure you want to cancel this pending leave request?',
+      confirmText: 'Cancel Request',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
     try {
       const res = await fetch(`/api/instructor/leaves/${leaveId}`, {
         method: 'DELETE',
@@ -123,14 +133,15 @@ export default function LeaveClient() {
       const json = await res.json();
       if (json.success) {
         setSuccessMsg('Leave request cancelled.');
+        toast.success('Leave request cancelled.');
         setTimeout(() => setSuccessMsg(null), 4000);
         await fetchLeaves();
       } else {
-        alert(json.error || 'Failed to cancel leave request');
+        toast.error(json.error || 'Failed to cancel leave request');
       }
     } catch (err) {
       console.error(err);
-      alert('Error cancelling leave request');
+      toast.error('Error cancelling leave request');
     }
   };
 
@@ -138,6 +149,7 @@ export default function LeaveClient() {
     .filter((l) => l.status === 'APPROVED')
     .reduce((acc, l) => acc + calculateDays(l.start_date, l.end_date), 0);
   const pendingRequestsCount = leaves.filter((l) => l.status === 'PENDING').length;
+  const paginatedLeaves = paginateItems(leaves, page, pageSize);
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
@@ -146,12 +158,12 @@ export default function LeaveClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
                 Instructor Availability & Leave
               </span>
             </div>
@@ -168,7 +180,7 @@ export default function LeaveClient() {
               setErrorMsg(null);
               setFileModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all active:scale-[0.98] self-start md:self-center"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all active:scale-[0.98] self-start md:self-center"
           >
             <Plus className="w-4 h-4" />
             <span>File Leave Request</span>
@@ -183,7 +195,7 @@ export default function LeaveClient() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-mono flex items-center justify-between shadow-sm"
+            className="p-4 rounded-panel bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-mono flex items-center justify-between shadow-sm"
           >
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -198,8 +210,8 @@ export default function LeaveClient() {
 
       {/* Metrics Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono">
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center font-bold">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+          <div className="w-10 h-10 rounded-icon bg-emerald-500/15 text-emerald-600 flex items-center justify-center font-bold">
             <CalendarCheck className="w-5 h-5" />
           </div>
           <div>
@@ -208,8 +220,8 @@ export default function LeaveClient() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center font-bold">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+          <div className="w-10 h-10 rounded-icon bg-amber-500/15 text-amber-600 flex items-center justify-center font-bold">
             <Clock className="w-5 h-5" />
           </div>
           <div>
@@ -218,8 +230,8 @@ export default function LeaveClient() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 flex items-center justify-center font-bold">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+          <div className="w-10 h-10 rounded-icon bg-indigo-500/15 text-indigo-600 flex items-center justify-center font-bold">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
@@ -237,7 +249,7 @@ export default function LeaveClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.35, ease: easeCurve }}
-        className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
       >
         <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
@@ -275,7 +287,7 @@ export default function LeaveClient() {
                   </td>
                 </tr>
               ) : (
-                leaves.map((l) => {
+                paginatedLeaves.items.map((l) => {
                   const days = calculateDays(l.start_date, l.end_date);
                   let badgeClass = 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
                   if (l.status === 'APPROVED') {
@@ -289,7 +301,7 @@ export default function LeaveClient() {
                   return (
                     <tr key={l.id} className="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
                       <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-[#F8FAFC]">
-                        <span className="font-mono text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                        <span className="font-mono text-xs px-2 py-0.5 rounded-badge bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
                           {l.leave_type}
                         </span>
                       </td>
@@ -303,7 +315,7 @@ export default function LeaveClient() {
                         {l.reason || 'No details specified'}
                       </td>
                       <td className="py-3.5 px-4">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${badgeClass}`}>
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold border ${badgeClass}`}>
                           {l.status}
                         </span>
                       </td>
@@ -314,7 +326,7 @@ export default function LeaveClient() {
                         {l.status === 'PENDING' && (
                           <button
                             onClick={() => handleCancelLeave(l.id)}
-                            className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-500/20 transition-all"
+                            className="px-2.5 py-1 rounded-button text-[11px] font-mono font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-500/20 transition-all"
                           >
                             Cancel
                           </button>
@@ -327,6 +339,20 @@ export default function LeaveClient() {
             </tbody>
           </table>
         </div>
+
+        {!loading && (
+          <PaginationControls
+            page={paginatedLeaves.page}
+            pageSize={pageSize}
+            totalItems={paginatedLeaves.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="leave requests"
+          />
+        )}
       </motion.div>
 
       {/* File Leave Request Modal */}
@@ -346,7 +372,7 @@ export default function LeaveClient() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2 }}
-              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col"
+              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10 flex flex-col"
             >
               <div className="h-1.5 bg-sky-500 w-full shrink-0" />
 
@@ -362,7 +388,7 @@ export default function LeaveClient() {
                 <button
                   onClick={() => setFileModalOpen(false)}
                   disabled={submitting}
-                  className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                  className="p-1.5 rounded-button text-slate-400 hover:text-slate-600 dark:hover:text-white"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -370,7 +396,7 @@ export default function LeaveClient() {
 
               <form onSubmit={handleFileLeave} className="p-5 sm:p-6 space-y-4 text-xs font-mono overflow-y-auto overscroll-contain flex-1 min-h-0">
                 {errorMsg && (
-                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 text-xs flex items-center gap-2">
+                  <div className="p-3 rounded-panel bg-rose-500/10 border border-rose-500/30 text-rose-600 text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{errorMsg}</span>
                   </div>
@@ -381,7 +407,7 @@ export default function LeaveClient() {
                   <select
                     value={formData.leaveType}
                     onChange={(e) => setFormData((prev) => ({ ...prev, leaveType: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-bold"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-bold"
                   >
                     <option value="VACATION">Vacation / Annual Leave</option>
                     <option value="SICK">Sick / Medical Leave</option>
@@ -399,7 +425,7 @@ export default function LeaveClient() {
                       value={formData.startDate}
                       onChange={(e) => setFormData((prev) => ({ ...prev, startDate: e.target.value }))}
                       required
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-bold"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-bold"
                     />
                   </div>
                   <div>
@@ -410,12 +436,12 @@ export default function LeaveClient() {
                       min={formData.startDate}
                       onChange={(e) => setFormData((prev) => ({ ...prev, endDate: e.target.value }))}
                       required
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-bold"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-bold"
                     />
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between">
+                <div className="p-3 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between">
                   <span className="text-slate-500 font-semibold">Total Duration:</span>
                   <span className="font-extrabold text-emerald-600 dark:text-emerald-400">
                     {calculateDays(formData.startDate, formData.endDate)} Day(s)
@@ -429,7 +455,7 @@ export default function LeaveClient() {
                     value={formData.reason}
                     onChange={(e) => setFormData((prev) => ({ ...prev, reason: e.target.value }))}
                     placeholder="Provide details for administration review..."
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-sans"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-sans"
                   />
                 </div>
 
@@ -438,14 +464,14 @@ export default function LeaveClient() {
                     type="button"
                     onClick={() => setFileModalOpen(false)}
                     disabled={submitting}
-                    className="px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 font-bold"
+                    className="px-4 py-2 rounded-button text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 font-bold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-md shadow-sky-500/20"
+                    className="px-5 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-md shadow-sky-500/20"
                   >
                     {submitting ? 'Submitting...' : 'Submit Request'}
                   </button>

@@ -19,7 +19,7 @@ import {
   Ban,
   AlertTriangle,
 } from 'lucide-react';
-import { CardGridSkeleton, UserAvatar, ResponsiveModal } from '@newsim/ui';
+import { CardGridSkeleton, UserAvatar, ResponsiveModal, PaginationControls, paginateItems, toast, confirmDialog } from '@newsim/ui';
 
 function buildClaimSlipPrintHtml(cert: any): string {
   const isRevoked = Boolean(cert.isRevoked) || (cert.status || '').toUpperCase() === 'REVOKED' || (cert.status || '').toUpperCase().includes('REVOKED');
@@ -501,6 +501,8 @@ export default function CertificatesClient() {
   const [verifyResult, setVerifyResult] = useState<any | null>(null);
   const [verifying, setVerifying] = useState(false);
   const [claimingId, setClaimingId] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const fetchCertificates = async () => {
     try {
@@ -522,7 +524,14 @@ export default function CertificatesClient() {
   }, []);
 
   const handleMarkClaimed = async (certId: string) => {
-    if (!confirm('Mark this certificate as claimed? This will officially record the certificate as claimed and received.')) return;
+    const confirmed = await confirmDialog({
+      title: 'Mark Certificate as Claimed',
+      message: 'Mark this certificate as claimed? This will officially record the certificate as claimed and received.',
+      confirmText: 'Mark Claimed',
+      cancelText: 'Cancel',
+      variant: 'primary',
+    });
+    if (!confirmed) return;
     try {
       setClaimingId(certId);
       const res = await fetch('/api/trainee/certificates/claim', {
@@ -558,12 +567,13 @@ export default function CertificatesClient() {
               : null
           );
         }
+        toast.success('Certificate officially recorded as claimed.');
       } else {
-        alert(json.error || 'Failed to mark certificate as claimed.');
+        toast.error(json.error || 'Failed to mark certificate as claimed.');
       }
     } catch (err) {
       console.error('Error claiming certificate:', err);
-      alert('Network error while claiming certificate.');
+      toast.error('Network error while claiming certificate.');
     } finally {
       setClaimingId(null);
     }
@@ -590,7 +600,7 @@ export default function CertificatesClient() {
   const handlePrintSlip = () => {
     if (!selectedCert) return;
     if (selectedCert.isRevoked || (selectedCert.status || '').toUpperCase().includes('REVOKED')) {
-      alert('This certificate is revoked. Claim slip issuance is void.');
+      toast.warning('This certificate is revoked. Claim slip issuance is void.');
       return;
     }
 
@@ -628,13 +638,15 @@ export default function CertificatesClient() {
     }, 250);
   };
 
+  const paginatedCertificates = paginateItems(certificates, page, pageSize);
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
               STCW Credentials &amp; Credentials Vault
             </span>
           </div>
@@ -652,7 +664,7 @@ export default function CertificatesClient() {
             setVerifyResult(null);
             setVerifyModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all self-start sm:self-auto shadow-xs"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all self-start sm:self-auto shadow-xs"
         >
           <Search className="w-4 h-4 text-sky-500" />
           <span>Verify Certificate ID</span>
@@ -660,7 +672,7 @@ export default function CertificatesClient() {
       </div>
 
       {/* Qualification Notice */}
-      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3 text-xs">
+      <div className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3 text-xs">
         <ShieldCheck className="w-5 h-5 text-sky-500 shrink-0" />
         <p className="text-slate-600 dark:text-[#CBD5E1] font-sans leading-relaxed">
           <strong>NEWSIM Certification Standard:</strong> Complete all required online modules and assessments within your 3-day modular window. <strong>Modular / In-House</strong> courses issue certificates once academic records are validated; <strong>Modular + Practical</strong> courses also require practical evaluation competency before certificate release.
@@ -671,14 +683,15 @@ export default function CertificatesClient() {
       {loading ? (
         <CardGridSkeleton numCards={3} showHeader={false} />
       ) : certificates.length === 0 ? (
-        <div className="py-16 text-center rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
+        <div className="py-16 text-center rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
           <ShieldCheck className="w-8 h-8 text-sky-500 mx-auto" />
           <p className="text-sm font-bold text-slate-800 dark:text-[#CBD5E1]">No certificates earned yet.</p>
           <p className="text-xs text-slate-600 dark:text-[#94A3B8] font-mono">Complete all required modules, pass assessments, and finish any required practical evaluation to earn certification.</p>
         </div>
       ) : (
+        <div className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certificates.map((cert) => {
+          {paginatedCertificates.items.map((cert) => {
             const isRevoked = Boolean(cert.isRevoked) || (cert.status || '').toUpperCase() === 'REVOKED' || (cert.status || '').toUpperCase().includes('REVOKED');
             const isPendingPractical = !isRevoked && (cert.status?.includes('PENDING PRACTICAL') || cert.isPracticalCompetent === false);
             const isWithheld = !isRevoked && (cert.isWithheld || cert.status?.includes('WITHHELD'));
@@ -687,7 +700,7 @@ export default function CertificatesClient() {
             return (
             <div
               key={cert.id}
-              className={`relative rounded-3xl bg-white dark:bg-[#0c1a2c] shadow-sm flex flex-col justify-between overflow-hidden group transition-all ${
+              className={`relative rounded-card bg-white dark:bg-[#0c1a2c] shadow-sm flex flex-col justify-between overflow-hidden group transition-all ${
                 isRevoked
                   ? 'border-2 border-red-500/80 dark:border-red-600/80 bg-red-500/[0.03] dark:bg-red-950/20 shadow-red-500/10'
                   : 'border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40'
@@ -699,7 +712,7 @@ export default function CertificatesClient() {
                     {cert.certificateNo}
                   </span>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border ${
+                    className={`px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold border ${
                       isRevoked
                         ? 'bg-red-500/15 text-red-700 dark:text-red-400 border-red-500/30 font-extrabold'
                         : isPendingPractical
@@ -740,7 +753,7 @@ export default function CertificatesClient() {
                         src={cert.instructorAvatarUrl}
                         name={cert.instructorName}
                         alt={cert.instructorName || 'Instructor'}
-                        className="w-5 h-5 rounded-md"
+                        className="w-5 h-5 rounded-icon"
                         fallbackClassName="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold"
                       />
                       <span>{cert.instructorName}</span>
@@ -755,7 +768,7 @@ export default function CertificatesClient() {
                 </div>
 
                 {isRevoked && (
-                  <div className="p-3 rounded-2xl bg-red-500/10 border border-red-500/30 text-[11px] font-mono text-red-700 dark:text-red-300 flex items-start gap-2">
+                  <div className="p-3 rounded-panel bg-red-500/10 border border-red-500/30 text-[11px] font-mono text-red-700 dark:text-red-300 flex items-start gap-2">
                     <Ban className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
                     <div>
                       <strong className="block font-bold">Certificate Revoked</strong>
@@ -765,7 +778,7 @@ export default function CertificatesClient() {
                 )}
 
                 {isPendingPractical && (
-                  <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-[11px] font-mono text-amber-700 dark:text-amber-300">
+                  <div className="p-3 rounded-panel bg-amber-500/10 border border-amber-500/25 text-[11px] font-mono text-amber-700 dark:text-amber-300">
                     ★ Undergo scheduled practical simulator drill to qualify for claim release.
                   </div>
                 )}
@@ -779,7 +792,7 @@ export default function CertificatesClient() {
                     setVerifyResult(null);
                     setVerifyModalOpen(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-800 dark:text-[#CBD5E1] hover:bg-sky-500/10 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button text-xs font-semibold text-slate-800 dark:text-[#CBD5E1] hover:bg-sky-500/10 dark:hover:bg-white/5 transition-colors cursor-pointer"
                 >
                   <Search className="w-3.5 h-3.5 text-sky-500" />
                   <span>Verify ID</span>
@@ -787,13 +800,13 @@ export default function CertificatesClient() {
 
                 {isClaimed ? (
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 text-xs font-bold font-mono">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-badge bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 text-xs font-bold font-mono">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                       <span>Claimed</span>
                     </span>
                     <button
                       onClick={() => setSelectedCert(cert)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition-all cursor-pointer"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>Slip</span>
@@ -805,7 +818,7 @@ export default function CertificatesClient() {
                     disabled
                     aria-disabled="true"
                     title="Certificate is revoked. Claim slip is void and cannot be issued."
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-600 dark:bg-red-600 text-white font-bold text-xs shadow-sm cursor-not-allowed select-none opacity-90 disabled:opacity-90"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-red-600 hover:bg-red-600 dark:bg-red-600 text-white font-bold text-xs shadow-sm cursor-not-allowed select-none opacity-90 disabled:opacity-90"
                   >
                     <Ban className="w-3.5 h-3.5" />
                     <span>Claim Slip</span>
@@ -813,14 +826,14 @@ export default function CertificatesClient() {
                   </button>
                 ) : isPendingPractical ? (
                   <span
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 text-[10px] font-mono font-bold"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-badge bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 text-[10px] font-mono font-bold"
                     title="Undergo practical simulator evaluation to qualify for claim slip issuance"
                   >
                     <span>Practical Evaluation Required</span>
                   </span>
                 ) : isWithheld ? (
                   <span
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20 text-[10px] font-mono font-bold"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-badge bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20 text-[10px] font-mono font-bold"
                     title="Certificate withheld due to academic or attendance requirements"
                   >
                     <span>Withheld: Requirements Pending</span>
@@ -830,7 +843,7 @@ export default function CertificatesClient() {
                     <button
                       onClick={() => handleMarkClaimed(cert.id)}
                       disabled={claimingId === cert.id}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all cursor-pointer disabled:opacity-50"
                       title="Mark certificate as claimed"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
@@ -838,7 +851,7 @@ export default function CertificatesClient() {
                     </button>
                     <button
                       onClick={() => setSelectedCert(cert)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>Claim Slip</span>
@@ -849,6 +862,19 @@ export default function CertificatesClient() {
             </div>
             );
           })}
+        </div>
+        <PaginationControls
+          page={paginatedCertificates.page}
+          pageSize={pageSize}
+          totalItems={paginatedCertificates.totalItems}
+          onPageChange={setPage}
+          onPageSizeChange={(size) => {
+            setPageSize(size);
+            setPage(1);
+          }}
+          itemLabel="certificates"
+          className="rounded-panel border border-[var(--color-border)]"
+        />
         </div>
       )}
 
@@ -875,15 +901,15 @@ export default function CertificatesClient() {
                       Official Maritime Certificate Claim &amp; Release Slip
                     </span>
                     {isSelectedCertRevoked ? (
-                      <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-red-500/15 text-red-700 dark:text-red-400 border border-red-500/30 font-extrabold shrink-0">
+                      <span className="hidden sm:inline-block px-2 py-0.5 rounded-badge text-[10px] font-mono bg-red-500/15 text-red-700 dark:text-red-400 border border-red-500/30 font-extrabold shrink-0">
                         REVOKED — VOID
                       </span>
                     ) : isSelectedCertClaimed ? (
-                      <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-bold shrink-0">
+                      <span className="hidden sm:inline-block px-2 py-0.5 rounded-badge text-[10px] font-mono bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-bold shrink-0">
                         CLAIMED &amp; RELEASED
                       </span>
                     ) : (
-                      <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold shrink-0">
+                      <span className="hidden sm:inline-block px-2 py-0.5 rounded-badge text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold shrink-0">
                         READY FOR CLAIM
                       </span>
                     )}
@@ -891,7 +917,7 @@ export default function CertificatesClient() {
                   <button
                     type="button"
                     onClick={() => setSelectedCert(null)}
-                    className="p-1.5 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors shrink-0"
+                    className="p-1.5 rounded-button text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors shrink-0"
                     title="Close modal"
                     aria-label="Close claim slip"
                   >
@@ -903,7 +929,7 @@ export default function CertificatesClient() {
                 <div className="p-3.5 sm:p-6 overflow-y-auto overscroll-contain flex-1 min-h-0 space-y-4 bg-slate-100/70 dark:bg-slate-900/60 text-slate-900 print:p-0 print:bg-white">
                 <div
                   id="printable-claim-slip"
-                  className="bg-white border-2 border-[#0B3D91] rounded-2xl shadow-sm p-6 sm:p-8 space-y-5 text-slate-900 print:border-2 print:border-[#0B3D91] print:shadow-none print:rounded-none"
+                  className="bg-white border-2 border-[#0B3D91] rounded-card shadow-sm p-6 sm:p-8 space-y-5 text-slate-900 print:border-2 print:border-[#0B3D91] print:shadow-none print:rounded-none"
                 >
                   {/* Top Accreditation & Institutional Header */}
                   <div className="border-b-2 border-[#0B3D91] pb-3 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -923,11 +949,11 @@ export default function CertificatesClient() {
                     </div>
                     <div className="text-left sm:text-right shrink-0">
                       {isSelectedCertRevoked ? (
-                        <span className="inline-block px-2.5 py-1 rounded border border-red-600 bg-red-50 text-red-800 text-[11px] font-mono font-bold">
+                        <span className="inline-block px-2.5 py-1 rounded-badge border border-red-600 bg-red-50 text-red-800 text-[11px] font-mono font-bold">
                           ✖ REVOKED / CLAIM VOID
                         </span>
                       ) : (
-                        <span className="inline-block px-2.5 py-1 rounded border border-emerald-600 bg-emerald-50 text-emerald-800 text-[11px] font-mono font-bold">
+                        <span className="inline-block px-2.5 py-1 rounded-badge border border-emerald-600 bg-emerald-50 text-emerald-800 text-[11px] font-mono font-bold">
                           ★ READY FOR PHYSICAL CLAIM
                         </span>
                       )}
@@ -941,13 +967,13 @@ export default function CertificatesClient() {
                   </div>
 
                   {isSelectedCertRevoked && (
-                    <div className="p-3 rounded-xl bg-red-50 border-2 border-dashed border-red-500 text-red-800 text-xs font-mono font-bold text-center">
+                    <div className="p-3 rounded-panel bg-red-50 border-2 border-dashed border-red-500 text-red-800 text-xs font-mono font-bold text-center">
                       ⚠️ WARNING: THIS MARITIME CERTIFICATE HAS BEEN REVOKED BY ADMINISTRATION. CLAIM SLIP RELEASE IS VOID &amp; PROHIBITED.
                     </div>
                   )}
 
                   {/* Banner Ribbon */}
-                  <div className="text-center py-2 bg-[#0B3D91] text-white rounded-lg shadow-xs">
+                  <div className="text-center py-2 bg-[#0B3D91] text-white rounded-panel shadow-xs">
                     <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-widest font-heading">
                       OFFICIAL CERTIFICATE CLAIM SLIP &amp; RELEASE STUB
                     </h3>
@@ -957,7 +983,7 @@ export default function CertificatesClient() {
                   </div>
 
                   {/* SECTION 1: SEAFARER CLAIMANT COPY */}
-                  <div className="p-4 rounded-xl border border-slate-300 bg-slate-50 space-y-2.5">
+                  <div className="p-4 rounded-panel border border-slate-300 bg-slate-50 space-y-2.5">
                     <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
                       <span className="font-mono font-bold text-[11px] text-[#0B3D91] uppercase tracking-wider flex items-center gap-1.5">
                         <FileCheck2 className="w-3.5 h-3.5" />
@@ -974,7 +1000,7 @@ export default function CertificatesClient() {
                           src={selectedCert.traineeAvatarUrl}
                           name={selectedCert.traineeName || 'Trainee Seafarer'}
                           alt={selectedCert.traineeName || 'Trainee Seafarer'}
-                          className="w-8 h-8 rounded-lg border border-slate-200"
+                          className="w-8 h-8 rounded-icon border border-slate-200"
                           fallbackClassName="bg-[#0B3D91]/10 text-[#0B3D91] text-[10px] font-bold"
                         />
                         <div>
@@ -1014,7 +1040,7 @@ export default function CertificatesClient() {
                   </div>
 
                   {/* SECTION 2: REGISTRAR RELEASING & AUDIT COPY */}
-                  <div className="p-4 sm:p-5 rounded-xl border-2 border-[#0B3D91] bg-white space-y-3">
+                  <div className="p-4 sm:p-5 rounded-panel border-2 border-[#0B3D91] bg-white space-y-3">
                     <div className="flex items-center justify-between border-b-2 border-[#0B3D91] pb-2">
                       <span className="font-mono font-bold text-[11px] text-[#0B3D91] uppercase tracking-wider">
                         PART II: REGISTRAR &amp; RELEASING SECTION COPY (OFFICIAL AUDIT RECORD)
@@ -1044,7 +1070,7 @@ export default function CertificatesClient() {
                             src={selectedCert.instructorAvatarUrl}
                             name={selectedCert.instructorName}
                             alt={selectedCert.instructorName || 'Instructor'}
-                            className="w-5 h-5 rounded-md border border-slate-200"
+                            className="w-5 h-5 rounded-icon border border-slate-200"
                             fallbackClassName="bg-[#0B3D91]/10 text-[#0B3D91] text-[9px] font-bold"
                           />
                           <strong className="text-[#0B3D91] font-mono text-xs">{selectedCert.instructorName}</strong>
@@ -1055,14 +1081,14 @@ export default function CertificatesClient() {
 
                     {/* Trainee Particulars */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                      <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/70 space-y-1">
+                      <div className="p-3 rounded-panel border border-slate-200 bg-slate-50/70 space-y-1">
                         <div className="text-[10px] font-mono font-bold text-slate-400 uppercase">Seafarer Identification</div>
                         <div className="flex items-center gap-2">
                           <UserAvatar
                             src={selectedCert.traineeAvatarUrl}
                             name={selectedCert.traineeName || 'Trainee Seafarer'}
                             alt={selectedCert.traineeName || 'Trainee Seafarer'}
-                            className="w-7 h-7 rounded-lg border border-slate-200"
+                            className="w-7 h-7 rounded-icon border border-slate-200"
                             fallbackClassName="bg-[#0B3D91]/10 text-[#0B3D91] text-[10px] font-bold"
                           />
                           <div className="font-bold text-slate-900 text-sm font-heading">{selectedCert.traineeName || 'Trainee Seafarer'}</div>
@@ -1071,7 +1097,7 @@ export default function CertificatesClient() {
                         <div className="text-[10px] font-mono text-slate-500">Email: {selectedCert.traineeEmail || 'Registered Seafarer Profile'}</div>
                       </div>
 
-                      <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/70 space-y-1">
+                      <div className="p-3 rounded-panel border border-slate-200 bg-slate-50/70 space-y-1">
                         <div className="text-[10px] font-mono font-bold text-slate-400 uppercase">Certificate Particulars</div>
                         <div className="font-bold text-[#0B3D91] font-mono text-xs">{selectedCert.certificateNo}</div>
                         <div className="text-[11px] font-sans text-slate-800">{selectedCert.courseTitle}</div>
@@ -1080,7 +1106,7 @@ export default function CertificatesClient() {
                     </div>
 
                     {/* Checklist */}
-                    <div className="p-3 rounded-lg border border-slate-200 bg-white space-y-1.5 text-xs">
+                    <div className="p-3 rounded-panel border border-slate-200 bg-white space-y-1.5 text-xs">
                       <div className="font-mono font-bold text-[10px] text-[#0B3D91] uppercase">
                         Mandatory Requirements Verification Checklist (Releasing Officer use):
                       </div>
@@ -1126,7 +1152,7 @@ export default function CertificatesClient() {
                         <div className="text-[9px] font-mono text-slate-400">Office of the Registrar / Credentials Division</div>
                       </div>
 
-                      <div className="p-2 border-2 border-dashed border-[#0B3D91] rounded-lg bg-slate-50 text-center flex flex-col items-center justify-center min-h-[58px]">
+                      <div className="p-2 border-2 border-dashed border-[#0B3D91] rounded-panel bg-slate-50 text-center flex flex-col items-center justify-center min-h-[58px]">
                         <span className="font-mono font-bold text-[8px] text-[#0B3D91] uppercase leading-tight">
                           AFFIX REGISTRAR DRY EMBOSSED SEAL HERE
                         </span>
@@ -1158,7 +1184,7 @@ export default function CertificatesClient() {
                     <button
                       type="button"
                       onClick={() => setSelectedCert(null)}
-                      className="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors cursor-pointer"
+                      className="px-4 py-2.5 rounded-button bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 font-bold text-xs transition-colors cursor-pointer"
                     >
                       Close
                     </button>
@@ -1167,7 +1193,7 @@ export default function CertificatesClient() {
                         type="button"
                         disabled
                         aria-disabled="true"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs shadow-none cursor-not-allowed opacity-90 select-none"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-red-600 text-white font-bold text-xs shadow-none cursor-not-allowed opacity-90 select-none"
                       >
                         <Ban className="w-4 h-4" />
                         <span>Claim Slip Revoked</span>
@@ -1179,14 +1205,14 @@ export default function CertificatesClient() {
                             type="button"
                             onClick={() => handleMarkClaimed(selectedCert.id)}
                             disabled={claimingId === selectedCert.id}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-500/20 transition-all cursor-pointer disabled:opacity-50"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-500/20 transition-all cursor-pointer disabled:opacity-50"
                           >
                             <CheckCircle2 className="w-4 h-4" />
                             <span>{claimingId === selectedCert.id ? 'Claiming...' : 'Mark Certificate Claimed'}</span>
                           </button>
                         )}
                         {isSelectedCertClaimed && (
-                          <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 text-xs font-bold font-mono">
+                          <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-badge bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 text-xs font-bold font-mono">
                             <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                             <span>✓ Certificate Claimed</span>
                           </span>
@@ -1194,7 +1220,7 @@ export default function CertificatesClient() {
                         <button
                           type="button"
                           onClick={handlePrintSlip}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all cursor-pointer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all cursor-pointer"
                         >
                           <Printer className="w-4 h-4" />
                           <span>Print Claim Slip</span>
@@ -1224,7 +1250,7 @@ export default function CertificatesClient() {
             <button
               type="button"
               onClick={() => setVerifyModalOpen(false)}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer shrink-0"
+              className="p-1.5 rounded-button text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer shrink-0"
               aria-label="Close certificate verification"
             >
               <X className="w-5 h-5" />
@@ -1242,12 +1268,12 @@ export default function CertificatesClient() {
                 onChange={(e) => setVerifyCode(e.target.value)}
                 placeholder="e.g. NEWSIM-CERT-2026-000124"
                 required
-                className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] font-mono placeholder:text-slate-400 outline-none focus:border-sky-500"
+                className="w-full px-3 py-2.5 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] font-mono placeholder:text-slate-400 outline-none focus:border-sky-500"
               />
             </div>
 
             {verifyResult && (
-              <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 space-y-2 animate-in zoom-in-95 duration-150">
+              <div className="p-4 rounded-panel bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 space-y-2 animate-in zoom-in-95 duration-150">
                 <div className="flex items-center gap-2 font-bold font-mono">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   <span>AUTHENTIC IMO CREDENTIAL</span>
@@ -1265,14 +1291,14 @@ export default function CertificatesClient() {
             <button
               type="button"
               onClick={() => setVerifyModalOpen(false)}
-              className="px-4 py-2 rounded-xl text-slate-600 dark:text-[#CBD5E1] text-xs font-semibold cursor-pointer text-center"
+              className="px-4 py-2 rounded-button text-slate-600 dark:text-[#CBD5E1] text-xs font-semibold cursor-pointer text-center"
             >
               Close
             </button>
             <button
               type="submit"
               disabled={verifying || !verifyCode.trim()}
-              className="px-5 py-2.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 disabled:opacity-40 cursor-pointer"
+              className="px-5 py-2.5 sm:py-2 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 disabled:opacity-40 cursor-pointer"
             >
               {verifying ? 'Verifying...' : 'Validate Code'}
             </button>

@@ -151,7 +151,7 @@ export default function ProgressClient() {
       >
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
               Training Milestones &amp; Telemetry
             </span>
           </div>
@@ -166,14 +166,14 @@ export default function ProgressClient() {
         <div className="flex items-center gap-2">
           <Link
             href="/grades"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 text-xs font-mono font-bold text-slate-700 dark:text-slate-300 transition-all hover:shadow-xs active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 text-xs font-mono font-bold text-slate-700 dark:text-slate-300 transition-all hover:shadow-xs active:scale-95"
           >
             <Award className="w-3.5 h-3.5 text-sky-500" />
             <span>Grade Breakdown →</span>
           </Link>
           <Link
             href="/schedules"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-mono font-bold transition-all shadow-sm shadow-sky-500/20 active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-sky-600 hover:bg-sky-500 text-white text-xs font-mono font-bold transition-all shadow-sm shadow-sky-500/20 active:scale-95"
           >
             <Clock className="w-3.5 h-3.5" />
             <span>Timetable &amp; Practical →</span>
@@ -193,7 +193,7 @@ export default function ProgressClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-          className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase font-bold text-slate-400">Total Completion</span>
@@ -220,7 +220,7 @@ export default function ProgressClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-          className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase font-bold text-slate-400">Online Theory Modules</span>
@@ -246,7 +246,7 @@ export default function ProgressClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-          className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase font-bold text-slate-400">Practical Evaluation</span>
@@ -266,7 +266,7 @@ export default function ProgressClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-          className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase font-bold text-slate-400">Study Momentum</span>
@@ -288,7 +288,7 @@ export default function ProgressClient() {
         viewport={{ once: true, amount: 0.2 }}
         onViewportEnter={() => setChartInView(true)}
         transition={{ duration: 0.5, ease: easeOutCurve }}
-        className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-6"
+        className="p-6 sm:p-7 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-6"
       >
         {/* Chart Header & Interactive Switcher Pills */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800/80">
@@ -304,10 +304,10 @@ export default function ProgressClient() {
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 self-start sm:self-auto">
+          <div className="flex items-center gap-1.5 p-1 rounded-panel bg-slate-100 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 self-start sm:self-auto">
             <button
               onClick={() => setChartView('SCORE_TREND')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
                 chartView === 'SCORE_TREND'
                   ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-sm'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -318,7 +318,7 @@ export default function ProgressClient() {
             </button>
             <button
               onClick={() => setChartView('STCW_PILLARS')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
                 chartView === 'STCW_PILLARS'
                   ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-sm'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -329,7 +329,7 @@ export default function ProgressClient() {
             </button>
             <button
               onClick={() => setChartView('VELOCITY')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
                 chartView === 'VELOCITY'
                   ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-sm'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -354,7 +354,7 @@ export default function ProgressClient() {
                 className="w-full h-full"
               >
                 {displayChartData.length === 0 ? (
-                  <div className="h-full w-full rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 flex flex-col items-center justify-center text-center px-6 gap-2">
+                  <div className="h-full w-full rounded-panel border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 flex flex-col items-center justify-center text-center px-6 gap-2">
                     <TrendingUp className="w-7 h-7 text-slate-400" />
                     <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
                       No assessment score verdicts recorded yet
@@ -405,10 +405,10 @@ export default function ProgressClient() {
                         if (active && payload && payload.length) {
                           const item = payload[0].payload;
                           return (
-                            <div className="p-3 rounded-2xl bg-slate-900/95 dark:bg-slate-950/95 text-white border border-slate-700 shadow-xl text-xs space-y-1.5 backdrop-blur-md">
+                            <div className="p-3 rounded-tooltip bg-slate-900/95 dark:bg-slate-950/95 text-white border border-slate-700 shadow-xl text-xs space-y-1.5 backdrop-blur-md">
                               <div className="font-bold text-sky-400 font-mono flex items-center justify-between gap-3">
                                 <span>{item.name}</span>
-                                <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
+                                <span className={`px-1.5 py-0.5 rounded-badge text-[9px] font-bold ${
                                   item.isCompleted ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-300'
                                 }`}>
                                   {item.status || (item.isCompleted ? 'COMPLETED' : 'PENDING')}
@@ -511,7 +511,7 @@ export default function ProgressClient() {
                         if (active && payload && payload.length) {
                           const item = payload[0].payload;
                           return (
-                            <div className="p-3 rounded-2xl bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
+                            <div className="p-3 rounded-tooltip bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
                               <div className="font-bold text-sky-400">{item.pillar}</div>
                               <div className="flex justify-between gap-4">
                                 <span className="text-slate-400">Current Score:</span>
@@ -543,7 +543,7 @@ export default function ProgressClient() {
                 className="w-full h-full"
               >
                 {velocityData.length === 0 ? (
-                  <div className="h-full w-full rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 flex flex-col items-center justify-center text-center px-6 gap-2">
+                  <div className="h-full w-full rounded-panel border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 flex flex-col items-center justify-center text-center px-6 gap-2">
                     <Activity className="w-7 h-7 text-slate-400" />
                     <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
                       No completion velocity milestones yet
@@ -581,7 +581,7 @@ export default function ProgressClient() {
                         if (active && payload && payload.length) {
                           const item = payload[0].payload;
                           return (
-                            <div className="p-3 rounded-2xl bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
+                            <div className="p-3 rounded-tooltip bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
                               <div className="font-bold text-sky-400">{item.name}</div>
                               <div className="flex justify-between gap-4">
                                 <span className="text-slate-400">Cumulative Progress:</span>
@@ -663,7 +663,7 @@ export default function ProgressClient() {
           className="space-y-4"
         >
           {(!progress.courses || progress.courses.length === 0) ? (
-            <div className="p-8 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-center text-xs font-mono text-slate-400">
+            <div className="p-8 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-center text-xs font-mono text-slate-400">
               No course progress recorded yet. Enroll in an STCW program to start tracking your milestones.
             </div>
           ) : (
@@ -677,14 +677,14 @@ export default function ProgressClient() {
                   key={c.id}
                   variants={cascadeItem}
                   whileHover={{ y: -2, transition: { duration: 0.2, ease: easeOutCurve } }}
-                  className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden hover:border-sky-500/30 transition-all"
+                  className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden hover:border-sky-500/30 transition-all"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="px-2.5 py-0.5 rounded font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                      <span className="px-2.5 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
                         {c.code}
                       </span>
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${
+                      <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold border ${
                         c.requiresPractical === false || String(c.category || '').toLowerCase().includes('in-house')
                           ? 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25'
                           : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25'
@@ -700,7 +700,7 @@ export default function ProgressClient() {
 
                     <div className="flex items-center gap-2 self-start sm:self-auto">
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                        className={`px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold ${
                           isFullyCompleted
                             ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20'
                             : 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20'
@@ -712,7 +712,7 @@ export default function ProgressClient() {
                   </div>
 
                   {/* Progress and Telemetry Metrics */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs font-mono">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs font-mono">
                     <div>
                       <span className="text-slate-400 text-[10px] block font-bold">PASSED MODULES</span>
                       <span className="font-bold text-slate-900 dark:text-[#F8FAFC]">

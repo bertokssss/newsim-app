@@ -15,7 +15,7 @@ import {
   Shield,
   Filter
 } from 'lucide-react';
-import { Button } from '@newsim/ui';
+import { Button, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -24,6 +24,8 @@ export default function NotificationsClient() {
   const [severityFilter, setSeverityFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchNotifications = async () => {
@@ -66,6 +68,8 @@ export default function NotificationsClient() {
     return true;
   });
 
+  const paginated = paginateItems(filtered, page, pageSize);
+
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
   const getCategoryBadgeClass = (category?: string) => {
@@ -89,12 +93,12 @@ export default function NotificationsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
+        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
       >
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
             <span>Executive System Notifications</span>
-            <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80">
+            <span className="inline-block px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80">
               DISPATCH
             </span>
           </h1>
@@ -107,7 +111,7 @@ export default function NotificationsClient() {
           {unreadCount > 0 && (
             <button
               onClick={() => handleAction('MARK_ALL_READ')}
-              className="h-9 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+              className="h-9 px-3.5 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
             >
               <CheckCheck className="w-4 h-4" />
               <span>Mark All Read ({unreadCount})</span>
@@ -125,7 +129,7 @@ export default function NotificationsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.45, ease: easeCurve }}
-        className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-3 items-center justify-between shadow-xs"
+        className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-3 items-center justify-between shadow-xs"
       >
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1">
@@ -133,8 +137,11 @@ export default function NotificationsClient() {
           </span>
           <select
             value={severityFilter}
-            onChange={(e) => setSeverityFilter(e.target.value)}
-            className="px-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            onChange={(e) => {
+              setSeverityFilter(e.target.value);
+              setPage(1);
+            }}
+            className="px-3 py-1.5 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
           >
             <option value="ALL">All Severities</option>
             <option value="CRITICAL">CRITICAL</option>
@@ -144,8 +151,11 @@ export default function NotificationsClient() {
 
           <select
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              setPage(1);
+            }}
+            className="px-3 py-1.5 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
           >
             <option value="ALL">All Status</option>
             <option value="UNREAD">Unread Only</option>
@@ -154,8 +164,11 @@ export default function NotificationsClient() {
 
           <select
             value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            onChange={(e) => {
+              setCategoryFilter(e.target.value);
+              setPage(1);
+            }}
+            className="px-3 py-1.5 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
           >
             <option value="ALL">All Categories</option>
             <option value="SECURITY">Security</option>
@@ -175,12 +188,13 @@ export default function NotificationsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs divide-y divide-slate-100 dark:divide-slate-800/60 transition-colors duration-200"
+        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
       >
+        <div className="divide-y divide-slate-100 dark:divide-slate-800/60">
         {isLoading ? (
           <div className="p-5 space-y-3 animate-pulse">
             {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="h-16 w-full bg-slate-100 dark:bg-slate-800/50 rounded-xl" />
+              <div key={i} className="h-16 w-full bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
             ))}
           </div>
         ) : filtered.length === 0 ? (
@@ -188,7 +202,7 @@ export default function NotificationsClient() {
             No system notifications found matching filters.
           </div>
         ) : (
-          filtered.map((n, idx) => (
+          paginated.items.map((n, idx) => (
             <motion.div
               key={n.id}
               initial={{ opacity: 0, x: -10 }}
@@ -203,7 +217,7 @@ export default function NotificationsClient() {
             >
               <div className="flex items-start gap-3.5">
                 <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${
+                  className={`w-9 h-9 rounded-icon flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${
                     n.severity === 'CRITICAL'
                       ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 border border-rose-200 dark:border-rose-900/80'
                       : n.severity === 'WARNING'
@@ -220,12 +234,12 @@ export default function NotificationsClient() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-bold text-slate-900 dark:text-white font-heading">{n.title}</span>
                     {n.category && (
-                      <span className={`text-[9px] px-2 py-0.5 rounded-full font-mono font-semibold border ${getCategoryBadgeClass(n.category)}`}>
+                      <span className={`text-[9px] px-2 py-0.5 rounded-badge font-mono font-semibold border ${getCategoryBadgeClass(n.category)}`}>
                         {n.category}
                       </span>
                     )}
                     <span
-                      className={`text-[9px] px-2 py-0.5 rounded-full font-mono font-semibold ${
+                      className={`text-[9px] px-2 py-0.5 rounded-badge font-mono font-semibold ${
                         n.severity === 'CRITICAL'
                           ? 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900/80'
                           : n.severity === 'WARNING'
@@ -268,7 +282,7 @@ export default function NotificationsClient() {
 
                 <button
                   onClick={() => handleAction('DELETE', n.id)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                  className="p-2 rounded-button text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
                   aria-label="Delete notification"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -277,6 +291,19 @@ export default function NotificationsClient() {
             </motion.div>
           ))
         )}
+        </div>
+
+        <PaginationControls
+          page={paginated.page}
+          pageSize={pageSize}
+          totalItems={paginated.totalItems}
+          onPageChange={setPage}
+          onPageSizeChange={(size) => {
+            setPageSize(size);
+            setPage(1);
+          }}
+          itemLabel="notifications"
+        />
       </motion.div>
     </div>
   );

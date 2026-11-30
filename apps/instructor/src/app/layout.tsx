@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { Sora, Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider, CookieConsentBanner, AnalyticsProvider } from '@newsim/ui';
+import {
+  ThemeProvider,
+  CookieConsentBanner,
+  AnalyticsProvider,
+  ToastViewport,
+  ConfirmDialogViewport,
+} from '@newsim/ui';
 import { InstructorLayoutShell } from '@/components/InstructorLayoutShell';
 
 const sora = Sora({
@@ -61,6 +67,8 @@ export default function InstructorLayout({ children }: { children: React.ReactNo
       <body suppressHydrationWarning className="antialiased font-sans bg-background text-foreground transition-colors duration-200 light">
         <ThemeProvider defaultTheme="light" storageKey="newsim_instructor_theme" enableSystem={false}>
           <InstructorLayoutShell>{children}</InstructorLayoutShell>
+          <ToastViewport />
+          <ConfirmDialogViewport />
           <CookieConsentBanner privacyHref="/privacy" cookiePolicyHref="/privacy#cookies" />
           <AnalyticsProvider portalName="instructor" />
         </ThemeProvider>

@@ -216,11 +216,11 @@ export default function ProfileClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
               Instructor Identity & Security
             </span>
           </div>
@@ -234,7 +234,7 @@ export default function ProfileClient() {
       </motion.div>
 
       {/* Tabs */}
-      <div className="p-1.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-2">
+      <div className="p-1.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-2">
         {[
           { id: 'profile', label: 'My Credentials', icon: User },
           { id: 'security', label: 'Password & MFA', icon: ShieldCheck },
@@ -247,7 +247,7 @@ export default function ProfileClient() {
                 setActiveTab(tab.id as any);
                 setFeedback(null);
               }}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-button text-xs font-mono font-bold transition-all cursor-pointer ${
                 activeTab === tab.id
                   ? 'bg-sky-600 text-white shadow-sm'
                   : 'text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
@@ -265,7 +265,7 @@ export default function ProfileClient() {
         <motion.div
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`p-4 rounded-2xl border text-xs font-mono flex items-center gap-2.5 ${
+          className={`p-4 rounded-panel border text-xs font-mono flex items-center gap-2.5 ${
             feedback.type === 'success'
               ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
               : 'bg-rose-50 dark:bg-rose-950/40 border-rose-500/30 text-rose-700 dark:text-rose-300'
@@ -286,12 +286,12 @@ export default function ProfileClient() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           onSubmit={handleUpdateProfile}
-          className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6 text-xs"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6 text-xs"
         >
           {/* Avatar Upload Banner */}
           <div className="flex flex-col sm:flex-row items-center gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
             <div className="relative group shrink-0">
-              <div className="w-20 h-20 rounded-2xl bg-sky-100 dark:bg-sky-950/60 border border-sky-300 dark:border-sky-700/60 flex items-center justify-center overflow-hidden shadow-md text-sky-700 dark:text-sky-300 font-mono font-extrabold text-2xl">
+              <div className="w-20 h-20 rounded-full bg-sky-100 dark:bg-sky-950/60 border border-sky-300 dark:border-sky-700/60 flex items-center justify-center overflow-hidden shadow-md text-sky-700 dark:text-sky-300 font-mono font-extrabold text-2xl">
                 {avatarUrl ? (
                   <img src={avatarUrl} alt="Instructor Avatar" className="w-full h-full object-cover" />
                 ) : (
@@ -303,7 +303,7 @@ export default function ProfileClient() {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={avatarLoading}
                 aria-label="Upload photo"
-                className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl flex flex-col items-center justify-center text-white text-[10px] font-mono gap-1 cursor-pointer"
+                className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity rounded-full flex flex-col items-center justify-center text-white text-[10px] font-mono gap-1 cursor-pointer"
               >
                 {avatarLoading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -333,7 +333,7 @@ export default function ProfileClient() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-3 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 text-[11px] font-mono hover:bg-sky-100 transition-colors cursor-pointer"
+                  className="px-3 py-1 rounded-button bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 text-[11px] font-mono hover:bg-sky-100 transition-colors cursor-pointer"
                 >
                   Change Profile Photo
                 </button>
@@ -368,7 +368,7 @@ export default function ProfileClient() {
                 required
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
+                className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
               />
             </div>
             <div>
@@ -380,7 +380,7 @@ export default function ProfileClient() {
                 required
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
+                className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
               />
             </div>
           </div>
@@ -395,7 +395,7 @@ export default function ProfileClient() {
                 value={phone}
                 placeholder="e.g. 09171234567"
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
               />
             </div>
             <div>
@@ -407,7 +407,7 @@ export default function ProfileClient() {
                 value={specialization}
                 placeholder="e.g. Bridge Simulator, ECDIS, BRM"
                 onChange={(e) => setSpecialization(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-sans"
+                className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-sans"
               />
             </div>
           </div>
@@ -422,7 +422,7 @@ export default function ProfileClient() {
                 value={licenseNumber}
                 placeholder="e.g. MARINA-COC-2024-987"
                 onChange={(e) => setLicenseNumber(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
               />
             </div>
             <div>
@@ -433,7 +433,7 @@ export default function ProfileClient() {
                 type="text"
                 disabled
                 value={profile?.employeeId || 'INS-ACTIVE'}
-                className="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-400 outline-none font-mono cursor-not-allowed"
+                className="w-full px-3 py-2 rounded-input bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-400 outline-none font-mono cursor-not-allowed"
               />
             </div>
           </div>
@@ -447,7 +447,7 @@ export default function ProfileClient() {
               value={bio}
               placeholder="Share your seafaring background, vessel rank, and simulator teaching experience..."
               onChange={(e) => setBio(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-sans resize-none"
+              className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-sans resize-none"
             />
           </div>
 
@@ -455,7 +455,7 @@ export default function ProfileClient() {
             <button
               type="submit"
               disabled={savingProfile}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20 transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20 transition-all cursor-pointer disabled:opacity-50"
             >
               {savingProfile ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               <span>Save Profile Changes</span>
@@ -474,7 +474,7 @@ export default function ProfileClient() {
           {/* Password Form */}
           <form
             onSubmit={handleChangePassword}
-            className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
+            className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
           >
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
               <KeyRound className="w-4 h-4 text-sky-500" />
@@ -492,7 +492,7 @@ export default function ProfileClient() {
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
+                className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
               />
             </div>
 
@@ -506,7 +506,7 @@ export default function ProfileClient() {
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
+                  className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
                 />
               </div>
               <div>
@@ -518,7 +518,7 @@ export default function ProfileClient() {
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
+                  className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
                 />
               </div>
             </div>
@@ -527,7 +527,7 @@ export default function ProfileClient() {
               <button
                 type="submit"
                 disabled={savingPassword}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold shadow-md transition-all cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-500 text-white font-semibold shadow-md transition-all cursor-pointer disabled:opacity-50"
               >
                 {savingPassword ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 <span>Update Password</span>
@@ -547,7 +547,7 @@ export default function ProfileClient() {
               setFeedback({ type: 'success', message: 'Two-Factor Authentication credentials updated successfully.' });
               fetchProfile();
             }}
-            className="rounded-3xl shadow-sm"
+            className="rounded-card shadow-sm"
           />
         </motion.div>
       )}

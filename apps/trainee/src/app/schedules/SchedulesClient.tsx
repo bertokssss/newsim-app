@@ -21,7 +21,7 @@ import {
   BookOpen,
   Sparkles,
 } from 'lucide-react';
-import { TablePageSkeleton, UserAvatar } from '@newsim/ui';
+import { TablePageSkeleton, UserAvatar, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeOutCurve: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -124,6 +124,12 @@ export default function SchedulesClient() {
   };
 
   const [filterMode, setFilterMode] = useState<'UPCOMING' | 'ALL'>('UPCOMING');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  useEffect(() => {
+    setPage(1);
+  }, [activeTab, filterMode]);
 
   const upcomingPracticalCount = practicalSessions.filter(
     (p) => !p.isCompleted && (p.status || '').toUpperCase() !== 'COMPLETED' && (!p.endAt || new Date(p.endAt) >= new Date())
@@ -152,6 +158,7 @@ export default function SchedulesClient() {
 
   const dueTodayCount = dailyModules.filter((m) => m.isDueToday).length;
   const failedModulesCount = dailyModules.filter((m) => m.isFailed).length;
+  const paginatedSchedules = paginateItems(displayItems, page, pageSize);
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
@@ -159,7 +166,7 @@ export default function SchedulesClient() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
               Operations Timetable &amp; Pacing
             </span>
           </div>
@@ -176,7 +183,7 @@ export default function SchedulesClient() {
           <button
             onClick={handleSendReminder}
             disabled={sendingNotify || loading}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-600 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-600 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all disabled:opacity-50 cursor-pointer"
             title="Dispatch email notification with today's module link and upcoming practical dates"
           >
             {sendingNotify ? (
@@ -205,7 +212,7 @@ export default function SchedulesClient() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className={`p-4 rounded-2xl border text-xs font-mono flex items-center justify-between gap-3 ${
+            className={`p-4 rounded-panel border text-xs font-mono flex items-center justify-between gap-3 ${
               notifyFeedback.type === 'success'
                 ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
                 : 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
@@ -230,13 +237,13 @@ export default function SchedulesClient() {
       </AnimatePresence>
 
       {/* Guidance Notice: Schedule vs Module Clarification */}
-      <div className="p-5 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+      <div className="p-5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
         <div className="flex items-center gap-2 text-sky-600 dark:text-sky-400 font-bold text-xs font-heading">
           <Sparkles className="w-4 h-4" />
           <span>TRAINING SCHEDULE &amp; MODULE PACING RULES</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-3.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-1">
+          <div className="p-3.5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-1">
             <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-[#F8FAFC]">
               <BookOpen className="w-3.5 h-3.5 text-sky-500" />
               <span>Online Theory Modules (3-Day Window)</span>
@@ -247,7 +254,7 @@ export default function SchedulesClient() {
             </p>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-1">
+          <div className="p-3.5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-1">
             <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-[#F8FAFC]">
               <Clock className="w-3.5 h-3.5 text-amber-500" />
               <span>Set Time: In-Person Practical Simulator Drills</span>
@@ -262,10 +269,10 @@ export default function SchedulesClient() {
 
       {/* Tabs & View Mode Filter */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 p-1 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 w-fit shadow-xs">
+        <div className="flex flex-wrap items-center gap-2 p-1 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 w-fit shadow-xs">
           <button
             onClick={() => setActiveTab('ALL')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition-all ${
+            className={`px-3.5 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
               activeTab === 'ALL'
                 ? 'bg-sky-600 text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -275,7 +282,7 @@ export default function SchedulesClient() {
           </button>
           <button
             onClick={() => setActiveTab('DAILY_MODULES')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
+            className={`px-3.5 py-1.5 rounded-button text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
               activeTab === 'DAILY_MODULES'
                 ? 'bg-sky-600 text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -283,36 +290,36 @@ export default function SchedulesClient() {
           >
             <span>Online Theory Modules</span>
             {dueTodayCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-sky-500 text-white">
+              <span className="px-1.5 py-0.2 rounded-badge text-[10px] bg-sky-500 text-white">
                 {dueTodayCount} Ready
               </span>
             )}
             {failedModulesCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500 text-white">
+              <span className="px-1.5 py-0.2 rounded-badge text-[10px] bg-amber-500 text-white">
                 {failedModulesCount} Reattempt
               </span>
             )}
           </button>
           <button
             onClick={() => setActiveTab('PRACTICAL')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
+            className={`px-3.5 py-1.5 rounded-button text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
               activeTab === 'PRACTICAL'
                 ? 'bg-sky-600 text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <span>Practical Simulator Sessions</span>
-            <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-sky-500/20 text-sky-700 dark:text-sky-300">
+            <span className="px-1.5 py-0.2 rounded-badge text-[10px] bg-sky-500/20 text-sky-700 dark:text-sky-300">
               {upcomingPracticalCount}
             </span>
           </button>
         </div>
 
         {/* Upcoming vs All Filter Toggle */}
-        <div className="flex items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 w-fit self-start sm:self-auto">
+        <div className="flex items-center gap-1 p-1 rounded-panel bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 w-fit self-start sm:self-auto">
           <button
             onClick={() => setFilterMode('UPCOMING')}
-            className={`px-3 py-1 rounded-xl text-xs font-mono font-bold transition-all ${
+            className={`px-3 py-1 rounded-button text-xs font-mono font-bold transition-all ${
               filterMode === 'UPCOMING'
                 ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-sm'
                 : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -322,7 +329,7 @@ export default function SchedulesClient() {
           </button>
           <button
             onClick={() => setFilterMode('ALL')}
-            className={`px-3 py-1 rounded-xl text-xs font-mono font-bold transition-all ${
+            className={`px-3 py-1 rounded-button text-xs font-mono font-bold transition-all ${
               filterMode === 'ALL'
                 ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-sm'
                 : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -334,7 +341,7 @@ export default function SchedulesClient() {
       </div>
 
       {/* Schedule Feed */}
-      <div className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
+      <div className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
         <div className="p-6 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CalendarDays className="w-4 h-4 text-sky-500" />
@@ -381,7 +388,7 @@ export default function SchedulesClient() {
                 {filterMode === 'UPCOMING' && (
                   <button
                     onClick={() => setFilterMode('ALL')}
-                    className="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 font-bold border border-sky-500/30 hover:bg-sky-600 hover:text-white transition-all cursor-pointer inline-flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-button bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 font-bold border border-sky-500/30 hover:bg-sky-600 hover:text-white transition-all cursor-pointer inline-flex items-center gap-1.5"
                   >
                     <span>View All Completed History ({schedules.length})</span>
                     <span>→</span>
@@ -390,14 +397,14 @@ export default function SchedulesClient() {
               </motion.div>
             ) : (
               <motion.div
-                key={`${activeTab}-${filterMode}`}
+                key={`${activeTab}-${filterMode}-${paginatedSchedules.page}-${pageSize}`}
                 variants={staggerContainer}
                 initial="hidden"
                 animate="visible"
                 exit="exit"
                 className="space-y-4"
               >
-                {displayItems.map((s: any) => {
+                {paginatedSchedules.items.map((s: any) => {
                   const isDaily = s.type === 'DAILY_ONLINE_MODULE';
                   const isDueToday = Boolean(s.isDueToday);
                   const isCompleted = s.status === 'COMPLETED' || Boolean(s.isCompleted);
@@ -409,7 +416,7 @@ export default function SchedulesClient() {
                       key={s.id}
                       variants={cascadeItem}
                       layout
-                      className={`p-5 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all ${
+                      className={`p-5 rounded-card border flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all ${
                         isDueToday
                           ? 'bg-amber-500/5 border-amber-500/40 ring-1 ring-amber-500/30'
                           : isFailed
@@ -422,7 +429,7 @@ export default function SchedulesClient() {
                       <div className="space-y-1.5 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
+                            className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold ${
                               isDaily
                                 ? 'bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20'
                                 : 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20'
@@ -458,7 +465,7 @@ export default function SchedulesClient() {
                               src={s.instructorAvatarUrl}
                               name={s.instructorName}
                               alt={s.instructorName || 'Instructor'}
-                              className="w-4 h-4 rounded-md"
+                              className="w-4 h-4 rounded-icon"
                               fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[8px] font-bold"
                             />
                             <span>{s.instructorName}</span>
@@ -491,31 +498,31 @@ export default function SchedulesClient() {
                         {isDaily ? (
                           <>
                             {isCompleted ? (
-                              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+                              <span className="px-3 py-1 rounded-badge text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                 <span>COMPLETED</span>
                               </span>
                             ) : isFailed ? (
-                              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 flex items-center gap-1">
+                              <span className="px-3 py-1 rounded-badge text-xs font-mono font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 flex items-center gap-1">
                                 <XCircle className="w-3.5 h-3.5" />
                                 <span>FAILED</span>
                               </span>
                             ) : isDueToday ? (
                               <div className="flex items-center gap-2">
-                                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30 flex items-center gap-1.5">
+                                <span className="px-3 py-1 rounded-badge text-xs font-mono font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30 flex items-center gap-1.5">
                                   <Bell className="w-3.5 h-3.5" />
                                   <span>AVAILABLE</span>
                                 </span>
                                 <Link
                                   href={`/learning?courseId=${s.courseId}`}
-                                  className="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1"
+                                  className="px-3.5 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1"
                                 >
                                   <span>Start Lesson</span>
                                   <ArrowRight className="w-3.5 h-3.5" />
                                 </Link>
                               </div>
                             ) : (
-                              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-slate-500/10 text-slate-500 dark:text-slate-400 border border-slate-500/20 flex items-center gap-1">
+                              <span className="px-3 py-1 rounded-badge text-xs font-mono font-bold bg-slate-500/10 text-slate-500 dark:text-slate-400 border border-slate-500/20 flex items-center gap-1">
                                 <Lock className="w-3.5 h-3.5" />
                                 <span>LOCKED</span>
                               </span>
@@ -524,13 +531,13 @@ export default function SchedulesClient() {
                         ) : (
                           <div className="flex flex-col items-end gap-1">
                             {isCompleted ? (
-                              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+                              <span className="px-3 py-1 rounded-badge text-xs font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                 <span>COMPLETED</span>
                               </span>
                             ) : (
                               <>
-                                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                                <span className="px-3 py-1 rounded-badge text-xs font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
                                   {s.status}
                                 </span>
                                 <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
@@ -548,6 +555,19 @@ export default function SchedulesClient() {
             )}
           </AnimatePresence>
         </div>
+        {!loading && displayItems.length > 0 && (
+          <PaginationControls
+            page={paginatedSchedules.page}
+            pageSize={pageSize}
+            totalItems={paginatedSchedules.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="sessions"
+          />
+        )}
       </div>
     </div>
   );

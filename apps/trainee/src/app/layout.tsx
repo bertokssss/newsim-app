@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { Sora, Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider, CookieConsentBanner, AnalyticsProvider } from '@newsim/ui';
+import {
+  ThemeProvider,
+  CookieConsentBanner,
+  AnalyticsProvider,
+  ToastViewport,
+  ConfirmDialogViewport,
+} from '@newsim/ui';
 import { TraineeLayoutShell } from '@/components/TraineeLayoutShell';
 
 const sora = Sora({
@@ -66,6 +72,8 @@ export default function TraineeLayout({ children }: { children: React.ReactNode 
       <body suppressHydrationWarning className="antialiased font-sans bg-background text-foreground transition-colors duration-200 light">
         <ThemeProvider defaultTheme="light" storageKey="newsim_trainee_theme" enableSystem={false}>
           <TraineeLayoutShell>{children}</TraineeLayoutShell>
+          <ToastViewport />
+          <ConfirmDialogViewport />
           <CookieConsentBanner privacyHref="/privacy" cookiePolicyHref="/privacy#cookies" />
           <AnalyticsProvider portalName="trainee" />
         </ThemeProvider>

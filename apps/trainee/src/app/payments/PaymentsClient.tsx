@@ -24,7 +24,7 @@ import {
   Printer,
   User,
 } from 'lucide-react';
-import { TablePageSkeleton, ResponsiveModal } from '@newsim/ui';
+import { TablePageSkeleton, ResponsiveModal, PaginationControls, paginateItems } from '@newsim/ui';
 
 function PaymentsContent() {
   const searchParams = useSearchParams();
@@ -40,6 +40,8 @@ function PaymentsContent() {
   const [selectedMethod, setSelectedMethod] = useState<'gcash' | 'paymaya'>('gcash');
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const handleViewReceipt = (p: any) => {
     const isApproved = Boolean(
@@ -148,6 +150,7 @@ function PaymentsContent() {
 
   const selectedEnrollment = enrollments.find((e) => e.id === selectedEnrollmentId) || enrollments[0];
   const payableAmount = selectedEnrollment?.fee || 7500;
+  const paginatedPayments = paginateItems(payments, page, pageSize);
 
   const handlePayMongoCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -187,10 +190,10 @@ function PaymentsContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
               Financial Billing &amp; Receipts
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+            <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
               PayMongo TEST MODE Active
             </span>
           </div>
@@ -207,7 +210,7 @@ function PaymentsContent() {
             setErrorMessage('');
             setCheckoutModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all self-start sm:self-auto cursor-pointer"
         >
           <CreditCard className="w-4 h-4" />
           <span>Pay Tuition via PayMongo</span>
@@ -215,7 +218,7 @@ function PaymentsContent() {
       </div>
 
       {/* PayMongo Test Mode Banner */}
-      <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30 flex items-start gap-3 text-xs">
+      <div className="p-4 rounded-panel bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/30 flex items-start gap-3 text-xs">
         <ShieldCheck className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
         <div className="space-y-0.5">
           <div className="font-bold text-slate-900 dark:text-amber-300 font-mono">
@@ -254,7 +257,7 @@ function PaymentsContent() {
 
         if (hasPendingApproval) {
           return (
-            <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 dark:bg-amber-500/15 border-2 border-amber-500/40 flex items-start gap-3.5">
+            <div className="p-4 sm:p-5 rounded-panel bg-amber-500/10 dark:bg-amber-500/15 border-2 border-amber-500/40 flex items-start gap-3.5">
               <Clock className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <h4 className="font-heading font-extrabold text-sm text-amber-800 dark:text-amber-300">
@@ -270,7 +273,7 @@ function PaymentsContent() {
 
         if (hasApprovedPayments) {
           return (
-            <div className="p-4 sm:p-5 rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/15 border-2 border-emerald-500/40 flex items-start gap-3.5">
+            <div className="p-4 sm:p-5 rounded-panel bg-emerald-500/10 dark:bg-emerald-500/15 border-2 border-emerald-500/40 flex items-start gap-3.5">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <h4 className="font-heading font-extrabold text-sm text-emerald-800 dark:text-emerald-300">
@@ -288,7 +291,7 @@ function PaymentsContent() {
       })()}
 
       {/* Payment History Table */}
-      <div className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
+      <div className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
         <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Receipt className="w-4 h-4 text-sky-500" />
@@ -328,7 +331,7 @@ function PaymentsContent() {
                   </td>
                 </tr>
               ) : (
-                payments.map((p: any) => {
+                paginatedPayments.items.map((p: any) => {
                   const statusUpper = (p.status || '').toUpperCase();
                   const enrStatusUpper = (p.enrollmentStatus || '').toUpperCase();
                   const isApproved = Boolean(
@@ -352,12 +355,12 @@ function PaymentsContent() {
                         <div className="text-[10px] font-mono text-slate-400">SRN: {p.trainee?.srn || 'SRN-PENDING'}</div>
                       </td>
                       <td className="p-4 font-mono font-bold text-xs text-sky-600 dark:text-sky-400">
-                        <span className="px-2 py-0.5 rounded bg-sky-500/10 border border-slate-200/80 dark:border-slate-800">
+                        <span className="px-2 py-0.5 rounded-badge bg-sky-500/10 border border-slate-200/80 dark:border-slate-800">
                           {p.batchCode || 'Cohort'}
                         </span>
                       </td>
                       <td className="p-4 font-mono font-bold">
-                        <span className={`px-2 py-0.5 rounded text-[10px] ${
+                        <span className={`px-2 py-0.5 rounded-badge text-[10px] ${
                           p.method === 'GCASH'
                             ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
                             : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
@@ -370,7 +373,7 @@ function PaymentsContent() {
                       </td>
                       <td className="p-4">
                         <span
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase inline-flex items-center gap-1.5 ${
+                          className={`px-2.5 py-1 rounded-badge text-[10px] font-mono font-bold uppercase inline-flex items-center gap-1.5 ${
                             isApproved
                               ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                               : isPaidPending
@@ -407,7 +410,7 @@ function PaymentsContent() {
                         {isCanViewReceipt ? (
                           <button
                             onClick={() => handleViewReceipt(p)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-white font-mono text-[11px] font-bold shadow-xs transition-opacity cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-white font-mono text-[11px] font-bold shadow-xs transition-opacity cursor-pointer"
                           >
                             <Receipt className="w-3.5 h-3.5" />
                             <span>View Receipt</span>
@@ -425,6 +428,19 @@ function PaymentsContent() {
             </tbody>
           </table>
         </div>
+        {!loading && payments.length > 0 && (
+          <PaginationControls
+            page={paginatedPayments.page}
+            pageSize={pageSize}
+            totalItems={paginatedPayments.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="transactions"
+          />
+        )}
       </div>
 
       {/* PayMongo Checkout Modal */}
@@ -438,7 +454,7 @@ function PaymentsContent() {
         <div className="p-4 sm:p-6 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 mb-0.5">
-              <span className="text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 px-2 py-0.2 rounded">
+              <span className="text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 px-2 py-0.2 rounded-badge">
                 PayMongo Gateway
               </span>
             </div>
@@ -450,7 +466,7 @@ function PaymentsContent() {
             type="button"
             onClick={() => setCheckoutModalOpen(false)}
             disabled={submitting}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer shrink-0 disabled:opacity-40"
+            className="p-1.5 rounded-button text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer shrink-0 disabled:opacity-40"
             aria-label="Close tuition settlement"
           >
             <X className="w-5 h-5" />
@@ -459,7 +475,7 @@ function PaymentsContent() {
 
         <div className="p-4 sm:p-6 space-y-5 text-xs overflow-y-auto overscroll-contain flex-1 min-h-0">
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[11px] font-mono flex items-center gap-2">
+            <div className="p-3 rounded-panel bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-[11px] font-mono flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
               <span>{errorMessage}</span>
             </div>
@@ -472,7 +488,7 @@ function PaymentsContent() {
               <Link
                 href="/enrollment"
                 onClick={() => setCheckoutModalOpen(false)}
-                className="inline-block px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm"
+                className="inline-block px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm"
               >
                 Apply for Course First →
               </Link>
@@ -487,7 +503,7 @@ function PaymentsContent() {
                 <select
                   value={selectedEnrollmentId}
                   onChange={(e) => setSelectedEnrollmentId(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] focus:outline-none focus:border-slate-200/80 dark:border-slate-800"
+                  className="w-full px-3 py-2.5 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] focus:outline-none focus:border-slate-200/80 dark:border-slate-800"
                 >
                   {enrollments.map((enr) => (
                     <option key={enr.id} value={enr.id}>
@@ -498,7 +514,7 @@ function PaymentsContent() {
               </div>
 
               {/* Amount & Batch Card */}
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 font-mono space-y-1.5">
+              <div className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 font-mono space-y-1.5">
                 <div className="flex flex-wrap justify-between items-center gap-2">
                   <span className="text-slate-400">Assigned Batch:</span>
                   <span className="font-bold text-sky-600 dark:text-sky-400">
@@ -522,7 +538,7 @@ function PaymentsContent() {
                   {/* GCash Option */}
                   <div
                     onClick={() => setSelectedMethod('gcash')}
-                    className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-2 ${
+                    className={`p-3.5 rounded-card border transition-all cursor-pointer flex flex-col justify-between space-y-2 ${
                       selectedMethod === 'gcash'
                         ? 'bg-blue-500/10 border-blue-500 shadow-xs'
                         : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-blue-500/50'
@@ -542,7 +558,7 @@ function PaymentsContent() {
                   {/* Maya Option */}
                   <div
                     onClick={() => setSelectedMethod('paymaya')}
-                    className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-2 ${
+                    className={`p-3.5 rounded-card border transition-all cursor-pointer flex flex-col justify-between space-y-2 ${
                       selectedMethod === 'paymaya'
                         ? 'bg-emerald-500/10 border-emerald-500 shadow-xs'
                         : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-emerald-500/50'
@@ -561,14 +577,14 @@ function PaymentsContent() {
                 </div>
               </div>
 
-              <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-700 dark:text-amber-300 leading-relaxed font-sans">
+              <div className="p-3 rounded-panel bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-700 dark:text-amber-300 leading-relaxed font-sans">
                 Clicking proceed will redirect you to PayMongo&apos;s secure test checkout page. Complete the payment using test credentials, and your application will automatically transition to <strong>PENDING REVIEW</strong>.
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <>

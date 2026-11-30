@@ -124,12 +124,12 @@ export default function ResetPasswordClient() {
         initial={{ opacity: 1, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-md bg-white dark:bg-[#0c1a2c] backdrop-blur-md rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-800 relative z-10 p-8 sm:p-12 text-center"
+        className="w-full max-w-md bg-white dark:bg-[#0c1a2c] backdrop-blur-md rounded-card overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-800 relative z-10 p-8 sm:p-12 text-center"
       >
         <AnimatePresence mode="wait">
           {status !== "SUCCESS" ? (
             <motion.div key="form" initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 1, scale: 0.95 }}>
-              <div className="w-16 h-16 bg-sky-500/10 border border-slate-200/80 dark:border-slate-800 rounded-full flex items-center justify-center mx-auto mb-6 text-slate-900 dark:text-sky-400">
+              <div className="w-16 h-16 bg-sky-500/10 border border-slate-200/80 dark:border-slate-800 rounded-icon flex items-center justify-center mx-auto mb-6 text-slate-900 dark:text-sky-400">
                 <KeyRound className="w-8 h-8" />
               </div>
 
@@ -140,7 +140,7 @@ export default function ResetPasswordClient() {
 
               <form onSubmit={handleSubmit} className="space-y-6 text-left">
                 {error && (
-                  <div className="bg-rose-500/10 border border-rose-500/20 text-rose-600 p-3 rounded-xl text-sm mb-4">
+                  <div className="bg-rose-500/10 border border-rose-500/20 text-rose-600 p-3 rounded-panel text-sm mb-4">
                     {error}
                   </div>
                 )}
@@ -214,7 +214,7 @@ export default function ResetPasswordClient() {
             </motion.div>
           ) : (
             <motion.div key="success" initial={{ opacity: 1, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
-              <div className="w-20 h-20 bg-sky-500/10 border border-sky-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-slate-900 dark:text-sky-400">
+              <div className="w-20 h-20 bg-sky-500/10 border border-sky-500/20 rounded-icon flex items-center justify-center mx-auto mb-6 text-slate-900 dark:text-sky-400">
                 <ShieldCheck className="w-10 h-10" />
               </div>
 

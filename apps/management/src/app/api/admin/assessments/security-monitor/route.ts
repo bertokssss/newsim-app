@@ -24,8 +24,9 @@ export async function GET(request: NextRequest) {
         .from('courses')
         .select('id')
         .eq('training_center_id', ctx.centerId);
-      courseIds = (courses || []).map((c: any) => c.id);
-      if (courseIds.length === 0) {
+      const mappedCourseIds: string[] = (courses ?? []).map((c: any) => String(c.id));
+      courseIds = mappedCourseIds;
+      if (mappedCourseIds.length === 0) {
         return NextResponse.json({
           success: true,
           data: [],

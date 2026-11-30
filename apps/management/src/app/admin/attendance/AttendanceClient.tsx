@@ -23,7 +23,7 @@ import {
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
-import { UserAvatar } from '@newsim/ui';
+import { UserAvatar, toast, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -56,6 +56,12 @@ export default function AttendanceClient() {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [courseFilter, setCourseFilter] = useState('ALL');
   const [sessionFilter, setSessionFilter] = useState('ALL');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch, statusFilter, courseFilter, sessionFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -290,17 +296,18 @@ export default function AttendanceClient() {
           });
       if (res.ok) {
         setEditModalOpen(false);
+        toast.success('Attendance status updated successfully.');
         await fetchAttendance();
         if (sessionModalOpen && selectedSessionId) {
           await fetchModalSessionRoster(selectedSessionId);
         }
       } else {
         const json = await res.json().catch(() => ({}));
-        alert(json.error || 'Failed to update attendance status');
+        toast.error(json.error || 'Failed to update attendance status');
       }
     } catch (err) {
       console.error(err);
-      alert('Error updating attendance status');
+      toast.error('Error updating attendance status');
     } finally {
       setSubmittingAudit(false);
     }
@@ -308,7 +315,7 @@ export default function AttendanceClient() {
 
   const exportSessionCsv = () => {
     if (!sessionTraineeRoster || sessionTraineeRoster.length === 0) {
-      alert('No attendance records found for this session to export.');
+      toast.warning('No attendance records found for this session to export.');
       return;
     }
     const headers = [
@@ -350,6 +357,11 @@ export default function AttendanceClient() {
     document.body.removeChild(link);
   };
 
+  const paginatedRecords = useMemo(
+    () => paginateItems(records, page, pageSize),
+    [records, page, pageSize]
+  );
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       {/* Header Banner */}
@@ -357,15 +369,15 @@ export default function AttendanceClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
                 Classroom & Simulator Quorum
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-white/5 border border-slate-200/60 dark:border-slate-800">
+              <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-white/5 border border-slate-200/60 dark:border-slate-800">
                 Instructor-Logged Roll Call
               </span>
             </div>
@@ -380,7 +392,7 @@ export default function AttendanceClient() {
           <div className="flex flex-wrap items-center gap-2.5">
             <a
               href="/api/admin/reports?type=ATTENDANCE&format=csv"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-600/25 transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-600/25 transition-all active:scale-[0.98]"
             >
               <Download className="w-4 h-4 text-white" />
               <span>Export CSV</span>
@@ -390,7 +402,7 @@ export default function AttendanceClient() {
       </motion.div>
 
       {/* Filter and Search Bar with Course & Session Selectors */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Search Box */}
           <div className="relative flex-1">
@@ -400,13 +412,13 @@ export default function AttendanceClient() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search trainee name, SRN, course title, code, session ID, room..."
-              className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-emerald-500/50 transition-colors"
+              className="w-full pl-9 pr-4 py-2.5 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-emerald-500/50 transition-colors"
             />
           </div>
 
           {/* Course Selector Filter */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5">
+            <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-input px-2.5 py-1.5">
               <BookOpen className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
               <select
                 value={courseFilter}
@@ -426,7 +438,7 @@ export default function AttendanceClient() {
             </div>
 
             {/* Session Selector Filter */}
-            <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5">
+            <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-input px-2.5 py-1.5">
               <Calendar className="w-3.5 h-3.5 text-blue-500 shrink-0" />
               <select
                 value={sessionFilter}
@@ -451,7 +463,7 @@ export default function AttendanceClient() {
                   setSearch('');
                   setStatusFilter('ALL');
                 }}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="p-2 rounded-button text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 title="Reset all filters"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -470,7 +482,7 @@ export default function AttendanceClient() {
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1 rounded-xl text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
+                className={`px-3 py-1 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
                   statusFilter === st
                     ? 'bg-sky-600 text-white shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
@@ -489,7 +501,7 @@ export default function AttendanceClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.35, ease: easeCurve }}
-        className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -512,9 +524,9 @@ export default function AttendanceClient() {
                     <td className="py-4 px-4"><div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-44 bg-slate-200 dark:bg-slate-800 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-28 bg-slate-100 dark:bg-slate-800/70 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-full" /></td>
+                    <td className="py-4 px-4"><div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-badge" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-32 bg-slate-100 dark:bg-slate-800/60 rounded" /></td>
-                    <td className="py-4 px-4 text-right"><div className="h-7 w-24 bg-slate-100 dark:bg-slate-800 rounded-lg ml-auto" /></td>
+                    <td className="py-4 px-4 text-right"><div className="h-7 w-24 bg-slate-100 dark:bg-slate-800 rounded-button ml-auto" /></td>
                   </tr>
                 ))
               ) : records.length === 0 ? (
@@ -524,7 +536,7 @@ export default function AttendanceClient() {
                   </td>
                 </tr>
               ) : (
-                records.map((r) => (
+                paginatedRecords.items.map((r) => (
                   <tr key={r.id} className="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
                     <td className="py-3.5 px-4 font-mono">
                       <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{r.date}</div>
@@ -536,7 +548,7 @@ export default function AttendanceClient() {
                           src={r.traineeAvatarUrl}
                           name={r.traineeName}
                           alt={r.traineeName || 'Trainee'}
-                          className="w-8 h-8 rounded-xl"
+                          className="w-8 h-8 rounded-full"
                           fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold"
                         />
                         <div className="min-w-0">
@@ -552,7 +564,7 @@ export default function AttendanceClient() {
                     <td className="py-3.5 px-4 font-medium text-slate-800 dark:text-slate-200">
                       <div className="flex items-center gap-1.5">
                         {r.courseCode && (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+                          <span className="px-1.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
                             {r.courseCode}
                           </span>
                         )}
@@ -566,18 +578,18 @@ export default function AttendanceClient() {
                           src={r.instructorAvatarUrl}
                           name={r.instructorName || 'Assigned Instructor'}
                           alt={r.instructorName || 'Assigned Instructor'}
-                          className="w-4 h-4 rounded-md"
+                          className="w-4 h-4 rounded-full"
                           fallbackClassName="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[8px] font-bold"
                         />
                         <span>{r.instructorName || 'Assigned Instructor'}</span>
-                        <span className="text-[9px] px-1 py-0.2 rounded bg-slate-100 dark:bg-white/5 text-slate-400 font-sans">
+                        <span className="text-[9px] px-1 py-0.2 rounded-badge bg-slate-100 dark:bg-white/5 text-slate-400 font-sans">
                           {r.hasAttendanceRecord === false ? 'Enrolled Roster' : 'Instructor Log'}
                         </span>
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
                       <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold ${getAttendanceBadgeClass(r.status)}`}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-badge text-[10px] font-mono font-bold ${getAttendanceBadgeClass(r.status)}`}
                       >
                         {formatAttendanceStatusLabel(r.status)}
                       </span>
@@ -590,7 +602,7 @@ export default function AttendanceClient() {
                         {/* View Session Roster for this Course & Session */}
                         <button
                           onClick={() => handleOpenSessionModal(r.courseId, r.scheduleId)}
-                          className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-mono text-[10px] font-bold inline-flex items-center gap-1 transition-colors"
+                          className="px-2.5 py-1 rounded-button bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-mono text-[10px] font-bold inline-flex items-center gap-1 transition-colors"
                           title="View all trainees in this session"
                         >
                           <Eye className="w-3 h-3" />
@@ -599,7 +611,7 @@ export default function AttendanceClient() {
                         {/* Mark / Audit Status Button */}
                         <button
                           onClick={() => openAttendanceActionModal(r)}
-                          className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-[#CBD5E1] font-mono text-[10px] font-bold transition-colors"
+                          className="px-2.5 py-1 rounded-button bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-[#CBD5E1] font-mono text-[10px] font-bold transition-colors"
                           title={r.hasAttendanceRecord === false ? 'Mark attendance for enrolled trainee' : 'Audit / modify attendance status'}
                         >
                           {r.hasAttendanceRecord === false ? 'Mark' : 'Audit'}
@@ -612,6 +624,20 @@ export default function AttendanceClient() {
             </tbody>
           </table>
         </div>
+
+        {!loading && records.length > 0 && (
+          <PaginationControls
+            page={paginatedRecords.page}
+            pageSize={pageSize}
+            totalItems={paginatedRecords.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="attendance records"
+          />
+        )}
       </motion.div>
 
       {/* Modal 1: View Session Trainee Attendance Roster (Inspector) */}
@@ -629,12 +655,12 @@ export default function AttendanceClient() {
               initial={{ scale: 0.96, opacity: 0, y: 10 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0, y: 10 }}
-              className="relative w-full max-w-4xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 space-y-5 max-h-[90vh] flex flex-col"
+              className="relative w-full max-w-4xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-5 max-h-[90vh] flex flex-col"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <div className="p-2 rounded-icon bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                     <BookOpen className="w-5 h-5" />
                   </div>
                   <div>
@@ -648,14 +674,14 @@ export default function AttendanceClient() {
                 </div>
                 <button
                   onClick={() => setSessionModalOpen(false)}
-                  className="p-1.5 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="p-1.5 rounded-button text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Course & Session Choosers */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 shrink-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 shrink-0">
                 <div>
                   <label className="block text-slate-600 dark:text-[#CBD5E1] font-mono uppercase text-[10px] mb-1 font-bold">
                     Select Course
@@ -675,7 +701,7 @@ export default function AttendanceClient() {
                             );
                       setSelectedSessionId(matching.length > 0 ? matching[0].id : '');
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none text-xs font-semibold"
+                    className="w-full px-3 py-2 rounded-input bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none text-xs font-semibold"
                   >
                     <option value="ALL">All Courses</option>
                     {attendanceCourses.map((c) => (
@@ -693,7 +719,7 @@ export default function AttendanceClient() {
                   <select
                     value={selectedSessionId}
                     onChange={(e) => setSelectedSessionId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none text-xs font-semibold"
+                    className="w-full px-3 py-2 rounded-input bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none text-xs font-semibold"
                   >
                     {availableSchedulesForModal.length === 0 ? (
                       <option value="">No sessions scheduled</option>
@@ -710,11 +736,11 @@ export default function AttendanceClient() {
 
               {/* Active Session Overview Card */}
               {activeModalSession ? (
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/20 shrink-0">
+                <div className="p-4 rounded-panel bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/20 shrink-0">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                        <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
                           {activeModalSession.sessionCode}
                         </span>
                         <span className="font-extrabold text-sm text-slate-900 dark:text-white">
@@ -738,12 +764,12 @@ export default function AttendanceClient() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <div className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs flex items-center gap-2">
+                      <div className="px-3 py-1.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs flex items-center gap-2">
                         <UserAvatar
                           src={activeModalSession.instructorAvatarUrl}
                           name={activeModalSession.instructorName || 'Assigned Instructor'}
                           alt={activeModalSession.instructorName || 'Assigned Instructor'}
-                          className="w-6 h-6 rounded-lg"
+                          className="w-6 h-6 rounded-full"
                           fallbackClassName="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold"
                         />
                         <div>
@@ -758,37 +784,37 @@ export default function AttendanceClient() {
 
                   {/* Quorum & Attendance Breakdown Metric Strip */}
                   <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 mt-3 pt-3 border-t border-emerald-500/10 text-center">
-                    <div className="p-2 rounded-xl bg-white/70 dark:bg-slate-900/60">
+                    <div className="p-2 rounded-panel bg-white/70 dark:bg-slate-900/60">
                       <div className="text-[10px] text-slate-400 font-mono uppercase">Total Trainees</div>
                       <div className="text-base font-extrabold text-slate-900 dark:text-white font-mono">
                         {sessionStats.total}
                       </div>
                     </div>
-                    <div className="p-2 rounded-xl bg-emerald-500/10">
+                    <div className="p-2 rounded-panel bg-emerald-500/10">
                       <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono uppercase">Present</div>
                       <div className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
                         {sessionStats.present}
                       </div>
                     </div>
-                    <div className="p-2 rounded-xl bg-amber-500/10">
+                    <div className="p-2 rounded-panel bg-amber-500/10">
                       <div className="text-[10px] text-amber-600 dark:text-amber-400 font-mono uppercase">Late</div>
                       <div className="text-base font-extrabold text-amber-600 dark:text-amber-400 font-mono">
                         {sessionStats.late}
                       </div>
                     </div>
-                    <div className="p-2 rounded-xl bg-rose-500/10">
+                    <div className="p-2 rounded-panel bg-rose-500/10">
                       <div className="text-[10px] text-rose-600 dark:text-rose-400 font-mono uppercase">Absent</div>
                       <div className="text-base font-extrabold text-rose-600 dark:text-rose-400 font-mono">
                         {sessionStats.absent}
                       </div>
                     </div>
-                    <div className="p-2 rounded-xl bg-sky-500/10">
+                    <div className="p-2 rounded-panel bg-sky-500/10">
                       <div className="text-[10px] text-sky-600 dark:text-sky-400 font-mono uppercase">Excused</div>
                       <div className="text-base font-extrabold text-sky-600 dark:text-sky-400 font-mono">
                         {sessionStats.excused}
                       </div>
                     </div>
-                    <div className="p-2 rounded-xl bg-teal-500/10">
+                    <div className="p-2 rounded-panel bg-teal-500/10">
                       <div className="text-[10px] text-teal-600 dark:text-teal-400 font-mono uppercase">Compliance</div>
                       <div className="text-base font-extrabold text-teal-600 dark:text-teal-400 font-mono">
                         {sessionStats.rate}%
@@ -807,7 +833,7 @@ export default function AttendanceClient() {
                     value={sessionRosterSearch}
                     onChange={(e) => setSessionRosterSearch(e.target.value)}
                     placeholder="Filter trainee name or SRN in this session..."
-                    className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs outline-none"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs outline-none"
                   />
                 </div>
                 <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
@@ -815,7 +841,7 @@ export default function AttendanceClient() {
                     <button
                       key={st}
                       onClick={() => setSessionStatusFilter(st)}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold uppercase whitespace-nowrap transition-all ${
+                      className={`px-2.5 py-1 rounded-button text-[10px] font-mono font-bold uppercase whitespace-nowrap transition-all ${
                         sessionStatusFilter === st
                           ? 'bg-emerald-600 text-white'
                           : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
@@ -828,7 +854,7 @@ export default function AttendanceClient() {
               </div>
 
               {/* Trainee Roster Table (Scrollable) */}
-              <div className="flex-1 overflow-y-auto min-h-[220px] rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+              <div className="flex-1 overflow-y-auto min-h-[220px] rounded-table border border-slate-200 dark:border-slate-800 overflow-hidden">
                 <table className="w-full text-left text-xs">
                   <thead className="sticky top-0 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 font-mono uppercase text-[10px] tracking-wider z-10">
                     <tr>
@@ -863,7 +889,7 @@ export default function AttendanceClient() {
                                 src={trainee.traineeAvatarUrl}
                                 name={trainee.traineeName}
                                 alt={trainee.traineeName || 'Trainee'}
-                                className="w-6 h-6 rounded-lg"
+                                className="w-6 h-6 rounded-full"
                                 fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[9px] font-bold"
                               />
                               <span>{trainee.traineeName}</span>
@@ -874,7 +900,7 @@ export default function AttendanceClient() {
                           </td>
                           <td className="py-2.5 px-3">
                             <span
-                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${getAttendanceBadgeClass(trainee.status)}`}
+                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold ${getAttendanceBadgeClass(trainee.status)}`}
                             >
                               {formatAttendanceStatusLabel(trainee.status)}
                             </span>
@@ -885,7 +911,7 @@ export default function AttendanceClient() {
                           <td className="py-2.5 px-3 text-right">
                             <button
                               onClick={() => openAttendanceActionModal(trainee)}
-                              className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-mono text-[10px] font-bold transition-colors"
+                              className="px-2 py-1 rounded-button bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-mono text-[10px] font-bold transition-colors"
                             >
                               {trainee.hasAttendanceRecord === false ? 'Mark Attendance' : 'Audit / Modify'}
                             </button>
@@ -906,7 +932,7 @@ export default function AttendanceClient() {
                   <button
                     type="button"
                     onClick={exportSessionCsv}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-600/25 transition-all active:scale-[0.98]"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-600/25 transition-all active:scale-[0.98]"
                   >
                     <Download className="w-3.5 h-3.5 text-white" />
                     <span>Export Session CSV</span>
@@ -914,7 +940,7 @@ export default function AttendanceClient() {
                   <button
                     type="button"
                     onClick={() => setSessionModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold text-xs hover:opacity-90 transition-opacity"
+                    className="px-4 py-2 rounded-button bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold text-xs hover:opacity-90 transition-opacity"
                   >
                     Close
                   </button>
@@ -940,7 +966,7 @@ export default function AttendanceClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div>
@@ -964,13 +990,13 @@ export default function AttendanceClient() {
               </div>
 
               <form onSubmit={handleUpdate} className="space-y-3 text-xs">
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 space-y-1.5">
+                <div className="p-3 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 space-y-1.5">
                   <div className="flex items-center gap-2.5">
                     <UserAvatar
                       src={selectedRecord.traineeAvatarUrl}
                       name={selectedRecord.traineeName}
                       alt={selectedRecord.traineeName || 'Trainee'}
-                      className="w-8 h-8 rounded-xl"
+                      className="w-8 h-8 rounded-full"
                       fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold"
                     />
                     <div className="min-w-0">
@@ -987,7 +1013,7 @@ export default function AttendanceClient() {
                       src={selectedRecord.instructorAvatarUrl}
                       name={selectedRecord.instructorName || 'Instructor'}
                       alt={selectedRecord.instructorName || 'Instructor'}
-                      className="w-4 h-4 rounded-md"
+                      className="w-4 h-4 rounded-full"
                       fallbackClassName="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[8px] font-bold"
                     />
                     <span>Logged by Instructor: {selectedRecord.instructorName || 'Instructor'}</span>
@@ -1001,7 +1027,7 @@ export default function AttendanceClient() {
                   <select
                     value={newStatus}
                     onChange={(e) => setNewStatus(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono font-bold"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono font-bold"
                   >
                     <option value="PRESENT">PRESENT</option>
                     <option value="LATE">LATE</option>
@@ -1026,7 +1052,7 @@ export default function AttendanceClient() {
                         ? 'Optional notes for initial practical session roll call...'
                         : 'State reason for administrative status adjustment (e.g. Authorized medical leave certificate submitted, simulator makeup session)...'
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
                   />
                 </div>
 
@@ -1034,14 +1060,14 @@ export default function AttendanceClient() {
                   <button
                     type="button"
                     onClick={() => setEditModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-semibold"
+                    className="px-4 py-2 rounded-button bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submittingAudit}
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold shadow-md disabled:opacity-50"
+                    className="px-4 py-2 rounded-button bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold shadow-md disabled:opacity-50"
                   >
                     {submittingAudit
                       ? 'Saving...'

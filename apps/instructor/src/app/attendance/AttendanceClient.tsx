@@ -22,21 +22,9 @@ import {
   HelpCircle,
   RotateCcw
 } from 'lucide-react';
-import { TablePageSkeleton, ImmersiveChartFrame, UserAvatar } from '@newsim/ui';
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Cell,
-  ReferenceLine,
-} from 'recharts';
+import { TablePageSkeleton, UserAvatar, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const easeOutCurve: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 type AttendanceStatus = 'PRESENT' | 'LATE' | 'EXCUSED' | 'ABSENT' | null;
 
@@ -94,8 +82,10 @@ export default function AttendanceClient() {
   const [history, setHistory] = useState<any[]>([]);
   const [search, setSearch] = useState('');
   const [historyStatusFilter, setHistoryStatusFilter] = useState('ALL');
-  const [chartInView, setChartInView] = useState(false);
-  const [showChart, setShowChart] = useState(true);
+  const [rosterPage, setRosterPage] = useState(1);
+  const [rosterPageSize, setRosterPageSize] = useState(10);
+  const [historyPage, setHistoryPage] = useState(1);
+  const [historyPageSize, setHistoryPageSize] = useState(10);
 
   // 1. Fetch instructor options on mount
   useEffect(() => {
@@ -470,14 +460,6 @@ export default function AttendanceClient() {
     };
   }, [roster, rollCall]);
 
-  const attendanceChartData = useMemo(() => [
-    { name: 'Present', count: computedStats.present, color: '#10b981' },
-    { name: 'Late', count: computedStats.late, color: '#f59e0b' },
-    { name: 'Excused', count: computedStats.excused, color: '#0ea5e9' },
-    { name: 'Absent', count: computedStats.absent, color: '#f43f5e' },
-    { name: 'Unmarked', count: computedStats.notMarked, color: '#a855f7' },
-  ], [computedStats]);
-
   // 4. Save Draft Attendance
   const handleSaveDraft = async () => {
     if (isFutureDate) {
@@ -602,6 +584,17 @@ export default function AttendanceClient() {
     return matchesSearch && matchesStatus;
   });
 
+  useEffect(() => {
+    setRosterPage(1);
+  }, [selectedCourseId, selectedBatchId, sessionDate]);
+
+  useEffect(() => {
+    setHistoryPage(1);
+  }, [search, historyStatusFilter]);
+
+  const paginatedRoster = paginateItems(roster, rosterPage, rosterPageSize);
+  const paginatedHistory = paginateItems(filteredHistory, historyPage, historyPageSize);
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       {/* Header Banner */}
@@ -609,21 +602,21 @@ export default function AttendanceClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
                 Course-Specific Quorum & Attendance
               </span>
               {isFinalized ? (
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
                   <Lock className="w-3 h-3" />
                   Finalized Session
                 </span>
               ) : isFutureDate ? (
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1">
+                <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1">
                   <Clock className="w-3 h-3" />
                   Upcoming Date (Locked)
                 </span>
@@ -638,10 +631,10 @@ export default function AttendanceClient() {
           </div>
 
           <div className="flex items-center gap-2.5 self-start md:self-center">
-            <div className="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 font-mono text-xs">
+            <div className="flex rounded-panel bg-slate-100 dark:bg-slate-800 p-1 font-mono text-xs">
               <button
                 onClick={() => setActiveTab('ROLL_CALL')}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-button font-bold transition-all cursor-pointer ${
                   activeTab === 'ROLL_CALL'
                     ? 'bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white shadow-sm'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -651,7 +644,7 @@ export default function AttendanceClient() {
               </button>
               <button
                 onClick={() => setActiveTab('HISTORY')}
-                className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-button font-bold transition-all cursor-pointer ${
                   activeTab === 'HISTORY'
                     ? 'bg-white dark:bg-slate-900/60 text-slate-900 dark:text-white shadow-sm'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -666,26 +659,26 @@ export default function AttendanceClient() {
 
       {/* Alert Notices */}
       {saveSuccessMessage && (
-        <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs font-mono flex items-center gap-2 animate-in fade-in">
+        <div className="p-4 rounded-panel bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs font-mono flex items-center gap-2 animate-in fade-in">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{saveSuccessMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs font-mono flex items-center gap-2 animate-in fade-in">
+        <div className="p-4 rounded-panel bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs font-mono flex items-center gap-2 animate-in fade-in">
           <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
       {isFutureDate && (
-        <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-mono flex items-start gap-2.5 animate-in fade-in">
+        <div className="p-4 rounded-panel bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-mono flex items-start gap-2.5 animate-in fade-in">
           <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <div className="space-y-0.5">
             <div className="font-bold flex items-center gap-1.5">
               <span>Advance Attendance Marking Not Allowed</span>
-              <span className="px-1.5 py-0.2 rounded bg-amber-200/60 dark:bg-amber-900/60 text-[10px]">LOCKED</span>
+              <span className="px-1.5 py-0.2 rounded-badge bg-amber-200/60 dark:bg-amber-900/60 text-[10px]">LOCKED</span>
             </div>
             <p className="text-[11px] text-amber-700 dark:text-amber-300">
               Training date ({sessionDate}) has not occurred yet. Per maritime LMS integrity policies, future attendance cannot be marked in advance. Recording unlocks on the scheduled practical training day.
@@ -697,7 +690,7 @@ export default function AttendanceClient() {
       {activeTab === 'ROLL_CALL' ? (
         <>
           {/* Course, Batch, and Date Selectors */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
+          <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
             {/* Course Selector */}
             <div>
               <label className="block text-slate-500 dark:text-slate-400 uppercase text-[10px] mb-1 font-bold">
@@ -707,7 +700,7 @@ export default function AttendanceClient() {
                 value={selectedCourseId}
                 onChange={(e) => handleCourseChange(e.target.value)}
                 disabled={optionsLoading}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono font-bold cursor-pointer"
+                className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono font-bold cursor-pointer"
               >
                 {courses.length === 0 ? (
                   <option value="">No assigned courses</option>
@@ -738,7 +731,7 @@ export default function AttendanceClient() {
                 value={selectedBatchId}
                 onChange={(e) => setSelectedBatchId(e.target.value)}
                 disabled={optionsLoading || availableBatches.length === 0}
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono font-bold cursor-pointer"
+                className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono font-bold cursor-pointer"
               >
                 {availableBatches.length === 0 ? (
                   <option value="">All Cohorts for Course</option>
@@ -761,7 +754,7 @@ export default function AttendanceClient() {
                 <label className="block text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold">
                   3. Practical Training Date *
                 </label>
-                <span className="text-[9px] font-mono font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-1.5 py-0.5 rounded border border-sky-200 dark:border-sky-800">
+                <span className="text-[9px] font-mono font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-1.5 py-0.5 rounded-badge border border-sky-200 dark:border-sky-800">
                   {practicalSessionDates.length > 0 ? `${practicalSessionDates[0].totalDays} Practical Days` : 'Full Modular (No Practical)'}
                 </span>
               </div>
@@ -769,7 +762,7 @@ export default function AttendanceClient() {
                 <select
                   value={sessionDate}
                   onChange={(e) => setSessionDate(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono font-bold cursor-pointer focus:border-sky-500"
+                  className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono font-bold cursor-pointer focus:border-sky-500"
                 >
                   {practicalSessionDates.map((p) => (
                     <option key={p.date} value={p.date}>
@@ -778,7 +771,7 @@ export default function AttendanceClient() {
                   ))}
                 </select>
               ) : (
-                <div className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-[11px] font-mono font-bold">
+                <div className="px-3 py-2 rounded-input bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-[11px] font-mono font-bold">
                   No Practical Date (Full Modular Course)
                 </div>
               )}
@@ -790,7 +783,7 @@ export default function AttendanceClient() {
                 type="button"
                 onClick={handleSaveDraft}
                 disabled={savingAttendance || sessionLoading || isReadOnly || roster.length === 0}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-200 font-bold text-[11px] transition-all cursor-pointer disabled:opacity-50"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-button bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-200 font-bold text-[11px] transition-all cursor-pointer disabled:opacity-50"
               >
                 <Save className="w-3.5 h-3.5 text-sky-600" />
                 <span>{savingAttendance ? 'Saving...' : 'Save Draft'}</span>
@@ -800,7 +793,7 @@ export default function AttendanceClient() {
                 type="button"
                 onClick={() => handleFinalizeSession(false)}
                 disabled={finalizing || sessionLoading || isReadOnly || roster.length === 0}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-sm transition-all cursor-pointer disabled:opacity-50"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] shadow-sm transition-all cursor-pointer disabled:opacity-50"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>
@@ -818,7 +811,7 @@ export default function AttendanceClient() {
 
           {/* Practical Sessions Day Navigator */}
           {practicalSessionDates.length > 0 ? (
-            <div className="p-3.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <div className="p-3.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
                   Scheduled Practical Sessions ({practicalSessionDates[0].totalDays} Days):
@@ -833,7 +826,7 @@ export default function AttendanceClient() {
                         key={item.date}
                         type="button"
                         onClick={() => setSessionDate(item.date)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                        className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                           isSelected
                             ? 'bg-sky-600 text-white shadow-xs'
                             : itemIsFuture
@@ -844,7 +837,7 @@ export default function AttendanceClient() {
                         {itemIsFuture && <Lock className="w-3 h-3 text-amber-500/80" />}
                         <span>Day {item.dayNumber} ({item.date})</span>
                         {itemIsToday && (
-                          <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold">
+                          <span className="px-1.5 py-0.2 rounded-badge bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold">
                             Today
                           </span>
                         )}
@@ -863,7 +856,7 @@ export default function AttendanceClient() {
               </span>
             </div>
           ) : (
-            <div className="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/50 flex items-center gap-2.5 text-xs font-mono text-indigo-900 dark:text-indigo-200">
+            <div className="p-3.5 rounded-panel bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/50 flex items-center gap-2.5 text-xs font-mono text-indigo-900 dark:text-indigo-200">
               <AlertCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
               <span>
                 <strong>Full Modular / In-House Course — No Practical Training Date:</strong> Trainees complete modular lessons and assessments online within 3 days with no physical attendance or simulator schedule. Instructor role for this course is <strong>Academic Record Review</strong> only.
@@ -872,7 +865,7 @@ export default function AttendanceClient() {
           )}
 
           {/* Completion Progress & Quorum Summary Bar */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3 font-mono text-xs">
+          <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3 font-mono text-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-slate-900 dark:text-white">Recording Completion Rate:</span>
@@ -908,32 +901,32 @@ export default function AttendanceClient() {
 
             {/* Counter badges */}
             <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 pt-1">
-              <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center">
+              <div className="p-2 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center">
                 <span className="text-[10px] text-slate-400 uppercase block font-semibold">Total Trainees</span>
                 <span className="text-base font-extrabold text-slate-900 dark:text-white">{computedStats.total}</span>
               </div>
 
-              <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-center">
+              <div className="p-2 rounded-card bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-center">
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 uppercase block font-semibold">Present</span>
                 <span className="text-base font-extrabold text-emerald-700 dark:text-emerald-300">{computedStats.present}</span>
               </div>
 
-              <div className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-center">
+              <div className="p-2 rounded-card bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-center">
                 <span className="text-[10px] text-amber-600 dark:text-amber-400 uppercase block font-semibold">Late</span>
                 <span className="text-base font-extrabold text-amber-700 dark:text-amber-300">{computedStats.late}</span>
               </div>
 
-              <div className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 text-center">
+              <div className="p-2 rounded-card bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 text-center">
                 <span className="text-[10px] text-rose-600 dark:text-rose-400 uppercase block font-semibold">Absent</span>
                 <span className="text-base font-extrabold text-rose-700 dark:text-rose-300">{computedStats.absent}</span>
               </div>
 
-              <div className="p-2 rounded-xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 text-center">
+              <div className="p-2 rounded-card bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 text-center">
                 <span className="text-[10px] text-sky-600 dark:text-sky-400 uppercase block font-semibold">Excused</span>
                 <span className="text-base font-extrabold text-sky-700 dark:text-sky-300">{computedStats.excused}</span>
               </div>
 
-              <div className={`p-2 rounded-xl border text-center ${
+              <div className={`p-2 rounded-card border text-center ${
                 computedStats.notMarked > 0
                   ? 'bg-purple-50 dark:bg-sky-500/15 border-purple-200 dark:border-purple-800/60'
                   : 'bg-slate-50 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800'
@@ -946,71 +939,6 @@ export default function AttendanceClient() {
                 </span>
               </div>
             </div>
-
-            {/* Interactive Session Quorum Telemetry Visualizer */}
-            {computedStats.total > 0 && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                onViewportEnter={() => setChartInView(true)}
-                className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2"
-              >
-                <div className="flex items-center justify-between text-[11px] font-mono">
-                  <span className="font-bold text-slate-700 dark:text-slate-300">
-                    Live Session Roll-Call Distribution
-                  </span>
-                  <span className="text-slate-400">
-                    {computedStats.quorumRate}% Current Quorum
-                  </span>
-                </div>
-                <div className="h-32 w-full">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={`${selectedCourseId}-${selectedBatchId}-${sessionDate}`}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                      transition={{ duration: 0.35, ease: easeOutCurve }}
-                      className="w-full h-full"
-                    >
-                      <ImmersiveChartFrame
-                        ready={!optionsLoading && !sessionLoading}
-                        triggerKey={`att-${selectedCourseId}-${selectedBatchId}-${sessionDate}`}
-                        duration={1.8}
-                        className="w-full h-full"
-                      >
-                      <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={attendanceChartData} margin={{ top: 8, right: 12, left: -24, bottom: 0 }}>
-                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#94a3b8" strokeOpacity={0.15} />
-                          <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 10, fontFamily: 'monospace' }} axisLine={false} tickLine={false} />
-                          <YAxis tick={{ fill: '#94a3b8', fontSize: 10, fontFamily: 'monospace' }} axisLine={false} tickLine={false} allowDecimals={false} />
-                          <Tooltip
-                            content={({ active, payload }) => {
-                              if (active && payload && payload.length) {
-                                const item = payload[0].payload;
-                                return (
-                                  <div className="p-2 rounded-xl bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-0.5 font-mono">
-                                    <div className="font-bold text-sky-400">{item.name}</div>
-                                    <div className="text-slate-300 font-bold">{item.count} Trainees</div>
-                                  </div>
-                                );
-                              }
-                              return null;
-                            }}
-                          />
-                          <Bar dataKey="count" radius={[4, 4, 0, 0]} isAnimationActive={true} animationDuration={1750} animationEasing="ease-out">
-                            {attendanceChartData.map((entry, index) => (
-                              <Cell key={`cell-${index}`} fill={entry.color} />
-                            ))}
-                          </Bar>
-                        </BarChart>
-                      </ResponsiveContainer>
-                      </ImmersiveChartFrame>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            )}
           </div>
 
           {/* Quick Bulk Actions */}
@@ -1023,14 +951,14 @@ export default function AttendanceClient() {
                 <button
                   type="button"
                   onClick={handleMarkAllPresent}
-                  className="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 font-bold hover:bg-emerald-100 transition-all cursor-pointer"
+                  className="px-3 py-1.5 rounded-button bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80 font-bold hover:bg-emerald-100 transition-all cursor-pointer"
                 >
                   Mark All Present
                 </button>
                 <button
                   type="button"
                   onClick={handleResetToBlank}
-                  className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-200 transition-all cursor-pointer flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-button bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-200 transition-all cursor-pointer flex items-center gap-1"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Reset to Blank</span>
@@ -1045,14 +973,14 @@ export default function AttendanceClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.35, ease: easeCurve }}
-            className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+            className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
           >
             <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
                   Enrolled Course Trainees ({roster.length})
                 </h3>
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 font-semibold">
+                <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 font-semibold">
                   Course Filter Applied
                 </span>
               </div>
@@ -1094,7 +1022,7 @@ export default function AttendanceClient() {
                       </td>
                     </tr>
                   ) : (
-                    roster.map((t) => {
+                    paginatedRoster.items.map((t) => {
                       const currentStatus = rollCall[t.trainee_id]?.status ?? null;
                       const isMarked = currentStatus !== null;
 
@@ -1106,7 +1034,7 @@ export default function AttendanceClient() {
                                 src={t.avatarUrl}
                                 name={t.name}
                                 alt={t.name || 'Trainee'}
-                                className="w-8 h-8 rounded-xl"
+                                className="w-8 h-8 rounded-full"
                                 fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold"
                               />
                               <div className="min-w-0">
@@ -1121,13 +1049,13 @@ export default function AttendanceClient() {
                           </td>
 
                           <td className="py-3.5 px-4 text-center">
-                            <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 font-mono">
+                            <div className="inline-flex items-center gap-1.5 p-1 rounded-panel bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 font-mono">
                               {/* Option 1: Unmarked pill */}
                               <button
                                 type="button"
                                 disabled={isReadOnly}
                                 onClick={() => handleStatusChange(t.trainee_id, null)}
-                                className={`px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold transition-all cursor-pointer ${
+                                className={`px-2.5 py-1.5 rounded-button text-[10px] font-extrabold transition-all cursor-pointer ${
                                   !isMarked
                                     ? 'bg-purple-600 text-white shadow-sm ring-1 ring-purple-500'
                                     : 'text-slate-400 hover:text-slate-800 dark:hover:text-white'
@@ -1156,7 +1084,7 @@ export default function AttendanceClient() {
                                     type="button"
                                     disabled={isReadOnly}
                                     onClick={() => handleStatusChange(t.trainee_id, st)}
-                                    className={`px-3 py-1.5 rounded-lg text-[11px] font-extrabold transition-all cursor-pointer disabled:cursor-not-allowed ${activeClass}`}
+                                    className={`px-3 py-1.5 rounded-button text-[11px] font-extrabold transition-all cursor-pointer disabled:cursor-not-allowed ${activeClass}`}
                                   >
                                     {st}
                                   </button>
@@ -1172,7 +1100,7 @@ export default function AttendanceClient() {
                               value={rollCall[t.trainee_id]?.remarks || ''}
                               onChange={(e) => handleRemarksChange(t.trainee_id, e.target.value)}
                               placeholder="Session remarks..."
-                              className="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none disabled:opacity-60"
+                              className="w-full px-3 py-1.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none disabled:opacity-60"
                             />
                           </td>
                         </tr>
@@ -1182,6 +1110,20 @@ export default function AttendanceClient() {
                 </tbody>
               </table>
             </div>
+
+            {!sessionLoading && !optionsLoading && (
+              <PaginationControls
+                page={paginatedRoster.page}
+                pageSize={rosterPageSize}
+                totalItems={paginatedRoster.totalItems}
+                onPageChange={setRosterPage}
+                onPageSizeChange={(size) => {
+                  setRosterPageSize(size);
+                  setRosterPage(1);
+                }}
+                itemLabel="trainees"
+              />
+            )}
           </motion.div>
         </>
       ) : (
@@ -1193,13 +1135,13 @@ export default function AttendanceClient() {
           className="space-y-4"
         >
           {/* History Filters */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+          <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
             <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto">
               {['ALL', 'PRESENT', 'LATE', 'EXCUSED', 'ABSENT'].map((st) => (
                 <button
                   key={st}
                   onClick={() => setHistoryStatusFilter(st)}
-                  className={`px-3 py-1.5 rounded-xl font-bold uppercase transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-button font-bold uppercase transition-all cursor-pointer ${
                     historyStatusFilter === st
                       ? 'bg-sky-600 text-white shadow-sm'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
@@ -1217,13 +1159,13 @@ export default function AttendanceClient() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search trainee name or session..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none"
+                className="w-full pl-9 pr-3 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] outline-none"
               />
             </div>
           </div>
 
           {/* History Records Table */}
-          <div className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
             <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
                 Historical Attendance Logs ({filteredHistory.length})
@@ -1252,7 +1194,7 @@ export default function AttendanceClient() {
                       </td>
                     </tr>
                   ) : (
-                    filteredHistory.map((h) => {
+                    paginatedHistory.items.map((h) => {
                       let badgeClass = '';
                       if (h.status === 'PRESENT') badgeClass = 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30';
                       else if (h.status === 'LATE') badgeClass = 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
@@ -1273,14 +1215,14 @@ export default function AttendanceClient() {
                                 src={h.traineeAvatarUrl}
                                 name={h.traineeName}
                                 alt={h.traineeName || 'Trainee'}
-                                className="w-7 h-7 rounded-lg"
+                                className="w-7 h-7 rounded-full"
                                 fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
                               />
                               <span>{h.traineeName}</span>
                             </div>
                           </td>
                           <td className="py-3.5 px-4">
-                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border ${badgeClass}`}>
+                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold border ${badgeClass}`}>
                               {h.status}
                             </span>
                           </td>
@@ -1294,6 +1236,18 @@ export default function AttendanceClient() {
                 </tbody>
               </table>
             </div>
+
+            <PaginationControls
+              page={paginatedHistory.page}
+              pageSize={historyPageSize}
+              totalItems={paginatedHistory.totalItems}
+              onPageChange={setHistoryPage}
+              onPageSizeChange={(size) => {
+                setHistoryPageSize(size);
+                setHistoryPage(1);
+              }}
+              itemLabel="logs"
+            />
           </div>
         </motion.div>
       )}
@@ -1306,7 +1260,7 @@ export default function AttendanceClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xl space-y-4 font-sans"
+              className="w-full max-w-md p-6 rounded-modal bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xl space-y-4 font-sans"
             >
               <div className="flex items-center gap-3 text-amber-600 dark:text-amber-400">
                 <AlertTriangle className="w-6 h-6 shrink-0" />
@@ -1326,7 +1280,7 @@ export default function AttendanceClient() {
                 <button
                   type="button"
                   onClick={() => setShowFinalizeModal(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-200 transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-button bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-200 transition-all cursor-pointer"
                 >
                   Return to Marking
                 </button>
@@ -1334,7 +1288,7 @@ export default function AttendanceClient() {
                   type="button"
                   onClick={() => handleFinalizeSession(true)}
                   disabled={finalizing}
-                  className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold transition-all cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-button bg-amber-600 hover:bg-amber-700 text-white font-bold transition-all cursor-pointer disabled:opacity-50"
                 >
                   {finalizing ? 'Finalizing...' : 'Acknowledge & Finalize'}
                 </button>

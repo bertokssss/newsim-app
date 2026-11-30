@@ -28,7 +28,7 @@ import {
   Tooltip,
   CartesianGrid
 } from 'recharts';
-import { useTheme, ImmersiveChartFrame, UserAvatar } from '@newsim/ui';
+import { useTheme, ImmersiveChartFrame, UserAvatar, toast, confirmDialog, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const easeOutCurve: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -145,6 +145,12 @@ export default function SchedulesClient() {
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [filterMode, setFilterMode] = useState<'UPCOMING' | 'ALL'>('UPCOMING');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  useEffect(() => {
+    setPage(1);
+  }, [statusFilter, filterMode]);
   const [roomChartInView, setRoomChartInView] = useState(false);
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [editingScheduleId, setEditingScheduleId] = useState<string | null>(null);
@@ -399,32 +405,50 @@ export default function SchedulesClient() {
   };
 
   const handleCancelSchedule = async (id: string) => {
-    if (!confirm('Are you sure you want to cancel this training schedule?')) return;
+    const confirmed = await confirmDialog({
+      title: 'Cancel Training Schedule',
+      message: 'Are you sure you want to cancel this training schedule?',
+      confirmText: 'Cancel Schedule',
+      cancelText: 'Cancel',
+      variant: 'warning',
+    });
+    if (!confirmed) return;
     try {
       const res = await fetch(`/api/admin/schedules/${id}`, { method: 'DELETE' });
       const json = await res.json();
       if (json.success) {
+        toast.success('Training schedule cancelled.');
         fetchSchedules();
       } else {
-        alert(json.error || 'Failed to cancel schedule');
+        toast.error(json.error || 'Failed to cancel schedule');
       }
     } catch (err) {
       console.error(err);
+      toast.error('Error cancelling schedule');
     }
   };
 
   const handleDeleteSchedule = async (id: string) => {
-    if (!confirm('Are you sure you want to permanently delete this assigned course schedule?')) return;
+    const confirmed = await confirmDialog({
+      title: 'Delete Training Schedule',
+      message: 'Are you sure you want to permanently delete this assigned course schedule?',
+      confirmText: 'Delete Schedule',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
     try {
       const res = await fetch(`/api/admin/schedules/${id}?permanent=true`, { method: 'DELETE' });
       const json = await res.json();
       if (json.success) {
+        toast.success('Training schedule permanently deleted.');
         fetchSchedules();
       } else {
-        alert(json.error || 'Failed to delete schedule');
+        toast.error(json.error || 'Failed to delete schedule');
       }
     } catch (err) {
       console.error(err);
+      toast.error('Error deleting schedule');
     }
   };
 
@@ -441,10 +465,11 @@ export default function SchedulesClient() {
         setTimeout(() => setSuccessNotification(null), 4000);
         await fetchSchedules();
       } else {
-        alert(json.error || 'Failed to update schedule status');
+        toast.error(json.error || 'Failed to update schedule status');
       }
     } catch (err) {
       console.error(err);
+      toast.error('Error updating schedule status');
     }
   };
 
@@ -471,6 +496,11 @@ export default function SchedulesClient() {
     }
     return schedules;
   }, [schedules, filterMode]);
+
+  const paginatedSchedules = React.useMemo(
+    () => paginateItems(displayedSchedules, page, pageSize),
+    [displayedSchedules, page, pageSize]
+  );
 
   // Compute room suite telemetry
   const roomTelemetry = React.useMemo(() => {
@@ -522,12 +552,12 @@ export default function SchedulesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
                 Course Assignment & Timetable
               </span>
             </div>
@@ -541,7 +571,7 @@ export default function SchedulesClient() {
 
           <button
             onClick={handleOpenCreateModal}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all active:scale-[0.98]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all active:scale-[0.98]"
           >
             <Plus className="w-4 h-4" />
             <span>Assign Course to Instructor</span>
@@ -556,7 +586,7 @@ export default function SchedulesClient() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-mono flex items-center justify-between shadow-sm"
+            className="p-4 rounded-panel bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-mono flex items-center justify-between shadow-sm"
           >
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -579,11 +609,11 @@ export default function SchedulesClient() {
         viewport={{ once: true, margin: '-20px' }}
         onViewportEnter={() => setRoomChartInView(true)}
         transition={{ duration: 0.45, ease: easeOutCurve }}
-        className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3"
+        className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400">
+            <div className="p-1.5 rounded-icon bg-sky-500/10 text-sky-600 dark:text-sky-400">
               <BarChart3 className="w-4 h-4" />
             </div>
             <div>
@@ -597,11 +627,11 @@ export default function SchedulesClient() {
           </div>
           <div className="flex items-center gap-2">
             {/* Filter Mode Toggle */}
-            <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200/80 dark:border-slate-700/80 text-xs font-mono">
+            <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-panel border border-slate-200/80 dark:border-slate-700/80 text-xs font-mono">
               <button
                 type="button"
                 onClick={() => setFilterMode('UPCOMING')}
-                className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-button font-bold transition-all cursor-pointer ${
                   filterMode === 'UPCOMING'
                     ? 'bg-sky-600 text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -612,7 +642,7 @@ export default function SchedulesClient() {
               <button
                 type="button"
                 onClick={() => setFilterMode('ALL')}
-                className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-button font-bold transition-all cursor-pointer ${
                   filterMode === 'ALL'
                     ? 'bg-sky-600 text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -653,7 +683,7 @@ export default function SchedulesClient() {
                         if (!active || !payload?.length) return null;
                         const r = payload[0]?.payload || {};
                         return (
-                          <div className="rounded-xl bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-2.5 shadow-xl text-xs font-mono space-y-1">
+                          <div className="rounded-panel bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-2.5 shadow-xl text-xs font-mono space-y-1">
                             <div className="font-bold text-slate-900 dark:text-white">{r.fullName}</div>
                             <div className="text-sky-600 dark:text-sky-400 font-bold">{r.count} Assigned Session{r.count !== 1 ? 's' : ''}</div>
                           </div>
@@ -680,13 +710,13 @@ export default function SchedulesClient() {
       </motion.div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 overflow-x-auto">
           {['ALL', 'SCHEDULED', 'ONGOING', 'COMPLETED', 'CANCELLED'].map((st) => (
             <button
               key={st}
               onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === st
                   ? 'bg-sky-600 text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
@@ -715,12 +745,12 @@ export default function SchedulesClient() {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4 animate-pulse">
+              <div key={i} className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4 animate-pulse">
                 <div className="flex items-center justify-between">
-                  <div className="h-5 w-24 bg-slate-200 dark:bg-slate-800 rounded-full" />
-                  <div className="h-5 w-20 bg-slate-100 dark:bg-slate-800/60 rounded-full" />
+                  <div className="h-5 w-24 bg-slate-200 dark:bg-slate-800 rounded-badge" />
+                  <div className="h-5 w-20 bg-slate-100 dark:bg-slate-800/60 rounded-badge" />
                 </div>
-                <div className="h-5 w-3/4 bg-slate-200 dark:bg-slate-800 rounded-md" />
+                <div className="h-5 w-3/4 bg-slate-200 dark:bg-slate-800 rounded-panel" />
                 <div className="space-y-2 pt-2">
                   <div className="h-3.5 w-48 bg-slate-100 dark:bg-slate-800/60 rounded" />
                   <div className="h-3.5 w-36 bg-slate-100 dark:bg-slate-800/60 rounded" />
@@ -735,7 +765,7 @@ export default function SchedulesClient() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="py-16 text-center text-slate-400 font-mono text-xs rounded-3xl bg-white dark:bg-[#0c1a2c] border border-dashed border-slate-200 dark:border-slate-800 p-8"
+            className="py-16 text-center text-slate-400 font-mono text-xs rounded-card bg-white dark:bg-[#0c1a2c] border border-dashed border-slate-200 dark:border-slate-800 p-8"
           >
             {filterMode === 'UPCOMING'
               ? 'No upcoming training sessions found. Switch to "All History" to view completed and past schedules.'
@@ -743,31 +773,31 @@ export default function SchedulesClient() {
           </motion.div>
         ) : (
           <motion.div
-            key={`schedules-grid-${filterMode}-${statusFilter}-${displayedSchedules.length}`}
+            key={`schedules-grid-${filterMode}-${statusFilter}-${paginatedSchedules.page}-${pageSize}-${displayedSchedules.length}`}
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
             exit="exit"
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {displayedSchedules.map((s) => (
+            {paginatedSchedules.items.map((s) => (
               <motion.div
                 key={s.id}
                 variants={cascadeItem}
                 whileHover={{ y: -2 }}
-                className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition-all flex flex-col justify-between relative overflow-hidden"
+                className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition-all flex flex-col justify-between relative overflow-hidden"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                      <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                         {s.sessionCode}
                       </span>
                       <span className="text-[10px] font-mono uppercase text-slate-400 font-bold hidden sm:inline">
                         {s.isFullModular ? 'Full Modular Course' : 'Assigned Course'}
                       </span>
                     </div>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                    <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold ${
                       s.status === 'COMPLETED'
                         ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/30'
                         : s.status === 'ONGOING'
@@ -786,11 +816,11 @@ export default function SchedulesClient() {
 
                   <div className="mt-4 grid grid-cols-2 gap-2 text-xs font-mono">
                     {s.isFullModular ? (
-                      <div className="p-2.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-800/60 flex flex-col justify-between">
+                      <div className="p-2.5 rounded-panel bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-800/60 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between mb-1.5">
                             <span className="text-[10px] text-indigo-600 dark:text-indigo-400 uppercase font-bold">Modular Window</span>
-                            <span className="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                            <span className="text-[9px] px-1.5 py-0.5 rounded-badge font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                               Max {s.theoryDays || 3} Days
                             </span>
                           </div>
@@ -815,11 +845,11 @@ export default function SchedulesClient() {
                         </div>
                       </div>
                     ) : (
-                      <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex flex-col justify-between">
+                      <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between mb-1.5">
                             <span className="text-[10px] text-slate-400 uppercase font-bold">Schedule Period</span>
-                            <span className="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                            <span className="text-[9px] px-1.5 py-0.5 rounded-badge font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                               {s.totalDays || 1} Day{(s.totalDays || 1) > 1 ? 's' : ''}
                             </span>
                           </div>
@@ -845,11 +875,11 @@ export default function SchedulesClient() {
                       </div>
                     )}
 
-                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex flex-col justify-between">
+                    <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
                           <span className="text-[10px] text-slate-400 uppercase font-bold">Enrolled Trainees</span>
-                          <span className="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
+                          <span className="text-[9px] px-1.5 py-0.5 rounded-badge font-mono font-bold bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
                             Cohort Quorum
                           </span>
                         </div>
@@ -869,7 +899,7 @@ export default function SchedulesClient() {
                     </div>
                   </div>
 
-                  <div className="mt-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 text-xs font-mono space-y-1.5">
+                  <div className="mt-3 p-3 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 text-xs font-mono space-y-1.5">
                     <div className="flex justify-between">
                       <span className="text-slate-400">{s.isFullModular ? 'Training Venue:' : 'Room / Suite:'}</span>
                       <span className="font-bold text-slate-900 dark:text-[#F8FAFC]">{s.room}</span>
@@ -881,7 +911,7 @@ export default function SchedulesClient() {
                           src={s.instructorAvatarUrl}
                           name={s.instructorName}
                           alt={s.instructorName || 'Instructor'}
-                          className="w-5 h-5 rounded-md"
+                          className="w-5 h-5 rounded-full"
                           fallbackClassName="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold"
                         />
                         <span className="font-semibold text-emerald-600 dark:text-emerald-400 truncate max-w-[140px]" title={s.instructorName}>
@@ -889,7 +919,7 @@ export default function SchedulesClient() {
                         </span>
                         <button
                           onClick={() => handleOpenSubstituteModal(s)}
-                          className="px-2 py-0.5 rounded-lg bg-purple-500/10 hover:bg-purple-600 text-purple-700 dark:text-purple-300 hover:text-white border border-purple-500/30 text-[10px] font-mono font-bold transition-all cursor-pointer flex items-center gap-1 shadow-xs shrink-0"
+                          className="px-2 py-0.5 rounded-button bg-purple-500/10 hover:bg-purple-600 text-purple-700 dark:text-purple-300 hover:text-white border border-purple-500/30 text-[10px] font-mono font-bold transition-all cursor-pointer flex items-center gap-1 shadow-xs shrink-0"
                           title="Substitute or reassign instructor for this session"
                         >
                           <UserCheck className="w-3 h-3" />
@@ -905,13 +935,13 @@ export default function SchedulesClient() {
                           <span>Instructor on Leave ({s.leaveDetails?.startDate} to {s.leaveDetails?.endDate})</span>
                         </div>
                         {s.substituteInstructorId ? (
-                          <div className="flex items-center justify-between text-[11px] p-2 rounded-xl bg-purple-500/10 border border-purple-500/20">
+                          <div className="flex items-center justify-between text-[11px] p-2 rounded-panel bg-purple-500/10 border border-purple-500/20">
                             <div className="flex items-center gap-2 min-w-0">
                               <UserAvatar
                                 src={s.substituteInstructorAvatarUrl}
                                 name={s.substituteInstructorName}
                                 alt={s.substituteInstructorName || 'Substitute Instructor'}
-                                className="w-6 h-6 rounded-md"
+                                className="w-6 h-6 rounded-full"
                                 fallbackClassName="bg-purple-500/20 text-purple-700 dark:text-purple-300 text-[9px] font-bold"
                               />
                               <div className="min-w-0">
@@ -921,20 +951,20 @@ export default function SchedulesClient() {
                             </div>
                             <button
                               onClick={() => handleOpenSubstituteModal(s)}
-                              className="px-2 py-0.5 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-bold transition-all"
+                              className="px-2 py-0.5 rounded-button bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-bold transition-all"
                             >
                               Change
                             </button>
                           </div>
                         ) : (
-                          <div className="p-2 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-between">
+                          <div className="p-2 rounded-panel bg-rose-500/10 border border-rose-500/20 flex items-center justify-between">
                             <div>
                               <span className="text-[9px] uppercase font-bold text-rose-600 dark:text-rose-400 block">Operation Alert:</span>
                               <span className="text-rose-700 dark:text-rose-300 text-[10px] font-bold">Substitute Needed!</span>
                             </div>
                             <button
                               onClick={() => handleOpenSubstituteModal(s)}
-                              className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold text-[10px] shadow-sm transition-all"
+                              className="px-2.5 py-1 rounded-button bg-amber-500 hover:bg-amber-600 text-white font-bold text-[10px] shadow-sm transition-all"
                             >
                               + Assign Substitute
                             </button>
@@ -944,13 +974,13 @@ export default function SchedulesClient() {
                     )}
 
                     {!s.instructorOnLeave && s.substituteInstructorId && (
-                      <div className="mt-2 pt-2 border-t border-slate-200/50 dark:border-slate-800 flex items-center justify-between text-[11px] p-2 rounded-xl bg-purple-500/10 border border-purple-500/20">
+                      <div className="mt-2 pt-2 border-t border-slate-200/50 dark:border-slate-800 flex items-center justify-between text-[11px] p-2 rounded-panel bg-purple-500/10 border border-purple-500/20">
                         <div className="flex items-center gap-2 min-w-0">
                           <UserAvatar
                             src={s.substituteInstructorAvatarUrl}
                             name={s.substituteInstructorName}
                             alt={s.substituteInstructorName || 'Substitute Instructor'}
-                            className="w-6 h-6 rounded-md"
+                            className="w-6 h-6 rounded-full"
                             fallbackClassName="bg-purple-500/20 text-purple-700 dark:text-purple-300 text-[9px] font-bold"
                           />
                           <div className="min-w-0">
@@ -960,7 +990,7 @@ export default function SchedulesClient() {
                         </div>
                         <button
                           onClick={() => handleOpenSubstituteModal(s)}
-                          className="px-2 py-0.5 rounded-md bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-bold transition-all"
+                          className="px-2 py-0.5 rounded-button bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-bold transition-all"
                         >
                           Edit
                         </button>
@@ -975,7 +1005,7 @@ export default function SchedulesClient() {
                     {!s.isFullModular && s.status !== 'CANCELLED' && s.status !== 'COMPLETED' && (
                       <button
                         onClick={() => handleOpenEditModal(s)}
-                        className="px-2.5 py-1 rounded-xl bg-sky-500/15 hover:bg-sky-600 text-sky-700 dark:text-sky-300 hover:text-white border border-sky-500/30 text-[10px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-button bg-sky-500/15 hover:bg-sky-600 text-sky-700 dark:text-sky-300 hover:text-white border border-sky-500/30 text-[10px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
                         title="Edit schedule date, daily hours, room, or instructor"
                       >
                         <Edit3 className="w-3 h-3" />
@@ -984,7 +1014,7 @@ export default function SchedulesClient() {
                     )}
                     <button
                       onClick={() => handleOpenSubstituteModal(s)}
-                      className="px-2.5 py-1 rounded-xl bg-purple-500/15 hover:bg-purple-600 text-purple-700 dark:text-purple-300 hover:text-white border border-purple-500/30 text-[10px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 rounded-button bg-purple-500/15 hover:bg-purple-600 text-purple-700 dark:text-purple-300 hover:text-white border border-purple-500/30 text-[10px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
                       title="Assign or Change Substitute Instructor"
                     >
                       <UserCheck className="w-3 h-3" />
@@ -993,14 +1023,14 @@ export default function SchedulesClient() {
                     {s.status !== 'CANCELLED' && s.status !== 'COMPLETED' ? (
                       <button
                         onClick={() => handleUpdateStatus(s.id, 'COMPLETED')}
-                        className="px-2.5 py-1 rounded-xl bg-blue-500/10 hover:bg-blue-600 text-blue-600 dark:text-blue-400 hover:text-white border border-blue-500/30 text-[10px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 rounded-button bg-blue-500/10 hover:bg-blue-600 text-blue-600 dark:text-blue-400 hover:text-white border border-blue-500/30 text-[10px] font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
                         title="Mark schedule session as Completed"
                       >
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Complete</span>
                       </button>
                     ) : s.status === 'COMPLETED' ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-[10px] font-mono font-bold">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-badge bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-[10px] font-mono font-bold">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Completed</span>
                       </span>
@@ -1008,14 +1038,14 @@ export default function SchedulesClient() {
                     {s.status !== 'CANCELLED' && s.status !== 'COMPLETED' && (
                       <button
                         onClick={() => handleCancelSchedule(s.id)}
-                        className="px-2 py-0.5 rounded text-[10px] text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/40 border border-amber-500/20 font-bold transition-colors"
+                        className="px-2 py-0.5 rounded-button text-[10px] text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/40 border border-amber-500/20 font-bold transition-colors"
                       >
                         Cancel
                       </button>
                     )}
                     <button
                       onClick={() => handleDeleteSchedule(s.id)}
-                      className="px-2 py-0.5 rounded text-[10px] text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-500/20 font-bold transition-colors"
+                      className="px-2 py-0.5 rounded-button text-[10px] text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-500/20 font-bold transition-colors"
                     >
                       Delete
                     </button>
@@ -1027,12 +1057,29 @@ export default function SchedulesClient() {
         )}
       </AnimatePresence>
 
+      {!loading && displayedSchedules.length > 0 && (
+        <div className="rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <PaginationControls
+            page={paginatedSchedules.page}
+            pageSize={pageSize}
+            totalItems={paginatedSchedules.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="sessions"
+            className="border-t-0"
+          />
+        </div>
+      )}
+
       {/* Assign Course Modal */}
       <AnimatePresence>
         {createModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => !submitting && setCreateModalOpen(false)} />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl z-10 space-y-4">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-5 sm:p-6 shadow-2xl z-10 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-emerald-500" />
@@ -1047,7 +1094,7 @@ export default function SchedulesClient() {
 
               {/* Informational Callout */}
               {!editingScheduleId && (
-                <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-mono space-y-1">
+                <div className="p-3.5 rounded-panel bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-mono space-y-1">
                   <div className="flex items-center gap-1.5 font-bold text-[11px] uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
                     <Sparkles className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                     <span>Automatic Trainee Progress Activation</span>
@@ -1059,7 +1106,7 @@ export default function SchedulesClient() {
               )}
 
               {!editingScheduleId && isSelectedCourseOngoing && (
-                <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-mono space-y-1">
+                <div className="p-3.5 rounded-panel bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-mono space-y-1">
                   <div className="flex items-center gap-1.5 font-bold text-[11px] uppercase tracking-wide text-amber-700 dark:text-amber-300">
                     <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                     <span>Course Currently Ongoing (Next Batch Blocked)</span>
@@ -1071,7 +1118,7 @@ export default function SchedulesClient() {
               )}
 
               {conflictError && (
-                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-500/40 text-rose-600 dark:text-rose-400 text-xs font-mono flex items-center gap-2">
+                <div className="p-3 rounded-panel bg-rose-50 dark:bg-rose-950/40 border border-rose-500/40 text-rose-600 dark:text-rose-400 text-xs font-mono flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   <span>{conflictError}</span>
                 </div>
@@ -1085,7 +1132,7 @@ export default function SchedulesClient() {
                     disabled={Boolean(editingScheduleId)}
                     value={formData.courseId}
                     onChange={(e) => setFormData({ ...formData, courseId: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono disabled:opacity-70"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono disabled:opacity-70"
                   >
                     <option value="">-- Select Course --</option>
                     {courses.map((c) => {
@@ -1106,7 +1153,7 @@ export default function SchedulesClient() {
                       required
                       value={formData.instructorId}
                       onChange={(e) => setFormData({ ...formData, instructorId: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
                     >
                       <option value="">-- Choose Instructor --</option>
                       {instructors.map((ins) => {
@@ -1134,7 +1181,7 @@ export default function SchedulesClient() {
                       );
                       if (!selLeave) return null;
                       return (
-                        <div className="mt-1.5 p-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 text-[10px] flex items-center gap-1.5 font-mono">
+                        <div className="mt-1.5 p-2 rounded-panel bg-rose-500/10 border border-rose-500/30 text-rose-600 text-[10px] flex items-center gap-1.5 font-mono">
                           <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                           <span>
                             Instructor on approved leave ({selLeave.start_date} to {selLeave.end_date}). System blocks scheduling during leave.
@@ -1148,7 +1195,7 @@ export default function SchedulesClient() {
                       {isSelectedCourseFullModular ? 'Training Mode' : 'Classroom / Simulator Suite'}
                     </label>
                     {isSelectedCourseFullModular ? (
-                      <div className="w-full px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 font-mono font-bold text-[11px]">
+                      <div className="w-full px-3 py-2 rounded-panel bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 font-mono font-bold text-[11px]">
                         Full Modular Online (No Practical Room)
                       </div>
                     ) : (
@@ -1158,7 +1205,7 @@ export default function SchedulesClient() {
                         value={formData.room}
                         onChange={(e) => setFormData({ ...formData, room: e.target.value })}
                         placeholder="e.g. Training Hall A"
-                        className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                        className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
                       />
                     )}
                   </div>
@@ -1174,7 +1221,7 @@ export default function SchedulesClient() {
                           required
                           value={formData.date}
                           onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                          className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
                         />
                       </div>
                       <div>
@@ -1182,7 +1229,7 @@ export default function SchedulesClient() {
                         <select
                           value={formData.startTime}
                           onChange={(e) => handleStartTimeChange(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                          className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
                         >
                           {!DAILY_START_OPTIONS.includes(formData.startTime) && (
                             <option value={formData.startTime}>{formData.startTime}</option>
@@ -1199,7 +1246,7 @@ export default function SchedulesClient() {
                         <select
                           value={formData.endTime}
                           onChange={(e) => setFormData({ ...formData, endTime: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                          className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
                         >
                           {!DAILY_END_OPTIONS.includes(formData.endTime) && (
                             <option value={formData.endTime}>{formData.endTime}</option>
@@ -1216,10 +1263,10 @@ export default function SchedulesClient() {
                     </div>
 
                     {/* Course Finish Period Preview */}
-                    <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-1.5 font-mono text-[11px]">
+                    <div className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-1.5 font-mono text-[11px]">
                       <div className="flex items-center justify-between">
                         <span className="text-slate-400 uppercase text-[10px] font-bold">Calculated Course Finish Schedule</span>
-                        <span className="px-2 py-0.5 rounded font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px]">
+                        <span className="px-2 py-0.5 rounded-badge font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px]">
                           {selectedTotalDays} Day{selectedTotalDays > 1 ? 's' : ''} to Finish
                         </span>
                       </div>
@@ -1239,12 +1286,12 @@ export default function SchedulesClient() {
                     </div>
                   </>
                 ) : (
-                  <div className="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60 space-y-1.5 font-mono text-[11px]">
+                  <div className="p-3.5 rounded-panel bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60 space-y-1.5 font-mono text-[11px]">
                     <div className="flex items-center justify-between">
                       <span className="text-indigo-700 dark:text-indigo-300 uppercase text-[10px] font-bold">
                         Full Modular / In-House Course (No Practical Date)
                       </span>
-                      <span className="px-2 py-0.5 rounded font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 text-[10px]">
+                      <span className="px-2 py-0.5 rounded-badge font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 text-[10px]">
                         0 Practical Days
                       </span>
                     </div>
@@ -1259,14 +1306,14 @@ export default function SchedulesClient() {
                     type="button"
                     disabled={submitting}
                     onClick={() => setCreateModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-semibold disabled:opacity-50"
+                    className="px-4 py-2 rounded-button bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-semibold disabled:opacity-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting || (!editingScheduleId && isSelectedCourseOngoing)}
-                    className={`px-4 py-2 rounded-xl font-semibold shadow-md flex items-center gap-2 transition-all active:scale-[0.98] ${
+                    className={`px-4 py-2 rounded-button font-semibold shadow-md flex items-center gap-2 transition-all active:scale-[0.98] ${
                       !editingScheduleId && isSelectedCourseOngoing
                         ? 'bg-amber-600/60 text-white cursor-not-allowed opacity-90'
                         : 'bg-sky-600 hover:bg-sky-700 text-white disabled:opacity-50'
@@ -1307,7 +1354,7 @@ export default function SchedulesClient() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2 }}
-              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col"
+              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10 flex flex-col"
             >
               <div className="h-1.5 bg-sky-500 w-full shrink-0" />
 
@@ -1324,7 +1371,7 @@ export default function SchedulesClient() {
                 <button
                   onClick={() => setSubstituteModalOpen(false)}
                   disabled={submittingSubstitute}
-                  className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                  className="p-1.5 rounded-button text-slate-400 hover:text-slate-600 dark:hover:text-white"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1332,14 +1379,14 @@ export default function SchedulesClient() {
 
               <form onSubmit={handleSaveSubstitute} className="p-5 sm:p-6 space-y-4 text-xs font-mono overflow-y-auto overscroll-contain flex-1 min-h-0">
                 {substituteError && (
-                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 text-xs flex items-center gap-2">
+                  <div className="p-3 rounded-panel bg-rose-500/10 border border-rose-500/30 text-rose-600 text-xs flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 shrink-0" />
                     <span>{substituteError}</span>
                   </div>
                 )}
 
                 {/* Session Summary Card */}
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 space-y-1.5">
+                <div className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 space-y-1.5">
                   <div className="flex justify-between">
                     <span className="text-slate-400">Course / Module:</span>
                     <strong className="text-slate-900 dark:text-[#F8FAFC]">{targetScheduleForSubstitute.courseTitle}</strong>
@@ -1361,7 +1408,7 @@ export default function SchedulesClient() {
                         src={targetScheduleForSubstitute.instructorAvatarUrl}
                         name={targetScheduleForSubstitute.instructorName}
                         alt={targetScheduleForSubstitute.instructorName || 'Instructor'}
-                        className="w-5 h-5 rounded-md"
+                        className="w-5 h-5 rounded-full"
                         fallbackClassName="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold"
                       />
                       <span className="font-semibold text-emerald-600 dark:text-emerald-400">
@@ -1370,7 +1417,7 @@ export default function SchedulesClient() {
                     </div>
                   </div>
                   {targetScheduleForSubstitute.instructorOnLeave && (
-                    <div className="p-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-[11px] flex items-center gap-2">
+                    <div className="p-2 rounded-panel bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-[11px] flex items-center gap-2">
                       <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-amber-600" />
                       <span>
                         Instructor on leave ({targetScheduleForSubstitute.leaveDetails?.startDate} to {targetScheduleForSubstitute.leaveDetails?.endDate} - {targetScheduleForSubstitute.leaveDetails?.leaveType}).
@@ -1388,7 +1435,7 @@ export default function SchedulesClient() {
                     value={selectedSubstituteId}
                     onChange={(e) => setSelectedSubstituteId(e.target.value)}
                     required
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-bold"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-bold"
                   >
                     <option value="">-- Choose Available Substitute --</option>
                     {instructors
@@ -1417,7 +1464,7 @@ export default function SchedulesClient() {
                       type="button"
                       onClick={handleRemoveSubstitute}
                       disabled={submittingSubstitute}
-                      className="px-3 py-1.5 rounded-xl text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-rose-500/20 font-bold transition-all"
+                      className="px-3 py-1.5 rounded-button text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-rose-500/20 font-bold transition-all"
                     >
                       Remove Substitute
                     </button>
@@ -1428,14 +1475,14 @@ export default function SchedulesClient() {
                       type="button"
                       onClick={() => setSubstituteModalOpen(false)}
                       disabled={submittingSubstitute}
-                      className="px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 font-bold"
+                      className="px-4 py-2 rounded-button text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 font-bold"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={submittingSubstitute || !selectedSubstituteId}
-                      className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-md shadow-purple-500/25 transition-all disabled:opacity-50"
+                      className="px-5 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-md shadow-purple-500/25 transition-all disabled:opacity-50"
                     >
                       {submittingSubstitute ? 'Assigning...' : 'Confirm Substitute'}
                     </button>

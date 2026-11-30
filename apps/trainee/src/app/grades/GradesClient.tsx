@@ -19,7 +19,7 @@ import {
   Clock,
   Info
 } from 'lucide-react';
-import { TablePageSkeleton, ImmersiveChartFrame, UserAvatar } from '@newsim/ui';
+import { TablePageSkeleton, ImmersiveChartFrame, UserAvatar, PaginationControls, paginateItems } from '@newsim/ui';
 import {
   ResponsiveContainer,
   BarChart,
@@ -149,6 +149,12 @@ export default function GradesClient() {
   const [chartMetric, setChartMetric] = useState<'CONTRIBUTION' | 'RAW_SCORE'>('RAW_SCORE');
   const [chartInView, setChartInView] = useState(false);
   const [expandedEvaluations, setExpandedEvaluations] = useState<Record<string, boolean>>({});
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  useEffect(() => {
+    setPage(1);
+  }, [filterMode]);
 
   useEffect(() => {
     fetch('/api/trainee/grades')
@@ -214,30 +220,32 @@ export default function GradesClient() {
       ? postTestList
       : practicalList;
 
+  const paginatedGrades = paginateItems(filteredGrades, page, pageSize);
+
   const getStatusBadge = (status: string, result?: string, score?: number) => {
     if (status === 'IN_PROGRESS' || status === 'SUBMITTED') {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
           <Clock className="w-3 h-3" /> PENDING GRADING
         </span>
       );
     }
     if (status === 'NOT_STARTED') {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-500/15 text-slate-600 dark:text-slate-400 border border-slate-500/20">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-slate-500/15 text-slate-600 dark:text-slate-400 border border-slate-500/20">
           NOT STARTED
         </span>
       );
     }
     if (result === 'PASSED' || (score !== undefined && score >= 75)) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
           <CheckCircle2 className="w-3 h-3" /> PASSED
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30">
+      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30">
         <AlertTriangle className="w-3 h-3" /> FAILED
       </span>
     );
@@ -250,14 +258,14 @@ export default function GradesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2 max-w-3xl">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
               STCW Reg. I/12 Academic Performance
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               Transparent Scoring
             </span>
           </div>
@@ -286,13 +294,13 @@ export default function GradesClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -2, transition: { duration: 0.2, ease: easeOutCurve } }}
-          className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-blue-200/70 dark:border-blue-900/50 shadow-sm relative overflow-hidden"
+          className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-blue-200/70 dark:border-blue-900/50 shadow-sm relative overflow-hidden"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
               {allFullModular ? 'Modular Quizzes' : 'Modular Theory'}
             </span>
-            <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-icon bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
@@ -309,13 +317,13 @@ export default function GradesClient() {
           <motion.div
             variants={cascadeItem}
             whileHover={{ y: -2, transition: { duration: 0.2, ease: easeOutCurve } }}
-            className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-emerald-200/70 dark:border-emerald-900/50 shadow-sm relative overflow-hidden"
+            className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-emerald-200/70 dark:border-emerald-900/50 shadow-sm relative overflow-hidden"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+              <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
                 Practical Simulator
               </span>
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-icon bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                 <Compass className="w-4 h-4" />
               </div>
             </div>
@@ -333,13 +341,13 @@ export default function GradesClient() {
           <motion.div
             variants={cascadeItem}
             whileHover={{ y: -2, transition: { duration: 0.2, ease: easeOutCurve } }}
-            className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-purple-200/70 dark:border-purple-900/50 shadow-sm relative overflow-hidden"
+            className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-purple-200/70 dark:border-purple-900/50 shadow-sm relative overflow-hidden"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
+              <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
                 Contact Attendance
               </span>
-              <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-icon bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
                 <CalendarCheck2 className="w-4 h-4" />
               </div>
             </div>
@@ -357,13 +365,13 @@ export default function GradesClient() {
           <motion.div
             variants={cascadeItem}
             whileHover={{ y: -2, transition: { duration: 0.2, ease: easeOutCurve } }}
-            className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-indigo-200/70 dark:border-indigo-900/50 shadow-sm relative overflow-hidden"
+            className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-indigo-200/70 dark:border-indigo-900/50 shadow-sm relative overflow-hidden"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+              <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
                 Grading Mode
               </span>
-              <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-icon bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                 <FileCheck className="w-4 h-4" />
               </div>
             </div>
@@ -380,13 +388,13 @@ export default function GradesClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -2, transition: { duration: 0.2, ease: easeOutCurve } }}
-          className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden"
+          className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
               Qualification Status
             </span>
-            <div className="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-icon bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
               <ShieldCheck className="w-4 h-4" />
             </div>
           </div>
@@ -516,7 +524,7 @@ export default function GradesClient() {
             viewport={{ once: true, amount: 0.2 }}
             onViewportEnter={() => setChartInView(true)}
             transition={{ duration: 0.5, ease: easeOutCurve }}
-            className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-6"
+            className="p-6 sm:p-7 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-6"
           >
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
               <div>
@@ -549,7 +557,7 @@ export default function GradesClient() {
                         nextCourse?.isFullModular || nextCourse?.requiresPractical === false;
                       setChartMetric(nextFullMod ? 'RAW_SCORE' : 'CONTRIBUTION');
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-[#F8FAFC] outline-none"
+                    className="px-3 py-1.5 rounded-input bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-[#F8FAFC] outline-none"
                   >
                     {courseBreakdowns.map((c) => (
                       <option key={c.courseId} value={c.courseId}>
@@ -559,10 +567,10 @@ export default function GradesClient() {
                   </select>
                 )}
 
-                <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 self-start sm:self-auto">
+                <div className="flex items-center gap-1.5 p-1 rounded-panel bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 self-start sm:self-auto">
                   <button
                     onClick={() => setChartMetric('RAW_SCORE')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all ${
+                    className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                       chartMetricKey === 'RAW_SCORE'
                         ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-sm'
                         : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -572,7 +580,7 @@ export default function GradesClient() {
                   </button>
                   <button
                     onClick={() => setChartMetric('CONTRIBUTION')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all ${
+                    className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                       chartMetricKey === 'CONTRIBUTION'
                         ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-sm'
                         : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -621,7 +629,7 @@ export default function GradesClient() {
                           if (active && payload && payload.length) {
                             const item = payload[0].payload;
                             return (
-                              <div className="p-3 rounded-2xl bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
+                              <div className="p-3 rounded-tooltip bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
                                 <div className="font-bold text-sky-400">{item.fullName}</div>
                                 <div className="flex justify-between gap-4">
                                   <span className="text-slate-400">Weight Share:</span>
@@ -717,7 +725,7 @@ export default function GradesClient() {
         {loading ? (
           <TablePageSkeleton rows={5} showHeader={false} />
         ) : courseBreakdowns.length === 0 ? (
-          <div className="p-8 text-center text-slate-400 font-mono text-xs bg-white dark:bg-[#0c1a2c] rounded-3xl border border-slate-200 dark:border-slate-800">
+          <div className="p-8 text-center text-slate-400 font-mono text-xs bg-white dark:bg-[#0c1a2c] rounded-card border border-slate-200 dark:border-slate-800">
             No course enrollment grade computations recorded yet.
           </div>
         ) : (
@@ -749,17 +757,17 @@ export default function GradesClient() {
                 <motion.div
                   key={cb.courseId}
                   variants={cascadeItem}
-                  className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5"
+                  className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5"
                 >
                 {/* Course Header & Overall Score */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                      <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
                         {cb.courseCode}
                       </span>
                       {isFullModular && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
+                        <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
                           Full Modular • 100% Quizzes
                         </span>
                       )}
@@ -788,7 +796,7 @@ export default function GradesClient() {
                     </div>
                     <div>
                       <span
-                        className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5 ${
+                        className={`px-3 py-1.5 rounded-badge text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5 ${
                           cbStatus === 'PASSED'
                             ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
                             : cbStatus === 'NEEDS_REMEDIATION'
@@ -809,7 +817,7 @@ export default function GradesClient() {
 
                 {/* Mandatory Quiz / Safety / Attendance Warning if applicable */}
                 {cb.hasMandatoryFailures && cb.mandatoryFailureReasons && (
-                  <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-400 flex items-start gap-2.5">
+                  <div className="p-3.5 rounded-panel bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-400 flex items-start gap-2.5">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
                     <div>
                       <span className="font-bold">
@@ -832,12 +840,12 @@ export default function GradesClient() {
                 >
                   {/* Attendance Component (Never shown for Full Modular courses) */}
                   {hasAtt && cb.components.attendance && (
-                    <div className="p-4 rounded-2xl bg-purple-50/50 dark:bg-sky-500/15 border border-purple-200/60 dark:border-purple-900/40 space-y-2">
+                    <div className="p-4 rounded-card bg-purple-50/50 dark:bg-sky-500/15 border border-purple-200/60 dark:border-purple-900/40 space-y-2">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-purple-900 dark:text-purple-300">
                           1. Attendance Record
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-200/50 dark:bg-sky-500/15 text-purple-800 dark:text-purple-300">
+                        <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold bg-purple-200/50 dark:bg-sky-500/15 text-purple-800 dark:text-purple-300">
                           Weight: {weights.attendance}%
                         </span>
                       </div>
@@ -868,12 +876,12 @@ export default function GradesClient() {
 
                   {/* Practical Simulator Component (Never shown for Full Modular courses) */}
                   {hasPrac && cb.components.practical && (
-                    <div className="p-4 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40 space-y-2">
+                    <div className="p-4 rounded-card bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40 space-y-2">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-emerald-900 dark:text-emerald-300">
                           {hasAtt ? '2. ' : '1. '}Practical Simulator Drills
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-200/50 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">
+                        <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold bg-emerald-200/50 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">
                           Weight: {weights.practical}%
                         </span>
                       </div>
@@ -906,12 +914,12 @@ export default function GradesClient() {
 
                   {/* Modular Quizzes Component */}
                   {hasMod && (
-                    <div className="p-4 rounded-2xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40 space-y-3">
+                    <div className="p-4 rounded-card bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40 space-y-3">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-blue-900 dark:text-blue-300">
                           {isFullModular ? 'Modular Quizzes & Assessments' : `${hasAtt ? '3. ' : '2. '}Modular Theory Quizzes`}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-200/50 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300">
+                        <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold bg-blue-200/50 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300">
                           Weight: {weights.moduleQuiz}%
                         </span>
                       </div>
@@ -944,7 +952,7 @@ export default function GradesClient() {
                             return (
                               <div
                                 key={qd.assessmentId}
-                                className={`px-3 py-2 rounded-xl border text-[11px] flex items-center justify-between gap-2 ${
+                                className={`px-3 py-2 rounded-panel border text-[11px] flex items-center justify-between gap-2 ${
                                   !isAttempted
                                     ? 'bg-white/60 dark:bg-slate-900/50 border-slate-200/70 dark:border-slate-800 text-slate-500'
                                     : qd.passed
@@ -971,7 +979,7 @@ export default function GradesClient() {
                 </div>
 
                 {/* Grade Calculation Transparency Explainer */}
-                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center justify-between flex-wrap gap-2">
+                <div className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-1.5">
                     <Info className="w-3.5 h-3.5 text-sky-500" />
                     <span>
@@ -1018,13 +1026,13 @@ export default function GradesClient() {
                 <motion.div
                   key={pf.evaluationId}
                   variants={cascadeItem}
-                  className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-emerald-200/70 dark:border-emerald-900/50 shadow-sm overflow-hidden"
+                  className="rounded-card bg-white dark:bg-[#0c1a2c] border border-emerald-200/70 dark:border-emerald-900/50 shadow-sm overflow-hidden"
                 >
                   {/* Evaluation Summary Banner */}
                   <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                        <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                           {pf.stcwReference}
                         </span>
                         <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400">
@@ -1032,7 +1040,7 @@ export default function GradesClient() {
                             src={pf.instructorAvatarUrl}
                             name={pf.instructorName}
                             alt={pf.instructorName || 'Instructor'}
-                            className="w-4 h-4 rounded-md"
+                            className="w-4 h-4 rounded-icon"
                             fallbackClassName="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[8px] font-bold"
                           />
                           <span>Evaluated by {pf.instructorName} • {new Date(pf.evaluationDate).toLocaleDateString()}</span>
@@ -1054,7 +1062,7 @@ export default function GradesClient() {
                       </div>
 
                       <span
-                        className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5 ${
+                        className={`px-3 py-1.5 rounded-badge text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5 ${
                           isCompetent
                             ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
                             : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30'
@@ -1066,7 +1074,7 @@ export default function GradesClient() {
 
                       <button
                         onClick={() => toggleEvaluation(pf.evaluationId)}
-                        className="p-2 rounded-xl bg-slate-100 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors"
+                        className="p-2 rounded-button bg-slate-100 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors"
                         title={isExpanded ? 'Collapse Criteria Breakdown' : 'Expand Criteria Breakdown'}
                       >
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -1081,7 +1089,7 @@ export default function GradesClient() {
                         <span className="font-bold text-slate-700 dark:text-slate-300 font-mono text-[11px] uppercase block mb-1">
                           Instructor Evaluator Remarks:
                         </span>
-                        <p className="text-slate-600 dark:text-slate-300 italic bg-slate-50 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200/50 dark:border-slate-800">
+                        <p className="text-slate-600 dark:text-slate-300 italic bg-slate-50 dark:bg-slate-900/60 p-3 rounded-panel border border-slate-200/50 dark:border-slate-800">
                           &quot;{pf.generalFeedback}&quot;
                         </p>
                       </div>
@@ -1089,7 +1097,7 @@ export default function GradesClient() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                       {pf.strengths && (
-                        <div className="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/50 dark:border-emerald-900/30">
+                        <div className="p-3 rounded-panel bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/50 dark:border-emerald-900/30">
                           <span className="font-bold text-emerald-800 dark:text-emerald-400 font-mono text-[10px] uppercase block mb-0.5">
                             Demonstrated Strengths
                           </span>
@@ -1098,7 +1106,7 @@ export default function GradesClient() {
                       )}
 
                       {pf.improvementsRequired && (
-                        <div className="p-3 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/50 dark:border-amber-900/30">
+                        <div className="p-3 rounded-panel bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/50 dark:border-amber-900/30">
                           <span className="font-bold text-amber-800 dark:text-amber-400 font-mono text-[10px] uppercase block mb-0.5">
                             Areas Requiring Improvement
                           </span>
@@ -1108,7 +1116,7 @@ export default function GradesClient() {
                     </div>
 
                     {pf.remediationPlan && (
-                      <div className="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/50 dark:border-rose-900/30">
+                      <div className="p-3 rounded-panel bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/50 dark:border-rose-900/30">
                         <span className="font-bold text-rose-800 dark:text-rose-400 font-mono text-[10px] uppercase block mb-0.5">
                           Required Remediation & Re-Assessment Plan
                         </span>
@@ -1135,7 +1143,7 @@ export default function GradesClient() {
                           {pf.criteriaBreakdown.map((crit, idx) => (
                             <div
                               key={idx}
-                              className="p-3 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/60 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono"
+                              className="p-3 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/60 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono"
                             >
                               <div className="space-y-1">
                                 <div className="flex items-center gap-2">
@@ -1143,7 +1151,7 @@ export default function GradesClient() {
                                     {crit.criterionName}
                                   </span>
                                   {crit.isCritical && (
-                                    <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">
+                                    <span className="px-2 py-0.5 rounded-badge text-[9px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">
                                       CRITICAL SAFETY ITEM
                                     </span>
                                   )}
@@ -1179,7 +1187,7 @@ export default function GradesClient() {
       {/* SECTION 3: GRANULAR ASSESSMENTS LEDGER */}
       <div className="space-y-4">
         {/* Filter Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm">
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-sky-500" />
             <span className="text-xs font-mono font-bold uppercase text-slate-500 dark:text-slate-300">
@@ -1187,10 +1195,10 @@ export default function GradesClient() {
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900/60 border border-slate-200/50 dark:border-slate-800">
+          <div className="flex items-center gap-1.5 p-1 rounded-panel bg-slate-100 dark:bg-slate-900/60 border border-slate-200/50 dark:border-slate-800">
             <button
               onClick={() => setFilterMode('ALL')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
+              className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                 filterMode === 'ALL'
                   ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
                   : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
@@ -1202,7 +1210,7 @@ export default function GradesClient() {
               <>
                 <button
                   onClick={() => setFilterMode('PRE_TEST')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
+                  className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                     filterMode === 'PRE_TEST'
                       ? 'bg-blue-600 text-white shadow-sm'
                       : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
@@ -1212,7 +1220,7 @@ export default function GradesClient() {
                 </button>
                 <button
                   onClick={() => setFilterMode('POST_TEST')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
+                  className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                     filterMode === 'POST_TEST'
                       ? 'bg-indigo-600 text-white shadow-sm'
                       : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
@@ -1225,7 +1233,7 @@ export default function GradesClient() {
               <>
                 <button
                   onClick={() => setFilterMode('MODULAR')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
+                  className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                     filterMode === 'MODULAR'
                       ? 'bg-blue-600 text-white shadow-sm'
                       : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
@@ -1236,7 +1244,7 @@ export default function GradesClient() {
                 {(hasPracticalCourses || practicalList.length > 0) && (
                   <button
                     onClick={() => setFilterMode('PRACTICAL')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
+                    className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                       filterMode === 'PRACTICAL'
                         ? 'bg-emerald-600 text-white shadow-sm'
                         : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
@@ -1251,7 +1259,7 @@ export default function GradesClient() {
         </div>
 
         {/* Assessments Table */}
-        <div className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-mono">
               <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-[#CBD5E1] text-[11px] uppercase border-b border-slate-200 dark:border-slate-800">
@@ -1279,7 +1287,7 @@ export default function GradesClient() {
                     </td>
                   </tr>
                 ) : (
-                  filteredGrades.map((g: any) => (
+                  paginatedGrades.items.map((g: any) => (
                     <tr key={g.id} className="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
                       <td className="p-4 pl-6">
                         <div className="font-bold text-slate-900 dark:text-[#F8FAFC] font-sans">
@@ -1293,7 +1301,7 @@ export default function GradesClient() {
                         {g.courseTitle}
                       </td>
                       <td className="p-4">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        <span className={`px-2 py-0.5 rounded-badge text-[10px] font-bold ${
                           g.category === 'MODULAR'
                             ? 'bg-blue-500/10 text-blue-700 dark:text-blue-300'
                             : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
@@ -1323,6 +1331,19 @@ export default function GradesClient() {
               </tbody>
             </table>
           </div>
+          {!loading && filteredGrades.length > 0 && (
+            <PaginationControls
+              page={paginatedGrades.page}
+              pageSize={pageSize}
+              totalItems={paginatedGrades.totalItems}
+              onPageChange={setPage}
+              onPageSizeChange={(size) => {
+                setPageSize(size);
+                setPage(1);
+              }}
+              itemLabel="assessments"
+            />
+          )}
         </div>
       </div>
     </div>

@@ -180,7 +180,7 @@ export function GlobalSearchModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -15 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden z-10 text-slate-900 dark:text-white"
+            className="relative w-full max-w-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10 text-slate-900 dark:text-white"
           >
             {/* Search Input */}
             <div className="flex items-center px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0c1a2c]">
@@ -197,7 +197,7 @@ export function GlobalSearchModal({
               {loading && <Loader2 className="w-4 h-4 animate-spin text-sky-500 mr-2" />}
               <button
                 onClick={onClose}
-                className="p-1 rounded-md text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-1 rounded-button text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 aria-label="Close search"
               >
                 <X className="w-5 h-5" />
@@ -224,14 +224,14 @@ export function GlobalSearchModal({
                       key={item.id}
                       onClick={() => handleSelect(item)}
                       onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-colors border ${
+                      className={`flex items-center justify-between p-2.5 rounded-navigation cursor-pointer transition-colors border ${
                         isSelected
                           ? 'bg-sky-500/10 border-sky-500/30 dark:bg-sky-500/15'
                           : 'bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 border-transparent'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-icon bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
                           <Icon className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
@@ -245,7 +245,7 @@ export function GlobalSearchModal({
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                        <span className="px-2 py-0.5 rounded-badge text-[9px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                           {item.category}
                         </span>
                         <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
@@ -258,7 +258,7 @@ export function GlobalSearchModal({
 
             {/* Footer Shortcut Hints */}
             <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#0c1a2c] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-              <span>Press <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[10px]">ESC</kbd> to close</span>
+              <span>Press <kbd className="px-1.5 py-0.5 rounded-badge bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[10px]">ESC</kbd> to close</span>
               <span className="font-mono text-[10px] text-sky-600 dark:text-sky-400 font-bold">Trainee Command Search</span>
             </div>
           </motion.div>

@@ -32,7 +32,7 @@ import {
   CartesianGrid,
   Cell
 } from 'recharts';
-import { useTheme, ImmersiveChartFrame, UserAvatar } from '@newsim/ui';
+import { useTheme, ImmersiveChartFrame, UserAvatar, toast, confirmDialog, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const easeOutCurve: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -85,6 +85,12 @@ export default function CertificatesClient() {
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch, statusFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -208,33 +214,56 @@ export default function CertificatesClient() {
         setIssueModalOpen(false);
         setIssueForm({ traineeId: '', courseId: '' });
         setEligibilityResult(null);
+        toast.success('Certificate issued successfully.');
         fetchCertificates();
       } else {
-        alert(json.error || 'Failed to issue certificate');
+        toast.error(json.error || 'Failed to issue certificate');
       }
     } catch (err) {
       console.error(err);
+      toast.error('Error issuing certificate');
     } finally {
       setSubmitting(false);
     }
   };
 
   const handleReissueCertificate = async (id: string) => {
-    if (!confirm('Reissue certificate with new timestamp and version bump?')) return;
+    const confirmed = await confirmDialog({
+      title: 'Reissue Certificate',
+      message: 'Reissue certificate with new timestamp and version bump?',
+      confirmText: 'Reissue Certificate',
+      cancelText: 'Cancel',
+      variant: 'warning',
+    });
+    if (!confirmed) return;
     try {
-      await fetch(`/api/admin/certificates/${id}`, {
+      const res = await fetch(`/api/admin/certificates/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'REISSUE' }),
       });
-      fetchCertificates();
+      if (res.ok) {
+        toast.success('Certificate reissued successfully.');
+        fetchCertificates();
+      } else {
+        const json = await res.json().catch(() => ({}));
+        toast.error(json.error || 'Failed to reissue certificate');
+      }
     } catch (err) {
       console.error(err);
+      toast.error('Error reissuing certificate');
     }
   };
 
   const handleMarkClaimed = async (id: string) => {
-    if (!confirm('Mark this certificate as claimed and physically released to trainee?')) return;
+    const confirmed = await confirmDialog({
+      title: 'Mark Certificate as Claimed',
+      message: 'Mark this certificate as claimed and physically released to trainee?',
+      confirmText: 'Mark Claimed',
+      cancelText: 'Cancel',
+      variant: 'primary',
+    });
+    if (!confirmed) return;
     try {
       setSubmitting(true);
       const res = await fetch(`/api/admin/certificates/${id}`, {
@@ -244,12 +273,14 @@ export default function CertificatesClient() {
       });
       const json = await res.json();
       if (json.success) {
+        toast.success('Certificate marked as claimed.');
         fetchCertificates();
       } else {
-        alert(json.error || 'Failed to mark certificate as claimed');
+        toast.error(json.error || 'Failed to mark certificate as claimed');
       }
     } catch (err) {
       console.error(err);
+      toast.error('Error marking certificate as claimed');
     } finally {
       setSubmitting(false);
     }
@@ -275,6 +306,11 @@ export default function CertificatesClient() {
     }
   };
 
+  const paginatedCertificates = React.useMemo(
+    () => paginateItems(certificates, page, pageSize),
+    [certificates, page, pageSize]
+  );
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       {/* Header Banner */}
@@ -282,12 +318,12 @@ export default function CertificatesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
                 Maritime Credentials
               </span>
             </div>
@@ -306,14 +342,14 @@ export default function CertificatesClient() {
                 setEligibilityResult(null);
                 setIssueModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all active:scale-[0.98]"
             >
               <Plus className="w-4 h-4" />
               <span>Issue Certificate</span>
             </button>
             <a
               href="/api/admin/reports?type=CERTIFICATES&format=csv"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.98] shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.98] shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700"
             >
               <Download className="w-4 h-4 text-emerald-500" />
               <span>Export Ledger</span>
@@ -329,11 +365,11 @@ export default function CertificatesClient() {
         viewport={{ once: true, margin: '-20px' }}
         onViewportEnter={() => setChartInView(true)}
         transition={{ duration: 0.45, ease: easeOutCurve }}
-        className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3"
+        className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <div className="p-1.5 rounded-icon bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <BarChart3 className="w-4 h-4" />
             </div>
             <div>
@@ -390,7 +426,7 @@ export default function CertificatesClient() {
                       if (!active || !payload?.length) return null;
                       const item = payload[0]?.payload || {};
                       return (
-                        <div className="rounded-xl bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-2.5 shadow-xl text-xs font-mono space-y-1">
+                        <div className="rounded-panel bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-2.5 shadow-xl text-xs font-mono space-y-1">
                           <div className="font-bold text-slate-900 dark:text-white">{item.name}</div>
                           <div className="font-bold" style={{ color: item.color }}>{item.count} Credential{item.count !== 1 ? 's' : ''}</div>
                         </div>
@@ -419,7 +455,7 @@ export default function CertificatesClient() {
       </motion.div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-96">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -427,7 +463,7 @@ export default function CertificatesClient() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search certificate number, trainee, verification code..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-emerald-500/50 transition-colors"
+            className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-emerald-500/50 transition-colors"
           />
         </div>
 
@@ -436,7 +472,7 @@ export default function CertificatesClient() {
             <button
               key={st}
               onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
+              className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
                 statusFilter === st
                   ? 'bg-sky-600 text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
@@ -454,7 +490,7 @@ export default function CertificatesClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.35, ease: easeCurve }}
-        className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -476,10 +512,10 @@ export default function CertificatesClient() {
                     <td className="py-4 px-4"><div className="h-4 w-28 bg-slate-200 dark:bg-slate-800 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-36 bg-slate-200 dark:bg-slate-800 rounded mb-1" /><div className="h-3 w-44 bg-slate-100 dark:bg-slate-800/60 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-44 bg-slate-200 dark:bg-slate-800 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-6 w-28 bg-slate-100 dark:bg-slate-800/70 rounded-lg" /></td>
+                    <td className="py-4 px-4"><div className="h-6 w-28 bg-slate-100 dark:bg-slate-800/70 rounded-button" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-28 bg-slate-100 dark:bg-slate-800/60 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-full" /></td>
-                    <td className="py-4 px-4 text-right"><div className="h-7 w-24 bg-slate-100 dark:bg-slate-800 rounded-lg ml-auto" /></td>
+                    <td className="py-4 px-4"><div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-badge" /></td>
+                    <td className="py-4 px-4 text-right"><div className="h-7 w-24 bg-slate-100 dark:bg-slate-800 rounded-button ml-auto" /></td>
                   </tr>
                 ))
               ) : certificates.length === 0 ? (
@@ -489,7 +525,7 @@ export default function CertificatesClient() {
                   </td>
                 </tr>
               ) : (
-                certificates.map((c) => (
+                paginatedCertificates.items.map((c) => (
                   <motion.tr
                     key={c.id}
                     variants={cascadeItem}
@@ -501,7 +537,7 @@ export default function CertificatesClient() {
                     <td className="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">
                       {c.certificateNo}
                       {c.reissuedCount > 0 && (
-                        <span className="ml-1 text-[9px] px-1 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1]">
+                        <span className="ml-1 text-[9px] px-1 rounded-badge bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1]">
                           v{c.reissuedCount + 1}
                         </span>
                       )}
@@ -511,7 +547,7 @@ export default function CertificatesClient() {
                         <UserAvatar
                           src={c.traineeAvatarUrl}
                           name={c.traineeName}
-                          className="w-8 h-8 rounded-xl text-[11px]"
+                          className="w-8 h-8 rounded-full text-[11px]"
                           fallbackClassName="bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-mono font-bold"
                         />
                         <div className="min-w-0">
@@ -529,7 +565,7 @@ export default function CertificatesClient() {
                           setSelectedCert(c);
                           setQrModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-teal-500/10 hover:bg-teal-500/20 text-teal-600 dark:text-teal-400 border border-teal-500/20 font-bold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-2 py-1 rounded-button bg-teal-500/10 hover:bg-teal-500/20 text-teal-600 dark:text-teal-400 border border-teal-500/20 font-bold transition-colors"
                         title="Click to verify credential"
                       >
                         <QrCode className="w-3.5 h-3.5" />
@@ -542,7 +578,7 @@ export default function CertificatesClient() {
                     </td>
                     <td className="py-3.5 px-4">
                       <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-badge text-[10px] font-mono font-bold ${
                           c.status === 'CLAIMED'
                             ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30'
                             : c.status === 'ISSUED' || c.status === 'ACTIVE'
@@ -563,7 +599,7 @@ export default function CertificatesClient() {
                             {c.status !== 'CLAIMED' && (
                               <button
                                 onClick={() => handleMarkClaimed(c.id)}
-                                className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white font-mono text-[10px] font-bold transition-colors inline-flex items-center gap-1"
+                                className="px-2.5 py-1 rounded-button bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white font-mono text-[10px] font-bold transition-colors inline-flex items-center gap-1"
                                 title="Mark certificate as claimed"
                               >
                                 <CheckCircle2 className="w-3 h-3" /> Mark Claimed
@@ -571,7 +607,7 @@ export default function CertificatesClient() {
                             )}
                             <button
                               onClick={() => handleReissueCertificate(c.id)}
-                              className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-teal-500 hover:text-white font-mono text-[10px] font-bold transition-colors inline-flex items-center gap-1"
+                              className="px-2 py-1 rounded-button bg-slate-100 dark:bg-slate-800 hover:bg-teal-500 hover:text-white font-mono text-[10px] font-bold transition-colors inline-flex items-center gap-1"
                               title="Reissue certificate"
                             >
                               <RotateCcw className="w-3 h-3" /> Reissue
@@ -581,7 +617,7 @@ export default function CertificatesClient() {
                                 setSelectedCert(c);
                                 setRevokeModalOpen(true);
                               }}
-                              className="px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-600 border border-rose-500/30 hover:bg-rose-600 hover:text-white font-mono text-[10px] font-bold transition-colors inline-flex items-center gap-1"
+                              className="px-2 py-1 rounded-button bg-rose-50 dark:bg-rose-950/40 text-rose-600 border border-rose-500/30 hover:bg-rose-600 hover:text-white font-mono text-[10px] font-bold transition-colors inline-flex items-center gap-1"
                               title="Revoke certificate"
                             >
                               <Ban className="w-3 h-3" /> Revoke
@@ -601,6 +637,20 @@ export default function CertificatesClient() {
             </tbody>
           </table>
         </div>
+
+        {!loading && certificates.length > 0 && (
+          <PaginationControls
+            page={paginatedCertificates.page}
+            pageSize={pageSize}
+            totalItems={paginatedCertificates.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="certificates"
+          />
+        )}
       </motion.div>
 
       {/* Modal 1: Issue New Certificate with Live Eligibility Checking */}
@@ -618,7 +668,7 @@ export default function CertificatesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div>
@@ -650,7 +700,7 @@ export default function CertificatesClient() {
                       setIssueForm((prev) => ({ ...prev, traineeId: newTraineeId }));
                       handleCheckEligibility(newTraineeId, issueForm.courseId);
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
                   >
                     <option value="">-- Choose Trainee --</option>
                     {trainees.map((t) => (
@@ -673,7 +723,7 @@ export default function CertificatesClient() {
                       setIssueForm((prev) => ({ ...prev, courseId: newCourseId }));
                       handleCheckEligibility(issueForm.traineeId, newCourseId);
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
                   >
                     <option value="">-- Choose Course --</option>
                     {courses.map((c) => (
@@ -698,7 +748,7 @@ export default function CertificatesClient() {
                         Compliance Checklist
                       </span>
                       <span
-                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-badge ${
                           eligibilityResult.isEligible
                             ? 'bg-emerald-500/15 text-emerald-600 border border-emerald-500/30'
                             : 'bg-rose-500/15 text-rose-600 border border-rose-500/30'
@@ -712,7 +762,7 @@ export default function CertificatesClient() {
                       {eligibilityResult.checks?.map((chk: any) => (
                         <div
                           key={chk.id}
-                          className={`p-2.5 rounded-xl border text-[11px] flex items-start gap-2 ${
+                          className={`p-2.5 rounded-panel border text-[11px] flex items-start gap-2 ${
                             chk.passed
                               ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-500/30 text-emerald-800 dark:text-emerald-300'
                               : 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-500/30 text-rose-800 dark:text-rose-300'
@@ -737,14 +787,14 @@ export default function CertificatesClient() {
                   <button
                     type="button"
                     onClick={() => setIssueModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-semibold"
+                    className="px-4 py-2 rounded-button bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting || (eligibilityResult && !eligibilityResult.isEligible)}
-                    className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-semibold shadow-md transition-all"
+                    className="px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-semibold shadow-md transition-all"
                   >
                     {submitting ? 'Issuing...' : 'Verify & Issue Certificate'}
                   </button>
@@ -770,7 +820,7 @@ export default function CertificatesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 text-center space-y-4"
+              className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 text-center space-y-4"
             >
               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
                 <span className="text-[10px] font-mono text-emerald-600 font-bold uppercase tracking-wider">
@@ -785,14 +835,14 @@ export default function CertificatesClient() {
               </div>
 
               {/* Verified Certificate Card Representation */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-teal-500/30 space-y-3 text-left">
+              <div className="p-5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-teal-500/30 space-y-3 text-left">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold text-xs font-mono">
                     <ShieldCheck className="w-4 h-4" />
                     <span>AUTHENTIC STCW CREDENTIAL</span>
                   </div>
                   <span
-                    className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
+                    className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold ${
                       selectedCert.status === 'ISSUED' || selectedCert.status === 'ACTIVE'
                         ? 'bg-emerald-500/15 text-emerald-600'
                         : 'bg-rose-500/15 text-rose-600'
@@ -814,7 +864,7 @@ export default function CertificatesClient() {
                     <UserAvatar
                       src={selectedCert.traineeAvatarUrl}
                       name={selectedCert.traineeName}
-                      className="w-9 h-9 rounded-xl text-xs"
+                      className="w-9 h-9 rounded-full text-xs"
                       fallbackClassName="bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-mono font-bold"
                     />
                     <div>
@@ -881,7 +931,7 @@ export default function CertificatesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-rose-500/30 rounded-3xl p-6 shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-rose-500/30 rounded-modal p-6 shadow-2xl z-10 space-y-4"
             >
               <div className="flex items-center justify-between pb-2 border-b border-rose-500/20">
                 <div className="flex items-center gap-2 text-rose-600 font-bold text-sm">
@@ -900,7 +950,7 @@ export default function CertificatesClient() {
                 Revoking this certificate permanently invalidates its verification status in maritime authority records.
               </p>
 
-              <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+              <div className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono">
                 <div className="font-bold text-slate-900 dark:text-white">{selectedCert.certificateNo}</div>
                 <div className="text-slate-400">{selectedCert.traineeName} — {selectedCert.courseTitle}</div>
               </div>
@@ -916,7 +966,7 @@ export default function CertificatesClient() {
                     value={revokeReason}
                     onChange={(e) => setRevokeReason(e.target.value)}
                     placeholder="Provide reason for STCW certificate revocation..."
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
                   />
                 </div>
 
@@ -924,14 +974,14 @@ export default function CertificatesClient() {
                   <button
                     type="button"
                     onClick={() => setRevokeModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-semibold"
+                    className="px-4 py-2 rounded-button bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold shadow-md transition-all"
+                    className="px-4 py-2 rounded-button bg-rose-600 hover:bg-rose-500 text-white font-semibold shadow-md transition-all"
                   >
                     {submitting ? 'Revoking...' : 'Confirm Revocation'}
                   </button>

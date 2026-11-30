@@ -22,7 +22,17 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const search = searchParams.get('search')?.toLowerCase() || '';
     const status = searchParams.get('status') || 'ALL';
-    const limit = parseInt(searchParams.get('limit') || '200', 10);
+    const channel = (searchParams.get('channel') || 'ALL').toUpperCase();
+    const pageParam = parseInt(searchParams.get('page') || '1', 10);
+    const pageSizeParam = parseInt(
+      searchParams.get('pageSize') || searchParams.get('limit') || '25',
+      10
+    );
+    const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+    const pageSize =
+      Number.isFinite(pageSizeParam) && pageSizeParam > 0
+        ? Math.min(pageSizeParam, 200)
+        : 25;
 
     let query = supabaseAdmin.from('enrollments').select(ENROLLMENT_SELECT);
     query = applyCenterFilter(query, ctx.centerId);
@@ -30,36 +40,58 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query.order('created_at', { ascending: false });
     if (error) throw error;
 
-    let enrollments = (data || []).map((e: any) => formatEnrollment(e, { includeFinancial: ctx.hasFinancialAccess }));
+    let enrollments = (data || []).map((e: any) => ({
+      ...formatEnrollment(e, { includeFinancial: ctx.hasFinancialAccess }),
+      enrollmentChannel: (e.enrollment_channel || 'ONLINE').toString().toUpperCase(),
+    }));
     if (search) {
       enrollments = enrollments.filter((e: any) =>
         matchesSearch([e.enrollmentNo, e.traineeName, e.traineeEmail, e.courseTitle, e.courseCode], search)
       );
     }
+    if (channel !== 'ALL') {
+      enrollments = enrollments.filter((e: any) => e.enrollmentChannel === channel);
+    }
     const counts = {
       ALL: enrollments.length,
       NEW: enrollments.filter((e: any) => e.status === 'NEW').length,
       UNDER_REVIEW: enrollments.filter((e: any) => e.status === 'UNDER_REVIEW').length,
+      PENDING_REVIEW: enrollments.filter((e: any) => (e.rawStatus || e.status) === 'PENDING_REVIEW').length,
+      PAYMENT_PENDING: enrollments.filter((e: any) => e.paymentStatus === 'PENDING' || (e.rawStatus || e.status) === 'PAYMENT_PENDING').length,
       QUALIFICATION_CHECK: enrollments.filter((e: any) => e.status === 'QUALIFICATION_CHECK').length,
       APPROVED: enrollments.filter((e: any) => e.status === 'APPROVED').length,
       ENROLLED: enrollments.filter((e: any) => e.status === 'ENROLLED').length,
+      REJECTED: enrollments.filter((e: any) => (e.rawStatus || e.status) === 'REJECTED').length,
       COMPLETED: enrollments.filter((e: any) => e.status === 'COMPLETED').length,
     };
 
     const normStatus = (status || 'ALL').toUpperCase().trim().replace(/\s+/g, '_');
     let filtered = enrollments;
     if (normStatus === 'PAYMENT_PENDING') {
-      filtered = enrollments.filter((e: any) => e.paymentStatus === 'PENDING');
+      filtered = enrollments.filter((e: any) => e.paymentStatus === 'PENDING' || (e.rawStatus || e.status) === 'PAYMENT_PENDING');
     } else if (normStatus !== 'ALL') {
       filtered = enrollments.filter(
-        (e: any) => (e.status || '').toUpperCase().trim().replace(/\s+/g, '_') === normStatus
+        (e: any) =>
+          (e.rawStatus || e.status || '').toUpperCase().trim().replace(/\s+/g, '_') === normStatus ||
+          (e.status || '').toUpperCase().trim().replace(/\s+/g, '_') === normStatus
       );
     }
 
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const safePage = Math.min(page, totalPages);
+    const start = (safePage - 1) * pageSize;
+
     return NextResponse.json({
       success: true,
-      data: filtered.slice(0, limit),
+      data: filtered.slice(start, start + pageSize),
       counts,
+      pagination: {
+        page: safePage,
+        pageSize,
+        total,
+        totalPages,
+      },
     });
   } catch (error) {
     console.error('Failed to load enrollments:', error);

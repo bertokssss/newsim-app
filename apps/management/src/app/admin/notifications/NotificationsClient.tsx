@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -16,6 +16,7 @@ import {
   ExternalLink,
   Trash2
 } from 'lucide-react';
+import { PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -25,6 +26,12 @@ export default function NotificationsClient() {
   const [severityFilter, setSeverityFilter] = useState('ALL');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [canViewPayments, setCanViewPayments] = useState<boolean>(true);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  useEffect(() => {
+    setPage(1);
+  }, [severityFilter, categoryFilter]);
 
   const fetchNotifications = async () => {
     try {
@@ -117,6 +124,11 @@ export default function NotificationsClient() {
     return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
   };
 
+  const paginatedNotifications = useMemo(
+    () => paginateItems(filtered, page, pageSize),
+    [filtered, page, pageSize]
+  );
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       {/* Header Banner */}
@@ -124,12 +136,12 @@ export default function NotificationsClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
                 Operational Dispatch
               </span>
             </div>
@@ -144,7 +156,7 @@ export default function NotificationsClient() {
           {unreadCount > 0 && (
             <button
               onClick={handleMarkAllRead}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all active:scale-[0.98] cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Mark All as Read ({unreadCount})</span>
@@ -154,13 +166,13 @@ export default function NotificationsClient() {
       </motion.div>
 
       {/* Filter Pills */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {['ALL', 'CRITICAL', 'WARNING', 'INFO'].map((sev) => (
             <button
               key={sev}
               onClick={() => setSeverityFilter(sev)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold uppercase transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase transition-all cursor-pointer ${
                 severityFilter === sev
                   ? 'bg-sky-600 text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
@@ -177,7 +189,7 @@ export default function NotificationsClient() {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 outline-none cursor-pointer"
+              className="px-2.5 py-1.5 rounded-input text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 outline-none cursor-pointer"
             >
               <option value="ALL">All Categories</option>
               <option value="ENROLLMENT">Enrollment</option>
@@ -203,12 +215,12 @@ export default function NotificationsClient() {
       <div className="space-y-3">
         {loading ? (
           [1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4 animate-pulse">
+            <div key={i} className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4 animate-pulse">
               <div className="space-y-2 flex-1">
                 <div className="h-4 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
                 <div className="h-3.5 w-3/4 bg-slate-100 dark:bg-slate-800/60 rounded" />
               </div>
-              <div className="h-8 w-24 bg-slate-100 dark:bg-slate-800 rounded-xl shrink-0" />
+              <div className="h-8 w-24 bg-slate-100 dark:bg-slate-800 rounded-button shrink-0" />
             </div>
           ))
         ) : filtered.length === 0 ? (
@@ -216,13 +228,13 @@ export default function NotificationsClient() {
             No notifications found in this category.
           </div>
         ) : (
-          filtered.map((n, idx) => (
+          paginatedNotifications.items.map((n, idx) => (
             <motion.div
               key={n.id}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: idx * 0.04 }}
-              className={`p-5 rounded-3xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+              className={`p-5 rounded-card border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                 n.isRead
                   ? 'bg-white/60 dark:bg-[#0c1a2c] border-slate-200/80 dark:border-slate-800 opacity-80'
                   : 'bg-white dark:bg-[#0c1a2c] border-emerald-500/40 shadow-sm ring-1 ring-emerald-500/10'
@@ -230,7 +242,7 @@ export default function NotificationsClient() {
             >
               <div className="flex items-start gap-4 flex-1 min-w-0">
                 <div
-                  className={`w-10 h-10 rounded-2xl flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md ${
+                  className={`w-10 h-10 rounded-icon flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md ${
                     n.severity === 'CRITICAL' || n.priority === 'HIGH'
                       ? 'bg-gradient-to-br from-rose-500 to-red-600'
                       : n.severity === 'WARNING' || n.priority === 'MEDIUM'
@@ -246,12 +258,12 @@ export default function NotificationsClient() {
                       {n.title}
                     </h3>
                     {n.category && (
-                      <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${getCategoryBadgeClass(n.category)}`}>
+                      <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold border ${getCategoryBadgeClass(n.category)}`}>
                         {n.category}
                       </span>
                     )}
                     {n.priority && (
-                      <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${getPriorityBadgeClass(n.priority, n.severity)}`}>
+                      <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold border ${getPriorityBadgeClass(n.priority, n.severity)}`}>
                         {n.priority}
                       </span>
                     )}
@@ -272,7 +284,7 @@ export default function NotificationsClient() {
                 {n.link && (
                   <Link
                     href={n.link}
-                    className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-xs font-mono font-bold transition-colors inline-flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-button bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-xs font-mono font-bold transition-colors inline-flex items-center gap-1.5"
                   >
                     <span>Inspect</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -281,7 +293,7 @@ export default function NotificationsClient() {
                 {!n.isRead && (
                   <button
                     onClick={() => handleMarkAsRead(n.id)}
-                    className="p-1.5 rounded-xl text-slate-400 hover:text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-button text-slate-400 hover:text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors cursor-pointer"
                     title="Mark as read"
                   >
                     <CheckCircle2 className="w-4 h-4" />
@@ -292,6 +304,23 @@ export default function NotificationsClient() {
           ))
         )}
       </div>
+
+      {!loading && filtered.length > 0 && (
+        <div className="rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <PaginationControls
+            page={paginatedNotifications.page}
+            pageSize={pageSize}
+            totalItems={paginatedNotifications.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="notifications"
+            className="border-t-0"
+          />
+        </div>
+      )}
     </div>
   );
 }

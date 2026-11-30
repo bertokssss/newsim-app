@@ -454,7 +454,7 @@ export default function InstructorLoginClient() {
           >
             <form onSubmit={handleLogin} className="space-y-5">
               {successMessage && (
-                <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-start gap-2.5 text-sm text-emerald-800">
+                <div className="p-3.5 rounded-panel bg-emerald-50 border border-emerald-200 flex items-start gap-2.5 text-sm text-emerald-800">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>{successMessage}</span>
                 </div>
@@ -463,7 +463,7 @@ export default function InstructorLoginClient() {
                 <motion.div 
                   initial={{ opacity: 0, height: 0 }} 
                   animate={{ opacity: 1, height: "auto" }}
-                  className="bg-red-500/10 border border-red-500/20 text-red-500 p-3.5 rounded-md text-sm flex items-start"
+                  className="bg-red-500/10 border border-red-500/20 text-red-500 p-3.5 rounded-panel text-sm flex items-start"
                 >
                   <AlertCircle className="w-4 h-4 mr-2.5 mt-0.5 shrink-0" />
                   <div className="flex flex-col gap-1 text-left">
@@ -564,7 +564,7 @@ export default function InstructorLoginClient() {
             </div>
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-2.5 rounded-md text-xs text-center">
+              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-2.5 rounded-panel text-xs text-center">
                 {error}
               </div>
             )}
@@ -631,7 +631,7 @@ export default function InstructorLoginClient() {
               </p>
             </div>
 
-            <div className="bg-white p-3 rounded-lg w-44 h-44 mx-auto flex items-center justify-center border border-[#0B3D91]/20 shadow-md">
+            <div className="bg-white p-3 rounded-card w-44 h-44 mx-auto flex items-center justify-center border border-[#0B3D91]/20 shadow-md">
               {setupOtpAuthUri ? (
                 <QRCode 
                   value={setupOtpAuthUri} 
@@ -639,14 +639,14 @@ export default function InstructorLoginClient() {
                   style={{ height: "auto", maxWidth: "100%", width: "100%" }}
                 />
               ) : (
-                <div className="w-full h-full bg-white/50 rounded flex flex-col items-center justify-center text-[#0B3D91] p-2">
+                <div className="w-full h-full bg-white/50 rounded-panel flex flex-col items-center justify-center text-[#0B3D91] p-2">
                   <KeyRound className="w-8 h-8 text-[#3BA7F2] mb-1" />
                   <span className="text-[9px] font-mono">Scan TOTP</span>
                 </div>
               )}
             </div>
 
-            <div className="flex items-center justify-between p-2 rounded bg-[#D8EEFF] border border-[#0B3D91]/20 text-xs font-mono text-[#0B3D91]">
+            <div className="flex items-center justify-between p-2 rounded-panel bg-[#D8EEFF] border border-[#0B3D91]/20 text-xs font-mono text-[#0B3D91]">
               <span className="truncate mr-2 text-left">Key: <span className="font-bold select-all tracking-wider">{setupSecret}</span></span>
               <button
                 type="button"
@@ -655,7 +655,7 @@ export default function InstructorLoginClient() {
                   setCopiedSecret(true);
                   setTimeout(() => setCopiedSecret(false), 2000);
                 }}
-                className="shrink-0 p-1 hover:bg-[#0B3D91]/10 rounded transition-colors text-[#0B3D91] flex items-center gap-1 text-[11px] font-sans font-medium"
+                className="shrink-0 p-1 hover:bg-[#0B3D91]/10 rounded-button transition-colors text-[#0B3D91] flex items-center gap-1 text-[11px] font-sans font-medium"
               >
                 {copiedSecret ? <Check className="w-3.5 h-3.5 text-ocean-300" /> : <Copy className="w-3.5 h-3.5" />}
                 {copiedSecret ? "Copied" : "Copy Key"}
@@ -663,7 +663,7 @@ export default function InstructorLoginClient() {
             </div>
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-2 rounded-md text-xs">
+              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-2 rounded-panel text-xs">
                 {error}
               </div>
             )}
@@ -715,10 +715,10 @@ export default function InstructorLoginClient() {
               </p>
             </div>
 
-            <div className="bg-[#D8EEFF] border border-[#7FE7D6] rounded-md p-3">
+            <div className="bg-[#D8EEFF] border border-[#7FE7D6] rounded-panel p-3">
               <div className="grid grid-cols-2 gap-1.5 text-xs font-mono text-center text-[#0B3D91]">
                 {setupRecoveryCodes.map((c, i) => (
-                  <span key={i} className="p-1 rounded bg-white/40">{c}</span>
+                  <span key={i} className="p-1 rounded-badge bg-white/40">{c}</span>
                 ))}
               </div>
             </div>
@@ -771,7 +771,7 @@ export default function InstructorLoginClient() {
             </div>
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-2.5 rounded-md text-xs text-center">
+              <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-2.5 rounded-panel text-xs text-center">
                 {error}
               </div>
             )}
@@ -813,7 +813,7 @@ export default function InstructorLoginClient() {
             exit="exit"
             className="w-full text-center space-y-4 py-4"
           >
-            <div className="w-14 h-14 rounded-full bg-red-500/10 flex items-center justify-center mx-auto border border-red-500/30">
+            <div className="w-14 h-14 rounded-icon bg-red-500/10 flex items-center justify-center mx-auto border border-red-500/30">
               <Lock className="text-red-500 w-7 h-7" />
             </div>
             <div>
@@ -822,7 +822,7 @@ export default function InstructorLoginClient() {
                 {error || "Account temporarily suspended for 5 minutes due to 5 consecutive failed login attempts."}
               </p>
               {lockoutSecondsRemaining > 0 && (
-                <div className="inline-flex items-center gap-2 font-mono text-base font-bold text-red-600 bg-red-50 py-1 px-4 rounded-md border border-red-200">
+                <div className="inline-flex items-center gap-2 font-mono text-base font-bold text-red-600 bg-red-50 py-1 px-4 rounded-badge border border-red-200">
                   <span>Cooldown:</span>
                   <span>{Math.floor(lockoutSecondsRemaining / 60)}:{(lockoutSecondsRemaining % 60).toString().padStart(2, '0')}</span>
                 </div>
@@ -868,7 +868,7 @@ export default function InstructorLoginClient() {
 
             <form onSubmit={handlePasswordRecovery}>
               {error && (
-                <div className="bg-[#D8EEFF] border border-[#7FE7D6] text-[#0B3D91]/80 p-3 rounded-md text-sm mb-6 flex items-start">
+                <div className="bg-[#D8EEFF] border border-[#7FE7D6] text-[#0B3D91]/80 p-3 rounded-panel text-sm mb-6 flex items-start">
                   <ShieldCheck className="w-4 h-4 mr-2 mt-0.5 text-[#0B3D91]" />
                   <span>{error}</span>
                 </div>
@@ -914,7 +914,7 @@ export default function InstructorLoginClient() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 200, damping: 20 }}
-              className="w-16 h-16 rounded-full bg-ocean-300/20 flex items-center justify-center mb-4 border border-ocean-300/40 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+              className="w-16 h-16 rounded-icon bg-ocean-300/20 flex items-center justify-center mb-4 border border-ocean-300/40 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
             >
               <ShieldCheck className="text-ocean-300 w-8 h-8" />
             </motion.div>

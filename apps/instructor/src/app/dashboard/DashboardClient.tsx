@@ -104,17 +104,17 @@ export default function InstructorDashboardClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(99,102,241,0.08)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] transition-all duration-300"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(99,102,241,0.08)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] transition-all duration-300"
       >
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-sky-500/10 via-sky-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20 backdrop-blur-md">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20 backdrop-blur-md">
                 Instruction & Simulation Command
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200/50 dark:border-slate-800 backdrop-blur-md">
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200/50 dark:border-slate-800 backdrop-blur-md">
                 <span className={`w-1.5 h-1.5 rounded-full ${overview.activeCourses > 0 ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
                 {overview.activeCourses > 0 ? 'Active Teaching Session' : 'Standby Mode'}
               </span>
@@ -131,7 +131,7 @@ export default function InstructorDashboardClient() {
             {canRoute('/attendance') && (
               <Link
                 href="/attendance"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all active:scale-[0.98]"
               >
                 <CalendarCheck2 className="w-4 h-4" />
                 <span>Record Attendance</span>
@@ -140,7 +140,7 @@ export default function InstructorDashboardClient() {
             {canRoute('/grades') && (
               <Link
                 href="/grades"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/20 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.98] shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 backdrop-blur-md"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-button bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/20 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.98] shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 backdrop-blur-md"
               >
                 <GraduationCap className="w-4 h-4 text-sky-500" />
                 <span>Gradebook Matrix</span>
@@ -152,7 +152,7 @@ export default function InstructorDashboardClient() {
 
       {/* Quick Action Navigation Bar (Glassmorphic) */}
       {quickLaunchItems.length > 0 && (
-        <div className="p-3 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_24px_0_rgba(0,0,0,0.04)] flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth">
+        <div className="p-3 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_24px_0_rgba(0,0,0,0.04)] flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth">
           <span className="text-[10px] font-mono uppercase font-bold text-slate-400 px-2 shrink-0">Quick Launch:</span>
           {quickLaunchItems.map((act, idx) => {
             const Icon = act.icon;
@@ -160,7 +160,7 @@ export default function InstructorDashboardClient() {
               <Link
                 key={idx}
                 href={act.href}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-mono font-bold text-slate-600 dark:text-[#CBD5E1] bg-slate-50 dark:bg-slate-800 hover:bg-sky-600 hover:text-white dark:hover:bg-slate-700 transition-all whitespace-nowrap shadow-sm border border-slate-200/50 dark:border-slate-800 backdrop-blur-md"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-xs font-mono font-bold text-slate-600 dark:text-[#CBD5E1] bg-slate-50 dark:bg-slate-800 hover:bg-sky-600 hover:text-white dark:hover:bg-slate-700 transition-all whitespace-nowrap shadow-sm border border-slate-200/50 dark:border-slate-800 backdrop-blur-md"
               >
                 <Icon className="w-3.5 h-3.5" />
                 <span>{act.label}</span>
@@ -205,7 +205,7 @@ export default function InstructorDashboardClient() {
             viewport={{ once: true }}
             transition={{ duration: 0.35, ease: easeCurve, delay: 0.05 * (idx + 1) }}
             whileHover={{ y: -4 }}
-            className="relative p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_24px_0_rgba(0,0,0,0.05)] hover:shadow-[0_12px_32px_0_rgba(59,167,242,0.15)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(59,167,242,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300"
+            className="relative p-5 sm:p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_24px_0_rgba(0,0,0,0.05)] hover:shadow-[0_12px_32px_0_rgba(59,167,242,0.15)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(59,167,242,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300"
           >
             <div className="space-y-1.5">
               <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-[#CBD5E1]">
@@ -231,7 +231,7 @@ export default function InstructorDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve }}
-          className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
+          className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
         >
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -261,14 +261,14 @@ export default function InstructorDashboardClient() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.25, delay: idx * 0.05 }}
-                    className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between gap-3 hover:border-sky-500/20 transition-colors"
+                    className="p-3 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between gap-3 hover:border-sky-500/20 transition-colors"
                   >
                     <div className="space-y-0.5 min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-[11px] font-bold text-sky-600 dark:text-sky-400">
                           {s.startTime}
                         </span>
-                        <span className="px-1.5 py-0.2 rounded text-[9px] font-mono bg-slate-200 dark:bg-slate-800 font-bold">
+                        <span className="px-1.5 py-0.2 rounded-badge text-[9px] font-mono bg-slate-200 dark:bg-slate-800 font-bold">
                           {s.room}
                         </span>
                       </div>
@@ -280,7 +280,7 @@ export default function InstructorDashboardClient() {
                       </p>
                     </div>
 
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0">
+                    <span className="px-2 py-0.5 rounded-badge text-[9px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0">
                       {s.status}
                     </span>
                   </motion.div>
@@ -301,12 +301,12 @@ export default function InstructorDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve, delay: 0.05 }}
-          className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
+          className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
         >
           <div>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-500/20 shadow-inner">
+                <div className="w-8 h-8 rounded-icon bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-500/20 shadow-inner">
                   <CalendarCheck2 className="w-4 h-4" />
                 </div>
                 <div>
@@ -334,7 +334,7 @@ export default function InstructorDashboardClient() {
                 {/* Circular Animated Radial Quorum Meter */}
                 <motion.div
                   whileHover={{ scale: 1.01 }}
-                  className="my-3 p-3.5 rounded-2xl bg-gradient-to-br from-sky-500/5 via-sky-500/5 to-transparent border border-sky-500/20 flex items-center justify-between gap-3 transition-all"
+                  className="my-3 p-3.5 rounded-panel bg-gradient-to-br from-sky-500/5 via-sky-500/5 to-transparent border border-sky-500/20 flex items-center justify-between gap-3 transition-all"
                 >
                   <div className="flex items-center gap-3">
                     <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
@@ -377,14 +377,14 @@ export default function InstructorDashboardClient() {
                     </div>
                   </div>
 
-                  <span className="px-2 py-1 rounded-xl text-[10px] font-mono font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                  <span className="px-2 py-1 rounded-badge text-[10px] font-mono font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
                     {data.todayAttendance.pendingSessions || 0} Pending
                   </span>
                 </motion.div>
 
                 {/* Attendance Progress Bars */}
                 <div className="space-y-2.5">
-                  <motion.div whileHover={{ x: 2 }} className="p-1.5 -mx-1.5 rounded-xl hover:bg-sky-500/5 transition-colors">
+                  <motion.div whileHover={{ x: 2 }} className="p-1.5 -mx-1.5 rounded-panel hover:bg-sky-500/5 transition-colors">
                     <div className="flex justify-between text-xs font-mono mb-1 text-slate-600 dark:text-[#CBD5E1]">
                       <span className="flex items-center gap-1.5 font-semibold">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> Present (
@@ -428,7 +428,7 @@ export default function InstructorDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve, delay: 0.1 }}
-          className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
+          className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
         >
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -458,14 +458,14 @@ export default function InstructorDashboardClient() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.25, delay: idx * 0.05 }}
-                    className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between gap-3 hover:border-amber-500/30 transition-colors"
+                    className="p-3 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between gap-3 hover:border-amber-500/30 transition-colors"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <UserAvatar
                         src={sub.traineeAvatarUrl}
                         name={sub.traineeName}
                         alt={sub.traineeName || 'Trainee'}
-                        className="w-8 h-8 rounded-xl"
+                        className="w-8 h-8 rounded-full"
                         fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
                       />
                       <div className="space-y-0.5 min-w-0">
@@ -481,7 +481,7 @@ export default function InstructorDashboardClient() {
                     {canRoute('/grades') && (
                       <Link
                         href="/grades"
-                        className="px-2.5 py-1 rounded-xl text-[10px] font-mono font-bold bg-sky-600 hover:bg-sky-700 text-white shrink-0 shadow-sm"
+                        className="px-2.5 py-1 rounded-button text-[10px] font-mono font-bold bg-sky-600 hover:bg-sky-700 text-white shrink-0 shadow-sm"
                       >
                         {sub.status === 'SUBMITTED' ? 'Score' : 'Review'}
                       </Link>
@@ -507,7 +507,7 @@ export default function InstructorDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve }}
-          className="lg:col-span-2 p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden"
+          className="lg:col-span-2 p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden"
         >
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
@@ -547,7 +547,7 @@ export default function InstructorDashboardClient() {
                 viewport={{ once: true, amount: 0.15 }}
                 onViewportEnter={() => setChartInView(true)}
                 transition={{ duration: 0.45, ease: easeCurve }}
-                className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3"
+                className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -556,10 +556,10 @@ export default function InstructorDashboardClient() {
                       Cohort Telemetry Visualizer
                     </span>
                   </div>
-                  <div className="flex items-center gap-1 p-0.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono font-bold">
+                  <div className="flex items-center gap-1 p-0.5 rounded-panel bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono font-bold">
                     <button
                       onClick={() => setChartMetric('PROGRESS')}
-                      className={`px-2.5 py-1 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-button transition-all ${
                         chartMetric === 'PROGRESS'
                           ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                           : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -569,7 +569,7 @@ export default function InstructorDashboardClient() {
                     </button>
                     <button
                       onClick={() => setChartMetric('ATTENDANCE')}
-                      className={`px-2.5 py-1 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-button transition-all ${
                         chartMetric === 'ATTENDANCE'
                           ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                           : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -579,7 +579,7 @@ export default function InstructorDashboardClient() {
                     </button>
                     <button
                       onClick={() => setChartMetric('GRADE')}
-                      className={`px-2.5 py-1 rounded-lg transition-all ${
+                      className={`px-2.5 py-1 rounded-button transition-all ${
                         chartMetric === 'GRADE'
                           ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                           : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -591,7 +591,7 @@ export default function InstructorDashboardClient() {
                 </div>
 
                 {chartData.length === 0 ? (
-                  <div className="h-44 w-full flex items-center justify-center rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400">
+                  <div className="h-44 w-full flex items-center justify-center rounded-panel border border-dashed border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400">
                     No active trainee telemetry recorded for your assigned courses yet.
                   </div>
                 ) : (
@@ -632,7 +632,7 @@ export default function InstructorDashboardClient() {
                             if (active && payload && payload.length) {
                               const item = payload[0].payload;
                               return (
-                                <div className="p-2.5 rounded-xl bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
+                                <div className="p-2.5 rounded-tooltip bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
                                   <div className="font-bold text-sky-400">{item.fullName}</div>
                                   <div className="text-[10px] text-slate-400">Course: {item.course}</div>
                                   <div className="flex justify-between gap-4 pt-1 border-t border-slate-800">
@@ -715,7 +715,7 @@ export default function InstructorDashboardClient() {
                             src={p.traineeAvatarUrl}
                             name={p.traineeName}
                             alt={p.traineeName || 'Trainee'}
-                            className="w-7 h-7 rounded-lg"
+                            className="w-7 h-7 rounded-full"
                             fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
                           />
                           <div className="min-w-0">
@@ -747,7 +747,7 @@ export default function InstructorDashboardClient() {
                         {p.averageGrade} pts
                       </td>
                       <td className="py-3 px-3 text-right">
-                        <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold ${
+                        <span className={`px-2 py-0.5 rounded-badge text-[9px] font-bold ${
                           p.status === 'COMPLETED'
                             ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                             : p.status === 'ON_TRACK'
@@ -771,7 +771,7 @@ export default function InstructorDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve, delay: 0.1 }}
-          className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden"
         >
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
@@ -794,7 +794,7 @@ export default function InstructorDashboardClient() {
               notifications.map((n: any, idx: number) => (
                 <div
                   key={n.id || idx}
-                  className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 space-y-1"
+                  className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 space-y-1"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-xs text-slate-900 dark:text-[#F8FAFC] truncate">

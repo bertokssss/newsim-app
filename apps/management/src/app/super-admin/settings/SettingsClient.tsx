@@ -269,23 +269,23 @@ export default function SettingsClient() {
   if (isLoading && settings.length === 0) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
           <div className="space-y-2">
-            <div className="h-7 w-64 bg-slate-200 dark:bg-slate-800 rounded-lg" />
+            <div className="h-7 w-64 bg-slate-200 dark:bg-slate-800 rounded-input" />
             <div className="h-4 w-96 max-w-full bg-slate-100 dark:bg-slate-800/60 rounded" />
           </div>
-          <div className="h-9 w-32 bg-slate-200 dark:bg-slate-800 rounded-xl" />
+          <div className="h-9 w-32 bg-slate-200 dark:bg-slate-800 rounded-button" />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-3 space-y-2">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-11 w-full bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 rounded-xl" />
+              <div key={i} className="h-11 w-full bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 rounded-button" />
             ))}
           </div>
-          <div className="lg:col-span-9 p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <div className="lg:col-span-9 p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
             <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
             {[1, 2, 3, 4].map((j) => (
-              <div key={j} className="h-16 w-full bg-slate-100 dark:bg-slate-800/50 rounded-xl" />
+              <div key={j} className="h-16 w-full bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
             ))}
           </div>
         </div>
@@ -306,12 +306,12 @@ export default function SettingsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
+        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
       >
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
             <span>Settings & Security Policies</span>
-            <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80">
+            <span className="inline-block px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80">
               CONFIG
             </span>
           </h1>
@@ -324,7 +324,7 @@ export default function SettingsClient() {
           <div className="relative z-10">
             <button
               onClick={handleSaveSystemSettings}
-              className="h-9 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+              className="h-9 px-4 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>Save System Configuration</span>
@@ -337,7 +337,7 @@ export default function SettingsClient() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`p-3.5 rounded-xl text-xs flex items-center justify-between font-medium ${
+          className={`p-3.5 rounded-panel text-xs flex items-center justify-between font-medium ${
             statusMessage.type === 'success'
               ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80'
               : 'bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900/80'
@@ -362,7 +362,7 @@ export default function SettingsClient() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-button text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 isActive
                   ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 font-bold shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50'
@@ -384,14 +384,14 @@ export default function SettingsClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, ease: easeCurve }}
-              className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 transition-colors duration-200"
+              className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 transition-colors duration-200"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
                   <User className="w-4 h-4 text-sky-500" />
                   <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Super Admin Profile Information</h3>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80 font-mono font-semibold text-[10px]">
+                <span className="px-2 py-0.5 rounded-badge bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80 font-mono font-semibold text-[10px]">
                   MASTER PRIVILEGE
                 </span>
               </div>
@@ -399,7 +399,7 @@ export default function SettingsClient() {
               {/* Avatar Upload Banner */}
               <div className="flex items-center gap-4 py-2">
                 <div className="relative group shrink-0">
-                  <div className="w-16 h-16 rounded-2xl bg-sky-100 dark:bg-sky-950/60 border border-sky-300 dark:border-sky-700/60 flex items-center justify-center overflow-hidden shadow-sm text-sky-700 dark:text-sky-300 font-mono font-extrabold text-xl">
+                  <div className="w-16 h-16 rounded-full bg-sky-100 dark:bg-sky-950/60 border border-sky-300 dark:border-sky-700/60 flex items-center justify-center overflow-hidden shadow-sm text-sky-700 dark:text-sky-300 font-mono font-extrabold text-xl">
                     {profileForm.avatarUrl ? (
                       <img src={profileForm.avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
                     ) : (
@@ -411,7 +411,7 @@ export default function SettingsClient() {
                     onClick={() => fileInputRef.current?.click()}
                     disabled={avatarLoading}
                     aria-label="Upload photo"
-                    className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl flex flex-col items-center justify-center text-white text-[10px] font-mono gap-1 cursor-pointer"
+                    className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity rounded-full flex flex-col items-center justify-center text-white text-[10px] font-mono gap-1 cursor-pointer"
                   >
                     {avatarLoading ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -441,7 +441,7 @@ export default function SettingsClient() {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="px-2 py-0.5 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 text-[10px] font-mono hover:bg-sky-100 transition-colors cursor-pointer"
+                      className="px-2 py-0.5 rounded-button bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 text-[10px] font-mono hover:bg-sky-100 transition-colors cursor-pointer"
                     >
                       Change Photo
                     </button>
@@ -475,7 +475,7 @@ export default function SettingsClient() {
                       required
                       value={profileForm.firstName}
                       onChange={(e) => setProfileForm((prev) => ({ ...prev, firstName: e.target.value }))}
-                      className="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
+                      className="w-full px-3 py-1.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
                     />
                   </div>
                   <div>
@@ -485,7 +485,7 @@ export default function SettingsClient() {
                       required
                       value={profileForm.lastName}
                       onChange={(e) => setProfileForm((prev) => ({ ...prev, lastName: e.target.value }))}
-                      className="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
+                      className="w-full px-3 py-1.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
                     />
                   </div>
                 </div>
@@ -498,7 +498,7 @@ export default function SettingsClient() {
                       value={profileForm.phone}
                       placeholder="e.g. 09171234567"
                       onChange={(e) => setProfileForm((prev) => ({ ...prev, phone: e.target.value }))}
-                      className="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono"
+                      className="w-full px-3 py-1.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono"
                     />
                   </div>
                   <div>
@@ -508,7 +508,7 @@ export default function SettingsClient() {
                       value={profileForm.department}
                       placeholder="e.g. Executive Governance"
                       onChange={(e) => setProfileForm((prev) => ({ ...prev, department: e.target.value }))}
-                      className="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
+                      className="w-full px-3 py-1.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
                     />
                   </div>
                 </div>
@@ -547,7 +547,7 @@ export default function SettingsClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-20px' }}
             transition={{ duration: 0.45, ease: easeCurve }}
-            className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 transition-colors duration-200"
+            className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 transition-colors duration-200"
           >
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Change Super Admin Password</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -605,7 +605,7 @@ export default function SettingsClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-20px' }}
             transition={{ duration: 0.45, ease: easeCurve }}
-            className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-200"
+            className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-200"
           >
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white font-heading">Active Privileged Sessions</h3>
@@ -628,7 +628,7 @@ export default function SettingsClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, ease: easeCurve }}
-          className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
         >
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Authentication & Session Lifetime Policies</h3>
@@ -644,7 +644,7 @@ export default function SettingsClient() {
                 type="number"
                 value={getSettingValue('SEC_SESSION_TIMEOUT_MINUTES', '480')}
                 onChange={(e) => handleUpdateSettingValue('SEC_SESSION_TIMEOUT_MINUTES', e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-sky-500 font-mono"
+                className="w-full px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-sky-500 font-mono"
               />
               <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 block">Default: 480 min (8 hours)</span>
             </div>
@@ -656,7 +656,7 @@ export default function SettingsClient() {
               <select
                 value={getSettingValue('SEC_MFA_POLICY', 'MANDATORY_SUPER_AND_ADMIN')}
                 onChange={(e) => handleUpdateSettingValue('SEC_MFA_POLICY', e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-sky-500 font-mono cursor-pointer"
+                className="w-full px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-sky-500 font-mono cursor-pointer"
               >
                 <option value="MANDATORY_SUPER_AND_ADMIN">Mandatory for Super Admin & Admin</option>
                 <option value="MANDATORY_ALL_STAFF">Mandatory for All Staff (Incl. Instructors)</option>
@@ -674,7 +674,7 @@ export default function SettingsClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, ease: easeCurve }}
-          className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
         >
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Brute-Force Defense & Account Lockout Policies</h3>
@@ -690,7 +690,7 @@ export default function SettingsClient() {
                 type="number"
                 value={getSettingValue('SEC_MAX_LOGIN_ATTEMPTS', '5')}
                 onChange={(e) => handleUpdateSettingValue('SEC_MAX_LOGIN_ATTEMPTS', e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-sky-500 font-mono"
+                className="w-full px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-sky-500 font-mono"
               />
               <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 block">Account temporarily locked after this count</span>
             </div>
@@ -703,7 +703,7 @@ export default function SettingsClient() {
                 type="number"
                 value={getSettingValue('SEC_LOCKOUT_DURATION_MINUTES', '30')}
                 onChange={(e) => handleUpdateSettingValue('SEC_LOCKOUT_DURATION_MINUTES', e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-sky-500 font-mono"
+                className="w-full px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-sky-500 font-mono"
               />
               <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 block">Auto-unlocks after elapsed duration</span>
             </div>
@@ -716,7 +716,7 @@ export default function SettingsClient() {
                 type="number"
                 value={getSettingValue('SEC_PASSWORD_MIN_LENGTH', '12')}
                 onChange={(e) => handleUpdateSettingValue('SEC_PASSWORD_MIN_LENGTH', e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-sky-500 font-mono"
+                className="w-full px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 outline-none focus:border-sky-500 font-mono"
               />
               <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 block">Minimum allowed length for passwords</span>
             </div>
@@ -731,7 +731,7 @@ export default function SettingsClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, ease: easeCurve }}
-          className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
+          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
         >
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Security & Digest Notification Triggers</h3>
@@ -744,13 +744,13 @@ export default function SettingsClient() {
               { key: 'NOTIF_ADMIN_PROVISIONING_ALERT', label: 'Notify Super Admin when New Administrator is Provisioned' },
               { key: 'NOTIF_DAILY_HEALTH_DIGEST', label: 'Daily 06:00 UTC System Health & Infrastructure Digest' },
             ].map((n) => (
-              <label key={n.key} className="flex items-center justify-between p-4 rounded-xl bg-slate-50/70 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-800 cursor-pointer shadow-xs">
+              <label key={n.key} className="flex items-center justify-between p-4 rounded-panel bg-slate-50/70 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-800 cursor-pointer shadow-xs">
                 <span className="text-xs text-slate-800 dark:text-slate-200 font-medium">{n.label}</span>
                 <input
                   type="checkbox"
                   checked={getSettingValue(n.key, 'ENABLED') === 'ENABLED'}
                   onChange={(e) => handleUpdateSettingValue(n.key, e.target.checked ? 'ENABLED' : 'DISABLED')}
-                  className="rounded border-slate-300 dark:border-slate-700 text-sky-600 focus:ring-sky-500 focus:ring-offset-0"
+                  className="rounded-input border-slate-300 dark:border-slate-700 text-sky-600 focus:ring-sky-500 focus:ring-offset-0"
                 />
               </label>
             ))}

@@ -12,7 +12,7 @@ import {
   Sparkles,
   Filter
 } from 'lucide-react';
-import { CardGridSkeleton } from '@newsim/ui';
+import { CardGridSkeleton, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeOutCurve: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -61,6 +61,8 @@ export default function SchedulesClient() {
   const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState<'LIST' | 'DAY' | 'WEEK'>('LIST');
   const [filterMode, setFilterMode] = useState<'UPCOMING' | 'ALL'>('UPCOMING');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const fetchSchedules = async () => {
     try {
@@ -95,6 +97,12 @@ export default function SchedulesClient() {
     return list;
   }, [schedules, filterMode]);
 
+  useEffect(() => {
+    setPage(1);
+  }, [filterMode, viewMode]);
+
+  const paginatedSchedules = paginateItems(displaySchedules, page, pageSize);
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       {/* Header Banner */}
@@ -102,11 +110,11 @@ export default function SchedulesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeOutCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2 max-w-2xl">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
               Timetable & Rooms
             </span>
           </div>
@@ -120,13 +128,13 @@ export default function SchedulesClient() {
       </motion.div>
 
       {/* View Mode & Filter Switcher */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
           {/* Upcoming vs All Filter Toggle */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold">
+          <div className="flex items-center gap-1 p-1 rounded-panel bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold">
             <button
               onClick={() => setFilterMode('UPCOMING')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-button transition-all cursor-pointer ${
                 filterMode === 'UPCOMING'
                   ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -136,7 +144,7 @@ export default function SchedulesClient() {
             </button>
             <button
               onClick={() => setFilterMode('ALL')}
-              className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-button transition-all cursor-pointer ${
                 filterMode === 'ALL'
                   ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-xs'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -149,7 +157,7 @@ export default function SchedulesClient() {
           <div className="h-5 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block" />
 
           {/* Calendar Granularity Switcher */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-mono">
+          <div className="flex items-center gap-1 p-1 rounded-panel bg-slate-100 dark:bg-slate-800 text-xs font-mono">
             {[
               { id: 'LIST', label: 'All Sessions' },
               { id: 'DAY', label: 'Day View' },
@@ -158,7 +166,7 @@ export default function SchedulesClient() {
               <button
                 key={mode.id}
                 onClick={() => setViewMode(mode.id as any)}
-                className={`px-3 py-1.5 rounded-lg font-semibold uppercase transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-button font-semibold uppercase transition-all cursor-pointer ${
                   viewMode === mode.id
                     ? 'bg-sky-600 text-white shadow-xs'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -189,7 +197,7 @@ export default function SchedulesClient() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="py-12 text-center text-slate-400 font-mono text-xs rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-2"
+            className="py-12 text-center text-slate-400 font-mono text-xs rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-2"
           >
             <p>
               {filterMode === 'UPCOMING'
@@ -199,7 +207,7 @@ export default function SchedulesClient() {
             {filterMode === 'UPCOMING' && schedules.length > 0 && (
               <button
                 onClick={() => setFilterMode('ALL')}
-                className="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 font-bold border border-sky-500/30 hover:bg-sky-600 hover:text-white transition-all cursor-pointer"
+                className="px-3 py-1.5 rounded-button bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 font-bold border border-sky-500/30 hover:bg-sky-600 hover:text-white transition-all cursor-pointer"
               >
                 View Full Historical Schedule ({schedules.length}) →
               </button>
@@ -207,26 +215,25 @@ export default function SchedulesClient() {
           </motion.div>
         ) : (
           <motion.div
-            key={`${filterMode}-${viewMode}`}
+            key={`${filterMode}-${viewMode}-${paginatedSchedules.page}-${pageSize}`}
             variants={staggerContainer}
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
+            animate="visible"
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {displaySchedules.map((s) => (
+            {paginatedSchedules.items.map((s) => (
               <motion.div
                 key={s.id}
                 variants={cascadeItem}
                 whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-                className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
+                className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
               >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                  <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
                     {s.sessionCode}
                   </span>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                  <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold ${
                     s.status === 'ONGOING'
                       ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 border border-sky-500/20'
                       : s.status === 'SCHEDULED'
@@ -243,11 +250,11 @@ export default function SchedulesClient() {
 
                 <div className="mt-4 grid grid-cols-2 gap-2 text-xs font-mono">
                   {s.isFullModular ? (
-                    <div className="p-2.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-800/60 flex flex-col justify-between">
+                    <div className="p-2.5 rounded-panel bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-800/60 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
                           <span className="text-[10px] text-indigo-600 dark:text-indigo-400 uppercase font-bold">Modular Window</span>
-                          <span className="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                          <span className="text-[9px] px-1.5 py-0.5 rounded-badge font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                             Max {s.theoryDays || 3} Days
                           </span>
                         </div>
@@ -272,11 +279,11 @@ export default function SchedulesClient() {
                       </div>
                     </div>
                   ) : (
-                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex flex-col justify-between">
+                    <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
                           <span className="text-[10px] text-slate-400 uppercase font-bold">Schedule Period</span>
-                          <span className="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                          <span className="text-[9px] px-1.5 py-0.5 rounded-badge font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
                             {s.totalDays || 1} Day{(s.totalDays || 1) > 1 ? 's' : ''}
                           </span>
                         </div>
@@ -302,11 +309,11 @@ export default function SchedulesClient() {
                     </div>
                   )}
 
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex flex-col justify-between">
+                  <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
                         <span className="text-[10px] text-slate-400 uppercase font-bold">Roster Quorum</span>
-                        <span className="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
+                        <span className="text-[9px] px-1.5 py-0.5 rounded-badge font-mono font-bold bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">
                           Active
                         </span>
                       </div>
@@ -324,7 +331,7 @@ export default function SchedulesClient() {
                   </div>
                 </div>
 
-                <div className="mt-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 text-xs font-mono space-y-1">
+                <div className="mt-3 p-3 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 text-xs font-mono space-y-1">
                   <div className="flex justify-between">
                     <span className="text-slate-400">{s.isFullModular ? 'Training Venue:' : 'Room / Simulator:'}</span>
                     <span className="font-bold text-slate-900 dark:text-[#F8FAFC]">{s.room}</span>
@@ -345,6 +352,23 @@ export default function SchedulesClient() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {!loading && (
+        <div className="rounded-panel overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1a2c] shadow-sm">
+          <PaginationControls
+            page={paginatedSchedules.page}
+            pageSize={pageSize}
+            totalItems={paginatedSchedules.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="sessions"
+            className="border-t-0"
+          />
+        </div>
+      )}
     </div>
   );
 }

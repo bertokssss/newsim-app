@@ -28,7 +28,7 @@ import {
   Unlock
 } from 'lucide-react';
 import Link from 'next/link';
-import { DetailPageSkeleton } from '@newsim/ui';
+import { DetailPageSkeleton, toast } from '@newsim/ui';
 
 export default function LearningClient() {
   const router = useRouter();
@@ -214,13 +214,13 @@ export default function LearningClient() {
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       {/* Course Delivery Mode & Progression Banner */}
-      <div className={`p-4 rounded-2xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs ${
+      <div className={`p-4 rounded-panel border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs ${
         !requiresPractical
           ? 'bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/60'
           : 'bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800/60'
       }`}>
         <div className="flex items-center gap-3">
-          <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+          <div className={`w-8 h-8 rounded-icon flex items-center justify-center shrink-0 ${
             !requiresPractical
               ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400'
               : 'bg-sky-500/15 text-sky-600 dark:text-sky-400'
@@ -242,10 +242,10 @@ export default function LearningClient() {
             </p>
             {modularDeadline && (
               <div className="flex flex-wrap items-center gap-2 mt-2">
-                <span className="px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">
+                <span className="px-2 py-0.5 rounded-badge bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">
                   Workflow: {modularDeadline.workflowStatus}
                 </span>
-                <span className="px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 font-mono text-[10px] text-slate-600 dark:text-slate-300">
+                <span className="px-2 py-0.5 rounded-badge bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 font-mono text-[10px] text-slate-600 dark:text-slate-300">
                   {modularDeadline.isCompleted
                     ? '✓ Modular Requirements Completed (Countdown Stopped)'
                     : `3-Day Modular Deadline: ${modularDeadline.formattedDeadline} (${modularDeadline.remainingHours}h remaining)`}
@@ -262,14 +262,14 @@ export default function LearningClient() {
                 setPracticalOpen(true);
                 setPostTestOpen(false);
               }}
-              className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-[11px] transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-[11px] transition-colors cursor-pointer"
             >
               {isPracticalUnlocked ? `Open ${activeLesson?.courseCode || 'Course'} Practical →` : `Preview ${activeLesson?.courseCode || 'Course'} Practical →`}
             </button>
           ) : (
             <Link
               href="/assessments"
-              className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] transition-colors"
+              className="px-3 py-1.5 rounded-button bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] transition-colors"
             >
               Modular Assessments →
             </Link>
@@ -281,10 +281,10 @@ export default function LearningClient() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
               {courseCategory}
             </span>
-            <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border ${
+            <span className={`px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold border ${
               !requiresPractical
                 ? 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25'
                 : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25'
@@ -305,7 +305,7 @@ export default function LearningClient() {
           <button
             onClick={handlePrev}
             disabled={!hasPrev}
-            className="p-2.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            className="p-2.5 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             title="Previous lesson"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -314,7 +314,7 @@ export default function LearningClient() {
           <button
             onClick={handleMarkComplete}
             disabled={activeLesson?.isCompleted || completing}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs shadow-md transition-all ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-button font-bold text-xs shadow-md transition-all ${
               activeLesson?.isCompleted
                 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 cursor-default'
                 : activeLesson?.isRead
@@ -345,7 +345,7 @@ export default function LearningClient() {
           <button
             onClick={handleNext}
             disabled={!hasNext}
-            className="p-2.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            className="p-2.5 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             title="Next lesson"
           >
             <ChevronRight className="w-4 h-4" />
@@ -356,7 +356,7 @@ export default function LearningClient() {
       {/* Main Workspace Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Left Sidebar: Lesson Navigation List (1 Column) */}
-        <div className="lg:col-span-1 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 space-y-4 overflow-hidden relative">
+        <div className="lg:col-span-1 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 space-y-4 overflow-hidden relative">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-sky-500" />
@@ -415,14 +415,14 @@ export default function LearningClient() {
                     key={lesson.id}
                     onClick={() => {
                       if (lesson.isLocked) {
-                        alert(lesson.lockReason || 'Complete the previous module first to unlock this module.');
+                        toast.warning(lesson.lockReason || 'Complete the previous module first to unlock this module.');
                         return;
                       }
                       setActiveLesson(lesson);
                       setPostTestOpen(false);
                       setPracticalOpen(false);
                     }}
-                    className={`w-full text-left p-3 rounded-2xl transition-all flex items-start gap-2.5 cursor-pointer ${
+                    className={`w-full text-left p-3 rounded-button transition-all flex items-start gap-2.5 cursor-pointer ${
                       lesson.isFailed
                         ? 'border border-rose-300 dark:border-rose-900/60 bg-rose-500/5 text-rose-700 dark:text-rose-300'
                         : lesson.isDueToday
@@ -486,7 +486,7 @@ export default function LearningClient() {
                     setPostTestOpen(true);
                   }
                 }}
-                className={`w-full text-left p-3 rounded-2xl transition-all flex items-start gap-2.5 border cursor-pointer ${
+                className={`w-full text-left p-3 rounded-button transition-all flex items-start gap-2.5 border cursor-pointer ${
                   postTestOpen
                     ? 'border-indigo-500 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-bold'
                     : postTest.isPassed
@@ -535,7 +535,7 @@ export default function LearningClient() {
                   setPracticalOpen(true);
                   setPostTestOpen(false);
                 }}
-                className={`w-full text-left p-3 rounded-2xl transition-all flex items-start gap-2.5 border cursor-pointer ${
+                className={`w-full text-left p-3 rounded-button transition-all flex items-start gap-2.5 border cursor-pointer ${
                   practicalOpen
                     ? 'border-sky-500 bg-sky-500/15 text-sky-900 dark:text-sky-200 font-bold'
                     : isPracticalCompetent
@@ -575,7 +575,7 @@ export default function LearningClient() {
                 </div>
               </button>
             ) : (
-              <div className="w-full text-left p-3 rounded-2xl flex items-start gap-2.5 border border-indigo-500/30 bg-indigo-500/5 text-indigo-900 dark:text-indigo-200">
+              <div className="w-full text-left p-3 rounded-panel flex items-start gap-2.5 border border-indigo-500/30 bg-indigo-500/5 text-indigo-900 dark:text-indigo-200">
                 <CheckCircle2 className={`w-4 h-4 mt-0.5 shrink-0 ${overallProgress >= 100 ? 'text-emerald-500' : 'text-indigo-500'}`} />
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-bold font-heading flex items-center justify-between">
@@ -603,7 +603,7 @@ export default function LearningClient() {
         </div>
 
         {/* Right Area: Active Lesson Learning View OR Practical View OR Post-Test View (3 Columns) */}
-        <div className="lg:col-span-3 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 relative overflow-hidden">
+        <div className="lg:col-span-3 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 relative overflow-hidden">
           {loading ? (
             <div className="py-24 text-center text-xs font-mono text-slate-400">
               Loading course curriculum...
@@ -617,7 +617,7 @@ export default function LearningClient() {
           ) : practicalOpen && requiresPractical ? (
             /* ================= COURSE-SPECIFIC PRACTICAL ASSESSMENT VIEW (AFTER MODULES) ================= */
             <div className="space-y-6 animate-in fade-in duration-300">
-              <div className={`rounded-3xl border p-6 sm:p-8 space-y-4 ${
+              <div className={`rounded-card border p-6 sm:p-8 space-y-4 ${
                 isPracticalCompetent
                   ? 'border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/20'
                   : isPracticalUnlocked
@@ -626,7 +626,7 @@ export default function LearningClient() {
               }`}>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`px-3 py-1 rounded-full text-xs font-mono font-bold uppercase ${
+                    <span className={`px-3 py-1 rounded-badge text-xs font-mono font-bold uppercase ${
                       isPracticalCompetent
                         ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
                         : isPracticalUnlocked
@@ -639,14 +639,14 @@ export default function LearningClient() {
                         ? 'Unlocked • Ready for Course Practical'
                         : 'Step 2 (Locked Until Modules Complete)'}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <span className="px-2.5 py-1 rounded-badge text-[11px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                       {practicalRubric?.stcwReference || `STCW ${activeLesson?.courseCode || 'Practical'}`}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setPracticalOpen(false)}
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                    className="px-3 py-1.5 rounded-button border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     ← Back to Modules
                   </button>
@@ -662,7 +662,7 @@ export default function LearningClient() {
                 </div>
 
                 {!isPracticalUnlocked ? (
-                  <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-amber-500/30 space-y-2">
+                  <div className="p-4 rounded-panel bg-white/80 dark:bg-slate-900/70 border border-amber-500/30 space-y-2">
                     <div className="flex items-center justify-between text-xs font-bold text-amber-800 dark:text-amber-300">
                       <span className="flex items-center gap-1.5">
                         <Lock className="w-4 h-4 text-amber-500" />
@@ -675,7 +675,7 @@ export default function LearningClient() {
                     </p>
                   </div>
                 ) : isPracticalCompetent ? (
-                  <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="p-4 rounded-panel bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <div className="text-xs font-bold text-emerald-800 dark:text-emerald-300">
                         Practical Evaluation Score: {practicalEvaluation?.percentage ?? 100}% • Status: COMPETENT
@@ -686,13 +686,13 @@ export default function LearningClient() {
                     </div>
                     <Link
                       href="/grades"
-                      className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0"
+                      className="px-4 py-2 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0"
                     >
                       View Official Grade →
                     </Link>
                   </div>
                 ) : (
-                  <div className="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="p-4 rounded-panel bg-sky-500/10 border border-sky-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <div className="text-xs font-bold text-sky-900 dark:text-sky-200">
                         Modular Phase Complete! Ready for {activeLesson?.courseCode} Practical Evaluation
@@ -705,7 +705,7 @@ export default function LearningClient() {
                     </div>
                     <Link
                       href="/schedules"
-                      className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0"
+                      className="px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0"
                     >
                       View Practical Schedule →
                     </Link>
@@ -728,13 +728,13 @@ export default function LearningClient() {
                   {(practicalRubric?.criteria || []).map((crit: any, cIdx: number) => (
                     <div
                       key={crit.id || cIdx}
-                      className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 space-y-1.5"
+                      className="p-4 rounded-card border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/50 space-y-1.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <span className="text-xs font-bold text-slate-900 dark:text-white font-heading">
                           {cIdx + 1}. {crit.title}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/10 text-sky-700 dark:text-sky-300 shrink-0">
+                        <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-700 dark:text-sky-300 shrink-0">
                           {crit.maxPoints} pts ({crit.weightPct}%)
                         </span>
                       </div>
@@ -755,12 +755,12 @@ export default function LearningClient() {
             /* ================= FINAL COURSE POST-TEST VIEW ================= */
             !allModulesRead ? (
               /* Locked State: Trainee attempted to view post-test before all modules are read */
-              <div className="rounded-3xl border-2 border-dashed border-indigo-500/30 bg-indigo-500/5 dark:bg-[#0c1a2c] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
-                <div className="w-16 h-16 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 mx-auto flex items-center justify-center border border-indigo-500/30">
+              <div className="rounded-card border-2 border-dashed border-indigo-500/30 bg-indigo-500/5 dark:bg-[#0c1a2c] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
+                <div className="w-16 h-16 rounded-icon bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 mx-auto flex items-center justify-center border border-indigo-500/30">
                   <Lock className="w-8 h-8" />
                 </div>
                 <div className="space-y-2">
-                  <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">
+                  <span className="px-3 py-1 rounded-badge text-xs font-mono font-bold uppercase bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">
                     Course Post-Test Locked
                   </span>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">
@@ -791,7 +791,7 @@ export default function LearningClient() {
                       if (firstUnread) setActiveLesson(firstUnread);
                       setPostTestOpen(false);
                     }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
                   >
                     <BookOpen className="w-4 h-4" />
                     <span>Continue Reading Modules</span>
@@ -801,8 +801,8 @@ export default function LearningClient() {
               </div>
             ) : (
               /* ===== Post-Test Ready: answered in the Assessments Center, not in the Learning Player ===== */
-              <div className="rounded-3xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/5 to-sky-500/5 dark:bg-[#0c1a2c] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
-                <div className="w-16 h-16 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 mx-auto flex items-center justify-center border border-indigo-500/30">
+              <div className="rounded-card border border-indigo-500/30 bg-gradient-to-br from-indigo-500/5 to-sky-500/5 dark:bg-[#0c1a2c] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
+                <div className="w-16 h-16 rounded-icon bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 mx-auto flex items-center justify-center border border-indigo-500/30">
                   {postTest.isPassed ? (
                     <CheckCircle2 className="w-8 h-8 text-emerald-500" />
                   ) : (
@@ -811,14 +811,14 @@ export default function LearningClient() {
                 </div>
                 <div className="space-y-2">
                   <div className="flex flex-wrap justify-center gap-2">
-                    <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">
+                    <span className="px-3 py-1 rounded-badge text-xs font-mono font-bold uppercase bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">
                       {postTest.isPassed
                         ? 'Post-Test Passed'
                         : postTest.isAttempted
                         ? 'Reattempt Available'
                         : 'Course Post-Test Unlocked'}
                     </span>
-                    <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                    <span className="px-3 py-1 rounded-badge text-xs font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
                       {postTest.isPassed
                         ? `Score: ${postTest.score ?? 0}%`
                         : postTest.isAttempted
@@ -845,7 +845,7 @@ export default function LearningClient() {
                 <div className="pt-2 flex flex-wrap justify-center gap-3">
                   <Link
                     href={`/assessments?assessmentId=${postTest.id}&courseId=${activeLesson?.courseId || rawCourseId}${postTest.isAttempted && !postTest.isPassed ? '&retake=1' : ''}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md transition-all"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md transition-all"
                   >
                     <Award className="w-4 h-4" />
                     <span>
@@ -861,7 +861,7 @@ export default function LearningClient() {
                     !requiresPractical ? (
                       <Link
                         href="/certificates"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all"
                       >
                         <Award className="w-4 h-4" />
                         <span>View My Certificate</span>
@@ -869,7 +869,7 @@ export default function LearningClient() {
                     ) : (
                       <Link
                         href="/schedules"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 text-sky-600 dark:text-sky-400 font-bold text-xs transition-all"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button border border-slate-200/80 dark:border-slate-800 text-sky-600 dark:text-sky-400 font-bold text-xs transition-all"
                       >
                         <Calendar className="w-4 h-4" />
                         <span>Practical Training Schedule</span>
@@ -878,7 +878,7 @@ export default function LearningClient() {
                   )}
                   <button
                     onClick={() => setPostTestOpen(false)}
-                    className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white cursor-pointer"
+                    className="px-4 py-2.5 rounded-button text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white cursor-pointer"
                   >
                     Back to Modules
                   </button>
@@ -887,12 +887,12 @@ export default function LearningClient() {
             )
           ) : activeLesson?.isLocked ? (
             /* ================= LOCKED MODULE PREREQUISITE VIEW ================= */
-            <div className="rounded-3xl border border-amber-500/30 bg-amber-500/5 dark:bg-[#0c1a2c] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
-              <div className="w-16 h-16 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center border border-amber-500/30">
+            <div className="rounded-card border border-amber-500/30 bg-amber-500/5 dark:bg-[#0c1a2c] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
+              <div className="w-16 h-16 rounded-icon bg-amber-500/15 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center border border-amber-500/30">
                 <Lock className="w-8 h-8" />
               </div>
               <div className="space-y-2">
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase bg-amber-500/20 text-amber-700 dark:text-amber-300">
+                <span className="px-3 py-1 rounded-badge text-xs font-mono font-bold uppercase bg-amber-500/20 text-amber-700 dark:text-amber-300">
                   Module Prerequisite Locked
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">
@@ -908,7 +908,7 @@ export default function LearningClient() {
                     const firstUnlocked = lessons.find((l) => !l.isLocked) || lessons[0];
                     if (firstUnlocked) setActiveLesson(firstUnlocked);
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
                 >
                   <BookOpen className="w-4 h-4" />
                   <span>Go to Current Unlocked Module</span>
@@ -922,7 +922,7 @@ export default function LearningClient() {
               {/* Lesson Title Header */}
               <div className="space-y-2 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+                  <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
                     {activeLesson.moduleName}
                   </span>
                   <span className="text-xs font-mono text-slate-500 flex items-center gap-1">
@@ -930,7 +930,7 @@ export default function LearningClient() {
                     Est. Reading: {activeLesson.readingMinutes} mins
                   </span>
                   {activeLesson.isCompleted && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600">
+                    <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600">
                       ✓ Module Completed
                     </span>
                   )}
@@ -946,10 +946,10 @@ export default function LearningClient() {
 
               {/* Video Player (if available) */}
               {activeLesson.videoUrl && (
-                <div className="relative rounded-2xl overflow-hidden bg-slate-900 text-white aspect-video flex flex-col items-center justify-center p-6 border border-white/10 shadow-xl group">
+                <div className="relative rounded-card overflow-hidden bg-slate-900 text-white aspect-video flex flex-col items-center justify-center p-6 border border-white/10 shadow-xl group">
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
                   <div className="relative z-10 text-center space-y-3">
-                    <div className="w-16 h-16 rounded-full bg-sky-500 text-white flex items-center justify-center mx-auto shadow-xl group-hover:scale-110 transition-transform cursor-pointer">
+                    <div className="w-16 h-16 rounded-icon bg-sky-500 text-white flex items-center justify-center mx-auto shadow-xl group-hover:scale-110 transition-transform cursor-pointer">
                       <PlayCircle className="w-8 h-8 fill-white/20" />
                     </div>
                     <div>
@@ -962,15 +962,15 @@ export default function LearningClient() {
 
               {/* Module Reading Content */}
               <div className="prose dark:prose-invert max-w-none text-slate-800 dark:text-slate-200 text-sm leading-relaxed space-y-4">
-                <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 font-sans whitespace-pre-wrap leading-relaxed">
+                <div className="p-5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 font-sans whitespace-pre-wrap leading-relaxed">
                   {activeLesson.contentBody || activeLesson.content || activeLesson.description || 'Comprehensive training module overview and STCW guidelines.'}
                 </div>
               </div>
 
               {/* Supplemental Materials Download Card */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <div className="w-10 h-10 rounded-icon bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div>
@@ -988,15 +988,15 @@ export default function LearningClient() {
                     target="_blank"
                     rel="noopener noreferrer"
                     download
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-900 dark:text-[#F8FAFC] border border-slate-200/80 dark:border-slate-800 font-mono text-xs font-bold shadow-xs transition-colors self-start sm:self-auto cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-900 dark:text-[#F8FAFC] border border-slate-200/80 dark:border-slate-800 font-mono text-xs font-bold shadow-xs transition-colors self-start sm:self-auto cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5 text-sky-500" />
                     <span>Download Material</span>
                   </a>
                 ) : (
                   <button
-                    onClick={() => alert('Official maritime reference material downloaded.')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-900 dark:text-[#F8FAFC] border border-slate-200/80 dark:border-slate-800 font-mono text-xs font-bold shadow-xs transition-colors self-start sm:self-auto cursor-pointer"
+                    onClick={() => toast.success('Official maritime reference material downloaded.')}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-white dark:bg-slate-800 hover:bg-slate-100 text-slate-900 dark:text-[#F8FAFC] border border-slate-200/80 dark:border-slate-800 font-mono text-xs font-bold shadow-xs transition-colors self-start sm:self-auto cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5 text-sky-500" />
                     <span>Download PDF</span>
@@ -1006,7 +1006,7 @@ export default function LearningClient() {
 
               {/* Mark as Read CTA banner if module reading is not yet completed */}
               {!activeLesson.isRead && (
-                <div className="p-5 rounded-2xl bg-gradient-to-r from-sky-500/10 via-sky-500/5 to-transparent border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 animate-in fade-in duration-300">
+                <div className="p-5 rounded-panel bg-gradient-to-r from-sky-500/10 via-sky-500/5 to-transparent border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 animate-in fade-in duration-300">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 font-bold text-xs text-sky-600 dark:text-sky-400 font-heading">
                       <BookOpen className="w-4 h-4 text-sky-500" />
@@ -1019,7 +1019,7 @@ export default function LearningClient() {
                   <button
                     onClick={handleMarkComplete}
                     disabled={completing}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all shrink-0 cursor-pointer"
                   >
                     {completing ? (
                       <span>Unlocking Assessment...</span>
@@ -1038,12 +1038,12 @@ export default function LearningClient() {
                 <div id="module-assessment-section" className="space-y-4">
                   {!activeLesson.isRead ? (
                     /* Locked Assessment State: Specifically prompts trainee to finish reading first */
-                    <div className="rounded-3xl border-2 border-dashed border-amber-500/30 bg-amber-500/5 dark:bg-[#0c1a2c] p-8 text-center space-y-4 shadow-xs">
-                      <div className="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center border border-amber-500/30">
+                    <div className="rounded-card border-2 border-dashed border-amber-500/30 bg-amber-500/5 dark:bg-[#0c1a2c] p-8 text-center space-y-4 shadow-xs">
+                      <div className="w-14 h-14 rounded-icon bg-amber-500/15 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center border border-amber-500/30">
                         <Lock className="w-7 h-7" />
                       </div>
                       <div className="space-y-1">
-                        <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amber-500/20 text-amber-700 dark:text-amber-300">
+                        <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase bg-amber-500/20 text-amber-700 dark:text-amber-300">
                           Assessment Locked
                         </span>
                         <h3 className="font-extrabold text-base text-slate-900 dark:text-[#F8FAFC] font-heading">
@@ -1057,7 +1057,7 @@ export default function LearningClient() {
                         <button
                           onClick={handleMarkComplete}
                           disabled={completing}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md shadow-amber-600/25 transition-all cursor-pointer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md shadow-amber-600/25 transition-all cursor-pointer"
                         >
                           {completing ? (
                             <span>Unlocking...</span>
@@ -1072,23 +1072,23 @@ export default function LearningClient() {
                     </div>
                   ) : (
                     /* Unlocked Assessment State -> Navigates to Assessments page in sidebar */
-                    <div className="rounded-3xl border border-amber-500/30 bg-white dark:bg-[#0c1a2c] p-6 space-y-5 shadow-xs">
+                    <div className="rounded-card border border-amber-500/30 bg-white dark:bg-[#0c1a2c] p-6 space-y-5 shadow-xs">
                       {/* Unlocked Announcement Banner */}
-                      <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs flex items-center justify-between gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
+                      <div className="p-3.5 rounded-panel bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs flex items-center justify-between gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
                         <div className="flex items-center gap-2">
                           <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                           <span className="font-bold">
                             Module read! Assessment for {activeLesson.moduleName} is ready in the Assessments Center.
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono font-bold bg-emerald-500/20 px-2 py-0.5 rounded text-emerald-700 dark:text-emerald-300 shrink-0">
+                        <span className="text-[10px] font-mono font-bold bg-emerald-500/20 px-2 py-0.5 rounded-badge text-emerald-700 dark:text-emerald-300 shrink-0">
                           UNLOCKED
                         </span>
                       </div>
 
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-500/20 pb-4">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center font-bold">
+                          <div className="w-9 h-9 rounded-icon bg-amber-500/15 text-amber-600 flex items-center justify-center font-bold">
                             <HelpCircle className="w-5 h-5" />
                           </div>
                           <div>
@@ -1103,7 +1103,7 @@ export default function LearningClient() {
 
                         {activeLesson.moduleAssessment.isAttempted ? (
                           <span
-                            className={`px-3 py-1 rounded-full text-xs font-mono font-bold flex items-center gap-1 self-start sm:self-auto ${
+                            className={`px-3 py-1 rounded-badge text-xs font-mono font-bold flex items-center gap-1 self-start sm:self-auto ${
                               activeLesson.moduleAssessment.isPassed
                                 ? 'bg-emerald-500/15 text-emerald-600 border border-emerald-500/30'
                                 : 'bg-rose-500/15 text-rose-600 border border-rose-500/30'
@@ -1116,14 +1116,14 @@ export default function LearningClient() {
                             </span>
                           </span>
                         ) : (
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 self-start sm:self-auto">
+                          <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 self-start sm:self-auto">
                             Quiz Ready
                           </span>
                         )}
                       </div>
 
                       {/* Direction Notice */}
-                      <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-slate-900/60 border border-amber-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="p-4 rounded-panel bg-amber-50/70 dark:bg-slate-900/60 border border-amber-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div className="space-y-1 text-xs">
                           <div className="font-bold text-slate-900 dark:text-[#F8FAFC] flex items-center gap-1.5 font-heading">
                             <Award className="w-4 h-4 text-amber-600" />
@@ -1143,7 +1143,7 @@ export default function LearningClient() {
                             const retakeSuffix = activeLesson.moduleAssessment.isAttempted && !activeLesson.moduleAssessment.isPassed ? '&retake=1' : '';
                             router.push(`/assessments?assessmentId=${activeLesson.moduleAssessment.id}&courseId=${activeLesson.courseId || rawCourseId}${retakeSuffix}`);
                           }}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 via-amber-700 to-amber-600 hover:from-amber-700 hover:to-amber-800 text-white font-bold text-xs shadow-md shadow-amber-600/25 transition-all cursor-pointer shrink-0"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-gradient-to-r from-amber-600 via-amber-700 to-amber-600 hover:from-amber-700 hover:to-amber-800 text-white font-bold text-xs shadow-md shadow-amber-600/25 transition-all cursor-pointer shrink-0"
                         >
                           <span>
                             {activeLesson.moduleAssessment.isPassed
@@ -1162,14 +1162,14 @@ export default function LearningClient() {
 
               {/* ================= ALL MODULES READ -> POST-TEST BANNER ================= */}
               {allModulesRead && postTest ? (
-                <div className={`p-5 rounded-3xl border shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                <div className={`p-5 rounded-card border shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   postTest.isPassed
                     ? 'border-emerald-500/40 bg-white dark:bg-[#0c1a2c]'
                     : 'border-indigo-500/40 bg-white dark:bg-[#0c1a2c]'
                 }`}>
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">
+                      <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">
                         {postTest.isPassed ? 'Theory Stage Completed' : 'All Modules Read — Post-Test Unlocked'}
                       </span>
                       <span className="text-xs font-mono font-bold text-sky-600 dark:text-sky-400">
@@ -1201,7 +1201,7 @@ export default function LearningClient() {
                       !requiresPractical ? (
                         <Link
                           href="/certificates"
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-500/20 transition-all"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-500/20 transition-all"
                         >
                           <Award className="w-4 h-4" />
                           <span>View My Certificate</span>
@@ -1210,7 +1210,7 @@ export default function LearningClient() {
                       ) : (
                         <Link
                           href="/schedules"
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all"
                         >
                           <Calendar className="w-4 h-4" />
                           <span>View Training Schedule</span>
@@ -1223,7 +1223,7 @@ export default function LearningClient() {
                           const retakeSuffix = postTest.isAttempted && !postTest.isPassed ? '&retake=1' : '';
                           router.push(`/assessments?assessmentId=${postTest.id}&courseId=${activeLesson?.courseId || rawCourseId}${retakeSuffix}`);
                         }}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
                       >
                         <GraduationCap className="w-4 h-4" />
                         <span>{postTest.isAttempted ? 'Reattempt Post-Test in Assessments' : 'Take Course Post-Test in Assessments'}</span>
@@ -1233,7 +1233,7 @@ export default function LearningClient() {
                   </div>
                 </div>
               ) : postTest && (
-                <div className="p-4 rounded-2xl border border-dashed border-indigo-500/30 bg-indigo-500/5 dark:bg-sky-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div className="p-4 rounded-panel border border-dashed border-indigo-500/30 bg-indigo-500/5 dark:bg-sky-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2 text-slate-900 dark:text-indigo-300 font-medium">
                     <Lock className="w-4 h-4 text-indigo-500 shrink-0" />
                     <span>Course Post-Test unlocks specifically once all modules are marked as read ({readCount}/{totalCount} read).</span>

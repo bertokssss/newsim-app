@@ -47,12 +47,12 @@ export default function ForgotPasswordClient() {
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-md bg-[var(--color-navy-900)]/90 backdrop-blur-md rounded-2xl overflow-hidden shadow-2xl border border-[var(--color-border)] relative z-10 p-8 sm:p-12 text-center"
+        className="w-full max-w-md bg-[var(--color-navy-900)]/90 backdrop-blur-md rounded-card overflow-hidden shadow-2xl border border-[var(--color-border)] relative z-10 p-8 sm:p-12 text-center"
       >
         <AnimatePresence mode="wait">
           {status !== "SUCCESS" ? (
             <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.95 }}>
-              <div className="w-16 h-16 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-icon flex items-center justify-center mx-auto mb-6">
                 <KeyRound className="w-8 h-8 text-white" />
               </div>
 
@@ -62,7 +62,7 @@ export default function ForgotPasswordClient() {
               </p>
 
               {error && (
-                <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-md text-xs mb-4 text-center">
+                <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-panel text-xs mb-4 text-center">
                   {error}
                 </div>
               )}
@@ -99,7 +99,7 @@ export default function ForgotPasswordClient() {
             </motion.div>
           ) : (
             <motion.div key="success" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
-              <div className="w-20 h-20 bg-[var(--color-ocean-500)]/20 border border-[var(--color-ocean-500)]/30 rounded-full flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 bg-[var(--color-ocean-500)]/20 border border-[var(--color-ocean-500)]/30 rounded-icon flex items-center justify-center mx-auto mb-6">
                 <ShieldCheck className="w-10 h-10 text-[var(--color-ocean-500)]" />
               </div>
 

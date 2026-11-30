@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { Sora, Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider, CookieConsentBanner, AnalyticsProvider } from '@newsim/ui';
+import {
+  ThemeProvider,
+  CookieConsentBanner,
+  AnalyticsProvider,
+  ToastViewport,
+  ConfirmDialogViewport,
+} from '@newsim/ui';
 
 const sora = Sora({
   subsets: ['latin'],
@@ -70,6 +76,8 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <ToastViewport />
+          <ConfirmDialogViewport />
           <CookieConsentBanner privacyHref="/privacy" cookiePolicyHref="/privacy#cookies" />
           <AnalyticsProvider portalName="management" />
         </ThemeProvider>

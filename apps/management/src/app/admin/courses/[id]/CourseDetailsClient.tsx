@@ -41,6 +41,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { toast, confirmDialog } from '@newsim/ui';
 
 interface MaterialItem {
   id: string;
@@ -226,7 +227,7 @@ function FileDropzone({
               inputRef.current?.click();
             }
           }}
-          className={`relative border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all duration-200 select-none outline-none focus:ring-2 focus:ring-emerald-500/50 overflow-hidden ${
+          className={`relative border-2 border-dashed rounded-panel p-6 text-center cursor-pointer transition-all duration-200 select-none outline-none focus:ring-2 focus:ring-emerald-500/50 overflow-hidden ${
             isDragging
               ? isEmerald
                 ? 'border-emerald-500 bg-emerald-500/15 shadow-lg shadow-emerald-500/10'
@@ -247,7 +248,7 @@ function FileDropzone({
             <motion.div
               animate={isDragging ? { y: [-6, 4, -6], scale: 1.15 } : { y: 0, scale: 1 }}
               transition={{ duration: 0.9, repeat: isDragging ? Infinity : 0, ease: 'easeInOut' }}
-              className={`p-3 rounded-2xl transition-colors ${
+              className={`p-3 rounded-panel transition-colors ${
                 isDragging
                   ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30'
                   : isEmerald
@@ -276,7 +277,7 @@ function FileDropzone({
           onDragEnter={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
-          className={`relative border-2 border-dashed rounded-2xl p-4 transition-all duration-200 overflow-hidden ${
+          className={`relative border-2 border-dashed rounded-panel p-4 transition-all duration-200 overflow-hidden ${
             isDragging
               ? isEmerald
                 ? 'border-emerald-500 bg-emerald-500/15'
@@ -287,7 +288,7 @@ function FileDropzone({
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <span
-                className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold uppercase border ${
+                className={`px-2.5 py-1 rounded-badge text-xs font-mono font-bold uppercase border ${
                   getExtensionInfo(file.name).color
                 }`}
               >
@@ -311,14 +312,14 @@ function FileDropzone({
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600 transition-colors"
+                className="px-2.5 py-1 rounded-button text-[11px] font-semibold bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600 transition-colors"
               >
                 Change
               </button>
               <button
                 type="button"
                 onClick={onClear}
-                className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                className="p-1 rounded-button text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                 title="Remove file"
               >
                 <X className="w-4 h-4" />
@@ -631,12 +632,13 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         setMaterials((prev) => [json.material, ...prev]);
         setPastedLink('');
         setPastedLinkTitle('');
+        toast.success('External resource link saved.');
       } else {
-        alert(json?.error || 'Failed to save resource link');
+        toast.error(json?.error || 'Failed to save resource link');
       }
     } catch (err: any) {
       console.error(err);
-      alert('Error saving external link');
+      toast.error('Error saving external link');
     } finally {
       setIsSavingLink(false);
     }
@@ -714,13 +716,14 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         }));
         setPartitionSaveSuccess(true);
         setIsEditingPartition(false);
+        toast.success('Schedule partition updated.');
         setTimeout(() => setPartitionSaveSuccess(false), 3000);
       } else {
-        alert(json?.error || 'Failed to update schedule partition');
+        toast.error(json?.error || 'Failed to update schedule partition');
       }
     } catch (err: any) {
       console.error(err);
-      alert(err?.message || 'Error updating schedule partition');
+      toast.error(err?.message || 'Error updating schedule partition');
     } finally {
       setIsSavingPartition(false);
     }
@@ -737,7 +740,14 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       ? 'Enable this course? It will be marked as published and open for trainee registrations.'
       : 'Disable this course? It will be suspended and hidden from active trainee registrations.';
 
-    if (!confirm(confirmMsg)) return;
+    const confirmed = await confirmDialog({
+      title: isCurrentlyDisabled ? 'Enable Course' : 'Disable Course',
+      message: confirmMsg,
+      confirmText: isCurrentlyDisabled ? 'Enable Course' : 'Disable Course',
+      cancelText: 'Cancel',
+      variant: isCurrentlyDisabled ? 'primary' : 'warning',
+    });
+    if (!confirmed) return;
 
     setIsUpdatingStatus(true);
     try {
@@ -757,12 +767,13 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           ...prev,
           course: { ...prev.course, status: finalStatus },
         }));
+        toast.success(isCurrentlyDisabled ? 'Course enabled and published.' : 'Course disabled and suspended.');
       } else {
         setData((prev: any) => ({
           ...prev,
           course: { ...prev.course, status: currentStatus },
         }));
-        alert(json?.error || 'Failed to update course status');
+        toast.error(json?.error || 'Failed to update course status');
       }
     } catch (err: any) {
       console.error(err);
@@ -770,7 +781,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         ...prev,
         course: { ...prev.course, status: currentStatus },
       }));
-      alert(err?.message || 'Error updating course status');
+      toast.error(err?.message || 'Error updating course status');
     } finally {
       setIsUpdatingStatus(false);
     }
@@ -778,19 +789,27 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
 
   // 1. MATERIAL / SYLLABUS / PPT HANDLERS
   const handleDeleteMaterial = async (materialId: string, title: string) => {
-    if (!confirm(`Are you sure you want to remove "${title}"?`)) return;
+    const confirmed = await confirmDialog({
+      title: 'Remove Material',
+      message: `Are you sure you want to remove "${title}"?`,
+      confirmText: 'Remove Material',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
     try {
       const res = await fetch(`/api/admin/courses/${courseId}/materials/${materialId}`, {
         method: 'DELETE',
       });
       if (res.ok) {
         setMaterials((prev) => prev.filter((m) => m.id !== materialId));
+        toast.success(`Removed "${title}".`);
       } else {
-        alert('Failed to delete material');
+        toast.error('Failed to delete material');
       }
     } catch (err) {
       console.error(err);
-      alert('Error deleting material');
+      toast.error('Error deleting material');
     }
   };
 
@@ -807,11 +826,11 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       if (ok && json?.success) {
         setProcedures(json.data);
       } else {
-        alert(json?.error || 'Failed to save procedural steps');
+        toast.error(json?.error || 'Failed to save procedural steps');
       }
     } catch (err) {
       console.error(err);
-      alert('Error saving procedural roadmap');
+      toast.error('Error saving procedural roadmap');
     } finally {
       setIsSavingProcedures(false);
     }
@@ -878,7 +897,14 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
   };
 
   const handleDeleteProcedure = async (stepId: string) => {
-    if (!confirm('Remove this procedural step?')) return;
+    const confirmed = await confirmDialog({
+      title: 'Remove Procedural Step',
+      message: 'Remove this procedural step?',
+      confirmText: 'Remove Step',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
     const updated = procedures.filter((p) => p.id !== stepId).map((p, idx) => ({ ...p, stepNumber: idx + 1 }));
     setProcedures(updated);
     await handleSaveProceduresToServer(updated);
@@ -934,6 +960,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           // Immediately open Question Builder so admin can manually add questions!
           handleOpenQuestionsModal(createdAsm);
         }
+        toast.success(editingAssessmentId ? 'Assessment updated.' : 'Assessment created.');
         setAssessmentForm({
           title: '',
           type: 'WRITTEN',
@@ -943,30 +970,38 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           description: '',
         });
       } else {
-        alert(json?.error || 'Failed to save assessment');
+        toast.error(json?.error || 'Failed to save assessment');
       }
     } catch (err: any) {
       console.error(err);
-      alert('Error saving assessment');
+      toast.error('Error saving assessment');
     } finally {
       setIsCreatingAssessment(false);
     }
   };
 
   const handleDeleteAssessment = async (assessmentId: string, title: string) => {
-    if (!confirm(`Are you sure you want to delete assessment "${title}"?`)) return;
+    const confirmed = await confirmDialog({
+      title: 'Delete Assessment',
+      message: `Are you sure you want to delete assessment "${title}"?`,
+      confirmText: 'Delete Assessment',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
     try {
       const res = await fetch(`/api/admin/courses/${courseId}/assessments/${assessmentId}`, {
         method: 'DELETE',
       });
       if (res.ok) {
         setAssessments((prev) => prev.filter((a) => a.id !== assessmentId));
+        toast.success(`Assessment "${title}" deleted.`);
       } else {
-        alert('Failed to delete assessment');
+        toast.error('Failed to delete assessment');
       }
     } catch (err) {
       console.error(err);
-      alert('Error deleting assessment');
+      toast.error('Error deleting assessment');
     }
   };
 
@@ -1101,24 +1136,24 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
     e.preventDefault();
     if (!selectedAssessmentForQuestions) return;
     if (!questionForm.questionText.trim()) {
-      alert('Please enter the question prompt / text.');
+      toast.warning('Please enter the question prompt / text.');
       return;
     }
 
     if (questionForm.questionType === 'MULTIPLE_CHOICE') {
       const hasEmptyChoice = questionForm.choices.some((c) => !c.text.trim());
       if (hasEmptyChoice) {
-        alert('Please fill in text for all options, or remove extra ones.');
+        toast.warning('Please fill in text for all options, or remove extra ones.');
         return;
       }
       const hasCorrect = questionForm.choices.some((c) => c.isCorrect);
       if (!hasCorrect) {
-        alert('Please select which option is the correct answer.');
+        toast.warning('Please select which option is the correct answer.');
         return;
       }
     } else if (questionForm.questionType === 'IDENTIFICATION') {
       if (!questionForm.choices[0]?.text.trim()) {
-        alert('Please specify the expected correct answer / keyword.');
+        toast.warning('Please specify the expected correct answer / keyword.');
         return;
       }
     }
@@ -1164,16 +1199,17 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         }
 
         // Reset form for next question
+        toast.success(editingQuestionId ? 'Question updated.' : 'Question added.');
         resetQuestionForm(questionForm.questionType);
         if (editingQuestionId) {
           setShowQuestionForm(false);
         }
       } else {
-        alert(json?.error || 'Failed to save question');
+        toast.error(json?.error || 'Failed to save question');
       }
     } catch (err: any) {
       console.error(err);
-      alert('Error saving question: ' + (err.message || err.toString()));
+      toast.error('Error saving question: ' + (err.message || err.toString()));
     } finally {
       setIsSavingQuestion(false);
     }
@@ -1197,7 +1233,14 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
 
   const handleDeleteQuestion = async (questionId: string) => {
     if (!selectedAssessmentForQuestions) return;
-    if (!confirm('Are you sure you want to delete this question?')) return;
+    const confirmed = await confirmDialog({
+      title: 'Delete Question',
+      message: 'Are you sure you want to delete this question?',
+      confirmText: 'Delete Question',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
 
     setDeletingQuestionId(questionId);
     try {
@@ -1219,12 +1262,13 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           resetQuestionForm();
           setShowQuestionForm(false);
         }
+        toast.success('Question deleted.');
       } else {
-        alert(json?.error || 'Failed to delete question');
+        toast.error(json?.error || 'Failed to delete question');
       }
     } catch (err: any) {
       console.error(err);
-      alert('Error deleting question');
+      toast.error('Error deleting question');
     } finally {
       setDeletingQuestionId(null);
     }
@@ -1250,15 +1294,17 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       }
       const { ok, data: json } = await safeParseResponse(res);
       if (ok && json?.success) {
+        toast.success(editingModuleId ? 'Module updated.' : 'Module created.');
         setModuleModal(false);
         setEditingModuleId(null);
         setModuleForm({ title: '', description: '' });
         loadData();
       } else {
-        alert(json?.error || 'Failed to save module');
+        toast.error(json?.error || 'Failed to save module');
       }
     } catch (err) {
       console.error(err);
+      toast.error('Error saving module');
     }
   };
 
@@ -1283,22 +1329,30 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       const { ok, data: json } = await safeParseResponse(res);
 
       if (ok) {
+        toast.success('Lesson uploaded successfully.');
         setLessonModal({ open: false, moduleId: null });
         setLessonForm({ title: '', description: '', material_type: 'DOCUMENT', external_url: '', file: null });
         loadData();
       } else {
-        alert(json?.error || 'Failed to upload lesson');
+        toast.error(json?.error || 'Failed to upload lesson');
       }
     } catch (err) {
       console.error(err);
-      alert('An error occurred during upload.');
+      toast.error('An error occurred during upload.');
     } finally {
       setIsUploadingLesson(false);
     }
   };
 
   const handleDeleteModule = async (moduleId: string, title: string) => {
-    if (!confirm(`Are you sure you want to delete module "${title}" and all its lessons?`)) return;
+    const confirmed = await confirmDialog({
+      title: 'Delete Module',
+      message: `Are you sure you want to delete module "${title}" and all its lessons?`,
+      confirmText: 'Delete Module',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
 
     setDeletingModuleId(moduleId);
     try {
@@ -1308,19 +1362,27 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       const { ok, data: json } = await safeParseResponse(res);
       if (ok && json?.success) {
         setModules((prev) => prev.filter((m: any) => m.id !== moduleId));
+        toast.success(`Module "${title}" deleted.`);
       } else {
-        alert(json?.error || 'Failed to delete module');
+        toast.error(json?.error || 'Failed to delete module');
       }
     } catch (err: any) {
       console.error(err);
-      alert('Error deleting module: ' + (err.message || err.toString()));
+      toast.error('Error deleting module: ' + (err.message || err.toString()));
     } finally {
       setDeletingModuleId(null);
     }
   };
 
   const handleDeleteLesson = async (moduleId: string, lessonId: string, title: string) => {
-    if (!confirm(`Are you sure you want to delete lesson "${title}"?`)) return;
+    const confirmed = await confirmDialog({
+      title: 'Delete Lesson',
+      message: `Are you sure you want to delete lesson "${title}"?`,
+      confirmText: 'Delete Lesson',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
 
     setDeletingLessonId(lessonId);
     try {
@@ -1340,12 +1402,13 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
             return mod;
           })
         );
+        toast.success(`Lesson "${title}" deleted.`);
       } else {
-        alert(json?.error || 'Failed to delete lesson');
+        toast.error(json?.error || 'Failed to delete lesson');
       }
     } catch (err: any) {
       console.error(err);
-      alert('Error deleting lesson: ' + (err.message || err.toString()));
+      toast.error('Error deleting lesson: ' + (err.message || err.toString()));
     } finally {
       setDeletingLessonId(null);
     }
@@ -1354,24 +1417,24 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
   if (loading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
-          <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-full" />
-          <div className="h-8 w-80 max-w-full bg-slate-200 dark:bg-slate-800 rounded-lg" />
+        <div className="p-6 sm:p-8 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-badge" />
+          <div className="h-8 w-80 max-w-full bg-slate-200 dark:bg-slate-800 rounded-panel" />
           <div className="h-4 w-2/3 bg-slate-100 dark:bg-slate-800/60 rounded-md" />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div key={i} className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-3">
               <div className="h-4 w-28 bg-slate-200 dark:bg-slate-800 rounded" />
-              <div className="h-7 w-20 bg-slate-200 dark:bg-slate-800 rounded-lg" />
+              <div className="h-7 w-20 bg-slate-200 dark:bg-slate-800 rounded-panel" />
               <div className="h-3 w-36 bg-slate-100 dark:bg-slate-800/60 rounded" />
             </div>
           ))}
         </div>
-        <div className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
-          <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded-lg" />
+        <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded-panel" />
           {[1, 2, 3, 4].map((j) => (
-            <div key={j} className="h-14 w-full bg-slate-100 dark:bg-slate-800/50 rounded-xl" />
+            <div key={j} className="h-14 w-full bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
           ))}
         </div>
       </div>
@@ -1380,12 +1443,12 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
 
   if (!data || !data.course) {
     return (
-      <div className="max-w-2xl mx-auto my-12 p-8 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-rose-500/20 shadow-xl text-center space-y-4">
-        <div className="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
+      <div className="max-w-2xl mx-auto my-12 p-8 rounded-card bg-white dark:bg-[#0c1a2c] border border-rose-500/20 shadow-xl text-center space-y-4">
+        <div className="w-12 h-12 rounded-icon bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
           <AlertCircle className="w-6 h-6" />
         </div>
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">Unable to Load Course Curriculum</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400 font-mono bg-slate-100 dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+        <p className="text-sm text-slate-500 dark:text-slate-400 font-mono bg-slate-100 dark:bg-slate-900/60 p-3 rounded-panel border border-slate-200 dark:border-slate-800">
           {data?.details || 'Course record could not be retrieved from the server.'}
         </p>
         <div className="flex items-center justify-center gap-3 pt-2">
@@ -1394,13 +1457,13 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               setLoading(true);
               loadData();
             }}
-            className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition-colors cursor-pointer"
+            className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-button text-sm font-semibold transition-colors cursor-pointer"
           >
             Retry
           </button>
           <Link
             href="/admin/courses"
-            className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl text-sm font-semibold transition-colors"
+            className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-button text-sm font-semibold transition-colors"
           >
             Back to Courses
           </Link>
@@ -1418,7 +1481,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         <div className="flex items-center gap-4">
           <Link
             href="/admin/courses"
-            className="p-2 rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-emerald-500 transition-colors"
+            className="p-2 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-emerald-500 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -1458,7 +1521,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
             type="button"
             onClick={handleToggleCourseStatus}
             disabled={isUpdatingStatus}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer ${
+            className={`px-3 py-1.5 rounded-button border text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer ${
               ['SUSPENDED', 'DISABLED', 'INACTIVE'].includes((course.status || '').toUpperCase())
                 ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20'
                 : 'border-amber-500/30 bg-amber-500/10 text-amber-600 hover:bg-amber-500/20'
@@ -1486,7 +1549,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
 
       {/* Professional Course Overview Specs */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
             <Clock className="w-3.5 h-3.5 text-emerald-500" />
             <span>Duration</span>
@@ -1499,7 +1562,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
             <Users className="w-3.5 h-3.5 text-blue-500" />
             <span>Class Capacity</span>
@@ -1515,7 +1578,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
             <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
             <span>Tuition Rate</span>
@@ -1526,7 +1589,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           <div className="text-[10px] text-slate-400 font-mono">Standard Course Fee</div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
             <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
             <span>Status</span>
@@ -1541,10 +1604,10 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       </div>
 
       {/* Course Schedule Partition & Training Roadmap */}
-      <div className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+      <div className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/30 shrink-0">
+            <div className="w-10 h-10 rounded-icon bg-gradient-to-br from-emerald-500/20 to-blue-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/30 shrink-0">
               <Calendar className="w-5 h-5" />
             </div>
             <div>
@@ -1552,11 +1615,11 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 <h3 className="font-extrabold text-sm text-slate-900 dark:text-white font-heading">
                   Course Schedule Partition &amp; Training Roadmap
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                   {Math.ceil((course.duration_hours || 40) / 8)} Days Total
                 </span>
                 {partitionSaveSuccess && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500 text-white animate-in fade-in">
+                  <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500 text-white animate-in fade-in">
                     Saved ✓
                   </span>
                 )}
@@ -1572,7 +1635,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               <button
                 type="button"
                 onClick={() => setIsEditingPartition(true)}
-                className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-button border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
               >
                 <Edit3 className="w-3.5 h-3.5 text-blue-500" />
                 <span>Configure Partition</span>
@@ -1587,7 +1650,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     setCustomPracticalDays(course.practical_days ?? course.practicalDays ?? Math.max(0, total - (course.theory_days ?? 1)));
                     setIsEditingPartition(false);
                   }}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white cursor-pointer"
+                  className="px-3 py-1.5 rounded-button text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1595,7 +1658,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   type="button"
                   disabled={isSavingPartition}
                   onClick={() => handleSaveSchedulePartition(customTheoryDays, customPracticalDays)}
-                  className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-1.5 rounded-button bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                 >
                   {isSavingPartition ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                   <span>Save Partition</span>
@@ -1608,7 +1671,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         {/* Partition Details & Controls */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
           {/* Theory Phase Card */}
-          <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-500/20 space-y-2">
+          <div className="p-4 rounded-panel bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-500/20 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono font-bold uppercase text-blue-700 dark:text-blue-400 flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5" />
@@ -1633,7 +1696,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     setCustomTheoryDays(val);
                     setCustomPracticalDays(Math.max(0, total - val));
                   }}
-                  className="w-16 px-2.5 py-1 rounded-lg border border-blue-300 dark:border-blue-500/30 bg-white dark:bg-slate-900/60 text-center font-mono font-bold text-xs"
+                  className="w-16 px-2.5 py-1 rounded-input border border-blue-300 dark:border-blue-500/30 bg-white dark:bg-slate-900/60 text-center font-mono font-bold text-xs"
                 />
                 <span className="text-xs text-slate-500 font-mono">Day(s)</span>
               </div>
@@ -1651,7 +1714,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           </div>
 
           {/* Practical Phase Card */}
-          <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-500/20 space-y-2">
+          <div className="p-4 rounded-panel bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-500/20 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono font-bold uppercase text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5" />
@@ -1676,7 +1739,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     setCustomPracticalDays(val);
                     setCustomTheoryDays(Math.max(1, total - val));
                   }}
-                  className="w-16 px-2.5 py-1 rounded-lg border border-emerald-300 dark:border-emerald-500/30 bg-white dark:bg-slate-900/60 text-center font-mono font-bold text-xs"
+                  className="w-16 px-2.5 py-1 rounded-input border border-emerald-300 dark:border-emerald-500/30 bg-white dark:bg-slate-900/60 text-center font-mono font-bold text-xs"
                 />
                 <span className="text-xs text-slate-500 font-mono">Day(s)</span>
               </div>
@@ -1694,7 +1757,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           </div>
 
           {/* Presets and Summary Card */}
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2 flex flex-col justify-between">
+          <div className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2 flex flex-col justify-between">
             <div>
               <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block mb-1">
                 Quick Partition Presets
@@ -1709,7 +1772,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     setCustomPracticalDays(Math.max(0, total - t));
                     setIsEditingPartition(true);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-white/5 border border-slate-200 dark:border-slate-800 text-[10px] font-mono font-bold hover:border-emerald-500 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-button bg-white dark:bg-white/5 border border-slate-200 dark:border-slate-800 text-[10px] font-mono font-bold hover:border-emerald-500 transition-colors cursor-pointer"
                 >
                   40/60 Split
                 </button>
@@ -1723,7 +1786,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     setCustomPracticalDays(Math.max(0, total - t));
                     setIsEditingPartition(true);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-white/5 border border-slate-200 dark:border-slate-800 text-[10px] font-mono font-bold hover:border-emerald-500 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-button bg-white dark:bg-white/5 border border-slate-200 dark:border-slate-800 text-[10px] font-mono font-bold hover:border-emerald-500 transition-colors cursor-pointer"
                 >
                   Match Modules
                 </button>
@@ -1736,7 +1799,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     setCustomPracticalDays(Math.max(0, total - t));
                     setIsEditingPartition(true);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-white/5 border border-slate-200 dark:border-slate-800 text-[10px] font-mono font-bold hover:border-emerald-500 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-button bg-white dark:bg-white/5 border border-slate-200 dark:border-slate-800 text-[10px] font-mono font-bold hover:border-emerald-500 transition-colors cursor-pointer"
                 >
                   50/50 Split
                 </button>
@@ -1760,7 +1823,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               return (
                 <div
                   key={dayNum}
-                  className={`p-2.5 rounded-xl border text-center space-y-1 transition-all ${
+                  className={`p-2.5 rounded-panel border text-center space-y-1 transition-all ${
                     isTheory
                       ? 'bg-blue-50/80 dark:bg-blue-950/30 border-blue-200 dark:border-blue-500/30 text-blue-900 dark:text-blue-200'
                       : 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-500/30 text-emerald-900 dark:text-emerald-200'
@@ -1798,7 +1861,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         >
           <Presentation className="w-4 h-4" />
           <span>Syllabus & Lecture PPTs</span>
-          <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">
+          <span className="px-1.5 py-0.2 rounded-badge text-[10px] font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">
             {materials.length}
           </span>
         </button>
@@ -1813,7 +1876,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         >
           <Compass className="w-4 h-4" />
           <span>Procedural Workflow (Trainee Roadmap)</span>
-          <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">
+          <span className="px-1.5 py-0.2 rounded-badge text-[10px] font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">
             {procedures.length}
           </span>
         </button>
@@ -1828,7 +1891,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         >
           <GraduationCap className="w-4 h-4" />
           <span>Course Assessments</span>
-          <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">
+          <span className="px-1.5 py-0.2 rounded-badge text-[10px] font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">
             {assessments.length}
           </span>
         </button>
@@ -1843,7 +1906,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         >
           <Layers className="w-4 h-4" />
           <span>Curriculum Modules</span>
-          <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">
+          <span className="px-1.5 py-0.2 rounded-badge text-[10px] font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">
             {modules.length}
           </span>
         </button>
@@ -1867,11 +1930,11 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
 
           {/* Live Direct Upload Progress with Running Line and Percentage */}
           {activeUploads.length > 0 && activeUploads.map((upload) => (
-            <div key={upload.id} className="p-4 rounded-2xl border-2 border-blue-500/40 bg-white dark:bg-[#0c1a2c] shadow-lg shadow-blue-500/10 space-y-3 animate-in fade-in duration-200">
+            <div key={upload.id} className="p-4 rounded-panel border-2 border-blue-500/40 bg-white dark:bg-[#0c1a2c] shadow-lg shadow-blue-500/10 space-y-3 animate-in fade-in duration-200">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <div
-                    className={`p-3 rounded-xl shrink-0 ${
+                    className={`p-3 rounded-panel shrink-0 ${
                       upload.materialType === 'PRESENTATION'
                         ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
                         : upload.materialType === 'VIDEO'
@@ -1918,7 +1981,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-sm font-mono font-extrabold px-3 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                  <span className="text-sm font-mono font-extrabold px-3 py-1 rounded-badge bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                     {upload.progress}%
                   </span>
                 </div>
@@ -1937,7 +2000,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           ))}
 
           {materials.length === 0 ? (
-            <div className="p-8 md:p-12 text-center border-2 border-dashed rounded-3xl transition-all duration-200 select-none space-y-5 border-slate-300 dark:border-slate-800 bg-white/50 dark:bg-[#0c1a2c]">
+            <div className="p-8 md:p-12 text-center border-2 border-dashed rounded-card transition-all duration-200 select-none space-y-5 border-slate-300 dark:border-slate-800 bg-white/50 dark:bg-[#0c1a2c]">
               {/* Drag and Drop Zone */}
               <div
                 onDragOver={(e) => {
@@ -1964,14 +2027,14 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   }
                 }}
                 onClick={() => syllabusFileInputRef.current?.click()}
-                className={`p-6 rounded-2xl border border-dashed transition-all duration-200 cursor-pointer space-y-3 ${
+                className={`p-6 rounded-panel border border-dashed transition-all duration-200 cursor-pointer space-y-3 ${
                   isDraggingTab
                     ? 'border-emerald-500 bg-emerald-500/15 scale-[1.01] shadow-xl shadow-emerald-500/20 ring-4 ring-emerald-500/20'
                     : 'border-slate-300 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/60 hover:border-emerald-500/60 hover:bg-emerald-50/10'
                 }`}
               >
                 <div
-                  className={`p-3.5 rounded-2xl w-fit mx-auto transition-transform ${
+                  className={`p-3.5 rounded-panel w-fit mx-auto transition-transform ${
                     isDraggingTab
                       ? 'bg-emerald-500 text-white scale-110 animate-bounce'
                       : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
@@ -1996,7 +2059,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       e.stopPropagation();
                       syllabusFileInputRef.current?.click();
                     }}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-md shadow-emerald-600/20 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-md shadow-emerald-600/20 transition-colors cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     Browse Files
@@ -2023,7 +2086,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       placeholder="Paste cloud / LMS / web link (https://...)"
                       value={pastedLink}
                       onChange={(e) => setPastedLink(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-emerald-500 font-mono"
+                      className="w-full pl-9 pr-3 py-2 text-xs rounded-input bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-emerald-500 font-mono"
                     />
                   </div>
                   <input
@@ -2031,12 +2094,12 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     placeholder="Link Title (optional)"
                     value={pastedLinkTitle}
                     onChange={(e) => setPastedLinkTitle(e.target.value)}
-                    className="sm:w-44 px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-emerald-500"
+                    className="sm:w-44 px-3 py-2 text-xs rounded-input bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-emerald-500"
                   />
                   <button
                     type="submit"
                     disabled={!pastedLink.trim() || isSavingLink}
-                    className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-md disabled:opacity-40 transition-all shrink-0 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-md disabled:opacity-40 transition-all shrink-0 inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>{isSavingLink ? 'Adding...' : 'Add Link'}</span>
@@ -2050,7 +2113,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           ) : (
             <div className="space-y-3">
               {/* Quick Drop & Paste Link in Placeholder */}
-              <div className="p-3.5 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-800 bg-white/40 dark:bg-[#0c1a2c] space-y-3">
+              <div className="p-3.5 rounded-panel border-2 border-dashed border-slate-300 dark:border-slate-800 bg-white/40 dark:bg-[#0c1a2c] space-y-3">
                 <div
                   onDragOver={(e) => {
                     e.preventDefault();
@@ -2076,7 +2139,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     }
                   }}
                   onClick={() => syllabusFileInputRef.current?.click()}
-                  className={`p-3 rounded-xl border border-dashed transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 ${
+                  className={`p-3 rounded-panel border border-dashed transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 ${
                     isDraggingTab
                       ? 'border-emerald-500 bg-emerald-500/15 scale-[1.01] shadow-lg shadow-emerald-500/20 ring-2 ring-emerald-500/30'
                       : 'border-slate-200/80 dark:border-slate-800 bg-white/50 dark:bg-slate-900/60 hover:border-emerald-500/60 hover:bg-emerald-50/10'
@@ -2084,7 +2147,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`p-2 rounded-xl ${
+                      className={`p-2 rounded-panel ${
                         isDraggingTab
                           ? 'bg-emerald-500 text-white animate-bounce'
                           : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
@@ -2109,7 +2172,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       e.stopPropagation();
                       syllabusFileInputRef.current?.click();
                     }}
-                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-emerald-500/10 text-slate-600 dark:text-slate-300 text-xs font-semibold cursor-pointer"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-slate-100 dark:bg-white/10 hover:bg-emerald-500/10 text-slate-600 dark:text-slate-300 text-xs font-semibold cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Browse File
@@ -2125,7 +2188,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       placeholder="Paste resource / cloud link in placeholder (https://...)"
                       value={pastedLink}
                       onChange={(e) => setPastedLink(e.target.value)}
-                      className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-emerald-500 font-mono"
+                      className="w-full pl-9 pr-3 py-1.5 text-xs rounded-input bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-emerald-500 font-mono"
                     />
                   </div>
                   <input
@@ -2133,12 +2196,12 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     placeholder="Title (optional)"
                     value={pastedLinkTitle}
                     onChange={(e) => setPastedLinkTitle(e.target.value)}
-                    className="sm:w-40 px-3 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-emerald-500"
+                    className="sm:w-40 px-3 py-1.5 text-xs rounded-input bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-emerald-500"
                   />
                   <button
                     type="submit"
                     disabled={!pastedLink.trim() || isSavingLink}
-                    className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs disabled:opacity-40 transition-all shrink-0 inline-flex items-center justify-center gap-1 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs disabled:opacity-40 transition-all shrink-0 inline-flex items-center justify-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>{isSavingLink ? 'Adding...' : 'Add Link'}</span>
@@ -2150,11 +2213,11 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               {materials.map((mat) => (
                 <div
                   key={mat.id}
-                  className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-emerald-500/40 transition-colors"
+                  className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-emerald-500/40 transition-colors"
                 >
                   <div className="flex items-start gap-3">
                     <div
-                      className={`p-3 rounded-xl shrink-0 ${
+                      className={`p-3 rounded-panel shrink-0 ${
                         mat.materialType === 'PRESENTATION'
                           ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
                           : mat.materialType === 'SYLLABUS'
@@ -2213,7 +2276,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           download={mat.fileName || true}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors"
+                          className="px-2.5 py-1 rounded-button bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors"
                         >
                           <Download className="w-3 h-3" />
                           <span>Download</span>
@@ -2224,14 +2287,14 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           href={mat.externalUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors"
+                          className="px-2.5 py-1 rounded-button bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors"
                         >
                           <span>Open Link</span>
                         </a>
                       )}
                       <button
                         onClick={() => handleDeleteMaterial(mat.id, mat.title)}
-                        className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                        className="p-1 rounded-button text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                         title="Delete material"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -2249,7 +2312,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       {/* ================= TAB 2: PROCEDURAL WORKFLOW ("WHAT TRAINEE MUST UNDERGO") ================= */}
       {activeTab === 'PROCEDURAL' && (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-blue-500/10 via-indigo-500/5 to-transparent border border-blue-500/20">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-panel bg-gradient-to-r from-blue-500/10 via-indigo-500/5 to-transparent border border-blue-500/20">
             <div>
               <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                 <Compass className="w-5 h-5 text-blue-500" />
@@ -2262,7 +2325,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
             <div className="flex items-center gap-2">
               <button
                 onClick={handleOpenAddProcedureModal}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/25 transition-all"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/25 transition-all"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Step</span>
@@ -2275,11 +2338,11 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
             {procedures.map((step, idx) => (
               <div
                 key={step.id}
-                className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:border-blue-500/40 transition-colors"
+                className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:border-blue-500/40 transition-colors"
               >
                 <div className="flex items-start gap-3.5 flex-1">
                   {/* Step Number Circle */}
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">
+                  <div className="w-8 h-8 rounded-icon bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">
                     {step.stepNumber}
                   </div>
 
@@ -2329,7 +2392,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   <button
                     disabled={idx === 0}
                     onClick={() => handleMoveProcedure(idx, 'UP')}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition-colors"
+                    className="p-1.5 rounded-button text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition-colors"
                     title="Move Step Up"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
@@ -2337,21 +2400,21 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   <button
                     disabled={idx === procedures.length - 1}
                     onClick={() => handleMoveProcedure(idx, 'DOWN')}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition-colors"
+                    className="p-1.5 rounded-button text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition-colors"
                     title="Move Step Down"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => handleOpenEditProcedureModal(step)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-colors"
+                    className="p-1.5 rounded-button text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-colors"
                     title="Edit Step"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => handleDeleteProcedure(step.id)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                    className="p-1.5 rounded-button text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                     title="Delete Step"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -2366,7 +2429,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       {/* ================= TAB 3: COURSE ASSESSMENTS ================= */}
       {activeTab === 'ASSESSMENTS' && (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent border border-amber-500/20">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-panel bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent border border-amber-500/20">
             <div>
               <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                 <GraduationCap className="w-5 h-5 text-amber-500" />
@@ -2389,7 +2452,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 });
                 setAssessmentModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs shadow-md shadow-amber-500/25 transition-all self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-button bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs shadow-md shadow-amber-500/25 transition-all self-start sm:self-auto"
             >
               <Plus className="w-4 h-4" />
               <span>Add Assessment</span>
@@ -2397,7 +2460,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           </div>
 
           {assessments.length === 0 ? (
-            <div className="p-12 text-center border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl bg-white/50 dark:bg-[#0c1a2c] space-y-3">
+            <div className="p-12 text-center border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-card bg-white/50 dark:bg-[#0c1a2c] space-y-3">
               <GraduationCap className="w-10 h-10 text-slate-400 mx-auto" />
               <div>
                 <h3 className="font-bold text-sm text-slate-800 dark:text-slate-200">No Assessments Created Yet</h3>
@@ -2418,7 +2481,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   });
                   setAssessmentModalOpen(true);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-button bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 Add Course Assessment Now
@@ -2429,7 +2492,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               {assessments.map((asm) => (
                 <div
                   key={asm.id}
-                  className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-amber-500/40 transition-colors"
+                  className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-amber-500/40 transition-colors"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2489,7 +2552,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           });
                           setAssessmentModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-300 font-semibold text-[11px] transition-colors cursor-pointer border border-slate-200 dark:border-slate-800"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-button bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-300 font-semibold text-[11px] transition-colors cursor-pointer border border-slate-200 dark:border-slate-800"
                         title="Edit assessment"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -2498,7 +2561,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       <button
                         type="button"
                         onClick={() => handleOpenQuestionsModal(asm)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-500/10 dark:text-amber-300 dark:hover:bg-amber-500/20 text-amber-700 font-semibold text-[11px] transition-colors cursor-pointer border border-amber-500/20"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-button bg-amber-50 hover:bg-amber-100 dark:bg-amber-500/10 dark:text-amber-300 dark:hover:bg-amber-500/20 text-amber-700 font-semibold text-[11px] transition-colors cursor-pointer border border-amber-500/20"
                         title="Manually create and manage questions"
                       >
                         <ListChecks className="w-3.5 h-3.5" />
@@ -2507,7 +2570,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       <button
                         type="button"
                         onClick={() => handleDeleteAssessment(asm.id, asm.title)}
-                        className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+                        className="p-1 rounded-button text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
                         title="Delete assessment"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -2535,14 +2598,14 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 setModuleForm({ title: '', description: '' });
                 setModuleModal(true);
               }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-400 dark:hover:bg-emerald-500/20 text-emerald-700 font-semibold text-xs transition-colors"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-button bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-400 dark:hover:bg-emerald-500/20 text-emerald-700 font-semibold text-xs transition-colors"
             >
               <Plus className="w-4 h-4" /> Add Module
             </button>
           </div>
 
           {modules.length === 0 ? (
-            <div className="p-8 text-center border border-dashed border-slate-300 dark:border-slate-800 rounded-3xl text-sm text-slate-500">
+            <div className="p-8 text-center border border-dashed border-slate-300 dark:border-slate-800 rounded-card text-sm text-slate-500">
               No modules added yet. Start building your curriculum!
             </div>
           ) : (
@@ -2550,7 +2613,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               {modules.map((mod: any, idx: number) => (
                 <div
                   key={mod.id}
-                  className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+                  className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
                 >
                   <div className="flex items-start justify-between">
                     <div>
@@ -2572,7 +2635,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           setModuleForm({ title: mod.title, description: mod.description || '' });
                           setModuleModal(true);
                         }}
-                        className="text-xs font-semibold text-amber-600 hover:text-amber-700 flex items-center gap-1 bg-amber-50 hover:bg-amber-100 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20 px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer"
+                        className="text-xs font-semibold text-amber-600 hover:text-amber-700 flex items-center gap-1 bg-amber-50 hover:bg-amber-100 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20 px-2.5 py-1.5 rounded-button transition-colors cursor-pointer"
                         title="Edit module"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -2582,7 +2645,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       <button
                         type="button"
                         onClick={() => setLessonModal({ open: true, moduleId: mod.id })}
-                        className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 bg-blue-50 hover:bg-blue-100 dark:bg-blue-500/10 dark:text-blue-400 dark:hover:bg-blue-500/20 px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer"
+                        className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 bg-blue-50 hover:bg-blue-100 dark:bg-blue-500/10 dark:text-blue-400 dark:hover:bg-blue-500/20 px-2.5 py-1.5 rounded-button transition-colors cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add Lesson</span>
@@ -2593,7 +2656,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                         onClick={() => handleDeleteModule(mod.id, mod.title)}
                         disabled={deletingModuleId === mod.id}
                         title="Delete module"
-                        className="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20 px-2.5 py-1.5 rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
+                        className="text-xs font-semibold text-rose-600 hover:text-rose-700 flex items-center gap-1 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20 px-2.5 py-1.5 rounded-button transition-colors disabled:opacity-50 cursor-pointer"
                       >
                         {deletingModuleId === mod.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2612,7 +2675,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                         .map((lesson: any) => (
                           <div
                             key={lesson.id}
-                            className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3"
+                            className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3"
                           >
                             <div className="flex items-center gap-3 min-w-0 flex-1">
                               {lesson.material_type === 'VIDEO' ? (
@@ -2645,7 +2708,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                                 onClick={() => handleDeleteLesson(mod.id, lesson.id, lesson.title)}
                                 disabled={deletingLessonId === lesson.id}
                                 title="Delete Lesson"
-                                className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 transition-colors cursor-pointer disabled:opacity-50"
+                                className="p-1 rounded-button text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 transition-colors cursor-pointer disabled:opacity-50"
                               >
                                 {deletingLessonId === lesson.id ? (
                                   <Loader2 className="w-3.5 h-3.5 animate-spin text-rose-500" />
@@ -2684,7 +2747,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -2709,7 +2772,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                         phase: e.target.value as any,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-semibold"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-semibold"
                   >
                     <option value="PREREQUISITE">Pre-Requisite & Verification</option>
                     <option value="THEORY">Classroom Theory & Syllabus Orientation</option>
@@ -2729,7 +2792,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     value={procedureForm.title}
                     onChange={(e) => setProcedureForm({ ...procedureForm, title: e.target.value })}
                     placeholder="e.g. Bridge Simulator Emergency Maneuvers Drill..."
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
                   />
                 </div>
 
@@ -2743,7 +2806,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     value={procedureForm.description}
                     onChange={(e) => setProcedureForm({ ...procedureForm, description: e.target.value })}
                     placeholder="Outline the specific tasks, procedures, or drills the trainee is required to execute..."
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
                   />
                 </div>
 
@@ -2757,7 +2820,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       min={1}
                       value={procedureForm.hours}
                       onChange={(e) => setProcedureForm({ ...procedureForm, hours: parseInt(e.target.value, 10) || 1 })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
                     />
                   </div>
 
@@ -2779,14 +2842,14 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   <button
                     type="button"
                     onClick={() => setProcedureModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold"
+                    className="px-4 py-2 rounded-button bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSavingProcedures}
-                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md disabled:opacity-50"
+                    className="px-4 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md disabled:opacity-50"
                   >
                     {isSavingProcedures ? 'Saving...' : editingProcedureId ? 'Update Step' : 'Add Step to Roadmap'}
                   </button>
@@ -2812,7 +2875,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -2835,7 +2898,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     value={assessmentForm.title}
                     onChange={(e) => setAssessmentForm({ ...assessmentForm, title: e.target.value })}
                     placeholder="e.g. Comprehensive Written Exam, Bridge Radar Simulation Drill..."
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
                   />
                 </div>
 
@@ -2846,7 +2909,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   <select
                     value={assessmentForm.type}
                     onChange={(e) => setAssessmentForm({ ...assessmentForm, type: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-semibold"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-semibold"
                   >
                     <option value="WRITTEN">Written Theoretical Examination</option>
                     <option value="PRACTICAL">Practical Hands-on Evaluation</option>
@@ -2862,7 +2925,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   <select
                     value={assessmentForm.moduleId}
                     onChange={(e) => setAssessmentForm({ ...assessmentForm, moduleId: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-semibold"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-semibold"
                   >
                     <option value="">Course Post-Test (Unlocked after all modules)</option>
                     {modules.map((mod, idx) => (
@@ -2888,7 +2951,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       max={100}
                       value={assessmentForm.passingScore}
                       onChange={(e) => setAssessmentForm({ ...assessmentForm, passingScore: parseInt(e.target.value, 10) || 75 })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono"
                     />
                   </div>
 
@@ -2902,7 +2965,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       min={10}
                       value={assessmentForm.durationMinutes}
                       onChange={(e) => setAssessmentForm({ ...assessmentForm, durationMinutes: parseInt(e.target.value, 10) || 60 })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono"
                     />
                   </div>
                 </div>
@@ -2911,14 +2974,14 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   <button
                     type="button"
                     onClick={() => setAssessmentModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold"
+                    className="px-4 py-2 rounded-button bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isCreatingAssessment}
-                    className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold shadow-md disabled:opacity-50"
+                    className="px-4 py-2 rounded-button bg-amber-600 hover:bg-amber-700 text-white font-semibold shadow-md disabled:opacity-50"
                   >
                     {isCreatingAssessment ? 'Saving...' : editingAssessmentId ? 'Save Changes' : 'Create Assessment'}
                   </button>
@@ -2934,7 +2997,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         {moduleModal && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setModuleModal(false)} />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">{editingModuleId ? 'Edit Curriculum Module' : 'New Curriculum Module'}</h3>
                 <button onClick={() => setModuleModal(false)} className="text-slate-400 hover:text-slate-900"><X className="w-5 h-5" /></button>
@@ -2942,13 +3005,13 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               <form onSubmit={handleSaveModule} className="space-y-4">
                 <div>
                   <label className="block text-[10px] font-mono text-slate-500 uppercase mb-1">Module Title</label>
-                  <input required type="text" value={moduleForm.title} onChange={e => setModuleForm({...moduleForm, title: e.target.value})} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 outline-none text-sm" placeholder="e.g. Module 1: Bridge Watchkeeping Standards" />
+                  <input required type="text" value={moduleForm.title} onChange={e => setModuleForm({...moduleForm, title: e.target.value})} className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 outline-none text-sm" placeholder="e.g. Module 1: Bridge Watchkeeping Standards" />
                 </div>
                 <div>
                   <label className="block text-[10px] font-mono text-slate-500 uppercase mb-1">Description</label>
-                  <textarea value={moduleForm.description} onChange={e => setModuleForm({...moduleForm, description: e.target.value})} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 outline-none text-sm" placeholder="Optional description" rows={3} />
+                  <textarea value={moduleForm.description} onChange={e => setModuleForm({...moduleForm, description: e.target.value})} className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 outline-none text-sm" placeholder="Optional description" rows={3} />
                 </div>
-                <button type="submit" className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">{editingModuleId ? 'Save Changes' : 'Create Module'}</button>
+                <button type="submit" className="w-full py-2.5 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">{editingModuleId ? 'Save Changes' : 'Create Module'}</button>
               </form>
             </motion.div>
           </div>
@@ -2960,7 +3023,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         {lessonModal.open && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setLessonModal({open: false, moduleId: null})} />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">Upload Module Lesson</h3>
                 <button onClick={() => setLessonModal({open: false, moduleId: null})} className="text-slate-400 hover:text-slate-900"><X className="w-5 h-5" /></button>
@@ -2968,11 +3031,11 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               <form onSubmit={handleCreateLesson} className="space-y-4">
                 <div>
                   <label className="block text-[10px] font-mono text-slate-500 uppercase mb-1">Lesson Title</label>
-                  <input required type="text" value={lessonForm.title} onChange={e => setLessonForm({...lessonForm, title: e.target.value})} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 outline-none text-sm" placeholder="e.g. Lesson 1.1: Rules of the Road..." />
+                  <input required type="text" value={lessonForm.title} onChange={e => setLessonForm({...lessonForm, title: e.target.value})} className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 outline-none text-sm" placeholder="e.g. Lesson 1.1: Rules of the Road..." />
                 </div>
                 <div>
                   <label className="block text-[10px] font-mono text-slate-500 uppercase mb-1">Material Type</label>
-                  <select value={lessonForm.material_type} onChange={e => setLessonForm({...lessonForm, material_type: e.target.value})} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 outline-none text-sm">
+                  <select value={lessonForm.material_type} onChange={e => setLessonForm({...lessonForm, material_type: e.target.value})} className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 outline-none text-sm">
                     <option value="DOCUMENT">Document (PDF/Doc)</option>
                     <option value="PRESENTATION">Presentation (PPT)</option>
                     <option value="VIDEO">Video</option>
@@ -2995,12 +3058,12 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 </div>
                 <div>
                   <label className="block text-[10px] font-mono text-slate-500 uppercase mb-1">External Link (Optional)</label>
-                  <input type="text" value={lessonForm.external_url} onChange={e => setLessonForm({...lessonForm, external_url: e.target.value})} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 outline-none text-sm font-mono" placeholder="https://..." />
+                  <input type="text" value={lessonForm.external_url} onChange={e => setLessonForm({...lessonForm, external_url: e.target.value})} className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 outline-none text-sm font-mono" placeholder="https://..." />
                 </div>
                 <button
                   disabled={isUploadingLesson}
                   type="submit"
-                  className="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-md shadow-blue-500/20 disabled:opacity-50 flex items-center justify-center gap-2 transition-all"
+                  className="w-full py-2.5 rounded-button bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-md shadow-blue-500/20 disabled:opacity-50 flex items-center justify-center gap-2 transition-all"
                 >
                   {isUploadingLesson ? (
                     <>
@@ -3034,7 +3097,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
-              className="relative w-full max-w-4xl max-h-[90vh] flex flex-col bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl z-10 overflow-hidden"
+              className="relative w-full max-w-4xl max-h-[90vh] flex flex-col bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal shadow-2xl z-10 overflow-hidden"
             >
               {/* Modal Header */}
               <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3 bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent shrink-0">
@@ -3064,7 +3127,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 <button
                   type="button"
                   onClick={() => setQuestionsModalOpen(false)}
-                  className="p-1 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-1 rounded-button text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -3073,7 +3136,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               {/* Modal Body - Scrollable */}
               <div className="flex-1 overflow-y-auto p-5 space-y-5">
                 {/* Action Bar / Toggle */}
-                <div className="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div className="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-icon border border-slate-200 dark:border-slate-800">
                   <div className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                     <ListChecks className="w-4 h-4 text-emerald-500" />
                     <span>Questions Configured ({assessmentQuestions.length})</span>
@@ -3085,7 +3148,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                         resetQuestionForm('MULTIPLE_CHOICE');
                         setShowQuestionForm(true);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition-all shadow-xs cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-button bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition-all shadow-xs cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Create Question Manually</span>
@@ -3097,11 +3160,11 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 {showQuestionForm && (
                   <form
                     onSubmit={handleSaveQuestion}
-                    className="p-5 rounded-2xl bg-amber-500/5 border-2 border-amber-500/30 dark:border-amber-500/20 space-y-4 animate-in fade-in duration-200"
+                    className="p-5 rounded-panel bg-amber-500/5 border-2 border-amber-500/30 dark:border-amber-500/20 space-y-4 animate-in fade-in duration-200"
                   >
                     <div className="flex items-center justify-between pb-2 border-b border-amber-500/20">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-amber-500 text-white font-extrabold text-xs flex items-center justify-center">
+                        <span className="w-6 h-6 rounded-badge bg-amber-500 text-white font-extrabold text-xs flex items-center justify-center">
                           {editingQuestionId ? '✎' : '+'}
                         </span>
                         <h4 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -3126,7 +3189,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                         <label className="block text-[10px] font-mono text-slate-500 uppercase font-bold">
                           Question Format
                         </label>
-                        <div className="grid grid-cols-3 gap-1.5 p-1 bg-white dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800">
+                        <div className="grid grid-cols-3 gap-1.5 p-1 bg-white dark:bg-slate-900/60 rounded-panel border border-slate-200 dark:border-slate-800">
                           {(
                             [
                               { key: 'MULTIPLE_CHOICE', label: 'Multiple Choice' },
@@ -3138,7 +3201,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                               key={t.key}
                               type="button"
                               onClick={() => handleQuestionTypeChange(t.key)}
-                              className={`py-1.5 px-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                              className={`py-1.5 px-2 rounded-button text-xs font-semibold transition-all cursor-pointer ${
                                 questionForm.questionType === t.key
                                   ? 'bg-amber-500 text-white shadow-xs'
                                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
@@ -3160,7 +3223,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           max={50}
                           value={questionForm.points}
                           onChange={(e) => setQuestionForm({ ...questionForm, points: parseInt(e.target.value, 10) || 1 })}
-                          className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-mono"
+                          className="w-full px-3 py-2 text-xs rounded-input bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-mono"
                         />
                       </div>
                     </div>
@@ -3176,7 +3239,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                         value={questionForm.questionText}
                         onChange={(e) => setQuestionForm({ ...questionForm, questionText: e.target.value })}
                         placeholder="e.g. According to SOLAS regulations, what is the mandatory testing interval for emergency fire pumps?"
-                        className="w-full p-3 text-xs rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-amber-500"
+                        className="w-full p-3 text-xs rounded-input bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none focus:border-amber-500"
                       />
                     </div>
 
@@ -3208,7 +3271,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           value={questionForm.choices[0]?.text || ''}
                           onChange={(e) => handleChoiceTextChange(0, e.target.value)}
                           placeholder="Type expected correct text / keyword (e.g. 'SOLAS' or 'Every 7 days')..."
-                          className="w-full px-3 py-2 text-xs rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white"
+                          className="w-full px-3 py-2 text-xs rounded-input bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white"
                         />
                       ) : (
                         <div className="space-y-2">
@@ -3217,7 +3280,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                             return (
                               <div
                                 key={cIdx}
-                                className={`p-2.5 rounded-xl border flex items-center gap-2.5 transition-colors ${
+                                className={`p-2.5 rounded-panel border flex items-center gap-2.5 transition-colors ${
                                   choice.isCorrect
                                     ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-900 dark:text-emerald-300'
                                     : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800'
@@ -3245,7 +3308,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                                     value={choice.text}
                                     onChange={(e) => handleChoiceTextChange(cIdx, e.target.value)}
                                     placeholder={`Option ${optionLetter} description...`}
-                                    className="flex-1 px-3 py-1.5 text-xs rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
+                                    className="flex-1 px-3 py-1.5 text-xs rounded-input bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none"
                                   />
                                 )}
 
@@ -3281,14 +3344,14 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           resetQuestionForm();
                           setShowQuestionForm(false);
                         }}
-                        className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200 transition-colors cursor-pointer"
+                        className="px-3.5 py-2 rounded-button bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200 transition-colors cursor-pointer"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={isSavingQuestion}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-md disabled:opacity-50 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-md disabled:opacity-50 transition-colors cursor-pointer"
                       >
                         {isSavingQuestion ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -3308,7 +3371,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     <span className="font-mono text-xs">Loading questions bank...</span>
                   </div>
                 ) : assessmentQuestions.length === 0 ? (
-                  <div className="py-12 px-4 text-center border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
+                  <div className="py-12 px-4 text-center border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-panel">
                     <HelpCircle className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
                     <h5 className="text-sm font-bold text-slate-700 dark:text-slate-300">
                       No Questions Created Yet
@@ -3323,7 +3386,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           resetQuestionForm('MULTIPLE_CHOICE');
                           setShowQuestionForm(true);
                         }}
-                        className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs shadow-md transition-all cursor-pointer"
+                        className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs shadow-md transition-all cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Create First Question</span>
@@ -3335,11 +3398,11 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     {assessmentQuestions.map((q, qIdx) => (
                       <div
                         key={q.id}
-                        className="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3 hover:border-amber-500/40 transition-colors"
+                        className="p-4 rounded-panel bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3 hover:border-amber-500/40 transition-colors"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex items-start gap-2.5 flex-1">
-                            <span className="w-7 h-7 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-amber-500/20">
+                            <span className="w-7 h-7 rounded-badge bg-amber-500/10 text-amber-700 dark:text-amber-400 font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-amber-500/20">
                               Q{qIdx + 1}
                             </span>
                             <div className="space-y-1 flex-1">
@@ -3361,7 +3424,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                             <button
                               type="button"
                               onClick={() => handleEditQuestion(q)}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-button text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition-colors cursor-pointer"
                               title="Edit question"
                             >
                               <Edit3 className="w-4 h-4" />
@@ -3370,7 +3433,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                               type="button"
                               onClick={() => handleDeleteQuestion(q.id)}
                               disabled={deletingQuestionId === q.id}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer disabled:opacity-50"
+                              className="p-1.5 rounded-button text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer disabled:opacity-50"
                               title="Delete question"
                             >
                               {deletingQuestionId === q.id ? (
@@ -3390,7 +3453,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                               return (
                                 <div
                                   key={choice.id || chIdx}
-                                  className={`p-2 rounded-xl text-xs flex items-center justify-between gap-2 border ${
+                                  className={`p-2 rounded-panel text-xs flex items-center justify-between gap-2 border ${
                                     choice.is_correct
                                       ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-semibold'
                                       : 'bg-white dark:bg-[#0c1a2c] border-slate-200/60 dark:border-slate-800 text-slate-600 dark:text-slate-400'
@@ -3428,7 +3491,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 <button
                   type="button"
                   onClick={() => setQuestionsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-button bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Done
                 </button>

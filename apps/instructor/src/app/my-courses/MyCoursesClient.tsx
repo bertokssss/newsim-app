@@ -16,7 +16,7 @@ import {
   CalendarDays,
   Sparkles
 } from 'lucide-react';
-import { CardGridSkeleton } from '@newsim/ui';
+import { CardGridSkeleton, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -30,6 +30,8 @@ export default function MyCoursesClient() {
   const [detailModalOpen, setDetailModalOpen] = useState(false);
   const [courseDetails, setCourseDetails] = useState<any | null>(null);
   const [loadingDetails, setLoadingDetails] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const fetchCourses = async () => {
     try {
@@ -71,6 +73,18 @@ export default function MyCoursesClient() {
     }
   };
 
+  useEffect(() => {
+    setPage(1);
+  }, [search, statusFilter, categoryFilter]);
+
+  const filteredCourses = courses.filter((c) => {
+    if (categoryFilter === 'ALL') return true;
+    const isInHouse = String(c.category || '').toLowerCase().includes('in-house');
+    return categoryFilter === 'In-House Courses' ? isInHouse : !isInHouse;
+  });
+
+  const paginatedCourses = paginateItems(filteredCourses, page, pageSize);
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       {/* Header Banner */}
@@ -78,11 +92,11 @@ export default function MyCoursesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2 max-w-2xl">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
               Curriculum & Roster
             </span>
           </div>
@@ -96,7 +110,7 @@ export default function MyCoursesClient() {
       </motion.div>
 
       {/* Search & Status Filters */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="relative w-full sm:w-96">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -105,7 +119,7 @@ export default function MyCoursesClient() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by course code, title, category..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-sky-500 transition-colors"
+              className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-sky-500 transition-colors"
             />
           </div>
 
@@ -114,7 +128,7 @@ export default function MyCoursesClient() {
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
+                className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
                   statusFilter === st
                     ? 'bg-sky-600 text-white shadow-sm'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
@@ -137,7 +151,7 @@ export default function MyCoursesClient() {
               key={cat.id}
               type="button"
               onClick={() => setCategoryFilter(cat.id)}
-              className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
+              className={`px-3 py-1 rounded-button text-[11px] font-semibold transition-all ${
                 categoryFilter === cat.id
                   ? 'bg-slate-900 text-white dark:bg-sky-600'
                   : 'bg-slate-100 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
@@ -155,18 +169,12 @@ export default function MyCoursesClient() {
           <div className="col-span-3">
             <CardGridSkeleton numCards={6} showHeader={false} />
           </div>
-        ) : courses.length === 0 ? (
+        ) : filteredCourses.length === 0 ? (
           <div className="col-span-3 py-12 text-center text-slate-400 font-mono text-xs">
             No assigned courses found.
           </div>
         ) : (
-          courses
-            .filter((c) => {
-              if (categoryFilter === 'ALL') return true;
-              const isInHouse = String(c.category || '').toLowerCase().includes('in-house');
-              return categoryFilter === 'In-House Courses' ? isInHouse : !isInHouse;
-            })
-            .map((c, idx) => (
+          paginatedCourses.items.map((c, idx) => (
             <motion.div
               key={c.id}
               initial={{ opacity: 0, y: 15 }}
@@ -174,14 +182,14 @@ export default function MyCoursesClient() {
               viewport={{ once: true }}
               transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.04 }}
               whileHover={{ y: -2 }}
-              className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
+              className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                  <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
                     {c.code}
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                     {c.status}
                   </span>
                 </div>
@@ -194,17 +202,17 @@ export default function MyCoursesClient() {
                 </p>
 
                 <div className="mt-4 grid grid-cols-2 gap-2 text-xs font-mono">
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
+                  <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 uppercase">Training Hours</span>
                     <div className="font-semibold text-slate-900 dark:text-[#F8FAFC] mt-0.5">{c.durationHours} hrs ({c.trainingDays}d)</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
+                  <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 uppercase">Slot Capacity</span>
                     <div className="font-semibold text-slate-900 dark:text-[#F8FAFC] mt-0.5">{c.capacity} Trainees</div>
                   </div>
                 </div>
 
-                <div className="mt-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 text-xs font-mono">
+                <div className="mt-3 p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 text-xs font-mono">
                   <span className="text-[10px] text-slate-400 uppercase block">Training Campus</span>
                   <span className="font-bold text-slate-900 dark:text-[#F8FAFC] truncate block">{c.centerName}</span>
                 </div>
@@ -215,7 +223,7 @@ export default function MyCoursesClient() {
                   <span className="text-[11px] font-mono text-slate-500">
                     {c.category}
                   </span>
-                  <span className={`inline-block w-fit px-2 py-0.5 rounded text-[9px] font-mono font-bold border ${
+                  <span className={`inline-block w-fit px-2 py-0.5 rounded-badge text-[9px] font-mono font-bold border ${
                     String(c.category || '').toLowerCase().includes('in-house')
                       ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20'
                       : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
@@ -227,7 +235,7 @@ export default function MyCoursesClient() {
                 </div>
                 <button
                   onClick={() => handleOpenDetails(c)}
-                  className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-mono text-[11px] font-bold shadow-md shadow-sky-500/20 transition-all"
+                  className="px-3 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-mono text-[11px] font-bold shadow-md shadow-sky-500/20 transition-all"
                 >
                   Inspect Syllabus →
                 </button>
@@ -237,16 +245,33 @@ export default function MyCoursesClient() {
         )}
       </div>
 
+      {!loading && (
+        <div className="rounded-panel overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1a2c] shadow-sm">
+          <PaginationControls
+            page={paginatedCourses.page}
+            pageSize={pageSize}
+            totalItems={paginatedCourses.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="courses"
+            className="border-t-0"
+          />
+        </div>
+      )}
+
       {/* Course Details Modal */}
       <AnimatePresence>
         {detailModalOpen && selectedCourse && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setDetailModalOpen(false)} />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                    <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400">
                       {selectedCourse.code}
                     </span>
                     <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">
@@ -260,7 +285,7 @@ export default function MyCoursesClient() {
               </div>
 
               <div className="space-y-4 text-xs">
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 space-y-2">
+                <div className="p-4 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 space-y-2">
                   <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block">Course Overview</span>
                   <p className="text-slate-700 dark:text-[#CBD5E1] leading-relaxed font-sans">
                     {selectedCourse.description}
@@ -268,19 +293,19 @@ export default function MyCoursesClient() {
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
+                  <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 uppercase">Duration</span>
                     <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{selectedCourse.durationHours}h ({selectedCourse.trainingDays}d)</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
+                  <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 uppercase">Capacity</span>
                     <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{selectedCourse.capacity} Pax</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
+                  <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 uppercase">Status</span>
                     <div className="font-bold text-emerald-600 dark:text-emerald-400">{selectedCourse.status}</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
+                  <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 uppercase">Center</span>
                     <div className="font-bold text-slate-900 dark:text-[#F8FAFC] truncate">{selectedCourse.centerName}</div>
                   </div>
@@ -292,7 +317,7 @@ export default function MyCoursesClient() {
                   <div className="flex flex-wrap gap-2">
                     {selectedCourse.prerequisites && selectedCourse.prerequisites.length > 0 ? (
                       selectedCourse.prerequisites.map((p: string, pIdx: number) => (
-                        <span key={pIdx} className="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-mono text-[11px]">
+                        <span key={pIdx} className="px-2.5 py-1 rounded-badge bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-mono text-[11px]">
                           ✓ {p}
                         </span>
                       ))
@@ -313,10 +338,10 @@ export default function MyCoursesClient() {
                       <p className="text-slate-400 font-mono text-xs">Curriculum structure is aligned with STCW standards.</p>
                     ) : (
                       (courseDetails?.modules || []).map((mod: any, mIdx: number) => (
-                        <div key={mod.id || mIdx} className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-start justify-between gap-3">
+                        <div key={mod.id || mIdx} className="p-3 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-start justify-between gap-3">
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                              <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
                                 Module {mod.sort_order || mIdx + 1}
                               </span>
                               <h4 className="font-bold text-xs text-slate-900 dark:text-[#F8FAFC]">{mod.title}</h4>
@@ -340,12 +365,12 @@ export default function MyCoursesClient() {
                     </div>
                     <div className="space-y-2">
                       {(courseDetails?.materials || []).map((m: any) => (
-                        <div key={m.id} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between">
+                        <div key={m.id} className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between">
                           <div>
                             <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{m.title}</div>
                             <div className="text-[10px] text-slate-400 font-mono">{m.moduleName} • {m.fileSize}</div>
                           </div>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                          <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
                             {m.fileType}
                           </span>
                         </div>

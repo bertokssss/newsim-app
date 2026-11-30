@@ -50,11 +50,11 @@ export default function VerifyEmailClient() {
         initial={{ opacity: 1, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-md bg-white dark:bg-[#0c1a2c] backdrop-blur-md rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-800 relative z-10 p-8 sm:p-12 text-center"
+        className="w-full max-w-md bg-white dark:bg-[#0c1a2c] backdrop-blur-md rounded-card overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-800 relative z-10 p-8 sm:p-12 text-center"
       >
         {!verified ? (
           <>
-            <div className="w-20 h-20 bg-sky-500/10 border border-slate-200/80 dark:border-slate-800 rounded-full flex items-center justify-center mx-auto mb-8 text-slate-900 dark:text-sky-400">
+            <div className="w-20 h-20 bg-sky-500/10 border border-slate-200/80 dark:border-slate-800 rounded-icon flex items-center justify-center mx-auto mb-8 text-slate-900 dark:text-sky-400">
               <Mail className="w-10 h-10" />
             </div>
 
@@ -95,7 +95,7 @@ export default function VerifyEmailClient() {
             initial={{ opacity: 1, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
           >
-            <div className="w-24 h-24 bg-sky-500/10 border border-sky-500/20 rounded-full flex items-center justify-center mx-auto mb-8 text-slate-900 dark:text-sky-400">
+            <div className="w-24 h-24 bg-sky-500/10 border border-sky-500/20 rounded-icon flex items-center justify-center mx-auto mb-8 text-slate-900 dark:text-sky-400">
               <ShieldCheck className="w-12 h-12" />
             </div>
 

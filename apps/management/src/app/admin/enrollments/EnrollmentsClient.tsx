@@ -23,8 +23,9 @@ import {
   Layers,
   FileText,
   Send,
+  Store,
 } from 'lucide-react';
-import { UserAvatar } from '@newsim/ui';
+import { UserAvatar, PaginationControls, StatusBadge } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -93,6 +94,10 @@ export default function EnrollmentsClient() {
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [channelFilter, setChannelFilter] = useState('ALL');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [totalItems, setTotalItems] = useState(0);
   const [selectedEnrollment, setSelectedEnrollment] = useState<any | null>(null);
 
   useEffect(() => {
@@ -102,17 +107,25 @@ export default function EnrollmentsClient() {
     return () => clearTimeout(timer);
   }, [search]);
 
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch, statusFilter, channelFilter, pageSize]);
+
   const fetchEnrollments = useCallback(async () => {
     try {
       setLoading(true);
       const query = new URLSearchParams();
       if (debouncedSearch) query.set('search', debouncedSearch);
       if (statusFilter !== 'ALL') query.set('status', statusFilter);
+      if (channelFilter !== 'ALL') query.set('channel', channelFilter);
+      query.set('page', String(page));
+      query.set('pageSize', String(pageSize));
 
-      const res = await fetch(`/api/admin/enrollments?${query.toString()}`);
+      const res = await fetch(`/api/admin/enrollments?${query.toString()}`, { cache: 'no-store' });
       const json = await res.json();
       if (json.success) {
         setEnrollments(json.data || []);
+        setTotalItems(json.pagination?.total ?? (json.data?.length || 0));
         if (json.counts) {
           setCounts(json.counts);
         }
@@ -122,7 +135,7 @@ export default function EnrollmentsClient() {
     } finally {
       setLoading(false);
     }
-  }, [debouncedSearch, statusFilter]);
+  }, [debouncedSearch, statusFilter, channelFilter, page, pageSize]);
 
   useEffect(() => {
     fetchEnrollments();
@@ -145,44 +158,65 @@ export default function EnrollmentsClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs"
       >
-        <div className="relative z-10 space-y-2 max-w-2xl">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
-              Registrar &amp; Admissions Review
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30">
-              PayMongo Verification Sync
-            </span>
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-space-grotesk font-bold uppercase tracking-wider bg-[#1F5F8B]/12 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/25">
+                Registrar &amp; Admissions Review
+              </span>
+              <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-space-grotesk font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                Online &amp; Walk-In Sync
+              </span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--color-heading)] tracking-tight font-heading">
+              Enrollment Applications &amp; Review
+            </h1>
+            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed font-sans">
+              Review online and walk-in seafarer training applications, batch allocations, and payment verification records.
+            </p>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-[#F8FAFC] tracking-tight font-heading">
-            Enrollment Applications &amp; Review
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-[#CBD5E1] leading-relaxed font-sans">
-            Review seafarer training applications, batch allocations, and payment verification records. Approvals are processed in the Payments module upon tuition settlement.
-          </p>
+
+          <Link
+            href="/admin/walk-in"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#194E72] dark:bg-[#D8C4A5] dark:hover:bg-[#cbb28d] text-white dark:text-[#07111C] font-semibold text-xs shadow-xs transition-all shrink-0"
+          >
+            <Store className="w-4 h-4" />
+            <span>Walk-In Enrollment Kiosk</span>
+          </Link>
         </div>
       </motion.div>
 
-
-
       {/* Filter and Search Bar */}
       <div className="space-y-3">
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search enrollment, trainee, batch, course..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-emerald-500/50 transition-colors"
-            />
+        <div className="p-4 rounded-panel bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div className="relative w-full sm:w-72">
+              <Search className="w-4 h-4 text-[var(--color-text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search enrollment, trainee, batch, course..."
+                className="w-full pl-9 pr-4 py-2 rounded-search bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-xs text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] outline-none focus:border-[#1F5F8B] transition-colors"
+              />
+            </div>
+
+            <select
+              value={channelFilter}
+              onChange={(e) => setChannelFilter(e.target.value)}
+              aria-label="Filter by channel"
+              className="px-3 py-2 rounded-dropdown bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-xs text-[var(--color-text-primary)] outline-none"
+            >
+              <option value="ALL">All Channels</option>
+              <option value="ONLINE">Online Only</option>
+              <option value="WALK_IN">Walk-In Only</option>
+            </select>
           </div>
 
           {/* Pipeline Filter Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 hide-scrollbar">
+          <div className="flex items-center gap-1.5 overflow-x-auto w-full lg:w-auto pb-1 lg:pb-0 hide-scrollbar">
             {PIPELINE_FILTERS.map((f) => {
               const count = counts[f.key];
               const isActive = statusFilter === f.key;
@@ -191,19 +225,19 @@ export default function EnrollmentsClient() {
                   key={f.key}
                   onClick={() => setStatusFilter(f.key)}
                   title={f.purpose}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-button text-xs font-space-grotesk font-semibold uppercase whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
                     isActive
-                      ? 'bg-sky-600 text-white shadow-sm'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-[#1F5F8B] text-white dark:bg-[#D8C4A5] dark:text-[#07111C]'
+                      : 'bg-[var(--color-muted-surface)] text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)]'
                   }`}
                 >
                   <span>{f.label}</span>
                   {count !== undefined && (
                     <span
-                      className={`px-1.5 py-0.2 rounded-md text-[10px] font-bold ${
+                      className={`px-1.5 py-0.2 rounded-badge text-[10px] font-bold ${
                         isActive
-                          ? 'bg-white/25 text-white'
-                          : 'bg-slate-200/70 dark:bg-white/10 text-slate-600 dark:text-slate-300'
+                          ? 'bg-white/20 text-current'
+                          : 'bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-secondary)]'
                       }`}
                     >
                       {count}
@@ -216,31 +250,30 @@ export default function EnrollmentsClient() {
         </div>
 
         {/* Active Pipeline Stage Info Banner */}
-        <div className="px-4 py-2.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/70 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
+        <div className="px-4 py-2.5 rounded-panel bg-[var(--color-surface)] border border-[var(--color-border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 flex-wrap">
-            <Filter className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-            <span className="font-mono text-slate-400 uppercase text-[10px] font-semibold">Active Filter:</span>
-            <span className="font-mono font-bold text-slate-900 dark:text-[#F8FAFC]">
+            <Filter className="w-3.5 h-3.5 text-[#1F5F8B] dark:text-[#5FA8D3] shrink-0" />
+            <span className="font-space-grotesk text-[var(--color-text-muted)] uppercase text-[10px] font-semibold">Active Filter:</span>
+            <span className="font-space-grotesk font-bold text-[var(--color-heading)]">
               {activeFilter.label}
             </span>
-            <span className="hidden sm:inline text-slate-300 dark:text-slate-600">—</span>
-            <span className="text-slate-600 dark:text-[#CBD5E1] font-sans">
+            <span className="hidden sm:inline text-[var(--color-text-muted)]">—</span>
+            <span className="text-[var(--color-text-secondary)] font-sans">
               {activeFilter.purpose}
             </span>
           </div>
-          <span className="text-[11px] font-mono text-slate-400 shrink-0">
-            {enrollments.length} {enrollments.length === 1 ? 'Record' : 'Records'}
+          <span className="text-[11px] font-space-grotesk text-[var(--color-text-muted)] shrink-0">
+            {totalItems} {totalItems === 1 ? 'Record' : 'Records'}
           </span>
         </div>
       </div>
 
       {/* Enrollments Table */}
       <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.35, ease: easeCurve }}
-        className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: easeCurve }}
+        className="rounded-table bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs overflow-hidden"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -261,9 +294,9 @@ export default function EnrollmentsClient() {
                     <td className="py-4 px-4"><div className="h-4 w-24 bg-slate-200 dark:bg-slate-800 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-36 bg-slate-200 dark:bg-slate-800 rounded mb-1" /><div className="h-3 w-48 bg-slate-100 dark:bg-slate-800/60 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-44 bg-slate-200 dark:bg-slate-800 rounded mb-1" /><div className="h-3 w-28 bg-slate-100 dark:bg-slate-800/60 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-md" /></td>
-                    <td className="py-4 px-4"><div className="h-5 w-24 bg-slate-200 dark:bg-slate-800 rounded-full" /></td>
-                    <td className="py-4 px-4 text-right"><div className="h-6 w-20 bg-slate-200 dark:bg-slate-800 rounded-lg ml-auto" /></td>
+                    <td className="py-4 px-4"><div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-badge" /></td>
+                    <td className="py-4 px-4"><div className="h-5 w-24 bg-slate-200 dark:bg-slate-800 rounded-badge" /></td>
+                    <td className="py-4 px-4 text-right"><div className="h-6 w-20 bg-slate-200 dark:bg-slate-800 rounded-button ml-auto" /></td>
                   </tr>
                 ))
               ) : enrollments.length === 0 ? (
@@ -286,16 +319,22 @@ export default function EnrollmentsClient() {
                       className="hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
                       onClick={() => setSelectedEnrollment(enr)}
                     >
-                      <td className="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                        {enr.enrollmentNo}
+                      <td className="py-3.5 px-4 font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">
+                        <div>{enr.enrollmentNo}</div>
+                        <div className="mt-1">
+                          <StatusBadge
+                            status={enr.enrollmentChannel === 'WALK_IN' ? 'ACTIVE' : 'PENDING'}
+                            label={enr.enrollmentChannel === 'WALK_IN' ? 'WALK-IN' : 'ONLINE'}
+                          />
+                        </div>
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
                           <UserAvatar
                             src={enr.traineeAvatarUrl}
                             name={enr.traineeName}
-                            className="w-9 h-9 rounded-xl text-xs"
-                            fallbackClassName="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-mono font-bold"
+                            className="w-9 h-9 rounded-full text-xs"
+                            fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30 font-mono font-bold"
                           />
                           <div className="min-w-0">
                             <div className="font-bold text-slate-900 dark:text-[#F8FAFC] truncate">
@@ -336,7 +375,7 @@ export default function EnrollmentsClient() {
                       </td>
                       <td className="py-3.5 px-4">
                         <span
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold ${getStatusBadge(
+                          className={`px-2.5 py-1 rounded-badge text-[10px] font-mono font-bold ${getStatusBadge(
                             rawStatus
                           )}`}
                         >
@@ -378,7 +417,7 @@ export default function EnrollmentsClient() {
                           <button
                             type="button"
                             onClick={() => setSelectedEnrollment(enr)}
-                            className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-[#163854] text-slate-700 dark:text-slate-200 font-mono text-[10px] font-semibold border border-slate-200/60 dark:border-slate-800 transition-colors flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1 rounded-button bg-[var(--color-muted-surface)] hover:bg-[var(--color-hover-bg)] text-[var(--color-text-primary)] font-mono text-[10px] font-semibold border border-[var(--color-border)] transition-colors flex items-center gap-1 cursor-pointer"
                           >
                             <FileText className="w-3 h-3" />
                             <span>Review</span>
@@ -392,6 +431,17 @@ export default function EnrollmentsClient() {
             </tbody>
           </table>
         </div>
+        <PaginationControls
+          page={page}
+          pageSize={pageSize}
+          totalItems={totalItems}
+          onPageChange={setPage}
+          onPageSizeChange={(size) => {
+            setPageSize(size);
+            setPage(1);
+          }}
+          itemLabel="enrollments"
+        />
       </motion.div>
 
       {/* ENROLLMENT REVIEW DETAIL MODAL (REVIEW ONLY - NO APPROVAL ACTION) */}
@@ -403,20 +453,20 @@ export default function EnrollmentsClient() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.2 }}
-              className="w-full max-w-xl bg-white dark:bg-[#0c1a2c] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden relative"
+              className="w-full max-w-xl bg-[var(--color-surface)] rounded-modal border border-[var(--color-border)] shadow-2xl overflow-hidden relative"
             >
-              <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div className="p-6 border-b border-[var(--color-border)] flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider">
+                  <span className="text-[11px] font-mono text-[#1F5F8B] dark:text-[#5FA8D3] font-bold uppercase tracking-wider">
                     {selectedEnrollment.enrollmentNo}
                   </span>
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-[#F8FAFC] mt-0.5">
+                  <h2 className="text-lg font-bold text-[var(--color-heading)] mt-0.5">
                     Seafarer Enrollment Application Review
                   </h2>
                 </div>
                 <button
                   onClick={() => setSelectedEnrollment(null)}
-                  className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                  className="p-2 rounded-button bg-[var(--color-muted-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -425,25 +475,25 @@ export default function EnrollmentsClient() {
               <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto text-xs">
                 {/* Trainee & Course Summary */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 space-y-2">
-                    <span className="text-[10px] font-mono uppercase text-slate-400 font-semibold">Seafarer Trainee</span>
+                  <div className="p-3.5 rounded-panel bg-[var(--color-muted-surface)] border border-[var(--color-border)] space-y-2">
+                    <span className="text-[10px] font-mono uppercase text-[var(--color-text-muted)] font-semibold">Seafarer Trainee</span>
                     <div className="flex items-center gap-3">
                       <UserAvatar
                         src={selectedEnrollment.traineeAvatarUrl}
                         name={selectedEnrollment.traineeName}
-                        className="w-10 h-10 rounded-xl text-xs"
-                        fallbackClassName="bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-mono font-bold"
+                        className="w-10 h-10 rounded-full text-xs"
+                        fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30 font-mono font-bold"
                       />
                       <div className="min-w-0 space-y-0.5">
-                        <div className="font-bold text-slate-900 dark:text-[#F8FAFC] truncate">
+                        <div className="font-bold text-[var(--color-heading)] truncate">
                           {selectedEnrollment.traineeName}
                         </div>
-                        <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">
+                        <div className="text-[11px] font-mono text-[var(--color-text-muted)] truncate">
                           {selectedEnrollment.traineeSrn ? `SRN: ${selectedEnrollment.traineeSrn} • ` : ''}
                           {selectedEnrollment.traineeEmail}
                         </div>
                         {selectedEnrollment.traineePhone && (
-                          <div className="text-[10px] font-mono text-slate-400">
+                          <div className="text-[10px] font-mono text-[var(--color-text-muted)]">
                             Phone: {selectedEnrollment.traineePhone}
                           </div>
                         )}
@@ -451,46 +501,46 @@ export default function EnrollmentsClient() {
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 space-y-1">
-                    <span className="text-[10px] font-mono uppercase text-slate-400 font-semibold">Enrolled STCW Course</span>
-                    <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">
+                  <div className="p-3.5 rounded-panel bg-[var(--color-muted-surface)] border border-[var(--color-border)] space-y-1">
+                    <span className="text-[10px] font-mono uppercase text-[var(--color-text-muted)] font-semibold">Enrolled STCW Course</span>
+                    <div className="font-bold text-[var(--color-heading)]">
                       {selectedEnrollment.courseTitle}
                     </div>
-                    <div className="text-[11px] font-mono text-teal-600 dark:text-teal-400">
+                    <div className="text-[11px] font-mono text-[#1F5F8B] dark:text-[#5FA8D3]">
                       {selectedEnrollment.courseCode}
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 space-y-1">
-                    <span className="text-[10px] font-mono uppercase text-slate-400 font-semibold">Assigned Batch Schedule</span>
-                    <div className="font-bold text-teal-600 dark:text-teal-400 font-mono flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-panel bg-[var(--color-muted-surface)] border border-[var(--color-border)] space-y-1">
+                    <span className="text-[10px] font-mono uppercase text-[var(--color-text-muted)] font-semibold">Assigned Batch Schedule</span>
+                    <div className="font-bold text-[#1F5F8B] dark:text-[#5FA8D3] font-mono flex items-center gap-1.5">
                       <span>{selectedEnrollment.batchCode || selectedEnrollment.batch || 'Cohort'}</span>
                       {selectedEnrollment.batchQueueOrder && (
-                        <span className="px-1.5 py-0.5 rounded text-[9px] bg-teal-500/20 text-teal-600 dark:text-teal-400 border border-teal-500/30">
+                        <span className="px-1.5 py-0.5 rounded-badge text-[9px] bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30">
                           Queue #{selectedEnrollment.batchQueueOrder}
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] font-mono text-slate-500">
+                    <div className="text-[11px] font-mono text-[var(--color-text-muted)]">
                       {selectedEnrollment.batchStartDate ? `Starts: ${selectedEnrollment.batchStartDate}` : 'Provisional Schedule'}
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 space-y-1">
-                    <span className="text-[10px] font-mono uppercase text-slate-400 font-semibold">Tuition Settlement</span>
-                    <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">
+                  <div className="p-3.5 rounded-panel bg-[var(--color-muted-surface)] border border-[var(--color-border)] space-y-1">
+                    <span className="text-[10px] font-mono uppercase text-[var(--color-text-muted)] font-semibold">Tuition Settlement</span>
+                    <div className="font-bold text-[var(--color-heading)]">
                       ₱{Number(selectedEnrollment.paymentAmount || 0).toLocaleString()} ({selectedEnrollment.paymentMethod || 'GCASH'})
                     </div>
                     <div className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">
-                      {selectedEnrollment.rawPaymentStatus === 'PAID' ? 'PAID & SETTLED (TEST MODE)' : selectedEnrollment.paymentStatus}
+                      {selectedEnrollment.rawPaymentStatus === 'PAID' ? 'PAID & SETTLED' : selectedEnrollment.paymentStatus}
                     </div>
                   </div>
                 </div>
 
                 {/* Review Notes if any */}
                 {selectedEnrollment.reviewNotes && (
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 text-slate-700 dark:text-slate-300">
-                    <div className="font-bold uppercase text-[10px] font-mono mb-1 text-slate-400">Registrar Review Remarks:</div>
+                  <div className="p-3.5 rounded-panel bg-[var(--color-muted-surface)] border border-[var(--color-border)] text-[var(--color-text-secondary)]">
+                    <div className="font-bold uppercase text-[10px] font-mono mb-1 text-[var(--color-text-muted)]">Registrar Review Remarks:</div>
                     <p className="text-xs">{selectedEnrollment.reviewNotes}</p>
                   </div>
                 )}
@@ -498,19 +548,19 @@ export default function EnrollmentsClient() {
                 {/* Status Guidance Notice Banner */}
                 {((selectedEnrollment.rawStatus || selectedEnrollment.status || '').toUpperCase() === 'ENROLLED' ||
                   (selectedEnrollment.rawStatus || selectedEnrollment.status || '').toUpperCase() === 'ACTIVE') ? (
-                  <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-mono flex items-center gap-2">
+                  <div className="p-3.5 rounded-panel bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-mono flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                     <span>Enrollment is Verified &amp; Active. Course modules and simulator training access are fully unlocked for this trainee.</span>
                   </div>
                 ) : (
-                  <div className="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-800 dark:text-sky-300 text-xs font-mono flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                  <div className="p-3.5 rounded-panel bg-[#1F5F8B]/10 border border-[#1F5F8B]/30 text-[#1F5F8B] dark:text-[#5FA8D3] text-xs font-mono flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <CreditCard className="w-4 h-4 text-sky-500 shrink-0" />
+                      <CreditCard className="w-4 h-4 shrink-0" />
                       <span>Tuition verification and official admission approvals are processed in the <strong>Payments</strong> module.</span>
                     </div>
                     <Link
                       href="/admin/payments"
-                      className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-mono font-bold text-[10px] shrink-0 inline-flex items-center gap-1 cursor-pointer transition-colors shadow-xs"
+                      className="px-3 py-1.5 rounded-button bg-[#1F5F8B] hover:bg-[#194E72] text-white font-mono font-bold text-[10px] shrink-0 inline-flex items-center gap-1 cursor-pointer transition-colors"
                     >
                       <span>Go to Payments</span>
                       <ArrowRight className="w-3 h-3" />
@@ -519,15 +569,15 @@ export default function EnrollmentsClient() {
                 )}
 
                 {/* Footer Action Bar in Review Modal - Review Only */}
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                  <div className="text-xs font-mono text-slate-400">
-                    Status: <strong className="text-slate-900 dark:text-white uppercase">{selectedEnrollment.rawStatus || selectedEnrollment.status}</strong>
+                <div className="pt-3 border-t border-[var(--color-border)] flex items-center justify-between">
+                  <div className="text-xs font-mono text-[var(--color-text-muted)]">
+                    Status: <strong className="text-[var(--color-heading)] uppercase">{selectedEnrollment.rawStatus || selectedEnrollment.status}</strong>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setSelectedEnrollment(null)}
-                    className="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-mono text-xs font-bold transition-colors cursor-pointer"
+                    className="px-5 py-2 rounded-button bg-[var(--color-muted-surface)] hover:bg-[var(--color-hover-bg)] border border-[var(--color-border)] text-[var(--color-text-primary)] font-mono text-xs font-bold transition-colors cursor-pointer"
                   >
                     Close Review
                   </button>

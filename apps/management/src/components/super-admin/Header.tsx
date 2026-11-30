@@ -171,7 +171,7 @@ export function Header({
       <div className="flex items-center gap-2 sm:gap-3">
         <button
           onClick={onMobileMenuToggle}
-          className="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 lg:hidden focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer transition-colors"
+          className="p-2 rounded-button text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 lg:hidden focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer transition-colors"
           aria-label="Toggle navigation"
         >
           <Menu className="w-5 h-5" />
@@ -180,12 +180,12 @@ export function Header({
         {/* Global Search Trigger Bar */}
         <button
           onClick={onOpenSearch}
-          className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600 transition-all w-auto sm:w-72 md:w-80 text-left group shadow-xs min-h-[38px] cursor-pointer"
+          className="flex items-center gap-2 px-3 py-2 rounded-search bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600 transition-all w-auto sm:w-72 md:w-80 text-left group shadow-xs min-h-[38px] cursor-pointer"
         >
           <Search className="w-4 h-4 text-slate-400 group-hover:text-sky-500 transition-colors shrink-0" />
           <span className="hidden sm:inline truncate">Search system, users, courses...</span>
           <span className="sm:hidden text-[11px]">Search...</span>
-          <kbd className="hidden sm:inline-block ml-auto px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 text-[10px] font-mono text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 shadow-2xs">
+          <kbd className="hidden sm:inline-block ml-auto px-1.5 py-0.5 rounded-badge bg-white dark:bg-slate-900 text-[10px] font-mono text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 shadow-2xs">
             ⌘K
           </kbd>
         </button>
@@ -203,7 +203,7 @@ export function Header({
         <div className="relative" ref={notifDropdownRef}>
           <button
             onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
-            className="relative p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+            className="relative p-2 rounded-button text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
             aria-label="Notifications"
           >
             <Bell className="w-5 h-5" />
@@ -216,14 +216,14 @@ export function Header({
 
           {/* Notifications Dropdown Panel */}
           {notifDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-sm rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden z-50 text-slate-900 dark:text-slate-100 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-sm rounded-dropdown bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden z-50 text-slate-900 dark:text-slate-100 animate-in fade-in zoom-in-95 duration-150">
               <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0c1a2c] flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Bell className="w-4 h-4 text-sky-500" />
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">System Alerts</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 font-mono font-medium border border-sky-200 dark:border-sky-800">
+                  <span className="text-[10px] px-2 py-0.5 rounded-badge bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 font-mono font-medium border border-sky-200 dark:border-sky-800">
                     {unreadCount} new
                   </span>
                   {unreadCount > 0 && (
@@ -281,7 +281,7 @@ export function Header({
         <div className="relative" ref={userDropdownRef}>
           <button
             onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-            className="flex items-center gap-2.5 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all group focus:outline-none cursor-pointer"
+            className="flex items-center gap-2.5 p-1.5 rounded-button hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all group focus:outline-none cursor-pointer"
           >
             <Avatar.Root className="inline-flex h-8 w-8 select-none items-center justify-center overflow-hidden rounded-full bg-sky-100 dark:bg-sky-950/60 border border-sky-300 dark:border-sky-700/60 shadow-2xs">
               {currentUser?.avatarUrl ? (
@@ -302,7 +302,7 @@ export function Header({
 
           {/* User Menu Dropdown */}
           {userDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-xs rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden z-50 text-slate-900 dark:text-slate-100 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-xs rounded-dropdown bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden z-50 text-slate-900 dark:text-slate-100 animate-in fade-in zoom-in-95 duration-150">
               <div className="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0c1a2c]">
                 <div className="text-sm font-bold text-slate-900 dark:text-white">{displayName}</div>
                 <div className="text-xs text-slate-500 dark:text-slate-400 truncate font-mono">{displayEmail}</div>
@@ -312,7 +312,7 @@ export function Header({
                 <Link
                   href="/admin/dashboard"
                   onClick={() => setUserDropdownOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-colors font-medium"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-navigation text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-colors font-medium"
                 >
                   <ShieldCheck className="w-4 h-4 text-sky-500" />
                   <span>Switch to Admin Portal</span>
@@ -321,7 +321,7 @@ export function Header({
                 <Link
                   href="/super-admin/settings"
                   onClick={() => setUserDropdownOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors font-medium"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-navigation text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors font-medium"
                 >
                   <Settings className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                   <span>Account & System Settings</span>
@@ -330,7 +330,7 @@ export function Header({
                 <Link
                   href="/super-admin/security"
                   onClick={() => setUserDropdownOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors font-medium"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-navigation text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors font-medium"
                 >
                   <Shield className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                   <span>Security & Active Sessions</span>
@@ -339,7 +339,7 @@ export function Header({
                 <Link
                   href="/super-admin/audit-logs"
                   onClick={() => setUserDropdownOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors font-medium"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-navigation text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors font-medium"
                 >
                   <Activity className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                   <span>Master Audit Logs</span>
@@ -352,7 +352,7 @@ export function Header({
                     setUserDropdownOpen(false);
                     setShowLogoutModal(true);
                   }}
-                  className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors text-xs font-semibold text-left cursor-pointer"
+                  className="w-full flex items-center gap-2 px-3 py-2 rounded-button text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors text-xs font-semibold text-left cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Sign Out Securely</span>

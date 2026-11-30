@@ -141,7 +141,7 @@ export function GlobalSearchModal({
             initial={{ scale: 0.95, opacity: 0, y: -15 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: -15 }}
-            className="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden z-10 text-slate-900 dark:text-white"
+            className="relative w-full max-w-2xl rounded-modal bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden z-10 text-slate-900 dark:text-white"
           >
             {/* Input Bar */}
             <div className="flex items-center px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0c1a2c]">
@@ -157,7 +157,7 @@ export function GlobalSearchModal({
               {isLoading && <Loader2 className="w-4 h-4 animate-spin text-sky-500 mr-2" />}
               <button
                 onClick={onClose}
-                className="p-1 rounded-md text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-1 rounded-button text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 aria-label="Close search"
               >
                 <X className="w-5 h-5" />
@@ -191,7 +191,7 @@ export function GlobalSearchModal({
                         key={item.id}
                         href={item.link}
                         onClick={onClose}
-                        className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-fuchsia-500/30"
+                        className="flex items-center justify-between p-2.5 rounded-navigation bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-fuchsia-500/30"
                       >
                         <div>
                           <div className="text-sm font-medium text-slate-900 dark:text-white group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-300 transition-colors">
@@ -219,14 +219,14 @@ export function GlobalSearchModal({
                         key={item.id}
                         href={item.link}
                         onClick={onClose}
-                        className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-sky-500/30"
+                        className="flex items-center justify-between p-2.5 rounded-navigation bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-sky-500/30"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <UserAvatar
                             src={item.avatarUrl}
                             name={item.title}
                             alt={item.title || 'Administrator'}
-                            className="w-8 h-8 rounded-lg"
+                            className="w-8 h-8 rounded-full"
                             fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
                           />
                           <div className="min-w-0">
@@ -238,7 +238,7 @@ export function GlobalSearchModal({
                         </div>
                         <div className="flex items-center gap-2">
                           <span
-                            className={`text-[10px] px-2 py-0.5 rounded font-mono font-medium ${
+                            className={`text-[10px] px-2 py-0.5 rounded-badge font-mono font-medium ${
                               item.status === 'ACTIVE'
                                 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
                                 : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
@@ -267,14 +267,14 @@ export function GlobalSearchModal({
                         key={item.id}
                         href={item.link}
                         onClick={onClose}
-                        className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-teal-500/30"
+                        className="flex items-center justify-between p-2.5 rounded-navigation bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-teal-500/30"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <UserAvatar
                             src={item.avatarUrl}
                             name={item.title}
                             alt={item.title || 'Instructor'}
-                            className="w-8 h-8 rounded-lg"
+                            className="w-8 h-8 rounded-full"
                             fallbackClassName="bg-teal-500/15 text-teal-600 dark:text-teal-400 text-[10px] font-bold"
                           />
                           <div className="min-w-0">
@@ -304,14 +304,14 @@ export function GlobalSearchModal({
                         key={item.id}
                         href={item.link}
                         onClick={onClose}
-                        className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-emerald-500/30"
+                        className="flex items-center justify-between p-2.5 rounded-navigation bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-emerald-500/30"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <UserAvatar
                             src={item.avatarUrl}
                             name={item.title}
                             alt={item.title || 'Trainee'}
-                            className="w-8 h-8 rounded-lg"
+                            className="w-8 h-8 rounded-full"
                             fallbackClassName="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold"
                           />
                           <div className="min-w-0">
@@ -341,14 +341,14 @@ export function GlobalSearchModal({
                         key={item.id}
                         href={item.link}
                         onClick={onClose}
-                        className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-indigo-500/30"
+                        className="flex items-center justify-between p-2.5 rounded-navigation bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-indigo-500/30"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <UserAvatar
                             src={item.avatarUrl}
                             name={item.subtitle || item.title}
                             alt={item.subtitle || item.title || 'Actor'}
-                            className="w-7 h-7 rounded-lg"
+                            className="w-7 h-7 rounded-full"
                             fallbackClassName="bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-[10px] font-bold"
                           />
                           <div className="min-w-0">
@@ -368,7 +368,7 @@ export function GlobalSearchModal({
 
             {/* Footer */}
             <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#0c1a2c] border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-[11px] text-slate-500 dark:text-slate-400">
-              <span>Press <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[10px]">ESC</kbd> to close</span>
+              <span>Press <kbd className="px-1.5 py-0.5 rounded-badge bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[10px]">ESC</kbd> to close</span>
               <span className="font-mono text-[10px]">Global Command Search</span>
             </div>
           </motion.div>

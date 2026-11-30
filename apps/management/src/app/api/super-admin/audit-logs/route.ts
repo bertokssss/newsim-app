@@ -14,8 +14,13 @@ export async function GET(req: NextRequest) {
   const action = searchParams.get('action') || 'ALL';
   const severity = searchParams.get('severity') || 'ALL';
   const status = searchParams.get('status') || 'ALL';
-  const page = parseInt(searchParams.get('page') || '1', 10);
-  const limit = parseInt(searchParams.get('limit') || '15', 10);
+  const rawPage = parseInt(searchParams.get('page') || '1', 10);
+  const rawLimit = parseInt(
+    searchParams.get('pageSize') || searchParams.get('limit') || '10',
+    10
+  );
+  const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
+  const limit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 100) : 10;
 
   try {
     let query = supabaseAdmin.from('audit_logs').select('*, profiles(email, role, first_name, last_name, avatar_url)', { count: 'exact' });

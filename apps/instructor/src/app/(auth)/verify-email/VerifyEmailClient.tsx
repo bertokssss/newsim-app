@@ -50,12 +50,12 @@ export default function VerifyEmailClient() {
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-md bg-[var(--color-navy-900)]/90 backdrop-blur-md rounded-2xl overflow-hidden shadow-2xl border border-[var(--color-border)] relative z-10 p-8 sm:p-12 text-center"
+        className="w-full max-w-md bg-[var(--color-navy-900)]/90 backdrop-blur-md rounded-card overflow-hidden shadow-2xl border border-[var(--color-border)] relative z-10 p-8 sm:p-12 text-center"
       >
         
         {!verified ? (
           <>
-            <div className="w-20 h-20 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-full flex items-center justify-center mx-auto mb-8">
+            <div className="w-20 h-20 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-icon flex items-center justify-center mx-auto mb-8">
               <Mail className="w-10 h-10 text-[var(--color-ocean-400)]" />
             </div>
 
@@ -96,7 +96,7 @@ export default function VerifyEmailClient() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
           >
-            <div className="w-24 h-24 bg-[var(--color-ocean-500)]/20 border border-[var(--color-ocean-500)]/30 rounded-full flex items-center justify-center mx-auto mb-8">
+            <div className="w-24 h-24 bg-[var(--color-ocean-500)]/20 border border-[var(--color-ocean-500)]/30 rounded-icon flex items-center justify-center mx-auto mb-8">
               <ShieldCheck className="w-12 h-12 text-[var(--color-ocean-500)]" />
             </div>
 

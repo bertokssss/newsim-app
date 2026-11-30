@@ -22,7 +22,7 @@ import {
   Building2,
   ArrowRight
 } from 'lucide-react';
-import { Button } from '@newsim/ui';
+import { Button, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -63,6 +63,7 @@ export default function ReportsClient() {
 
   const handleSelectType = (typeId: string) => {
     setSelectedType(typeId);
+    setPage(1);
     const params = new URLSearchParams(searchParams.toString());
     params.set('type', typeId);
     router.replace(`?${params.toString()}`, { scroll: false });
@@ -70,6 +71,8 @@ export default function ReportsClient() {
   const [timeRange, setTimeRange] = useState('30d');
   const [reportData, setReportData] = useState<any>(null);
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(25);
   const [isLoading, setIsLoading] = useState(true);
   const [isExporting, setIsExporting] = useState(false);
   const [exportNotice, setExportNotice] = useState<string | null>(null);
@@ -132,6 +135,7 @@ export default function ReportsClient() {
     if (!search) return true;
     return JSON.stringify(r).toLowerCase().includes(search.toLowerCase());
   });
+  const paginatedRecords = paginateItems(records, page, pageSize);
 
   return (
     <div className="space-y-6">
@@ -141,12 +145,12 @@ export default function ReportsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
+        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
       >
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
             <span>System-Wide Reports & Exports</span>
-            <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80">
+            <span className="inline-block px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80">
               LEDGER
             </span>
           </h1>
@@ -159,7 +163,7 @@ export default function ReportsClient() {
           <button
             onClick={() => handleExport('CSV')}
             disabled={isExporting}
-            className="h-9 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
+            className="h-9 px-4 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{isExporting ? 'Exporting...' : 'Export as CSV'}</span>
@@ -171,7 +175,7 @@ export default function ReportsClient() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-3.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80 text-xs flex items-center justify-between font-medium"
+          className="p-3.5 rounded-panel bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80 text-xs flex items-center justify-between font-medium"
         >
           <span className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
@@ -195,13 +199,13 @@ export default function ReportsClient() {
               transition={{ duration: 0.35, delay: idx * 0.05, ease: easeCurve }}
               whileHover={{ y: -2, transition: { duration: 0.2 } }}
               onClick={() => handleSelectType(rep.id)}
-              className={`relative p-4 rounded-2xl text-left border transition-all flex items-start gap-3.5 overflow-hidden cursor-pointer ${
+              className={`relative p-4 rounded-card text-left border transition-all flex items-start gap-3.5 overflow-hidden cursor-pointer ${
                 isSelected
                   ? 'bg-sky-50/60 dark:bg-sky-950/30 border-sky-500 shadow-xs ring-1 ring-sky-500/30'
                   : 'bg-white dark:bg-[#0c1a2c] border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-xs'
               }`}
             >
-              <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${
+              <div className={`w-9 h-9 rounded-icon flex items-center justify-center shrink-0 shadow-xs ${
                 isSelected ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
               }`}>
                 <Icon className="w-4 h-4" />
@@ -223,7 +227,7 @@ export default function ReportsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.45, ease: easeCurve }}
-        className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row gap-3 items-center justify-between shadow-xs"
+        className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row gap-3 items-center justify-between shadow-xs"
       >
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -231,8 +235,11 @@ export default function ReportsClient() {
             type="text"
             placeholder="Search report dataset..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 outline-none focus:border-sky-500"
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-search bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 outline-none focus:border-sky-500"
           />
         </div>
 
@@ -242,8 +249,11 @@ export default function ReportsClient() {
           </span>
           <select
             value={timeRange}
-            onChange={(e) => setTimeRange(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            onChange={(e) => {
+              setTimeRange(e.target.value);
+              setPage(1);
+            }}
+            className="px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
           >
             <option value="today">Today</option>
             <option value="7d">Last 7 Days</option>
@@ -288,7 +298,7 @@ export default function ReportsClient() {
                 <motion.div
                   key={key}
                   whileHover={{ y: -2, transition: { duration: 0.2 } }}
-                  className={`p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs text-center ${spanClass}`}
+                  className={`p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs text-center ${spanClass}`}
                 >
                   <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider block truncate">
                     {formattedLabel}
@@ -309,7 +319,7 @@ export default function ReportsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
+        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
       >
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/50 dark:bg-slate-900/50">
           <div>
@@ -318,7 +328,7 @@ export default function ReportsClient() {
               Generated: {reportData?.generatedAt ? new Date(reportData.generatedAt).toLocaleString() : 'Loading...'}
             </span>
           </div>
-          <div className="text-xs font-mono text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40 px-2.5 py-1 rounded-lg border border-sky-200 dark:border-sky-800/80 font-semibold">
+          <div className="text-xs font-mono text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40 px-2.5 py-1 rounded-badge border border-sky-200 dark:border-sky-800/80 font-semibold">
             {records.length} records available
           </div>
         </div>
@@ -327,7 +337,7 @@ export default function ReportsClient() {
           {isLoading ? (
             <div className="p-4 space-y-3 animate-pulse">
               {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="h-10 w-full bg-slate-100 dark:bg-slate-800/50 rounded-xl" />
+                <div key={i} className="h-10 w-full bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
               ))}
             </div>
           ) : records.length === 0 ? (
@@ -346,7 +356,7 @@ export default function ReportsClient() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-mono">
-                {records.slice(0, 20).map((row: any, idx: number) => (
+                {paginatedRecords.items.map((row: any, idx: number) => (
                   <tr key={idx} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                     {Object.values(row).map((val: any, valIdx: number) => (
                       <td key={valIdx} className="py-3 px-4 text-slate-800 dark:text-slate-200">
@@ -359,6 +369,18 @@ export default function ReportsClient() {
             </table>
           )}
         </div>
+
+        <PaginationControls
+          page={paginatedRecords.page}
+          pageSize={pageSize}
+          totalItems={paginatedRecords.totalItems}
+          onPageChange={setPage}
+          onPageSizeChange={(size) => {
+            setPageSize(size);
+            setPage(1);
+          }}
+          itemLabel="records"
+        />
       </motion.div>
     </div>
   );

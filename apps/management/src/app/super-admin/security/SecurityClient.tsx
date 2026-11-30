@@ -20,20 +20,36 @@ import {
   Radio,
   Eye
 } from 'lucide-react';
-import { Button, UserAvatar } from '@newsim/ui';
+import { Button, PaginationControls, paginateItems, UserAvatar, ExamSecurityMonitorPanel, toast } from '@newsim/ui';
 import { StepUpAuthModal } from '@/components/super-admin/StepUpAuthModal';
 import { ConfirmationModal } from '@/components/super-admin/ConfirmationModal';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function SecurityClient() {
-  const [activeSection, setActiveSection] = useState<'OVERVIEW' | 'LOGINS' | 'SESSIONS' | 'EVENTS'>('OVERVIEW');
+  const [activeSection, setActiveSection] = useState<'OVERVIEW' | 'LOGINS' | 'SESSIONS' | 'EVENTS' | 'EXAM_SECURITY'>('OVERVIEW');
   const [data, setData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [examPolicy, setExamPolicy] = useState({
+    enabled: true,
+    warningThreshold: 1,
+    strongWarningThreshold: 2,
+    flagThreshold: 3,
+    autoFlagOnThreshold: true,
+    preventSimultaneousSessions: true,
+    autosaveIntervalSeconds: 10,
+  });
+  const [savingPolicy, setSavingPolicy] = useState(false);
 
   const [revokingSessionId, setRevokingSessionId] = useState<string | null>(null);
   const [resolvingEventId, setResolvingEventId] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [sessionsPage, setSessionsPage] = useState(1);
+  const [sessionsPageSize, setSessionsPageSize] = useState(10);
+  const [eventsPage, setEventsPage] = useState(1);
+  const [eventsPageSize, setEventsPageSize] = useState(10);
+  const [loginsPage, setLoginsPage] = useState(1);
+  const [loginsPageSize, setLoginsPageSize] = useState(10);
 
   // Step-up Auth & Confirmation Modals
   const [stepUpOpen, setStepUpOpen] = useState(false);
@@ -69,7 +85,39 @@ export default function SecurityClient() {
 
   useEffect(() => {
     fetchSecurityData();
+    (async () => {
+      try {
+        const res = await fetch('/api/super-admin/exam-security-policy');
+        const json = await res.json();
+        if (json.success && json.data) {
+          setExamPolicy(json.data);
+        }
+      } catch {}
+    })();
   }, []);
+
+  const handleSaveExamPolicy = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      setSavingPolicy(true);
+      const res = await fetch('/api/super-admin/exam-security-policy', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(examPolicy),
+      });
+      const json = await res.json();
+      if (json.success && json.data) {
+        setExamPolicy(json.data);
+        toast.success('Examination anti-cheating policy thresholds updated.');
+      } else {
+        toast.error(json.error || 'Failed to save examination security policy.');
+      }
+    } catch {
+      toast.error('Network error while saving examination security policy.');
+    } finally {
+      setSavingPolicy(false);
+    }
+  };
 
   const handleRevokeSession = async (sessionId: string, userId?: string, userEmail?: string) => {
     setRevokingSessionId(sessionId);
@@ -157,26 +205,26 @@ export default function SecurityClient() {
   if (isLoading && !data) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
           <div className="space-y-2">
-            <div className="h-7 w-72 bg-slate-200 dark:bg-slate-800 rounded-lg" />
+            <div className="h-7 w-72 bg-slate-200 dark:bg-slate-800 rounded-input" />
             <div className="h-4 w-96 max-w-full bg-slate-100 dark:bg-slate-800/60 rounded" />
           </div>
-          <div className="h-9 w-28 bg-slate-200 dark:bg-slate-800 rounded-xl" />
+          <div className="h-9 w-28 bg-slate-200 dark:bg-slate-800 rounded-button" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="p-5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div key={i} className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-3">
               <div className="h-3 w-28 bg-slate-200 dark:bg-slate-800 rounded" />
-              <div className="h-8 w-20 bg-slate-200 dark:bg-slate-800 rounded-lg" />
+              <div className="h-8 w-20 bg-slate-200 dark:bg-slate-800 rounded-input" />
               <div className="h-3 w-32 bg-slate-100 dark:bg-slate-800/60 rounded" />
             </div>
           ))}
         </div>
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
+        <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
           <div className="h-5 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
           {[1, 2, 3, 4, 5].map((j) => (
-            <div key={j} className="h-12 w-full bg-slate-100 dark:bg-slate-800/50 rounded-xl" />
+            <div key={j} className="h-12 w-full bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
           ))}
         </div>
       </div>
@@ -187,6 +235,9 @@ export default function SecurityClient() {
   const loginActivity = data?.loginActivity || [];
   const activeSessions = data?.activeSessions || [];
   const securityEvents = data?.securityEvents || [];
+  const paginatedSessions = paginateItems(activeSessions, sessionsPage, sessionsPageSize);
+  const paginatedEvents = paginateItems(securityEvents, eventsPage, eventsPageSize);
+  const paginatedLogins = paginateItems(loginActivity, loginsPage, loginsPageSize);
 
   return (
     <div className="space-y-6">
@@ -196,12 +247,12 @@ export default function SecurityClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
+        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
       >
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
             <span>Enterprise Security Center</span>
-            <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80">
+            <span className="inline-block px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80">
               SHIELD
             </span>
           </h1>
@@ -223,7 +274,7 @@ export default function SecurityClient() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`p-3.5 rounded-xl border text-xs flex items-center justify-between font-medium ${
+          className={`p-3.5 rounded-panel border text-xs flex items-center justify-between font-medium ${
             notice.type === 'success'
               ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80'
               : 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900/80'
@@ -258,7 +309,7 @@ export default function SecurityClient() {
             viewport={{ once: true }}
             transition={{ duration: 0.35, delay: idx * 0.04, ease: easeCurve }}
             whileHover={{ y: -2, transition: { duration: 0.2 } }}
-            className="relative p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-center shadow-xs overflow-hidden hover:border-slate-300 dark:hover:border-slate-700"
+            className="relative p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-center shadow-xs overflow-hidden hover:border-slate-300 dark:hover:border-slate-700"
           >
             <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider">{kpi.label}</span>
             <div className={`text-base font-bold ${kpi.color} mt-1 font-heading flex items-center justify-center gap-1`}>
@@ -276,11 +327,12 @@ export default function SecurityClient() {
           { id: 'SESSIONS', label: `Active Sessions (${activeSessions.length})` },
           { id: 'LOGINS', label: 'Login Activity Stream' },
           { id: 'EVENTS', label: `Threat Events (${securityEvents.length})` },
+          { id: 'EXAM_SECURITY', label: 'Exam Anti-Cheating Policy & Monitor' },
         ].map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveSection(tab.id as any)}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-button text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
               activeSection === tab.id
                 ? 'bg-sky-600 text-white font-bold shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50'
@@ -298,7 +350,7 @@ export default function SecurityClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-20px' }}
           transition={{ duration: 0.5, ease: easeCurve }}
-          className="rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs space-y-2 transition-colors duration-200"
+          className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
         >
           <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/50">
             <div>
@@ -321,7 +373,7 @@ export default function SecurityClient() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
-                {activeSessions.map((s: any) => (
+                {paginatedSessions.items.map((s: any) => (
                   <tr key={s.id} className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors ${s.isCurrent ? 'bg-sky-50/40 dark:bg-sky-950/20' : ''}`}>
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2.5">
@@ -329,14 +381,14 @@ export default function SecurityClient() {
                           src={s.userAvatarUrl}
                           name={s.userName || s.userEmail}
                           alt={s.userName || s.userEmail || 'User'}
-                          className="w-8 h-8 rounded-lg"
+                          className="w-8 h-8 rounded-full"
                           fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
                         />
                         <div className="min-w-0">
                           <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                             <span className="truncate">{s.userName}</span>
                             {s.isCurrent && (
-                              <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80 text-[9px] font-mono font-semibold">
+                              <span className="px-2 py-0.5 rounded-badge bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80 text-[9px] font-mono font-semibold">
                                 CURRENT
                               </span>
                             )}
@@ -394,6 +446,18 @@ export default function SecurityClient() {
               </tbody>
             </table>
           </div>
+
+          <PaginationControls
+            page={paginatedSessions.page}
+            pageSize={sessionsPageSize}
+            totalItems={paginatedSessions.totalItems}
+            onPageChange={setSessionsPage}
+            onPageSizeChange={(size) => {
+              setSessionsPageSize(size);
+              setSessionsPage(1);
+            }}
+            itemLabel="sessions"
+          />
         </motion.div>
       )}
 
@@ -404,7 +468,7 @@ export default function SecurityClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-20px' }}
           transition={{ duration: 0.5, ease: easeCurve }}
-          className="rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs space-y-2 transition-colors duration-200"
+          className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
         >
           <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/50">
             <div>
@@ -414,10 +478,10 @@ export default function SecurityClient() {
           </div>
 
           <div className="divide-y divide-slate-100 dark:divide-slate-800/60">
-            {securityEvents.map((evt: any) => (
+            {paginatedEvents.items.map((evt: any) => (
               <div key={evt.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div className="flex items-start gap-3">
-                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${
+                  <div className={`w-8 h-8 rounded-icon flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${
                     evt.severity === 'CRITICAL' ? 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900/80' : 'bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800/80'
                   }`}>
                     <AlertTriangle className="w-4 h-4" />
@@ -425,7 +489,7 @@ export default function SecurityClient() {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-slate-900 dark:text-white font-mono">{evt.eventType}</span>
-                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-semibold ${
+                      <span className={`text-[10px] px-2 py-0.5 rounded-badge font-mono font-semibold ${
                         evt.severity === 'CRITICAL' ? 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900/80' : 'bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800/80'
                       }`}>
                         {evt.severity}
@@ -439,7 +503,7 @@ export default function SecurityClient() {
                           src={evt.targetAvatarUrl}
                           name={evt.targetName || evt.targetUser}
                           alt={evt.targetName || evt.targetUser || 'Target User'}
-                          className="w-4 h-4 rounded-md"
+                          className="w-4 h-4 rounded-full"
                           fallbackClassName="bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[8px] font-bold"
                         />
                         <span>{evt.targetName ? `${evt.targetName} (${evt.targetUser})` : evt.targetUser}</span>
@@ -472,6 +536,18 @@ export default function SecurityClient() {
               </div>
             ))}
           </div>
+
+          <PaginationControls
+            page={paginatedEvents.page}
+            pageSize={eventsPageSize}
+            totalItems={paginatedEvents.totalItems}
+            onPageChange={setEventsPage}
+            onPageSizeChange={(size) => {
+              setEventsPageSize(size);
+              setEventsPage(1);
+            }}
+            itemLabel="threat events"
+          />
         </motion.div>
       )}
 
@@ -482,7 +558,7 @@ export default function SecurityClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-20px' }}
           transition={{ duration: 0.5, ease: easeCurve }}
-          className="rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
+          className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
         >
           <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white font-heading">Authentication & Login Audit Ledger</h3>
@@ -502,7 +578,7 @@ export default function SecurityClient() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-mono">
-                {loginActivity.map((log: any) => (
+                {paginatedLogins.items.map((log: any) => (
                   <tr key={log.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                     <td className="py-3 px-4 text-slate-500 dark:text-slate-400">{new Date(log.timestamp).toLocaleString()}</td>
                     <td className="py-3 px-4 text-slate-900 dark:text-white font-medium">
@@ -511,7 +587,7 @@ export default function SecurityClient() {
                           src={log.actorAvatarUrl}
                           name={log.actorName || log.actorEmail}
                           alt={log.actorName || log.actorEmail || 'Account'}
-                          className="w-6 h-6 rounded-md"
+                          className="w-6 h-6 rounded-full"
                           fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[9px] font-bold"
                         />
                         <div className="min-w-0">
@@ -525,7 +601,7 @@ export default function SecurityClient() {
                     <td className="py-3 px-4 text-slate-600 dark:text-slate-400">{log.actorRole}</td>
                     <td className="py-3 px-4 text-sky-600 dark:text-sky-400 font-semibold">{log.action}</td>
                     <td className="py-3 px-4">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                      <span className={`px-2.5 py-0.5 rounded-badge text-[10px] font-semibold ${
                         log.status === 'SUCCESS' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/80' : 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900/80'
                       }`}>
                         {log.status}
@@ -537,7 +613,163 @@ export default function SecurityClient() {
               </tbody>
             </table>
           </div>
+
+          <PaginationControls
+            page={paginatedLogins.page}
+            pageSize={loginsPageSize}
+            totalItems={paginatedLogins.totalItems}
+            onPageChange={setLoginsPage}
+            onPageSizeChange={(size) => {
+              setLoginsPageSize(size);
+              setLoginsPage(1);
+            }}
+            itemLabel="login events"
+          />
         </motion.div>
+      )}
+
+      {/* 5. EXAM SECURITY POLICY & MONITOR */}
+      {activeSection === 'EXAM_SECURITY' && (
+        <div className="space-y-5">
+          <form
+            onSubmit={handleSaveExamPolicy}
+            className="p-5 rounded-card bg-[var(--color-surface)] border border-[var(--color-border)] space-y-4"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--color-border)]">
+              <div>
+                <h3 className="text-sm font-bold text-[var(--color-heading)] font-heading">
+                  Configurable Examination Anti-Cheating Rules
+                </h3>
+                <p className="text-xs text-[var(--color-text-muted)] mt-0.5">
+                  Configure violation escalation thresholds (Warning → Strong Warning → Flagged for Review), autosave cadence, and concurrent session locking.
+                </p>
+              </div>
+              <label className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-text-primary)] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={examPolicy.enabled}
+                  onChange={(e) => setExamPolicy((p) => ({ ...p, enabled: e.target.checked }))}
+                  className="w-4 h-4 rounded-input accent-[#1F5F8B]"
+                />
+                <span>Monitoring Enabled</span>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div>
+                <label className="block text-[10px] font-bold uppercase text-[var(--color-text-muted)] mb-1">
+                  1st Warning Threshold
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={10}
+                  value={examPolicy.warningThreshold}
+                  onChange={(e) =>
+                    setExamPolicy((p) => ({ ...p, warningThreshold: Number(e.target.value) || 1 }))
+                  }
+                  className="w-full px-3 py-2 rounded-input bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text-primary)]"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase text-[var(--color-text-muted)] mb-1">
+                  Strong Warning Threshold
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={15}
+                  value={examPolicy.strongWarningThreshold}
+                  onChange={(e) =>
+                    setExamPolicy((p) => ({
+                      ...p,
+                      strongWarningThreshold: Number(e.target.value) || 2,
+                    }))
+                  }
+                  className="w-full px-3 py-2 rounded-input bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text-primary)]"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase text-[var(--color-text-muted)] mb-1">
+                  Auto-Flag Review Threshold
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={20}
+                  value={examPolicy.flagThreshold}
+                  onChange={(e) =>
+                    setExamPolicy((p) => ({ ...p, flagThreshold: Number(e.target.value) || 3 }))
+                  }
+                  className="w-full px-3 py-2 rounded-input bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text-primary)]"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold uppercase text-[var(--color-text-muted)] mb-1">
+                  Autosave Interval (Seconds)
+                </label>
+                <input
+                  type="number"
+                  min={5}
+                  max={60}
+                  value={examPolicy.autosaveIntervalSeconds}
+                  onChange={(e) =>
+                    setExamPolicy((p) => ({
+                      ...p,
+                      autosaveIntervalSeconds: Number(e.target.value) || 10,
+                    }))
+                  }
+                  className="w-full px-3 py-2 rounded-input bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text-primary)]"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--color-border)] text-xs">
+              <div className="flex flex-wrap items-center gap-4">
+                <label className="inline-flex items-center gap-2 cursor-pointer text-[var(--color-text-secondary)]">
+                  <input
+                    type="checkbox"
+                    checked={examPolicy.autoFlagOnThreshold}
+                    onChange={(e) =>
+                      setExamPolicy((p) => ({ ...p, autoFlagOnThreshold: e.target.checked }))
+                    }
+                    className="w-4 h-4 rounded-input accent-[#1F5F8B]"
+                  />
+                  <span>Auto-flag attempt when threshold is reached</span>
+                </label>
+                <label className="inline-flex items-center gap-2 cursor-pointer text-[var(--color-text-secondary)]">
+                  <input
+                    type="checkbox"
+                    checked={examPolicy.preventSimultaneousSessions}
+                    onChange={(e) =>
+                      setExamPolicy((p) => ({
+                        ...p,
+                        preventSimultaneousSessions: e.target.checked,
+                      }))
+                    }
+                    className="w-4 h-4 rounded-input accent-[#1F5F8B]"
+                  />
+                  <span>Prevent simultaneous multi-tab exam sessions</span>
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                disabled={savingPolicy}
+                className="px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#194E72] dark:bg-[#D8C4A5] dark:hover:bg-[#cbb28d] text-white dark:text-[#07111C] font-semibold cursor-pointer disabled:opacity-50"
+              >
+                {savingPolicy ? 'Saving Policy...' : 'Save Exam Security Policy'}
+              </button>
+            </div>
+          </form>
+
+          <ExamSecurityMonitorPanel
+            endpoint="/api/admin/assessments/security-monitor"
+            title="System-Wide Examination Security Audit"
+            subtitle="Inspect all trainee exam sessions, detected browser focus/shortcut violations, and resolve flagged records."
+            canReview={true}
+          />
+        </div>
       )}
 
       {/* Step-Up Auth Modal */}

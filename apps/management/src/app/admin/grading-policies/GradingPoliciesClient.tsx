@@ -205,12 +205,12 @@ export default function GradingPoliciesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
                 STCW Section A-I/12 Academic Standards
               </span>
             </div>
@@ -224,7 +224,7 @@ export default function GradingPoliciesClient() {
 
           <button
             onClick={handleOpenCreate}
-            className="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-mono text-xs font-bold shadow-md shadow-sky-500/20 transition-all flex items-center gap-2 shrink-0 self-start sm:self-auto"
+            className="px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-mono text-xs font-bold shadow-md shadow-sky-500/20 transition-all flex items-center gap-2 shrink-0 self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" />
             <span>Create Grading Policy</span>
@@ -235,9 +235,9 @@ export default function GradingPoliciesClient() {
       {/* Telemetry Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
         {/* Active Policies */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-blue-500/10 text-blue-700 dark:text-blue-300">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold uppercase tracking-wider bg-blue-500/10 text-blue-700 dark:text-blue-300">
               Active Formulas
             </span>
             <Scale className="w-4 h-4 text-blue-600" />
@@ -249,9 +249,9 @@ export default function GradingPoliciesClient() {
         </div>
 
         {/* Standard Institutional Weights */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-emerald-200/60 dark:border-emerald-900/50 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-emerald-200/60 dark:border-emerald-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
               Default Weighting
             </span>
             <GraduationCap className="w-4 h-4 text-emerald-600" />
@@ -263,9 +263,9 @@ export default function GradingPoliciesClient() {
         </div>
 
         {/* Passing Benchmark */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-amber-200/60 dark:border-amber-900/50 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-amber-200/60 dark:border-amber-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-300">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-300">
               Passing Standard
             </span>
             <CheckCircle2 className="w-4 h-4 text-amber-600" />
@@ -277,9 +277,9 @@ export default function GradingPoliciesClient() {
         </div>
 
         {/* Mandatory Attendance Requirement */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-purple-200/60 dark:border-purple-900/50 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-purple-200/60 dark:border-purple-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-purple-500/10 text-purple-700 dark:text-purple-300">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold uppercase tracking-wider bg-purple-500/10 text-purple-700 dark:text-purple-300">
               Attendance Rule
             </span>
             <CalendarCheck2 className="w-4 h-4 text-purple-600" />
@@ -292,7 +292,7 @@ export default function GradingPoliciesClient() {
       </div>
 
       {/* Search and Filters Bar */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center justify-between gap-4">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -300,7 +300,7 @@ export default function GradingPoliciesClient() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search policy name or course..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none"
+            className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none"
           />
         </div>
       </div>
@@ -309,16 +309,16 @@ export default function GradingPoliciesClient() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {loading ? (
           [1, 2, 3, 4].map((i) => (
-            <div key={i} className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4 animate-pulse">
+            <div key={i} className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4 animate-pulse">
               <div className="flex items-center justify-between">
-                <div className="h-5 w-28 bg-slate-200 dark:bg-slate-800 rounded-full" />
-                <div className="h-6 w-20 bg-slate-100 dark:bg-slate-800/60 rounded-lg" />
+                <div className="h-5 w-28 bg-slate-200 dark:bg-slate-800 rounded-badge" />
+                <div className="h-6 w-20 bg-slate-100 dark:bg-slate-800/60 rounded-badge" />
               </div>
-              <div className="h-6 w-3/4 bg-slate-200 dark:bg-slate-800 rounded-lg" />
+              <div className="h-6 w-3/4 bg-slate-200 dark:bg-slate-800 rounded-panel" />
               <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="h-14 bg-slate-100 dark:bg-slate-800/50 rounded-xl" />
-                <div className="h-14 bg-slate-100 dark:bg-slate-800/50 rounded-xl" />
-                <div className="h-14 bg-slate-100 dark:bg-slate-800/50 rounded-xl" />
+                <div className="h-14 bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
+                <div className="h-14 bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
+                <div className="h-14 bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
               </div>
             </div>
           ))
@@ -346,12 +346,12 @@ export default function GradingPoliciesClient() {
                 key={p.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4 relative overflow-hidden"
+                className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4 relative overflow-hidden"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider ${
+                      className={`px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider ${
                         isDefault
                           ? 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30'
                           : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
@@ -361,7 +361,7 @@ export default function GradingPoliciesClient() {
                     </span>
 
                     <span
-                      className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase ${
+                      className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase ${
                         p.status === 'ACTIVE'
                           ? 'bg-emerald-500/15 text-emerald-600'
                           : 'bg-slate-500/15 text-slate-500'
@@ -383,28 +383,28 @@ export default function GradingPoliciesClient() {
                   </div>
 
                   {/* Weighting Formula Visualizer */}
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 space-y-2 font-mono text-xs">
+                  <div className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 space-y-2 font-mono text-xs">
                     <div className="flex items-center justify-between text-[11px] font-bold">
                       <span className="text-slate-500 uppercase">Weight Distribution</span>
                       <span className="text-slate-900 dark:text-white">Total: 100%</span>
                     </div>
 
                     <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
-                      <div className="p-2 rounded-xl bg-purple-50 dark:bg-sky-500/15 border border-purple-200/40">
+                      <div className="p-2 rounded-panel bg-purple-50 dark:bg-sky-500/15 border border-purple-200/40">
                         <div className="text-[10px] text-purple-700 dark:text-purple-300 font-bold uppercase">Attendance</div>
                         <div className="text-base font-extrabold text-purple-900 dark:text-purple-200 mt-0.5">
                           {attWeight}%
                         </div>
                       </div>
 
-                      <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/40">
+                      <div className="p-2 rounded-panel bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200/40">
                         <div className="text-[10px] text-emerald-700 dark:text-emerald-300 font-bold uppercase">Practical</div>
                         <div className="text-base font-extrabold text-emerald-900 dark:text-emerald-200 mt-0.5">
                           {pracWeight}%
                         </div>
                       </div>
 
-                      <div className="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200/40">
+                      <div className="p-2 rounded-panel bg-blue-50 dark:bg-blue-950/30 border border-blue-200/40">
                         <div className="text-[10px] text-blue-700 dark:text-blue-300 font-bold uppercase">Quizzes</div>
                         <div className="text-base font-extrabold text-blue-900 dark:text-blue-200 mt-0.5">
                           {modWeight}%
@@ -415,28 +415,28 @@ export default function GradingPoliciesClient() {
 
                   {/* Mandatory Rules Badges */}
                   <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/50">
+                    <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/50">
                       <span className="text-[10px] text-slate-400 uppercase">Passing Benchmark</span>
                       <div className="font-bold text-slate-900 dark:text-white mt-0.5">
                         {passGrade}% minimum
                       </div>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/50">
+                    <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/50">
                       <span className="text-[10px] text-slate-400 uppercase">Attendance Requirement</span>
                       <div className="font-bold text-slate-900 dark:text-white mt-0.5">
                         {minAtt}% contact hours
                       </div>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/50">
+                    <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/50">
                       <span className="text-[10px] text-slate-400 uppercase">Lateness Credit</span>
                       <div className="font-bold text-slate-900 dark:text-white mt-0.5">
                         {lateCred}% credit
                       </div>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/50">
+                    <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/50">
                       <span className="text-[10px] text-slate-400 uppercase">Must-Pass Practical</span>
                       <div className="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1">
                         <ShieldCheck className="w-3.5 h-3.5" />
@@ -453,7 +453,7 @@ export default function GradingPoliciesClient() {
 
                   <button
                     onClick={() => handleOpenEdit(p)}
-                    className="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-900 dark:text-white font-bold transition-all flex items-center gap-1.5"
+                    className="px-3.5 py-1.5 rounded-button bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-900 dark:text-white font-bold transition-all flex items-center gap-1.5"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>Edit Formula</span>
@@ -480,7 +480,7 @@ export default function GradingPoliciesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="space-y-0.5">
@@ -497,7 +497,7 @@ export default function GradingPoliciesClient() {
               </div>
 
               {errorMessage && (
-                <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-600 dark:text-rose-400 flex items-center gap-2">
+                <div className="p-3 rounded-panel bg-rose-500/10 border border-rose-500/30 text-xs text-rose-600 dark:text-rose-400 flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
@@ -515,7 +515,7 @@ export default function GradingPoliciesClient() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Standard Maritime Simulator Policy"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
                   />
                 </div>
 
@@ -527,7 +527,7 @@ export default function GradingPoliciesClient() {
                   <select
                     value={courseId}
                     onChange={(e) => setCourseId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-bold"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-bold"
                   >
                     <option value="">Default (All courses without specific policies)</option>
                     {courses.map((c) => (
@@ -539,13 +539,13 @@ export default function GradingPoliciesClient() {
                 </div>
 
                 {/* Component Weights Form */}
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 space-y-3">
+                <div className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-900 dark:text-white uppercase text-[11px]">
                       Component Weights (Must Equal 100%)
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                      className={`px-2 py-0.5 rounded-badge text-[10px] font-bold ${
                         isWeightValid
                           ? 'bg-emerald-500/15 text-emerald-600'
                           : 'bg-rose-500/15 text-rose-600 animate-pulse'
@@ -566,7 +566,7 @@ export default function GradingPoliciesClient() {
                         max="100"
                         value={attendanceWeight}
                         onChange={(e) => setAttendanceWeight(Number(e.target.value) || 0)}
-                        className="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-center font-bold"
+                        className="w-full px-2 py-1.5 rounded-input bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-center font-bold"
                       />
                     </div>
 
@@ -580,7 +580,7 @@ export default function GradingPoliciesClient() {
                         max="100"
                         value={practicalWeight}
                         onChange={(e) => setPracticalWeight(Number(e.target.value) || 0)}
-                        className="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-center font-bold"
+                        className="w-full px-2 py-1.5 rounded-input bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-center font-bold"
                       />
                     </div>
 
@@ -594,7 +594,7 @@ export default function GradingPoliciesClient() {
                         max="100"
                         value={moduleQuizWeight}
                         onChange={(e) => setModuleQuizWeight(Number(e.target.value) || 0)}
-                        className="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-center font-bold"
+                        className="w-full px-2 py-1.5 rounded-input bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-800 text-center font-bold"
                       />
                     </div>
                   </div>
@@ -612,7 +612,7 @@ export default function GradingPoliciesClient() {
                       max="100"
                       value={passingGrade}
                       onChange={(e) => setPassingGrade(Number(e.target.value) || 75)}
-                      className="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center font-bold"
+                      className="w-full px-3 py-1.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center font-bold"
                     />
                   </div>
 
@@ -626,7 +626,7 @@ export default function GradingPoliciesClient() {
                       max="100"
                       value={minAttendancePct}
                       onChange={(e) => setMinAttendancePct(Number(e.target.value) || 80)}
-                      className="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center font-bold"
+                      className="w-full px-3 py-1.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center font-bold"
                     />
                   </div>
 
@@ -640,7 +640,7 @@ export default function GradingPoliciesClient() {
                       max="100"
                       value={lateCreditPct}
                       onChange={(e) => setLateCreditPct(Number(e.target.value) || 75)}
-                      className="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center font-bold"
+                      className="w-full px-3 py-1.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center font-bold"
                     />
                   </div>
 
@@ -651,7 +651,7 @@ export default function GradingPoliciesClient() {
                     <select
                       value={excusedMode}
                       onChange={(e) => setExcusedMode(e.target.value)}
-                      className="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 font-bold"
+                      className="w-full px-3 py-1.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 font-bold"
                     >
                       <option value="EXCLUDE">Exclude from Total Hours</option>
                       <option value="FULL_CREDIT">Award 100% Full Credit</option>
@@ -661,7 +661,7 @@ export default function GradingPoliciesClient() {
                 </div>
 
                 {/* Practical Competency Gate Checkbox */}
-                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/50 flex items-start gap-2.5">
+                <div className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/50 flex items-start gap-2.5">
                   <input
                     type="checkbox"
                     id="pracComp"
@@ -681,7 +681,7 @@ export default function GradingPoliciesClient() {
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
-                    className="px-4 py-2 text-slate-400 hover:text-white"
+                    className="px-4 py-2 rounded-button text-slate-400 hover:text-white"
                   >
                     Cancel
                   </button>
@@ -689,7 +689,7 @@ export default function GradingPoliciesClient() {
                   <button
                     type="submit"
                     disabled={!isWeightValid || submitting}
-                    className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-bold transition-all shadow-md flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-bold transition-all shadow-md flex items-center gap-1.5"
                   >
                     <Save className="w-4 h-4" />
                     <span>{editingPolicy ? 'Update Policy' : 'Save Policy'}</span>

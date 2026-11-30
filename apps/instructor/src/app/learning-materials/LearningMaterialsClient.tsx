@@ -17,6 +17,7 @@ import {
   CheckCircle2,
   Sparkles
 } from 'lucide-react';
+import { toast, confirmDialog, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -27,6 +28,8 @@ export default function LearningMaterialsClient() {
   const [search, setSearch] = useState('');
   const [courseId, setCourseId] = useState('ALL');
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [formData, setFormData] = useState({
     courseId: '',
     moduleName: '',
@@ -74,8 +77,11 @@ export default function LearningMaterialsClient() {
   };
 
   useEffect(() => {
+    setPage(1);
     fetchMaterials();
   }, [search, courseId]);
+
+  const paginatedMaterials = paginateItems(materials, page, pageSize);
 
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -104,12 +110,26 @@ export default function LearningMaterialsClient() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to archive this learning material?')) return;
+    const confirmed = await confirmDialog({
+      title: 'Archive Learning Material',
+      message: 'Are you sure you want to archive this learning material?',
+      confirmText: 'Archive Material',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
     try {
-      await fetch(`/api/instructor/learning-materials/${id}`, { method: 'DELETE' });
-      fetchMaterials();
+      const res = await fetch(`/api/instructor/learning-materials/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        toast.success('Learning material archived successfully.');
+        fetchMaterials();
+      } else {
+        const json = await res.json().catch(() => ({}));
+        toast.error(json.error || 'Failed to archive learning material.');
+      }
     } catch (err) {
       console.error(err);
+      toast.error('Error archiving learning material.');
     }
   };
 
@@ -135,12 +155,12 @@ export default function LearningMaterialsClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
                 Syllabus Repository
               </span>
             </div>
@@ -154,7 +174,7 @@ export default function LearningMaterialsClient() {
 
           <button
             onClick={() => setUploadModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all active:scale-[0.98]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all active:scale-[0.98]"
           >
             <Plus className="w-4 h-4" />
             <span>Upload Material</span>
@@ -163,7 +183,7 @@ export default function LearningMaterialsClient() {
       </motion.div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-96">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -171,7 +191,7 @@ export default function LearningMaterialsClient() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search material title, module, course..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-sky-500 transition-colors"
+            className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-sky-500 transition-colors"
           />
         </div>
 
@@ -183,7 +203,7 @@ export default function LearningMaterialsClient() {
             <button
               key={c.id}
               onClick={() => setCourseId(c.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
+              className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
                 courseId === c.id
                   ? 'bg-sky-600 text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
@@ -206,7 +226,7 @@ export default function LearningMaterialsClient() {
             No materials found.
           </div>
         ) : (
-          materials.map((m, idx) => {
+          paginatedMaterials.items.map((m, idx) => {
             const Icon = getFileIcon(m.fileType);
 
             return (
@@ -217,20 +237,20 @@ export default function LearningMaterialsClient() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.04 }}
                 whileHover={{ y: -2 }}
-                className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
+                className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                    <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
                       {m.courseCode}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1]">
+                    <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1]">
                       {m.fileType}
                     </span>
                   </div>
 
                   <div className="flex items-start gap-3 mt-3">
-                    <div className="w-10 h-10 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-10 h-10 rounded-icon bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
@@ -262,7 +282,7 @@ export default function LearningMaterialsClient() {
                       href={m.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-2.5 py-1 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-[10px] inline-flex items-center gap-1 shadow-sm"
+                      className="px-2.5 py-1 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-[10px] inline-flex items-center gap-1 shadow-sm"
                     >
                       <Download className="w-3 h-3" /> Get
                     </a>
@@ -274,12 +294,29 @@ export default function LearningMaterialsClient() {
         )}
       </div>
 
+      {!loading && (
+        <div className="rounded-panel overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1a2c] shadow-sm">
+          <PaginationControls
+            page={paginatedMaterials.page}
+            pageSize={pageSize}
+            totalItems={paginatedMaterials.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="materials"
+            className="border-t-0"
+          />
+        </div>
+      )}
+
       {/* Upload Material Modal */}
       <AnimatePresence>
         {uploadModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setUploadModalOpen(false)} />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl z-10 space-y-4">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-5 sm:p-6 shadow-2xl z-10 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">Upload Teaching Material</h3>
                 <button onClick={() => setUploadModalOpen(false)} className="text-slate-400 hover:text-slate-900 dark:hover:text-white">
@@ -294,7 +331,7 @@ export default function LearningMaterialsClient() {
                     <select
                       value={formData.courseId}
                       onChange={(e) => setFormData({ ...formData, courseId: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
                     >
                       {courses.length === 0 ? (
                         <option value="">No courses assigned</option>
@@ -312,7 +349,7 @@ export default function LearningMaterialsClient() {
                     <select
                       value={formData.fileType}
                       onChange={(e) => setFormData({ ...formData, fileType: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono"
                     >
                       <option value="PDF">PDF Manual</option>
                       <option value="PRESENTATION">Slide Deck (.pptx)</option>
@@ -330,7 +367,7 @@ export default function LearningMaterialsClient() {
                     value={formData.moduleName}
                     onChange={(e) => setFormData({ ...formData, moduleName: e.target.value })}
                     placeholder="e.g. Module 2: Emergency Response & SCBA Drills"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
                   />
                 </div>
 
@@ -342,7 +379,7 @@ export default function LearningMaterialsClient() {
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                     placeholder="e.g. IMO Model Course 1.20 SCBA Operational Guide.pdf"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
                   />
                 </div>
 
@@ -353,7 +390,7 @@ export default function LearningMaterialsClient() {
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     placeholder="Brief description of training material..."
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none"
                   />
                 </div>
 
@@ -361,13 +398,13 @@ export default function LearningMaterialsClient() {
                   <button
                     type="button"
                     onClick={() => setUploadModalOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-semibold"
+                    className="px-4 py-2 rounded-button bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-[#CBD5E1] font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-sky-600 text-white font-semibold shadow-md shadow-sky-500/20"
+                    className="px-4 py-2 rounded-button bg-sky-600 text-white font-semibold shadow-md shadow-sky-500/20"
                   >
                     Upload Document
                   </button>

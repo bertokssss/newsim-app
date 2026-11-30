@@ -137,7 +137,7 @@ export default function SetupPasswordClient() {
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-md bg-[var(--color-navy-900)]/90 backdrop-blur-md rounded-2xl overflow-hidden shadow-2xl border border-[var(--color-border)] relative z-10 p-8 sm:p-12"
+        className="w-full max-w-md bg-[var(--color-navy-900)]/90 backdrop-blur-md rounded-card overflow-hidden shadow-2xl border border-[var(--color-border)] relative z-10 p-8 sm:p-12"
       >
         {/* Loading */}
         {step === 'loading' && (
@@ -151,7 +151,7 @@ export default function SetupPasswordClient() {
         {/* Error */}
         {step === 'error' && (
           <div className="text-center space-y-4">
-            <div className="w-20 h-20 bg-rose-500/20 border border-rose-500/30 rounded-full flex items-center justify-center mx-auto">
+            <div className="w-20 h-20 bg-rose-500/20 border border-rose-500/30 rounded-icon flex items-center justify-center mx-auto">
               <XCircle className="w-10 h-10 text-rose-400" />
             </div>
             <h1 className="text-xl font-bold text-white font-heading">Verification Failed</h1>
@@ -166,7 +166,7 @@ export default function SetupPasswordClient() {
         {step === 'setup' && userInfo && (
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="text-center space-y-2">
-              <div className="w-16 h-16 bg-[var(--color-ocean-500)]/20 border border-[var(--color-ocean-500)]/30 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 bg-[var(--color-ocean-500)]/20 border border-[var(--color-ocean-500)]/30 rounded-icon flex items-center justify-center mx-auto">
                 <ShieldCheck className="w-8 h-8 text-[var(--color-ocean-500)]" />
               </div>
               <h1 className="text-xl font-bold text-white font-heading">Complete Your Admin Account</h1>
@@ -176,7 +176,7 @@ export default function SetupPasswordClient() {
             </div>
 
             {/* Account Info */}
-            <div className="rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] divide-y divide-[var(--color-border)]">
+            <div className="rounded-panel bg-[var(--color-surface)] border border-[var(--color-border)] divide-y divide-[var(--color-border)]">
               {[
                 ['Email', userInfo.email],
                 ['Username', `@${userInfo.username}`],
@@ -205,7 +205,7 @@ export default function SetupPasswordClient() {
                     value={password}
                     onChange={(e) => { setPassword(e.target.value); setPasswordErrors([]); }}
                     placeholder="Enter your password"
-                    className="w-full pl-10 pr-10 py-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-white text-sm outline-none focus:border-[var(--color-ocean-500)] transition-colors"
+                    className="w-full pl-10 pr-10 py-3 rounded-input bg-[var(--color-surface)] border border-[var(--color-border)] text-white text-sm outline-none focus:border-[var(--color-ocean-500)] transition-colors"
                     required
                   />
                   <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)] hover:text-white cursor-pointer">
@@ -223,7 +223,7 @@ export default function SetupPasswordClient() {
                     value={confirmPassword}
                     onChange={(e) => { setConfirmPassword(e.target.value); setPasswordErrors([]); }}
                     placeholder="Confirm your password"
-                    className="w-full pl-10 pr-10 py-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-border)] text-white text-sm outline-none focus:border-[var(--color-ocean-500)] transition-colors"
+                    className="w-full pl-10 pr-10 py-3 rounded-input bg-[var(--color-surface)] border border-[var(--color-border)] text-white text-sm outline-none focus:border-[var(--color-ocean-500)] transition-colors"
                     required
                   />
                   <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)] hover:text-white cursor-pointer">
@@ -244,7 +244,7 @@ export default function SetupPasswordClient() {
 
               {/* Password Errors */}
               {passwordErrors.length > 0 && (
-                <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30">
+                <div className="p-3 rounded-panel bg-rose-500/15 border border-rose-500/30">
                   {passwordErrors.map((err) => (
                     <p key={err} className="text-rose-400 text-xs flex items-center gap-1">
                       <XCircle className="w-3 h-3 shrink-0" />
@@ -264,7 +264,7 @@ export default function SetupPasswordClient() {
         {/* Complete */}
         {step === 'complete' && (
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center space-y-6">
-            <div className="w-24 h-24 bg-emerald-500/20 border border-emerald-500/30 rounded-full flex items-center justify-center mx-auto">
+            <div className="w-24 h-24 bg-emerald-500/20 border border-emerald-500/30 rounded-icon flex items-center justify-center mx-auto">
               <ShieldCheck className="w-12 h-12 text-emerald-400" />
             </div>
             <div>

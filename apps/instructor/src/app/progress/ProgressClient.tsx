@@ -30,7 +30,7 @@ import {
   Cell,
   ReferenceLine,
 } from 'recharts';
-import { CardGridSkeleton, ImmersiveChartFrame, UserAvatar } from '@newsim/ui';
+import { CardGridSkeleton, ImmersiveChartFrame, UserAvatar, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeOutCurve: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -83,6 +83,8 @@ export default function ProgressClient() {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [chartMetric, setChartMetric] = useState<'DISTRIBUTION' | 'STATUS' | 'PERFORMANCE'>('DISTRIBUTION');
   const [chartInView, setChartInView] = useState(false);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   useEffect(() => {
     fetch('/api/instructor/my-courses')
@@ -119,8 +121,11 @@ export default function ProgressClient() {
   };
 
   useEffect(() => {
+    setPage(1);
     fetchProgress();
   }, [search, statusFilter, courseFilter]);
+
+  const paginatedProgress = paginateItems(progressList, page, pageSize);
 
   const telemetryData = useMemo(() => {
     const bands = [
@@ -172,11 +177,11 @@ export default function ProgressClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeOutCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2 max-w-2xl">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
               Cohort Telemetry & Risk Analytics
             </span>
           </div>
@@ -196,7 +201,7 @@ export default function ProgressClient() {
         viewport={{ once: true, amount: 0.15 }}
         onViewportEnter={() => setChartInView(true)}
         transition={{ duration: 0.45, ease: easeOutCurve }}
-        className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
+        className="p-5 sm:p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
@@ -211,10 +216,10 @@ export default function ProgressClient() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] font-mono font-bold self-start sm:self-auto">
+          <div className="flex items-center gap-1.5 p-1 rounded-panel bg-slate-100 dark:bg-slate-800 text-[11px] font-mono font-bold self-start sm:self-auto">
             <button
               onClick={() => setChartMetric('DISTRIBUTION')}
-              className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                 chartMetric === 'DISTRIBUTION'
                   ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -224,7 +229,7 @@ export default function ProgressClient() {
             </button>
             <button
               onClick={() => setChartMetric('STATUS')}
-              className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                 chartMetric === 'STATUS'
                   ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -234,7 +239,7 @@ export default function ProgressClient() {
             </button>
             <button
               onClick={() => setChartMetric('PERFORMANCE')}
-              className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                 chartMetric === 'PERFORMANCE'
                   ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
@@ -272,7 +277,7 @@ export default function ProgressClient() {
                       if (active && payload && payload.length) {
                         const item = payload[0].payload;
                         return (
-                          <div className="p-2.5 rounded-xl bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
+                          <div className="p-2.5 rounded-tooltip bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
                             <div className="font-bold text-sky-400">{item.name}</div>
                             <div className="flex justify-between gap-4">
                               <span className="text-slate-400">Trainees:</span>
@@ -302,7 +307,7 @@ export default function ProgressClient() {
                       if (active && payload && payload.length) {
                         const item = payload[0].payload;
                         return (
-                          <div className="p-2.5 rounded-xl bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
+                          <div className="p-2.5 rounded-tooltip bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
                             <div className="font-bold text-sky-400">{item.name}</div>
                             <div className="flex justify-between gap-4">
                               <span className="text-slate-400">Total:</span>
@@ -338,7 +343,7 @@ export default function ProgressClient() {
                       if (active && payload && payload.length) {
                         const item = payload[0].payload;
                         return (
-                          <div className="p-2.5 rounded-xl bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
+                          <div className="p-2.5 rounded-tooltip bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
                             <div className="font-bold text-sky-400">{item.fullName}</div>
                             <div className="flex justify-between gap-4">
                               <span className="text-slate-400">Avg Grade:</span>
@@ -381,7 +386,7 @@ export default function ProgressClient() {
       </motion.div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -390,7 +395,7 @@ export default function ProgressClient() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search seafarer, SRN, rank, program..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-sky-500 transition-colors"
+              className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-sky-500 transition-colors"
             />
           </div>
 
@@ -401,7 +406,7 @@ export default function ProgressClient() {
             <select
               value={courseFilter}
               onChange={(e) => setCourseFilter(e.target.value)}
-              className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-[#F8FAFC] outline-none cursor-pointer"
+              className="px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-[#F8FAFC] outline-none cursor-pointer"
             >
               {courses.length > 1 && <option value="ALL">All Assigned Courses ({courses.length})</option>}
               {courses.length === 0 ? (
@@ -422,7 +427,7 @@ export default function ProgressClient() {
             <button
               key={st}
               onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
+              className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
                 statusFilter === st
                   ? 'bg-sky-600 text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
@@ -448,25 +453,24 @@ export default function ProgressClient() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="py-12 text-center text-slate-400 font-mono text-xs rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800"
+            className="py-12 text-center text-slate-400 font-mono text-xs rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800"
           >
             No trainee progress records found matching criteria.
           </motion.div>
         ) : (
           <motion.div
-            key={`${statusFilter}-${search}`}
+            key={`${statusFilter}-${search}-${courseFilter}-${paginatedProgress.page}-${pageSize}`}
             variants={staggerContainer}
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
+            animate="visible"
             className="grid grid-cols-1 md:grid-cols-2 gap-6"
           >
-            {progressList.map((p) => (
+            {paginatedProgress.items.map((p) => (
               <motion.div
                 key={p.id}
                 variants={cascadeItem}
                 whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-                className="p-5 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
+                className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
               >
               <div>
                 <div className="flex items-start justify-between gap-3">
@@ -475,11 +479,11 @@ export default function ProgressClient() {
                       src={p.traineeAvatarUrl}
                       name={p.traineeName}
                       alt={p.traineeName || 'Trainee'}
-                      className="w-11 h-11 rounded-2xl mt-0.5"
+                      className="w-11 h-11 rounded-full mt-0.5"
                       fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-xs font-bold"
                     />
                     <div className="min-w-0">
-                      <span className="px-2 py-0.5 rounded font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                      <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400">
                         {p.srn}
                       </span>
                       <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading mt-1.5 truncate">
@@ -491,7 +495,7 @@ export default function ProgressClient() {
                     </div>
                   </div>
 
-                  <span className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold shrink-0 ${
+                  <span className={`px-2.5 py-1 rounded-badge text-[10px] font-mono font-bold shrink-0 ${
                     p.status === 'COMPLETED'
                       ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 border border-sky-500/20'
                       : p.status === 'ON_TRACK'
@@ -520,17 +524,17 @@ export default function ProgressClient() {
 
                 {/* 3 Metric Pills */}
                 <div className="mt-4 grid grid-cols-3 gap-2 text-xs font-mono">
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
+                  <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 uppercase">Modules</span>
                     <div className="font-bold text-slate-900 dark:text-[#F8FAFC] mt-0.5">{p.modulesCompleted} / {p.totalModules}</div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
+                  <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 uppercase">{p.isFullModular ? 'Course Mode' : 'Attendance'}</span>
                     <div className={`font-bold mt-0.5 ${p.isFullModular ? 'text-indigo-600 dark:text-indigo-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                       {p.isFullModular ? 'Full Modular' : p.attendanceRate}
                     </div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
+                  <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 uppercase">Avg Grade</span>
                     <div className="font-bold text-slate-900 dark:text-[#F8FAFC] mt-0.5">{p.averageGrade} pts</div>
                   </div>
@@ -555,6 +559,23 @@ export default function ProgressClient() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {!loading && (
+        <div className="rounded-panel overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1a2c] shadow-sm">
+          <PaginationControls
+            page={paginatedProgress.page}
+            pageSize={pageSize}
+            totalItems={paginatedProgress.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="progress records"
+            className="border-t-0"
+          />
+        </div>
+      )}
     </div>
   );
 }

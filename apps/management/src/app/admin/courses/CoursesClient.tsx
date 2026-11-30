@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen,
@@ -48,6 +48,7 @@ import {
   PlayCircle,
 } from 'lucide-react';
 import Link from 'next/link';
+import { toast, confirmDialog, PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -155,6 +156,18 @@ export default function CoursesClient() {
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [courseStatusFilter, setCourseStatusFilter] = useState<'ALL' | 'ACTIVE' | 'DISABLED'>('ALL');
   const [packageStatusFilter, setPackageStatusFilter] = useState<'ALL' | 'ACTIVE' | 'DISABLED'>('ALL');
+  const [coursePage, setCoursePage] = useState(1);
+  const [coursePageSize, setCoursePageSize] = useState(10);
+  const [packagePage, setPackagePage] = useState(1);
+  const [packagePageSize, setPackagePageSize] = useState(10);
+
+  useEffect(() => {
+    setCoursePage(1);
+  }, [search, categoryFilter, courseStatusFilter]);
+
+  useEffect(() => {
+    setPackagePage(1);
+  }, [search, packageStatusFilter]);
 
   // Modals
   const [createCourseModal, setCreateCourseModal] = useState(false);
@@ -335,7 +348,7 @@ export default function CoursesClient() {
 
   const removeProcedureStep = (index: number) => {
     if (courseForm.procedureSteps.length <= 1) {
-      alert('At least one procedural step is required.');
+      toast.warning('At least one procedural step is required.');
       return;
     }
     const updated = courseForm.procedureSteps
@@ -489,12 +502,12 @@ export default function CoursesClient() {
     e.preventDefault();
     if (!courseForm.code.trim() || !courseForm.title.trim()) {
       setCreateCourseTab('INFO');
-      alert('Course Code and Course Title are required.');
+      toast.warning('Course Code and Course Title are required.');
       return;
     }
     const cap = parseInt(courseForm.capacity, 10);
     if (cap > 24) {
-      alert('Course capacity cannot exceed 24 trainees per STCW regulation.');
+      toast.warning('Course capacity cannot exceed 24 trainees per STCW regulation.');
       return;
     }
 
@@ -503,7 +516,7 @@ export default function CoursesClient() {
     if (totalSyllabusBytes > MAX_SYLLABUS_TOTAL_BYTES) {
       setCreateCourseTab('SYLLABUS');
       setSyllabusUploadError(`Total syllabus files size (${formatFileSize(totalSyllabusBytes)}) exceeds the 50 MB maximum limit.`);
-      alert(`Total syllabus files size exceeds 50 MB. Please remove some files before proceeding.`);
+      toast.warning('Total syllabus files size exceeds 50 MB. Please remove some files before proceeding.');
       return;
     }
 
@@ -585,20 +598,21 @@ export default function CoursesClient() {
         setCourseForm(initialCourseForm);
         setCreateCourseTab('INFO');
         setSyllabusUploadError(null);
+        toast.success('Course created successfully.');
         await fetchCourses();
         await fetchAllCoursesForPackage();
       } else {
         if (progressTimer) clearInterval(progressTimer);
         setIsSubmittingCourse(false);
         setUploadProgress(0);
-        alert(json.error || 'Failed to create course');
+        toast.error(json.error || 'Failed to create course');
       }
     } catch (err: any) {
       if (progressTimer) clearInterval(progressTimer);
       setIsSubmittingCourse(false);
       setUploadProgress(0);
       console.error('Error creating course:', err);
-      alert(err?.message || 'Error creating course');
+      toast.error(err?.message || 'Error creating course');
     } finally {
       if (progressTimer) clearInterval(progressTimer);
       setIsSubmittingCourse(false);
@@ -611,7 +625,7 @@ export default function CoursesClient() {
     if (!editCourseModal) return;
     const cap = parseInt(courseForm.capacity, 10);
     if (cap > 24) {
-      alert('Course capacity cannot exceed 24 trainees per STCW regulation.');
+      toast.warning('Course capacity cannot exceed 24 trainees per STCW regulation.');
       return;
     }
     try {
@@ -632,14 +646,15 @@ export default function CoursesClient() {
       if (json.success) {
         setEditCourseModal(null);
         setCourseForm(initialCourseForm);
+        toast.success('Course updated successfully.');
         fetchCourses();
         fetchAllCoursesForPackage();
       } else {
-        alert(json.error || 'Failed to edit course');
+        toast.error(json.error || 'Failed to edit course');
       }
     } catch (err: any) {
       console.error(err);
-      alert(err?.message || 'Error updating course');
+      toast.error(err?.message || 'Error updating course');
     }
   };
 
@@ -651,7 +666,14 @@ export default function CoursesClient() {
       ? 'Enable this course for registration and scheduling?'
       : 'Disable this course? It will be suspended and hidden from active trainee registrations.';
 
-    if (!confirm(confirmMsg)) return;
+    const confirmed = await confirmDialog({
+      title: isCurrentlyDisabled ? 'Enable Course' : 'Disable Course',
+      message: confirmMsg,
+      confirmText: isCurrentlyDisabled ? 'Enable Course' : 'Disable Course',
+      cancelText: 'Cancel',
+      variant: isCurrentlyDisabled ? 'primary' : 'warning',
+    });
+    if (!confirmed) return;
 
     setIsUpdatingStatus(true);
     try {
@@ -671,7 +693,7 @@ export default function CoursesClient() {
           setViewCourse((prev: any) => prev ? { ...prev, status: currentStatus } : null);
         }
         setCourses(prev => prev.map(c => c.id === id ? { ...c, status: currentStatus } : c));
-        alert(json.error || 'Failed to update course status');
+        toast.error(json.error || 'Failed to update course status');
         return;
       }
       const updatedStatus = json.course?.status || json.data?.status || newStatus;
@@ -679,6 +701,7 @@ export default function CoursesClient() {
         setViewCourse((prev: any) => prev ? { ...prev, status: updatedStatus } : null);
       }
       setCourses(prev => prev.map(c => c.id === id ? { ...c, status: updatedStatus } : c));
+      toast.success(isCurrentlyDisabled ? 'Course enabled.' : 'Course disabled.');
       await fetchCourses();
     } catch (err: any) {
       console.error(err);
@@ -686,7 +709,7 @@ export default function CoursesClient() {
         setViewCourse((prev: any) => prev ? { ...prev, status: currentStatus } : null);
       }
       setCourses(prev => prev.map(c => c.id === id ? { ...c, status: currentStatus } : c));
-      alert(err?.message || 'Error updating course status');
+      toast.error(err?.message || 'Error updating course status');
     } finally {
       setIsUpdatingStatus(false);
     }
@@ -694,22 +717,30 @@ export default function CoursesClient() {
 
   const handleDeleteCourse = async (id: string, courseCode?: string) => {
     const courseLabel = courseCode ? `course "${courseCode}"` : 'this course';
-    if (!confirm(`Are you sure you want to permanently delete ${courseLabel}? This action cannot be undone.`)) return;
+    const confirmed = await confirmDialog({
+      title: 'Delete Course',
+      message: `Are you sure you want to permanently delete ${courseLabel}? This action cannot be undone.`,
+      confirmText: 'Delete Course',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
     try {
       const res = await fetch(`/api/admin/courses/${id}`, {
         method: 'DELETE',
       });
       if (res.ok) {
         setViewCourse(null);
+        toast.success('Course permanently deleted.');
         await fetchCourses();
         await fetchAllCoursesForPackage();
       } else {
         const json = await res.json().catch(() => ({}));
-        alert(json.error || 'Failed to delete course. It may have associated enrollments or schedule records.');
+        toast.error(json.error || 'Failed to delete course. It may have associated enrollments or schedule records.');
       }
     } catch (err) {
       console.error(err);
-      alert('Network error while attempting to delete course.');
+      toast.error('Network error while attempting to delete course.');
     }
   };
 
@@ -771,7 +802,14 @@ export default function CoursesClient() {
       ? `Are you sure you want to disable ${label}? Trainees will not be able to view or enroll in this package while disabled.`
       : `Are you sure you want to enable ${label}? It will become available for trainee enrollments.`;
 
-    if (!confirm(promptMsg)) return;
+    const confirmed = await confirmDialog({
+      title: isCurrentlyActive ? 'Disable Course Package' : 'Enable Course Package',
+      message: promptMsg,
+      confirmText: isCurrentlyActive ? 'Disable Package' : 'Enable Package',
+      cancelText: 'Cancel',
+      variant: isCurrentlyActive ? 'warning' : 'primary',
+    });
+    if (!confirmed) return;
 
     // Optimistic UI update
     setPackages((prev) => prev.map((p) => (p.id === id ? { ...p, status: targetStatus } : p)));
@@ -792,8 +830,9 @@ export default function CoursesClient() {
         if (viewPackage && viewPackage.id === id) {
           setViewPackage((prev: any) => (prev ? { ...prev, status: currentStatus } : null));
         }
-        alert(json.error || 'Failed to update course package status');
+        toast.error(json.error || 'Failed to update course package status');
       } else {
+        toast.success(isCurrentlyActive ? 'Course package disabled.' : 'Course package enabled.');
         await fetchPackages();
       }
     } catch (err: any) {
@@ -802,14 +841,21 @@ export default function CoursesClient() {
       if (viewPackage && viewPackage.id === id) {
         setViewPackage((prev: any) => (prev ? { ...prev, status: currentStatus } : null));
       }
-      alert(err?.message || 'Error updating package status');
+      toast.error(err?.message || 'Error updating package status');
     }
   };
 
   // ================= PACKAGE CURRICULUM MANAGEMENT HANDLERS =================
   const handleDeletePkgMaterial = async (materialId: string) => {
     if (!viewPackage?.id) return;
-    if (!confirm('Are you sure you want to remove this material from the package?')) return;
+    const confirmed = await confirmDialog({
+      title: 'Remove Package Material',
+      message: 'Are you sure you want to remove this material from the package?',
+      confirmText: 'Remove Material',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
 
     try {
       setIsCurriculumSaving(true);
@@ -934,7 +980,14 @@ export default function CoursesClient() {
 
   const handleDeletePkgProcedure = async (index: number) => {
     if (!viewPackage?.id || !packageCurriculum) return;
-    if (!confirm('Are you sure you want to delete this procedure step?')) return;
+    const confirmed = await confirmDialog({
+      title: 'Delete Procedure Step',
+      message: 'Are you sure you want to delete this procedure step?',
+      confirmText: 'Delete Step',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
 
     try {
       setIsCurriculumSaving(true);
@@ -991,7 +1044,14 @@ export default function CoursesClient() {
 
   const handleResetPkgCurriculum = async () => {
     if (!viewPackage?.id) return;
-    if (!confirm('Re-sync and reset merged curriculum from original bundled courses? Any custom manual modifications will be replaced with standard STCW pipeline.')) return;
+    const confirmed = await confirmDialog({
+      title: 'Reset Merged Curriculum',
+      message: 'Re-sync and reset merged curriculum from original bundled courses? Any custom manual modifications will be replaced with standard STCW pipeline.',
+      confirmText: 'Reset Curriculum',
+      cancelText: 'Cancel',
+      variant: 'warning',
+    });
+    if (!confirmed) return;
 
     try {
       setIsCurriculumSaving(true);
@@ -1063,7 +1123,14 @@ export default function CoursesClient() {
 
   const handleDeletePkgAssessment = async (index: number) => {
     if (!viewPackage?.id || !packageCurriculum) return;
-    if (!confirm('Are you sure you want to delete this assessment?')) return;
+    const confirmed = await confirmDialog({
+      title: 'Delete Package Assessment',
+      message: 'Are you sure you want to delete this assessment?',
+      confirmText: 'Delete Assessment',
+      cancelText: 'Cancel',
+      variant: 'danger',
+    });
+    if (!confirmed) return;
 
     try {
       setIsCurriculumSaving(true);
@@ -1133,6 +1200,16 @@ export default function CoursesClient() {
     return true;
   });
 
+  const paginatedCourses = useMemo(
+    () => paginateItems(displayedCourses, coursePage, coursePageSize),
+    [displayedCourses, coursePage, coursePageSize]
+  );
+
+  const paginatedPackages = useMemo(
+    () => paginateItems(displayedPackages, packagePage, packagePageSize),
+    [displayedPackages, packagePage, packagePageSize]
+  );
+
   // Filtered course list for package selector inside modal
   const coursesForModal = (allCoursesForPackage.length > 0 ? allCoursesForPackage : courses).filter((c: any) => {
     if (!courseSearchInModal) return true;
@@ -1151,12 +1228,12 @@ export default function CoursesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
                 Curriculum & Package Management
               </span>
             </div>
@@ -1172,7 +1249,7 @@ export default function CoursesClient() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={handleOpenCreateCourseModal}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs shadow-md transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs shadow-md transition-all active:scale-[0.98]"
             >
               <Plus className="w-4 h-4" />
               <span>New Course</span>
@@ -1183,7 +1260,7 @@ export default function CoursesClient() {
                 setCourseSearchInModal('');
                 setCreatePackageModal(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-blue-900/20 transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-blue-900/20 transition-all active:scale-[0.98]"
             >
               <Package className="w-4 h-4" />
               <span>New Course Package</span>
@@ -1197,7 +1274,7 @@ export default function CoursesClient() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setActiveTab('COURSES')}
-            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-bold text-xs transition-all relative ${
+            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-button font-bold text-xs transition-all relative ${
               activeTab === 'COURSES'
                 ? 'bg-sky-600 text-white shadow-sm shadow-blue-900/20'
                 : 'text-slate-600 dark:text-[#CBD5E1] hover:bg-slate-100 dark:hover:bg-[#102A3F]'
@@ -1205,7 +1282,7 @@ export default function CoursesClient() {
           >
             <BookOpen className="w-4 h-4" />
             <span>Courses Catalog</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${
+            <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono ${
               activeTab === 'COURSES' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
             }`}>
               {courses.length}
@@ -1214,7 +1291,7 @@ export default function CoursesClient() {
 
           <button
             onClick={() => setActiveTab('PACKAGES')}
-            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-bold text-xs transition-all relative ${
+            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-button font-bold text-xs transition-all relative ${
               activeTab === 'PACKAGES'
                 ? 'bg-sky-600 text-white shadow-sm shadow-blue-900/20'
                 : 'text-slate-600 dark:text-[#CBD5E1] hover:bg-slate-100 dark:hover:bg-[#102A3F]'
@@ -1222,7 +1299,7 @@ export default function CoursesClient() {
           >
             <Package className="w-4 h-4" />
             <span>Course Packages</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono ${
+            <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono ${
               activeTab === 'PACKAGES' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
             }`}>
               {packages.length}
@@ -1232,7 +1309,7 @@ export default function CoursesClient() {
       </div>
 
       {/* Filters & Search Toolbar */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3.5">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3.5">
         {/* Top Row: Search & Status / Count */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
@@ -1246,7 +1323,7 @@ export default function CoursesClient() {
                   ? 'Search courses by code, title, category...'
                   : 'Search packages by code, name, description...'
               }
-              className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-emerald-500/50 transition-colors"
+              className="w-full pl-9 pr-8 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-emerald-500/50 transition-colors"
             />
             {search && (
               <button
@@ -1261,12 +1338,12 @@ export default function CoursesClient() {
           {activeTab === 'COURSES' ? (
             <div className="flex items-center justify-between sm:justify-end gap-3">
               {/* Status Filter Toggle */}
-              <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900/60 p-1 rounded-xl border border-slate-200/60 dark:border-slate-800">
+              <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900/60 p-1 rounded-panel border border-slate-200/60 dark:border-slate-800">
                 {(['ALL', 'ACTIVE', 'DISABLED'] as const).map((st) => (
                   <button
                     key={st}
                     onClick={() => setCourseStatusFilter(st)}
-                    className={`px-3 py-1 rounded-lg text-[11px] font-mono font-bold transition-all ${
+                    className={`px-3 py-1 rounded-button text-[11px] font-mono font-bold transition-all ${
                       courseStatusFilter === st
                         ? st === 'DISABLED'
                           ? 'bg-amber-500 text-white shadow-xs'
@@ -1285,12 +1362,12 @@ export default function CoursesClient() {
             </div>
           ) : (
             <div className="flex items-center justify-between sm:justify-end gap-3">
-              <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900/60 p-1 rounded-xl border border-slate-200/60 dark:border-slate-800">
+              <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900/60 p-1 rounded-panel border border-slate-200/60 dark:border-slate-800">
                 {(['ALL', 'ACTIVE', 'DISABLED'] as const).map((status) => (
                   <button
                     key={status}
                     onClick={() => setPackageStatusFilter(status)}
-                    className={`px-3 py-1 rounded-lg text-[11px] font-mono font-bold uppercase transition-all ${
+                    className={`px-3 py-1 rounded-button text-[11px] font-mono font-bold uppercase transition-all ${
                       packageStatusFilter === status
                         ? status === 'DISABLED'
                           ? 'bg-amber-500 text-white shadow-xs'
@@ -1324,7 +1401,7 @@ export default function CoursesClient() {
                   key={cat.id}
                   type="button"
                   onClick={() => setCategoryFilter(cat.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-button text-xs font-semibold transition-all ${
                     isActive
                       ? 'bg-slate-900 text-white dark:bg-sky-600 dark:text-white shadow-xs'
                       : 'bg-slate-100 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-800'
@@ -1342,7 +1419,7 @@ export default function CoursesClient() {
                       {cat.badge}
                     </span>
                   )}
-                  <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                  <span className={`px-1.5 py-0.5 rounded-badge text-[10px] font-mono font-bold ${
                     isActive
                       ? 'bg-white/20 text-white'
                       : 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -1360,17 +1437,17 @@ export default function CoursesClient() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 animate-pulse">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
+            <div key={i} className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
               <div className="flex items-center justify-between">
-                <div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-full" />
-                <div className="h-5 w-16 bg-slate-100 dark:bg-slate-800/60 rounded-full" />
+                <div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-badge" />
+                <div className="h-5 w-16 bg-slate-100 dark:bg-slate-800/60 rounded-badge" />
               </div>
-              <div className="h-6 w-3/4 bg-slate-200 dark:bg-slate-800 rounded-lg" />
+              <div className="h-6 w-3/4 bg-slate-200 dark:bg-slate-800 rounded-panel" />
               <div className="h-3.5 w-full bg-slate-100 dark:bg-slate-800/60 rounded" />
               <div className="h-3.5 w-2/3 bg-slate-100 dark:bg-slate-800/60 rounded" />
               <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div className="h-5 w-24 bg-slate-200 dark:bg-slate-800 rounded" />
-                <div className="h-8 w-24 bg-slate-200 dark:bg-slate-800 rounded-xl" />
+                <div className="h-8 w-24 bg-slate-200 dark:bg-slate-800 rounded-panel" />
               </div>
             </div>
           ))}
@@ -1378,7 +1455,7 @@ export default function CoursesClient() {
       ) : activeTab === 'COURSES' ? (
         /* ================= COURSES GRID ================= */
         displayedCourses.length === 0 ? (
-          <div className="py-16 text-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 p-8">
+          <div className="py-16 text-center rounded-card border border-dashed border-slate-300 dark:border-slate-800 p-8">
             <BookOpen className="w-10 h-10 text-slate-400 mx-auto mb-3" />
             <div className="text-sm font-bold text-slate-700 dark:text-slate-200">No courses found</div>
             <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
@@ -1386,14 +1463,15 @@ export default function CoursesClient() {
             </p>
             <button
               onClick={handleOpenCreateCourseModal}
-              className="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold"
+              className="mt-4 px-4 py-2 rounded-button bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold"
             >
               Add New Course
             </button>
           </div>
         ) : (
+          <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
-            {displayedCourses.map((c, idx) => {
+            {paginatedCourses.items.map((c, idx) => {
               const capacity = c.capacity ?? 24;
               const isDisabled = ['SUSPENDED', 'DISABLED', 'INACTIVE'].includes((c.status || '').toUpperCase());
 
@@ -1403,7 +1481,7 @@ export default function CoursesClient() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.03 }}
-                  className={`rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group ${
+                  className={`rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group ${
                     isDisabled ? 'opacity-90 bg-slate-50/50 dark:bg-[#0c1a2c]' : ''
                   }`}
                 >
@@ -1412,11 +1490,11 @@ export default function CoursesClient() {
                     <div>
                       {/* Row 1: Code Badge & Status Badge */}
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="px-2.5 py-1 rounded-lg font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">
+                        <span className="px-2.5 py-1 rounded-badge font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">
                           {c.code}
                         </span>
 
-                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold ${
                           isDisabled
                             ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30'
                             : ['PUBLISHED', 'ACTIVE'].includes(c.status)
@@ -1460,8 +1538,8 @@ export default function CoursesClient() {
                     <div className="my-4 py-3 border-y border-slate-100 dark:border-slate-800">
                       <div className="grid grid-cols-2 gap-2.5">
                         {/* Duration Card */}
-                        <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2.5">
-                          <div className="p-1.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+                        <div className="p-2.5 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2.5">
+                          <div className="p-1.5 rounded-icon bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
                             <Clock className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
@@ -1478,8 +1556,8 @@ export default function CoursesClient() {
                         </div>
 
                         {/* Capacity Card */}
-                        <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2.5">
-                          <div className="p-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
+                        <div className="p-2.5 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2.5">
+                          <div className="p-1.5 rounded-icon bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
                             <Users className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
@@ -1514,7 +1592,7 @@ export default function CoursesClient() {
                             e.stopPropagation();
                             handleToggleCourseStatus(c.id, c.status);
                           }}
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all active:scale-95 ${
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-button border text-xs font-semibold transition-all active:scale-95 ${
                             isDisabled
                               ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                               : 'bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
@@ -1527,7 +1605,7 @@ export default function CoursesClient() {
                         {/* View Details Button */}
                         <button
                           onClick={() => setViewCourse(c)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs transition-all shadow-xs active:scale-95"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-button bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-xs transition-all shadow-xs active:scale-95"
                         >
                           <span>Details</span>
                           <ChevronRight className="w-3.5 h-3.5" />
@@ -1539,11 +1617,26 @@ export default function CoursesClient() {
               );
             })}
           </div>
+          <div className="rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+            <PaginationControls
+              page={paginatedCourses.page}
+              pageSize={coursePageSize}
+              totalItems={paginatedCourses.totalItems}
+              onPageChange={setCoursePage}
+              onPageSizeChange={(size) => {
+                setCoursePageSize(size);
+                setCoursePage(1);
+              }}
+              itemLabel="courses"
+              className="border-t-0"
+            />
+          </div>
+          </div>
         )
       ) : (
         /* ================= PACKAGES GRID ================= */
         displayedPackages.length === 0 ? (
-          <div className="py-16 text-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 p-8">
+          <div className="py-16 text-center rounded-card border border-dashed border-slate-300 dark:border-slate-800 p-8">
             <Package className="w-10 h-10 text-slate-400 mx-auto mb-3" />
             <div className="text-sm font-bold text-slate-700 dark:text-slate-200">
               {packages.length === 0 ? 'No course packages available' : 'No course packages match your filter'}
@@ -1560,15 +1653,16 @@ export default function CoursesClient() {
                   setCourseSearchInModal('');
                   setCreatePackageModal(true);
                 }}
-                className="mt-4 px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-semibold shadow-md shadow-blue-900/20"
+                className="mt-4 px-4 py-2 rounded-button bg-sky-600 text-white text-xs font-semibold shadow-md shadow-blue-900/20"
               >
                 Create Course Package
               </button>
             )}
           </div>
         ) : (
+          <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
-            {displayedPackages.map((pkg, idx) => {
+            {paginatedPackages.items.map((pkg, idx) => {
               const regularTotal = Number(pkg.package_price || 0) + Number(pkg.discount || 0);
               const hasDiscount = Number(pkg.discount || 0) > 0;
               const items = pkg.items || [];
@@ -1582,7 +1676,7 @@ export default function CoursesClient() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.03 }}
-                  className={`rounded-3xl bg-white dark:bg-[#0c1a2c] border ${
+                  className={`rounded-card bg-white dark:bg-[#0c1a2c] border ${
                     isPkgDisabled ? 'border-amber-300/80 dark:border-amber-700/50' : 'border-slate-200/80 dark:border-slate-800'
                   } shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group min-h-[380px]`}
                 >
@@ -1590,11 +1684,11 @@ export default function CoursesClient() {
                     {/* Header & Badges */}
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="px-2.5 py-1 rounded-lg font-mono font-bold text-xs bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                        <span className="px-2.5 py-1 rounded-badge font-mono font-bold text-xs bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                           {pkg.package_code}
                         </span>
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold ${
                             !isPkgDisabled
                               ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                               : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30'
@@ -1647,8 +1741,8 @@ export default function CoursesClient() {
                     <div className="my-3 py-3 border-y border-slate-100 dark:border-slate-800">
                       <div className="grid grid-cols-2 gap-2.5">
                         {/* Duration Card */}
-                        <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2.5">
-                          <div className="p-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
+                        <div className="p-2.5 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2.5">
+                          <div className="p-1.5 rounded-icon bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
                             <Clock className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
@@ -1665,8 +1759,8 @@ export default function CoursesClient() {
                         </div>
 
                         {/* Capacity Card */}
-                        <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2.5">
-                          <div className="p-1.5 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 shrink-0">
+                        <div className="p-2.5 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2.5">
+                          <div className="p-1.5 rounded-icon bg-teal-500/10 text-teal-600 dark:text-teal-400 shrink-0">
                             <Users className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
@@ -1707,7 +1801,7 @@ export default function CoursesClient() {
                               e.stopPropagation();
                               handleTogglePackageStatus(pkg.id, pkg.status, pkg.package_code || pkg.name);
                             }}
-                            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all active:scale-95 ${
+                            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-button border text-xs font-semibold transition-all active:scale-95 ${
                               isPkgDisabled
                                 ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'
                                 : 'bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800'
@@ -1723,7 +1817,7 @@ export default function CoursesClient() {
                               setViewPackage(pkg);
                               setActivePackageTab('SYLLABUS');
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:hover:bg-blue-900/50 font-semibold text-xs transition-all shadow-xs active:scale-95"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-button bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:hover:bg-blue-900/50 font-semibold text-xs transition-all shadow-xs active:scale-95"
                             title="Manage Package Curriculum"
                           >
                             <BookOpen className="w-3.5 h-3.5" />
@@ -1736,6 +1830,21 @@ export default function CoursesClient() {
                 </motion.div>
               );
             })}
+          </div>
+          <div className="rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+            <PaginationControls
+              page={paginatedPackages.page}
+              pageSize={packagePageSize}
+              totalItems={paginatedPackages.totalItems}
+              onPageChange={setPackagePage}
+              onPageSizeChange={(size) => {
+                setPackagePageSize(size);
+                setPackagePage(1);
+              }}
+              itemLabel="course packages"
+              className="border-t-0"
+            />
+          </div>
           </div>
         )
       )}
@@ -1757,7 +1866,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 max-h-[90vh] flex flex-col"
+              className="relative w-full max-w-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 max-h-[90vh] flex flex-col"
             >
               {/* Modal Header */}
               <div className="flex items-start justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
@@ -1776,7 +1885,7 @@ export default function CoursesClient() {
                 </div>
                 <button
                   onClick={() => setViewCourse(null)}
-                  className="text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 rounded-full p-1.5"
+                  className="text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 rounded-button p-1.5"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1794,7 +1903,7 @@ export default function CoursesClient() {
 
                 {/* Key Metrics Grid (Well-spaced, no crowding) */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                  <div className="p-3.5 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
                     <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
                       <Clock className="w-3.5 h-3.5 text-emerald-500" />
                       <span>Duration</span>
@@ -1807,7 +1916,7 @@ export default function CoursesClient() {
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                  <div className="p-3.5 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
                     <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
                       <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
                       <span>Tuition Fee</span>
@@ -1818,7 +1927,7 @@ export default function CoursesClient() {
                     <div className="text-[10px] text-slate-400 font-mono">Standard Rate</div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                  <div className="p-3.5 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
                     <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
                       <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
                       <span>Status</span>
@@ -1831,7 +1940,7 @@ export default function CoursesClient() {
                     <div className="text-[10px] text-slate-400 font-mono">Course Visibility</div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                  <div className="p-3.5 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
                     <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
                       <Calendar className="w-3.5 h-3.5 text-slate-400" />
                       <span>Created</span>
@@ -1844,9 +1953,9 @@ export default function CoursesClient() {
                 </div>
 
                 {/* Dedicated Capacity Card */}
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                <div className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
+                    <div className="p-2 rounded-icon bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
                       <Users className="w-4 h-4" />
                     </div>
                     <div>
@@ -1870,7 +1979,7 @@ export default function CoursesClient() {
                 </div>
 
                 {/* Course Curriculum & Compliance Quick Indicators */}
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                <div className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400">
                       Curriculum Specifications & Compliance
@@ -1885,8 +1994,8 @@ export default function CoursesClient() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-black/40 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                    <div className="p-2.5 rounded-icon bg-white dark:bg-black/40 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2">
+                      <div className="p-1.5 rounded-icon bg-purple-500/10 text-purple-600 dark:text-purple-400">
                         <FileText className="w-3.5 h-3.5" />
                       </div>
                       <div className="truncate">
@@ -1895,8 +2004,8 @@ export default function CoursesClient() {
                       </div>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-black/40 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                    <div className="p-2.5 rounded-icon bg-white dark:bg-black/40 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2">
+                      <div className="p-1.5 rounded-icon bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
                         <Compass className="w-3.5 h-3.5" />
                       </div>
                       <div className="truncate">
@@ -1905,8 +2014,8 @@ export default function CoursesClient() {
                       </div>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-black/40 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                    <div className="p-2.5 rounded-icon bg-white dark:bg-black/40 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2">
+                      <div className="p-1.5 rounded-icon bg-amber-500/10 text-amber-600 dark:text-amber-400">
                         <GraduationCap className="w-3.5 h-3.5" />
                       </div>
                       <div className="truncate">
@@ -1922,7 +2031,7 @@ export default function CoursesClient() {
               <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-end gap-2.5 shrink-0">
                 <button
                   onClick={() => window.location.href = `/admin/courses/${viewCourse.id}`}
-                  className="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-400 dark:hover:bg-blue-900/50 font-semibold text-xs transition-colors"
+                  className="px-3.5 py-2 rounded-button bg-blue-50 text-blue-600 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-400 dark:hover:bg-blue-900/50 font-semibold text-xs transition-colors"
                 >
                   Manage Curriculum
                 </button>
@@ -1930,7 +2039,7 @@ export default function CoursesClient() {
                 <button
                   disabled={isUpdatingStatus}
                   onClick={() => handleToggleCourseStatus(viewCourse.id, viewCourse.status)}
-                  className={`px-3.5 py-2 rounded-xl font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5 ${
+                  className={`px-3.5 py-2 rounded-button font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5 ${
                     ['SUSPENDED', 'DISABLED', 'INACTIVE'].includes((viewCourse.status || '').toUpperCase())
                       ? 'border border-emerald-300 dark:border-emerald-700/50 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20'
                       : 'border border-amber-300 dark:border-amber-700/50 text-amber-700 dark:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/20'
@@ -1965,7 +2074,7 @@ export default function CoursesClient() {
                     setEditCourseModal(viewCourse);
                     setViewCourse(null);
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-xs"
+                  className="px-3.5 py-2 rounded-panel bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-xs"
                 >
                   Edit Course
                 </button>
@@ -1990,12 +2099,12 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col"
+              className="relative w-full max-w-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col"
             >
               {/* Modal Header */}
               <div className="flex items-start justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-2xl bg-sky-600 text-white shadow-md shadow-blue-900/20">
+                  <div className="p-2.5 rounded-icon bg-sky-600 text-white shadow-md shadow-blue-900/20">
                     <Package className="w-5 h-5" />
                   </div>
                   <div>
@@ -2009,7 +2118,7 @@ export default function CoursesClient() {
                 </div>
                 <button
                   onClick={() => setCreatePackageModal(false)}
-                  className="text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 rounded-full p-1.5"
+                  className="text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 rounded-button p-1.5"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -2018,7 +2127,7 @@ export default function CoursesClient() {
               {/* Modal Form Content */}
               <form onSubmit={handleCreatePackage} className="py-4 overflow-y-auto space-y-5 flex-1">
                 {packageError && (
-                  <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 flex items-center gap-2 text-rose-700 dark:text-rose-300 text-xs">
+                  <div className="p-3 rounded-icon bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 flex items-center gap-2 text-rose-700 dark:text-rose-300 text-xs">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{packageError}</span>
                   </div>
@@ -2036,7 +2145,7 @@ export default function CoursesClient() {
                       placeholder="e.g. PKG-STCW-01"
                       value={packageForm.packageCode}
                       onChange={(e) => setPackageForm({ ...packageForm, packageCode: e.target.value.toUpperCase() })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs uppercase"
+                      className="w-full px-3.5 py-2.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs uppercase"
                     />
                   </div>
 
@@ -2050,7 +2159,7 @@ export default function CoursesClient() {
                       placeholder="e.g. STCW Mandatory Safety Bundle"
                       value={packageForm.name}
                       onChange={(e) => setPackageForm({ ...packageForm, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs"
+                      className="w-full px-3.5 py-2.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs"
                     />
                   </div>
                 </div>
@@ -2064,7 +2173,7 @@ export default function CoursesClient() {
                       placeholder="Brief overview of what certifications and skills are covered in this package..."
                       value={packageForm.description}
                       onChange={(e) => setPackageForm({ ...packageForm, description: e.target.value })}
-                      className="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs min-h-[70px]"
+                      className="w-full px-3.5 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs min-h-[70px]"
                     />
                   </div>
 
@@ -2079,7 +2188,7 @@ export default function CoursesClient() {
                         min="1"
                         value={packageForm.validityDays}
                         onChange={(e) => setPackageForm({ ...packageForm, validityDays: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                        className="w-full px-3.5 py-2.5 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                       />
                       <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-400">
                         Days
@@ -2121,17 +2230,17 @@ export default function CoursesClient() {
                       value={courseSearchInModal}
                       onChange={(e) => setCourseSearchInModal(e.target.value)}
                       placeholder="Search courses by code, title, or category..."
-                      className="w-full pl-8 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 outline-none"
+                      className="w-full pl-8 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 outline-none"
                     />
                   </div>
 
                   {/* Selected courses preview chips */}
                   {selectedCourses.length > 0 && (
-                    <div className="flex flex-wrap gap-2 p-2.5 rounded-2xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40">
+                    <div className="flex flex-wrap gap-2 p-2.5 rounded-panel bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40">
                       {selectedCourses.map((c) => (
                         <span
                           key={c.id}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-[#0c1a2c] text-slate-800 dark:text-slate-200 border border-blue-200 dark:border-blue-900 text-xs shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-badge bg-white dark:bg-[#0c1a2c] text-slate-800 dark:text-slate-200 border border-blue-200 dark:border-blue-900 text-xs shadow-xs"
                         >
                           <span className="font-mono font-bold text-blue-600 dark:text-blue-400">{c.code}</span>
                           <span className="max-w-[140px] truncate">{c.title || c.name}</span>
@@ -2148,7 +2257,7 @@ export default function CoursesClient() {
                   )}
 
                   {/* Scrollable course selection checklist */}
-                  <div className="max-h-56 overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-white/5 bg-white dark:bg-slate-900/60">
+                  <div className="max-h-56 overflow-y-auto rounded-panel border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-white/5 bg-white dark:bg-slate-900/60">
                     {coursesForModal.length === 0 ? (
                       <div className="p-4 text-center text-xs text-slate-400">
                         No courses found matching "{courseSearchInModal}".
@@ -2206,10 +2315,10 @@ export default function CoursesClient() {
 
                 {/* Merged Package Content & Curriculum Roadmap Preview */}
                 {selectedCourses.length > 0 && (
-                  <div className="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                  <div className="p-4 rounded-panel bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+                        <div className="p-2 rounded-icon bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
                           <Layers className="w-4 h-4" />
                         </div>
                         <div>
@@ -2221,14 +2330,14 @@ export default function CoursesClient() {
                           </p>
                         </div>
                       </div>
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                      <span className="px-2.5 py-1 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
                         {selectedCourses.length} Courses Merged
                       </span>
                     </div>
 
                     {/* Merged Phased Roadmap Summary */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                      <div className="p-3 rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200/70 dark:border-slate-800 space-y-1">
+                      <div className="p-3 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/70 dark:border-slate-800 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase">
                             1. Merged Syllabus
@@ -2243,7 +2352,7 @@ export default function CoursesClient() {
                         </p>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200/70 dark:border-slate-800 space-y-1">
+                      <div className="p-3 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/70 dark:border-slate-800 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-mono font-bold text-teal-600 dark:text-teal-400 uppercase">
                             2. Merged Procedures
@@ -2258,7 +2367,7 @@ export default function CoursesClient() {
                         </p>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200/70 dark:border-slate-800 space-y-1">
+                      <div className="p-3 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/70 dark:border-slate-800 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase">
                             3. Merged Assessments
@@ -2277,7 +2386,7 @@ export default function CoursesClient() {
                 )}
 
                 {/* Section 3: Package Pricing & Discount Live Calculator */}
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-3">
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase font-heading flex items-center justify-between">
                     <span>Pricing & Savings Summary</span>
                     <span className="font-mono text-[10px] text-slate-400">
@@ -2305,7 +2414,7 @@ export default function CoursesClient() {
                         placeholder="0"
                         value={packageForm.discount}
                         onChange={(e) => setPackageForm({ ...packageForm, discount: e.target.value })}
-                        className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono outline-none text-emerald-600 font-bold"
+                        className="w-full px-3 py-1.5 rounded-input bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono outline-none text-emerald-600 font-bold"
                       />
                     </div>
 
@@ -2330,14 +2439,14 @@ export default function CoursesClient() {
                   <button
                     type="button"
                     onClick={() => setCreatePackageModal(false)}
-                    className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-200 transition-colors"
+                    className="px-4 py-2.5 rounded-button bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-200 transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmittingPackage || selectedCourses.length === 0}
-                    className="px-6 py-2.5 rounded-xl bg-sky-600 hover:bg-blue-900 text-white font-semibold text-xs shadow-md shadow-blue-900/20 transition-all disabled:opacity-50 flex items-center gap-2"
+                    className="px-6 py-2.5 rounded-button bg-sky-600 hover:bg-blue-900 text-white font-semibold text-xs shadow-md shadow-blue-900/20 transition-all disabled:opacity-50 flex items-center gap-2"
                   >
                     {isSubmittingPackage ? (
                       <>
@@ -2373,19 +2482,19 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-4xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col"
+              className="relative w-full max-w-4xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col"
             >
               {/* Header */}
               <div className="flex items-start justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-lg font-mono font-bold text-xs bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                    <span className="px-2.5 py-0.5 rounded-badge font-mono font-bold text-xs bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                       {viewPackage.package_code}
                     </span>
                     {(() => {
                       const isViewDisabled = ['DISABLED', 'SUSPENDED', 'ARCHIVED', 'INACTIVE'].includes((viewPackage.status || '').toUpperCase());
                       return (
-                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold ${
                           !isViewDisabled
                             ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                             : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30'
@@ -2405,7 +2514,7 @@ export default function CoursesClient() {
                 </div>
                 <button
                   onClick={() => setViewPackage(null)}
-                  className="text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 rounded-full p-1.5"
+                  className="text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 rounded-button p-1.5"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -2424,7 +2533,7 @@ export default function CoursesClient() {
                     <button
                       key={tab.id}
                       onClick={() => setActivePackageTab(tab.id as any)}
-                      className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                      className={`flex items-center gap-2 px-3.5 py-1.5 rounded-button text-xs font-semibold whitespace-nowrap transition-all ${
                         activePackageTab === tab.id
                           ? 'bg-sky-600 text-white shadow-xs'
                           : 'bg-slate-100 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
@@ -2441,7 +2550,7 @@ export default function CoursesClient() {
               <div className="py-4 overflow-y-auto space-y-5 flex-1">
                 {/* Description Callout if present */}
                 {viewPackage.description && (
-                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <div className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                     <span className="font-bold text-slate-900 dark:text-white mr-1.5">Overview:</span>
                     {viewPackage.description}
                   </div>
@@ -2463,10 +2572,10 @@ export default function CoursesClient() {
                         return (
                           <div
                             key={c?.id || item.id}
-                            className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex items-center justify-between gap-3 hover:border-blue-500/40 transition-colors"
+                            className="p-3.5 rounded-panel border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex items-center justify-between gap-3 hover:border-blue-500/40 transition-colors"
                           >
                             <div className="flex items-center gap-3 min-w-0">
-                              <span className="w-6 h-6 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                              <span className="w-6 h-6 rounded-icon bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-mono text-xs font-bold flex items-center justify-center shrink-0">
                                 {idx + 1}
                               </span>
                               <div className="min-w-0">
@@ -2498,7 +2607,7 @@ export default function CoursesClient() {
                     </div>
 
                     {/* Financial Summary */}
-                    <div className="bg-slate-50 dark:bg-slate-900/60 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-2">
+                    <div className="bg-slate-50 dark:bg-slate-900/60 rounded-panel p-4 border border-slate-200 dark:border-slate-800 space-y-2">
                       <div className="flex justify-between text-xs font-mono text-slate-600 dark:text-slate-400">
                         <span>Combined Regular Tuition Sum</span>
                         <span>
@@ -2528,9 +2637,9 @@ export default function CoursesClient() {
                   /* TAB 2: MERGED SYLLABUS & MATERIALS */
                   <div className="space-y-4">
                     {/* Live Aggregation Header Banner */}
-                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-blue-500/10 via-sky-500/5 to-emerald-500/10 border border-blue-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="p-3.5 rounded-icon bg-gradient-to-r from-blue-500/10 via-sky-500/5 to-emerald-500/10 border border-blue-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-start sm:items-center gap-3">
-                        <div className="p-2.5 rounded-xl bg-blue-600 text-white shrink-0 shadow-sm">
+                        <div className="p-2.5 rounded-icon bg-blue-600 text-white shrink-0 shadow-sm">
                           <BookOpen className="w-5 h-5" />
                         </div>
                         <div>
@@ -2538,7 +2647,7 @@ export default function CoursesClient() {
                             <h4 className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">
                               Live Course Syllabus Aggregation
                             </h4>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 flex items-center gap-1">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                               Live Sync Active
                             </span>
@@ -2554,7 +2663,7 @@ export default function CoursesClient() {
                           type="button"
                           onClick={() => fetchPackageCurriculum(viewPackage.id)}
                           disabled={loadingPackageCurriculum}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs transition-colors cursor-pointer"
                           title="Refresh syllabus directly from courses"
                         >
                           <RotateCw className={`w-3.5 h-3.5 ${loadingPackageCurriculum ? 'animate-spin text-blue-600' : ''}`} />
@@ -2573,7 +2682,7 @@ export default function CoursesClient() {
                             setPkgMaterialFile(null);
                             setPkgMaterialModalOpen(true);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs active:scale-95 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs active:scale-95 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add Material</span>
@@ -2586,14 +2695,14 @@ export default function CoursesClient() {
                       <button
                         type="button"
                         onClick={() => setPackageCourseContentFilter('ALL')}
-                        className={`px-3 py-1.5 rounded-xl font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-button font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                           packageCourseContentFilter === 'ALL'
                             ? 'bg-sky-600 text-white shadow-xs'
                             : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
                         <span>All Courses</span>
-                        <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/15 dark:bg-white/15">
+                        <span className="px-1.5 py-0.2 rounded-badge text-[10px] font-mono bg-black/15 dark:bg-white/15">
                           {packageCurriculum?.materials?.length || 0}
                         </span>
                       </button>
@@ -2610,7 +2719,7 @@ export default function CoursesClient() {
                             key={c.id}
                             type="button"
                             onClick={() => setPackageCourseContentFilter(c.code)}
-                            className={`px-3 py-1.5 rounded-xl font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                            className={`px-3 py-1.5 rounded-button font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                               isSelected
                                 ? 'bg-sky-600 text-white shadow-xs'
                                 : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -2618,7 +2727,7 @@ export default function CoursesClient() {
                           >
                             <span className="font-mono font-bold">[{c.code}]</span>
                             <span className="text-[11px] opacity-80 max-w-[120px] truncate">{c.name}</span>
-                            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/15 dark:bg-white/15">
+                            <span className="px-1.5 py-0.2 rounded-badge text-[10px] font-mono bg-black/15 dark:bg-white/15">
                               {count}
                             </span>
                           </button>
@@ -2636,14 +2745,14 @@ export default function CoursesClient() {
                           <button
                             type="button"
                             onClick={() => setPackageCourseContentFilter('PACKAGE')}
-                            className={`px-3 py-1.5 rounded-xl font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                            className={`px-3 py-1.5 rounded-button font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                               isSelected
                                 ? 'bg-sky-600 text-white shadow-xs'
                                 : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                             }`}
                           >
                             <span className="font-mono font-bold">Package Level</span>
-                            <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-black/15 dark:bg-white/15">
+                            <span className="px-1.5 py-0.2 rounded-badge text-[10px] font-mono bg-black/15 dark:bg-white/15">
                               {pkgCount}
                             </span>
                           </button>
@@ -2652,7 +2761,7 @@ export default function CoursesClient() {
                     </div>
 
                     {(!viewPackage.items || viewPackage.items.length === 0) && (!packageCurriculum?.materials || packageCurriculum.materials.length === 0) ? (
-                      <div className="p-8 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col items-center justify-center gap-2">
+                      <div className="p-8 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-panel flex flex-col items-center justify-center gap-2">
                         <FileText className="w-8 h-8 text-slate-300 dark:text-slate-600" />
                         <span>No courses or materials added to this package yet.</span>
                         <button
@@ -2694,12 +2803,12 @@ export default function CoursesClient() {
                             return (
                               <div
                                 key={c.id}
-                                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 shadow-xs space-y-3"
+                                className="p-4 rounded-panel border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 shadow-xs space-y-3"
                               >
                                 {/* Course Header in Package Syllabus */}
                                 <div className="flex items-center justify-between flex-wrap gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
                                   <div className="flex items-center gap-2.5 min-w-0">
-                                    <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-sky-600 text-white shadow-xs shrink-0">
+                                    <span className="px-2.5 py-1 rounded-badge text-xs font-mono font-bold bg-sky-600 text-white shadow-xs shrink-0">
                                       {c.code}
                                     </span>
                                     <div className="min-w-0">
@@ -2718,7 +2827,7 @@ export default function CoursesClient() {
                                   <Link
                                     href={`/admin/courses/${c.id}`}
                                     target="_blank"
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-blue-600 dark:text-sky-400 bg-blue-50/80 hover:bg-blue-100 dark:bg-blue-950/40 dark:hover:bg-blue-900/60 transition-colors shrink-0"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-xs font-semibold text-blue-600 dark:text-sky-400 bg-blue-50/80 hover:bg-blue-100 dark:bg-blue-950/40 dark:hover:bg-blue-900/60 transition-colors shrink-0"
                                     title={`Open ${c.code} course details page to add or manage syllabus`}
                                   >
                                     <span>Manage Course Syllabus</span>
@@ -2728,12 +2837,12 @@ export default function CoursesClient() {
 
                                 {/* Course Materials Grid */}
                                 {courseMaterials.length === 0 ? (
-                                  <div className="p-4 text-center text-xs text-slate-400 italic bg-slate-50/50 dark:bg-slate-900/60 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                                  <div className="p-4 text-center text-xs text-slate-400 italic bg-slate-50/50 dark:bg-slate-900/60 rounded-panel border border-dashed border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
                                     <span>No syllabus files uploaded yet for {c.code}.</span>
                                     <Link
                                       href={`/admin/courses/${c.id}`}
                                       target="_blank"
-                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-blue-600 dark:text-sky-400 bg-blue-50/80 hover:bg-blue-100 dark:bg-blue-950/40 dark:hover:bg-blue-900/60 transition-colors shrink-0"
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-xs font-semibold text-blue-600 dark:text-sky-400 bg-blue-50/80 hover:bg-blue-100 dark:bg-blue-950/40 dark:hover:bg-blue-900/60 transition-colors shrink-0"
                                     >
                                       <Plus className="w-3.5 h-3.5" />
                                       <span>Upload Files to {c.code}</span>
@@ -2751,11 +2860,11 @@ export default function CoursesClient() {
                                       return (
                                         <div
                                           key={`${mat.id || 'mat'}-${mat.sourceCourseCode || c.code}-${mIdx}`}
-                                          className="p-3.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-blue-500/40 transition-colors group"
+                                          className="p-3.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-blue-500/40 transition-colors group"
                                         >
                                           <div className="flex items-start gap-3">
                                             <div
-                                              className={`p-2.5 rounded-xl shrink-0 mt-0.5 ${
+                                              className={`p-2.5 rounded-panel shrink-0 mt-0.5 ${
                                                 isPres
                                                   ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
                                                   : isVid
@@ -2803,7 +2912,7 @@ export default function CoursesClient() {
                                                 <Link
                                                   href={`/admin/courses/${c.id}`}
                                                   target="_blank"
-                                                  className="p-1 rounded-lg text-slate-400 hover:text-blue-600 dark:hover:text-sky-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors opacity-70 group-hover:opacity-100"
+                                                  className="p-1 rounded-button text-slate-400 hover:text-blue-600 dark:hover:text-sky-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors opacity-70 group-hover:opacity-100"
                                                   title={`Open ${c.code} in Course Editor`}
                                                 >
                                                   <ExternalLink className="w-3.5 h-3.5" />
@@ -2847,7 +2956,7 @@ export default function CoursesClient() {
                                                   download={mat.fileName || true}
                                                   target="_blank"
                                                   rel="noreferrer"
-                                                  className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                                  className="px-2.5 py-1 rounded-button bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
                                                 >
                                                   <Download className="w-3 h-3" />
                                                   <span>Download</span>
@@ -2859,7 +2968,7 @@ export default function CoursesClient() {
                                                   href={mat.externalUrl}
                                                   target="_blank"
                                                   rel="noreferrer"
-                                                  className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                                  className="px-2.5 py-1 rounded-button bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
                                                 >
                                                   <ExternalLink className="w-3 h-3" />
                                                   <span>Open Resource</span>
@@ -2870,7 +2979,7 @@ export default function CoursesClient() {
                                                 <button
                                                   type="button"
                                                   onClick={() => setViewingSyllabusOutline(mat)}
-                                                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                                  className="px-2.5 py-1 rounded-button bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
                                                 >
                                                   <FileText className="w-3 h-3" />
                                                   <span>Read Outline</span>
@@ -2903,10 +3012,10 @@ export default function CoursesClient() {
                           }
 
                           return (
-                            <div className="p-4 rounded-2xl border border-purple-500/20 bg-purple-50/30 dark:bg-sky-500/15 shadow-xs space-y-3">
+                            <div className="p-4 rounded-panel border border-purple-500/20 bg-purple-50/30 dark:bg-sky-500/15 shadow-xs space-y-3">
                               <div className="flex items-center justify-between flex-wrap gap-2 pb-2.5 border-b border-purple-200/50 dark:border-purple-800/30">
                                 <div className="flex items-center gap-2">
-                                  <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-purple-600 text-white shadow-xs">
+                                  <span className="px-2.5 py-1 rounded-badge text-xs font-mono font-bold bg-purple-600 text-white shadow-xs">
                                     PACKAGE LEVEL
                                   </span>
                                   <div>
@@ -2929,10 +3038,10 @@ export default function CoursesClient() {
                                   {pkgMaterials.map((mat: any, pIdx: number) => (
                                     <div
                                       key={mat.id || pIdx}
-                                      className="p-3.5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-purple-500/40 transition-colors group"
+                                      className="p-3.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-purple-500/40 transition-colors group"
                                     >
                                       <div className="flex items-start gap-3">
-                                        <div className="p-2.5 rounded-xl shrink-0 mt-0.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                                        <div className="p-2.5 rounded-icon shrink-0 mt-0.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
                                           <FileText className="w-4 h-4" />
                                         </div>
 
@@ -2951,7 +3060,7 @@ export default function CoursesClient() {
                                               type="button"
                                               onClick={() => handleDeletePkgMaterial(mat.id)}
                                               disabled={isCurriculumSaving}
-                                              className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors opacity-70 group-hover:opacity-100 cursor-pointer"
+                                              className="p-1 rounded-button text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors opacity-70 group-hover:opacity-100 cursor-pointer"
                                               title="Delete material from package"
                                             >
                                               <Trash2 className="w-3.5 h-3.5" />
@@ -2990,7 +3099,7 @@ export default function CoursesClient() {
                                               download={mat.fileName || true}
                                               target="_blank"
                                               rel="noreferrer"
-                                              className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                              className="px-2.5 py-1 rounded-button bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
                                             >
                                               <Download className="w-3 h-3" />
                                               <span>Download</span>
@@ -3002,7 +3111,7 @@ export default function CoursesClient() {
                                               href={mat.externalUrl}
                                               target="_blank"
                                               rel="noreferrer"
-                                              className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                              className="px-2.5 py-1 rounded-button bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
                                             >
                                               <ExternalLink className="w-3 h-3" />
                                               <span>Open Resource</span>
@@ -3034,7 +3143,7 @@ export default function CoursesClient() {
                         <button
                           onClick={handleResetPkgCurriculum}
                           disabled={isCurriculumSaving}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-xs transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-button border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-xs transition-colors"
                           title="Re-merge and reset STCW pipeline from bundled courses"
                         >
                           <RotateCcw className={`w-3.5 h-3.5 ${isCurriculumSaving ? 'animate-spin' : ''}`} />
@@ -3054,7 +3163,7 @@ export default function CoursesClient() {
                             });
                             setPkgProcedureModalOpen(true);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs active:scale-95"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs active:scale-95"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add Procedure Step</span>
@@ -3063,7 +3172,7 @@ export default function CoursesClient() {
                     </div>
 
                     {(!packageCurriculum?.procedures || packageCurriculum.procedures.length === 0) ? (
-                      <div className="p-8 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col items-center justify-center gap-2">
+                      <div className="p-8 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-panel flex flex-col items-center justify-center gap-2">
                         <Compass className="w-8 h-8 text-slate-300 dark:text-slate-600" />
                         <span>No procedural steps recorded for this package.</span>
                         <button
@@ -3090,14 +3199,14 @@ export default function CoursesClient() {
                           return (
                             <div
                               key={proc.id || idx}
-                              className="p-3.5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-start gap-3 hover:border-blue-500/40 transition-colors group"
+                              className="p-3.5 rounded-panel bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-start gap-3 hover:border-blue-500/40 transition-colors group"
                             >
-                              <span className="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                              <span className="w-7 h-7 rounded-badge bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                                 {proc.stepNumber || idx + 1}
                               </span>
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className={`px-2 py-0.5 rounded-full text-[9px] font-mono font-bold border ${phaseColor}`}>
+                                  <span className={`px-2 py-0.5 rounded-badge text-[9px] font-mono font-bold border ${phaseColor}`}>
                                     {proc.phase}
                                   </span>
                                   <span className="text-xs font-bold text-slate-900 dark:text-white">
@@ -3114,14 +3223,14 @@ export default function CoursesClient() {
                                 </p>
                               </div>
                               <div className="flex items-center gap-2 shrink-0">
-                                <span className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono font-bold text-xs text-slate-700 dark:text-slate-300">
+                                <span className="px-2 py-1 rounded-badge bg-slate-100 dark:bg-slate-800 font-mono font-bold text-xs text-slate-700 dark:text-slate-300">
                                   {proc.hours} hrs
                                 </span>
                                 <div className="flex items-center gap-0.5 opacity-60 group-hover:opacity-100 transition-opacity">
                                   <button
                                     onClick={() => handleMovePkgProcedure(idx, 'UP')}
                                     disabled={idx === 0 || isCurriculumSaving}
-                                    className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white disabled:opacity-20 transition-colors"
+                                    className="p-1 rounded-button text-slate-400 hover:text-slate-700 dark:hover:text-white disabled:opacity-20 transition-colors"
                                     title="Move Step Up"
                                   >
                                     <ArrowUp className="w-3.5 h-3.5" />
@@ -3129,7 +3238,7 @@ export default function CoursesClient() {
                                   <button
                                     onClick={() => handleMovePkgProcedure(idx, 'DOWN')}
                                     disabled={idx === (packageCurriculum?.procedures?.length || 0) - 1 || isCurriculumSaving}
-                                    className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white disabled:opacity-20 transition-colors"
+                                    className="p-1 rounded-button text-slate-400 hover:text-slate-700 dark:hover:text-white disabled:opacity-20 transition-colors"
                                     title="Move Step Down"
                                   >
                                     <ArrowDown className="w-3.5 h-3.5" />
@@ -3140,7 +3249,7 @@ export default function CoursesClient() {
                                       setPkgProcedureForm({ ...proc });
                                       setPkgProcedureModalOpen(true);
                                     }}
-                                    className="p-1 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
+                                    className="p-1 rounded-button text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
                                     title="Edit Procedure Step"
                                   >
                                     <Edit3 className="w-3.5 h-3.5" />
@@ -3148,7 +3257,7 @@ export default function CoursesClient() {
                                   <button
                                     onClick={() => handleDeletePkgProcedure(idx)}
                                     disabled={isCurriculumSaving}
-                                    className="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                                    className="p-1 rounded-button text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
                                     title="Delete Step"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
@@ -3184,7 +3293,7 @@ export default function CoursesClient() {
                           });
                           setPkgAssessmentModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs active:scale-95"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs active:scale-95"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add Assessment</span>
@@ -3192,7 +3301,7 @@ export default function CoursesClient() {
                     </div>
 
                     {(!packageCurriculum?.assessments || packageCurriculum.assessments.length === 0) ? (
-                      <div className="p-8 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col items-center justify-center gap-2">
+                      <div className="p-8 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-panel flex flex-col items-center justify-center gap-2">
                         <Award className="w-8 h-8 text-slate-300 dark:text-slate-600" />
                         <span>No assessments registered for this package.</span>
                         <button
@@ -3218,7 +3327,7 @@ export default function CoursesClient() {
                         {packageCurriculum.assessments.map((a: any, idx: number) => (
                           <div
                             key={a.id || idx}
-                            className="p-3.5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2 hover:border-blue-500/40 transition-colors group"
+                            className="p-3.5 rounded-panel bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2 hover:border-blue-500/40 transition-colors group"
                           >
                             <div className="flex items-center justify-between">
                               <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-blue-500/10 text-blue-600 border border-blue-500/20">
@@ -3275,7 +3384,7 @@ export default function CoursesClient() {
 
               {/* Notification Banner */}
               {curriculumNotice && (
-                <div className={`mx-6 mb-2 p-2.5 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 shrink-0 ${
+                <div className={`mx-6 mb-2 p-2.5 rounded-panel text-xs font-semibold flex items-center justify-between gap-2 shrink-0 ${
                   curriculumNotice.type === 'success'
                     ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20'
                     : 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20'
@@ -3298,13 +3407,13 @@ export default function CoursesClient() {
               <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-3 shrink-0">
                 <button
                   onClick={() => handleTogglePackageStatus(viewPackage.id, viewPackage.status)}
-                  className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-50 dark:hover:bg-slate-800"
+                  className="px-4 py-2 rounded-button border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
                   {viewPackage.status === 'ACTIVE' ? 'Archive Package' : 'Activate Package'}
                 </button>
                 <button
                   onClick={() => setViewPackage(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold text-xs"
+                  className="px-4 py-2 rounded-button bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold text-xs"
                 >
                   Close
                 </button>
@@ -3331,11 +3440,11 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-20 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-blue-500/10 text-blue-600">
+                  <div className="p-2 rounded-icon bg-blue-500/10 text-blue-600">
                     <FileText className="w-4 h-4" />
                   </div>
                   <div>
@@ -3366,7 +3475,7 @@ export default function CoursesClient() {
                     value={pkgMaterialForm.title}
                     onChange={(e) => setPkgMaterialForm({ ...pkgMaterialForm, title: e.target.value })}
                     placeholder="e.g. Master Bridge Resource Management Handbook"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
@@ -3378,7 +3487,7 @@ export default function CoursesClient() {
                     <select
                       value={pkgMaterialForm.materialType}
                       onChange={(e) => setPkgMaterialForm({ ...pkgMaterialForm, materialType: e.target.value as any })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
                     >
                       <option value="SYLLABUS">Syllabus Outline</option>
                       <option value="PRESENTATION">Presentation / Slides</option>
@@ -3394,7 +3503,7 @@ export default function CoursesClient() {
                     <select
                       value={pkgMaterialForm.sourceCourseCode}
                       onChange={(e) => setPkgMaterialForm({ ...pkgMaterialForm, sourceCourseCode: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
                     >
                       <option value="PACKAGE">All Courses (Package Level)</option>
                       {viewPackage.items?.map((it: any) => (
@@ -3415,7 +3524,7 @@ export default function CoursesClient() {
                     value={pkgMaterialForm.description}
                     onChange={(e) => setPkgMaterialForm({ ...pkgMaterialForm, description: e.target.value })}
                     placeholder="Overview of learning objectives covered in this handout..."
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 resize-none"
                   />
                 </div>
 
@@ -3436,10 +3545,10 @@ export default function CoursesClient() {
                   />
                   <div
                     onClick={() => pkgMaterialFileInputRef.current?.click()}
-                    className="p-3.5 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 hover:border-blue-500/60 dark:hover:border-blue-500/60 bg-slate-50/50 dark:bg-slate-900/60 cursor-pointer flex items-center justify-between gap-3 transition-colors"
+                    className="p-3.5 rounded-panel border-2 border-dashed border-slate-200 dark:border-slate-800 hover:border-blue-500/60 dark:hover:border-blue-500/60 bg-slate-50/50 dark:bg-slate-900/60 cursor-pointer flex items-center justify-between gap-3 transition-colors"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="p-2 rounded-xl bg-blue-500/10 text-blue-600 shrink-0">
+                      <div className="p-2 rounded-icon bg-blue-500/10 text-blue-600 shrink-0">
                         <Upload className="w-4 h-4" />
                       </div>
                       <div className="truncate">
@@ -3475,7 +3584,7 @@ export default function CoursesClient() {
                     value={pkgMaterialForm.externalUrl}
                     onChange={(e) => setPkgMaterialForm({ ...pkgMaterialForm, externalUrl: e.target.value })}
                     placeholder="https://drive.google.com/... or https://youtube.com/..."
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
@@ -3484,14 +3593,14 @@ export default function CoursesClient() {
                     type="button"
                     disabled={isUploadingPkgMaterial}
                     onClick={() => setPkgMaterialModalOpen(false)}
-                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    className="px-4 py-2 rounded-button border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isUploadingPkgMaterial || (!pkgMaterialFile && !pkgMaterialForm.externalUrl && !pkgMaterialForm.title)}
-                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     {isUploadingPkgMaterial ? (
                       <>
@@ -3527,11 +3636,11 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-20 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-teal-500/10 text-teal-600">
+                  <div className="p-2 rounded-icon bg-teal-500/10 text-teal-600">
                     <Compass className="w-4 h-4" />
                   </div>
                   <div>
@@ -3560,7 +3669,7 @@ export default function CoursesClient() {
                     <select
                       value={pkgProcedureForm.phase}
                       onChange={(e) => setPkgProcedureForm({ ...pkgProcedureForm, phase: e.target.value as any })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
                     >
                       <option value="PREREQUISITE">Prerequisite & Admission</option>
                       <option value="THEORY">Classroom Theory</option>
@@ -3581,7 +3690,7 @@ export default function CoursesClient() {
                       required
                       value={pkgProcedureForm.hours}
                       onChange={(e) => setPkgProcedureForm({ ...pkgProcedureForm, hours: parseInt(e.target.value, 10) || 1 })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 font-mono"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 font-mono"
                     />
                   </div>
                 </div>
@@ -3596,7 +3705,7 @@ export default function CoursesClient() {
                     value={pkgProcedureForm.title}
                     onChange={(e) => setPkgProcedureForm({ ...pkgProcedureForm, title: e.target.value })}
                     placeholder="e.g. Engine Room Simulator Operational Drills"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
@@ -3609,7 +3718,7 @@ export default function CoursesClient() {
                     value={pkgProcedureForm.description}
                     onChange={(e) => setPkgProcedureForm({ ...pkgProcedureForm, description: e.target.value })}
                     placeholder="Describe what the trainee must undergo during this phase..."
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 resize-none"
                   />
                 </div>
 
@@ -3631,14 +3740,14 @@ export default function CoursesClient() {
                     type="button"
                     disabled={isCurriculumSaving}
                     onClick={() => setPkgProcedureModalOpen(false)}
-                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    className="px-4 py-2 rounded-button border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isCurriculumSaving || !pkgProcedureForm.title.trim()}
-                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     {isCurriculumSaving ? (
                       <>
@@ -3674,11 +3783,11 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-20 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-600">
+                  <div className="p-2 rounded-icon bg-indigo-500/10 text-indigo-600">
                     <Award className="w-4 h-4" />
                   </div>
                   <div>
@@ -3709,7 +3818,7 @@ export default function CoursesClient() {
                     value={pkgAssessmentForm.title}
                     onChange={(e) => setPkgAssessmentForm({ ...pkgAssessmentForm, title: e.target.value })}
                     placeholder="e.g. Combined Radar & ECDIS Navigation Exam"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
 
@@ -3721,7 +3830,7 @@ export default function CoursesClient() {
                     <select
                       value={pkgAssessmentForm.assessmentType}
                       onChange={(e) => setPkgAssessmentForm({ ...pkgAssessmentForm, assessmentType: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
                     >
                       <option value="WRITTEN">Written Exam (Theoretical)</option>
                       <option value="PRACTICAL">Practical Demonstration</option>
@@ -3736,7 +3845,7 @@ export default function CoursesClient() {
                     <select
                       value={pkgAssessmentForm.courseCode}
                       onChange={(e) => setPkgAssessmentForm({ ...pkgAssessmentForm, courseCode: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
                     >
                       <option value="PACKAGE">Package Comprehensive</option>
                       {viewPackage.items?.map((it: any) => (
@@ -3760,7 +3869,7 @@ export default function CoursesClient() {
                       required
                       value={pkgAssessmentForm.passingScore}
                       onChange={(e) => setPkgAssessmentForm({ ...pkgAssessmentForm, passingScore: parseInt(e.target.value, 10) || 75 })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 font-mono"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 font-mono"
                     />
                   </div>
 
@@ -3775,7 +3884,7 @@ export default function CoursesClient() {
                       required
                       value={pkgAssessmentForm.durationMinutes}
                       onChange={(e) => setPkgAssessmentForm({ ...pkgAssessmentForm, durationMinutes: parseInt(e.target.value, 10) || 60 })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 font-mono"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 font-mono"
                     />
                   </div>
                 </div>
@@ -3785,14 +3894,14 @@ export default function CoursesClient() {
                     type="button"
                     disabled={isCurriculumSaving}
                     onClick={() => setPkgAssessmentModalOpen(false)}
-                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    className="px-4 py-2 rounded-button border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isCurriculumSaving || !pkgAssessmentForm.title.trim()}
-                    className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     {isCurriculumSaving ? (
                       <>
@@ -3828,11 +3937,11 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-20 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <div className="p-2 rounded-icon bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                     <BookOpen className="w-5 h-5" />
                   </div>
                   <div>
@@ -3851,13 +3960,13 @@ export default function CoursesClient() {
                 </div>
                 <button
                   onClick={() => setViewingSyllabusOutline(null)}
-                  className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg"
+                  className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-button"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed max-h-72 overflow-y-auto whitespace-pre-wrap font-sans">
+              <div className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 leading-relaxed max-h-72 overflow-y-auto whitespace-pre-wrap font-sans">
                 {viewingSyllabusOutline.description || 'No syllabus outline text specified.'}
               </div>
 
@@ -3874,7 +3983,7 @@ export default function CoursesClient() {
                 ) : <div />}
                 <button
                   onClick={() => setViewingSyllabusOutline(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-button bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-semibold cursor-pointer"
                 >
                   Close
                 </button>
@@ -3899,7 +4008,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 flex flex-col max-h-[92vh] overflow-hidden"
+              className="relative w-full max-w-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 flex flex-col max-h-[92vh] overflow-hidden"
             >
               {/* ================= ANIMATED UPLOADING & CREATION OVERLAY ================= */}
               <AnimatePresence>
@@ -4007,7 +4116,7 @@ export default function CoursesClient() {
 
                     {/* Step pills */}
                     <div className="mt-5 flex items-center justify-center gap-2 text-[10px] font-mono">
-                      <span className={`px-2 py-0.5 rounded-full border transition-all ${
+                      <span className={`px-2 py-0.5 rounded-badge border transition-all ${
                         uploadProgress >= 25
                           ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30'
                           : 'bg-slate-100 dark:bg-white/5 text-slate-400 border-transparent'
@@ -4015,7 +4124,7 @@ export default function CoursesClient() {
                         1. Specs
                       </span>
                       <span className="text-slate-300 dark:text-slate-600">→</span>
-                      <span className={`px-2 py-0.5 rounded-full border transition-all ${
+                      <span className={`px-2 py-0.5 rounded-badge border transition-all ${
                         uploadProgress >= 65
                           ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30'
                           : 'bg-slate-100 dark:bg-white/5 text-slate-400 border-transparent'
@@ -4023,7 +4132,7 @@ export default function CoursesClient() {
                         2. Syllabus
                       </span>
                       <span className="text-slate-300 dark:text-slate-600">→</span>
-                      <span className={`px-2 py-0.5 rounded-full border transition-all ${
+                      <span className={`px-2 py-0.5 rounded-badge border transition-all ${
                         uploadProgress >= 85
                           ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30'
                           : 'bg-slate-100 dark:bg-white/5 text-slate-400 border-transparent'
@@ -4031,7 +4140,7 @@ export default function CoursesClient() {
                         3. Procedures
                       </span>
                       <span className="text-slate-300 dark:text-slate-600">→</span>
-                      <span className={`px-2 py-0.5 rounded-full border transition-all ${
+                      <span className={`px-2 py-0.5 rounded-badge border transition-all ${
                         uploadProgress >= 100
                           ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30'
                           : 'bg-slate-100 dark:bg-white/5 text-slate-400 border-transparent'
@@ -4062,18 +4171,18 @@ export default function CoursesClient() {
                 <button
                   type="button"
                   onClick={() => setCreateCourseModal(false)}
-                  className="text-slate-400 hover:text-slate-900 dark:hover:text-white p-1 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                  className="text-slate-400 hover:text-slate-900 dark:hover:text-white p-1 rounded-button hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Wizard Step Tabs bar */}
-              <div className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-800/60 rounded-2xl shrink-0 my-3">
+              <div className="grid grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-800/60 rounded-panel shrink-0 my-3">
                 <button
                   type="button"
                   onClick={() => setCreateCourseTab('INFO')}
-                  className={`py-2 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                  className={`py-2 px-2.5 rounded-button text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                     createCourseTab === 'INFO'
                       ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -4089,7 +4198,7 @@ export default function CoursesClient() {
                 <button
                   type="button"
                   onClick={() => setCreateCourseTab('SYLLABUS')}
-                  className={`py-2 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                  className={`py-2 px-2.5 rounded-button text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                     createCourseTab === 'SYLLABUS'
                       ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -4109,7 +4218,7 @@ export default function CoursesClient() {
                 <button
                   type="button"
                   onClick={() => setCreateCourseTab('PROCEDURES')}
-                  className={`py-2 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                  className={`py-2 px-2.5 rounded-button text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                     createCourseTab === 'PROCEDURES'
                       ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -4125,7 +4234,7 @@ export default function CoursesClient() {
                 <button
                   type="button"
                   onClick={() => setCreateCourseTab('ASSESSMENT')}
-                  className={`py-2 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                  className={`py-2 px-2.5 rounded-button text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                     createCourseTab === 'ASSESSMENT'
                       ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
@@ -4154,7 +4263,7 @@ export default function CoursesClient() {
                             placeholder="e.g. BST-01"
                             value={courseForm.code}
                             onChange={(e) => setCourseForm({ ...courseForm, code: e.target.value.toUpperCase() })}
-                            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs uppercase"
+                            className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs uppercase"
                           />
                         </div>
                         <div>
@@ -4162,7 +4271,7 @@ export default function CoursesClient() {
                           <select
                             value={courseForm.category}
                             onChange={(e) => setCourseForm({ ...courseForm, category: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                            className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                           >
                             <option value="Safety and Other STCW Courses">Safety and Other STCW Courses (Modular + Practical)</option>
                             <option value="In-House Courses">In-House Courses (Full Modular-Based)</option>
@@ -4193,7 +4302,7 @@ export default function CoursesClient() {
                                   : prev.assessmentTitle,
                             }));
                           }}
-                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs font-semibold"
+                          className="w-full px-3 py-2 rounded-panel bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs font-semibold"
                         />
                       </div>
 
@@ -4204,7 +4313,7 @@ export default function CoursesClient() {
                           placeholder="Provide curriculum overview, target maritime trainees, and competencies..."
                           value={courseForm.description}
                           onChange={(e) => setCourseForm({ ...courseForm, description: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none min-h-[80px] text-xs"
+                          className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none min-h-[80px] text-xs"
                         />
                       </div>
 
@@ -4217,7 +4326,7 @@ export default function CoursesClient() {
                             min="1"
                             value={courseForm.durationHours}
                             onChange={(e) => setCourseForm({ ...courseForm, durationHours: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                            className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                           />
                           <span className="text-[9px] font-mono text-slate-400 mt-0.5 block">
                             {Math.ceil(parseInt(courseForm.durationHours || '40') / 8)} Days
@@ -4233,7 +4342,7 @@ export default function CoursesClient() {
                             max="24"
                             value={courseForm.capacity}
                             onChange={(e) => setCourseForm({ ...courseForm, capacity: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                            className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                           />
                           <span className="text-[9px] font-mono text-slate-400 mt-0.5 block">Max 24 per STCW</span>
                         </div>
@@ -4246,14 +4355,14 @@ export default function CoursesClient() {
                             min="0"
                             value={courseForm.fee}
                             onChange={(e) => setCourseForm({ ...courseForm, fee: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                            className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                           />
                           <span className="text-[9px] font-mono text-slate-400 mt-0.5 block">PHP Currency</span>
                         </div>
                       </div>
 
                       {/* STCW Regulation Note */}
-                      <div className="p-3 rounded-2xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-800/30 flex items-start gap-2.5">
+                      <div className="p-3 rounded-icon bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-800/30 flex items-start gap-2.5">
                         <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                         <div className="text-[11px] text-blue-900 dark:text-blue-200 leading-relaxed">
                           <span className="font-bold">STCW Maritime Regulation:</span> Courses enforce a maximum of 24 trainees per class batch and include integrated syllabus content, procedural pipeline, and competency assessments.
@@ -4265,7 +4374,7 @@ export default function CoursesClient() {
                   {/* ================= TAB 2: SYLLABUS & DOCUMENTS ================= */}
                   {createCourseTab === 'SYLLABUS' && (
                     <div className="space-y-4">
-                      <div className="p-3.5 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-start gap-3">
+                      <div className="p-3.5 rounded-icon bg-purple-500/10 border border-purple-500/20 flex items-start gap-3">
                         <FileText className="w-5 h-5 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
                         <div>
                           <h4 className="text-xs font-bold text-slate-900 dark:text-white">
@@ -4289,7 +4398,7 @@ export default function CoursesClient() {
                           placeholder="e.g.&#10;Module 1: Maritime Safety Guidelines & STCW Table A-VI/1-1&#10;Module 2: Survival Craft, Rescue Boats & Operational Protocols&#10;Module 3: Fire Prevention & Engine-Room Fire Fighting Drills&#10;Module 4: Elementary First Aid & Emergency Medical Response&#10;Module 5: Personal Safety and Social Responsibilities (PSSR)"
                           value={courseForm.syllabusOutline}
                           onChange={(e) => setCourseForm({ ...courseForm, syllabusOutline: e.target.value })}
-                          className="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs font-sans leading-relaxed"
+                          className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs font-sans leading-relaxed"
                         />
                         <span className="text-[10px] text-slate-400 block mt-1">
                           This outline will be indexed into the course curriculum and made available to enrolled trainees.
@@ -4360,7 +4469,7 @@ export default function CoursesClient() {
                               syllabusFileInputRef.current?.click();
                             }
                           }}
-                          className={`relative border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all duration-200 select-none outline-none focus:ring-2 focus:ring-purple-500/50 overflow-hidden ${
+                          className={`relative border-2 border-dashed rounded-panel p-6 text-center cursor-pointer transition-all duration-200 select-none outline-none focus:ring-2 focus:ring-purple-500/50 overflow-hidden ${
                             isDraggingSyllabus
                               ? 'border-purple-500 bg-purple-500/15 shadow-xl shadow-purple-500/15'
                               : 'border-slate-300 dark:border-slate-800 bg-slate-50/60 dark:bg-black/40 hover:border-purple-500/60 hover:bg-purple-500/5'
@@ -4380,7 +4489,7 @@ export default function CoursesClient() {
                             <motion.div
                               animate={isDraggingSyllabus ? { y: [-6, 4, -6], scale: 1.15 } : { y: 0, scale: 1 }}
                               transition={{ duration: 0.9, repeat: isDraggingSyllabus ? Infinity : 0, ease: 'easeInOut' }}
-                              className={`p-3 rounded-2xl transition-colors ${
+                              className={`p-3 rounded-panel transition-colors ${
                                 isDraggingSyllabus
                                   ? 'bg-purple-600 text-white shadow-lg shadow-purple-500/30'
                                   : 'bg-purple-500/10 text-purple-600 dark:text-purple-400'
@@ -4397,7 +4506,7 @@ export default function CoursesClient() {
                               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                                 Supports multiple PDF, PPT, PPTX, DOC, DOCX, TXT files • Max combined 50 MB
                               </p>
-                              <div className="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-purple-600 text-white text-[11px] font-semibold shadow-sm hover:bg-purple-700 transition-colors">
+                              <div className="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-panel bg-purple-600 text-white text-[11px] font-semibold shadow-sm hover:bg-purple-700 transition-colors">
                                 <Upload className="w-3.5 h-3.5" />
                                 <span>Browse Files</span>
                               </div>
@@ -4407,7 +4516,7 @@ export default function CoursesClient() {
 
                         {/* Error Alert Banner */}
                         {syllabusUploadError && (
-                          <div className="mt-2.5 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 flex items-start justify-between gap-2 text-xs">
+                          <div className="mt-2.5 p-3 rounded-icon bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 flex items-start justify-between gap-2 text-xs">
                             <div className="flex items-start gap-2">
                               <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                               <span>{syllabusUploadError}</span>
@@ -4431,7 +4540,7 @@ export default function CoursesClient() {
                           const isHighLimit = percentUsed >= 90;
 
                           return (
-                            <div className="mt-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                            <div className="mt-3 p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
                               <div className="flex items-center justify-between text-[11px] font-mono">
                                 <span className="text-slate-500">
                                   Storage Capacity ({courseForm.syllabusFiles.length} file{courseForm.syllabusFiles.length === 1 ? '' : 's'})
@@ -4496,7 +4605,7 @@ export default function CoursesClient() {
                                       animate={{ opacity: 1, y: 0, scale: 1 }}
                                       exit={{ opacity: 0, x: -20, scale: 0.95 }}
                                       transition={{ duration: 0.22, ease: 'easeOut' }}
-                                      className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 flex flex-col gap-1.5 overflow-hidden"
+                                      className="p-2.5 rounded-panel bg-purple-500/10 border border-purple-500/20 flex flex-col gap-1.5 overflow-hidden"
                                     >
                                       <div className="flex items-center justify-between gap-3">
                                         <div className="flex items-center gap-2.5 min-w-0">
@@ -4520,7 +4629,7 @@ export default function CoursesClient() {
                                         <button
                                           type="button"
                                           onClick={() => removeSyllabusFile(idx)}
-                                          className="p-1 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors shrink-0"
+                                          className="p-1 rounded-button text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors shrink-0"
                                           title="Remove File"
                                         >
                                           <Trash2 className="w-4 h-4" />
@@ -4550,7 +4659,7 @@ export default function CoursesClient() {
                   {/* ================= TAB 3: PROCEDURES WORKFLOW ================= */}
                   {createCourseTab === 'PROCEDURES' && (
                     <div className="space-y-4">
-                      <div className="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-start justify-between gap-3">
+                      <div className="p-3.5 rounded-icon bg-indigo-500/10 border border-indigo-500/20 flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3">
                           <Compass className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                           <div>
@@ -4565,7 +4674,7 @@ export default function CoursesClient() {
                         <button
                           type="button"
                           onClick={resetToDefaultProcedures}
-                          className="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 shrink-0 transition-colors"
+                          className="px-2.5 py-1 rounded-button text-[10px] font-mono font-bold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 shrink-0 transition-colors"
                         >
                           Reset Standard STCW
                         </button>
@@ -4580,7 +4689,7 @@ export default function CoursesClient() {
                           placeholder="e.g. Trainees must undergo initial SRN and PEME credential verification, classroom lectures with syllabus review, full-mission simulator exercises, practical evaluation, and audit review."
                           value={courseForm.procedureOverview}
                           onChange={(e) => setCourseForm({ ...courseForm, procedureOverview: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs"
+                          className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs"
                         />
                       </div>
 
@@ -4603,16 +4712,16 @@ export default function CoursesClient() {
                           {courseForm.procedureSteps.map((step, idx) => (
                             <div
                               key={step.id}
-                              className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2"
+                              className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2"
                             >
                               <div className="flex items-center gap-2">
-                                <span className="w-6 h-6 rounded-lg bg-indigo-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0">
+                                <span className="w-6 h-6 rounded-badge bg-indigo-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0">
                                   {idx + 1}
                                 </span>
                                 <select
                                   value={step.phase}
                                   onChange={(e) => updateProcedureStep(idx, { phase: e.target.value as any })}
-                                  className="px-2 py-1 rounded-lg bg-white dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-[10px] font-mono font-bold text-slate-800 dark:text-slate-200 outline-none"
+                                  className="px-2 py-1 rounded-input bg-white dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-[10px] font-mono font-bold text-slate-800 dark:text-slate-200 outline-none"
                                 >
                                   <option value="PREREQUISITE">PREREQUISITE</option>
                                   <option value="THEORY">THEORY</option>
@@ -4625,7 +4734,7 @@ export default function CoursesClient() {
                                   placeholder="Step title..."
                                   value={step.title}
                                   onChange={(e) => updateProcedureStep(idx, { title: e.target.value })}
-                                  className="flex-1 px-2.5 py-1 rounded-lg bg-white dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white outline-none font-semibold"
+                                  className="flex-1 px-2.5 py-1 rounded-input bg-white dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white outline-none font-semibold"
                                 />
                                 <div className="flex items-center gap-1 shrink-0">
                                   <input
@@ -4633,7 +4742,7 @@ export default function CoursesClient() {
                                     min="1"
                                     value={step.hours}
                                     onChange={(e) => updateProcedureStep(idx, { hours: Math.max(1, parseInt(e.target.value, 10) || 1) })}
-                                    className="w-14 px-2 py-1 rounded-lg bg-white dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-[10px] font-mono text-center outline-none"
+                                    className="w-14 px-2 py-1 rounded-input bg-white dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-[10px] font-mono text-center outline-none"
                                   />
                                   <span className="text-[10px] font-mono text-slate-400">hrs</span>
                                 </div>
@@ -4660,13 +4769,13 @@ export default function CoursesClient() {
                                 placeholder="Step description / requirements for trainee..."
                                 value={step.description}
                                 onChange={(e) => updateProcedureStep(idx, { description: e.target.value })}
-                                className="w-full px-2.5 py-1 rounded-lg bg-white dark:bg-black/40 border border-slate-200/60 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 outline-none"
+                                className="w-full px-2.5 py-1 rounded-input bg-white dark:bg-black/40 border border-slate-200/60 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 outline-none"
                               />
                             </div>
                           ))}
                         </div>
 
-                        <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 flex items-center justify-between text-[11px] font-mono">
+                        <div className="p-2.5 rounded-panel bg-slate-100 dark:bg-white/5 flex items-center justify-between text-[11px] font-mono">
                           <span className="text-slate-500">Cumulative Procedural Duration:</span>
                           <span className="font-bold text-indigo-600 dark:text-indigo-400">
                             {courseForm.procedureSteps.reduce((acc, curr) => acc + (Number(curr.hours) || 0), 0)} Hours / {courseForm.durationHours || 40} Course Hours
@@ -4679,7 +4788,7 @@ export default function CoursesClient() {
                   {/* ================= TAB 4: ASSESSMENT SETUP ================= */}
                   {createCourseTab === 'ASSESSMENT' && (
                     <div className="space-y-4">
-                      <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-3">
+                      <div className="p-3.5 rounded-icon bg-amber-500/10 border border-amber-500/20 flex items-start gap-3">
                         <GraduationCap className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                         <div>
                           <h4 className="text-xs font-bold text-slate-900 dark:text-white">
@@ -4701,7 +4810,7 @@ export default function CoursesClient() {
                           placeholder="e.g. BST-01 Final Comprehensive Assessment"
                           value={courseForm.assessmentTitle}
                           onChange={(e) => setCourseForm({ ...courseForm, assessmentTitle: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs font-bold"
+                          className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs font-bold"
                         />
                       </div>
 
@@ -4711,7 +4820,7 @@ export default function CoursesClient() {
                           <select
                             value={courseForm.assessmentType}
                             onChange={(e) => setCourseForm({ ...courseForm, assessmentType: e.target.value })}
-                            className="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                            className="w-full px-2.5 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                           >
                             <option value="WRITTEN">Written Examination</option>
                             <option value="PRACTICAL">Practical Demonstration</option>
@@ -4729,7 +4838,7 @@ export default function CoursesClient() {
                             max="100"
                             value={courseForm.assessmentPassingScore}
                             onChange={(e) => setCourseForm({ ...courseForm, assessmentPassingScore: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                            className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                           />
                           <span className="text-[9px] font-mono text-slate-400 mt-0.5 block">STCW Benchmark: 75%</span>
                         </div>
@@ -4743,7 +4852,7 @@ export default function CoursesClient() {
                             max="360"
                             value={courseForm.assessmentDurationMinutes}
                             onChange={(e) => setCourseForm({ ...courseForm, assessmentDurationMinutes: e.target.value })}
-                            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                            className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                           />
                           <span className="text-[9px] font-mono text-slate-400 mt-0.5 block">Examination Time</span>
                         </div>
@@ -4758,12 +4867,12 @@ export default function CoursesClient() {
                           placeholder="Provide instructions for trainees (e.g. Minimum 75% score required to pass. 1 attempt allowed. Questions cover safety procedures, navigation rules, and equipment protocols)."
                           value={courseForm.assessmentDescription}
                           onChange={(e) => setCourseForm({ ...courseForm, assessmentDescription: e.target.value })}
-                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs"
+                          className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs"
                         />
                       </div>
 
                       {/* Assessment Preview Card */}
-                      <div className="p-3.5 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-2">
+                      <div className="p-3.5 rounded-panel bg-amber-500/5 border border-amber-500/20 space-y-2">
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-mono font-bold uppercase text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
                             <GraduationCap className="w-4 h-4" />
@@ -4793,7 +4902,7 @@ export default function CoursesClient() {
                   <button
                     type="button"
                     onClick={() => setCreateCourseModal(false)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-200 dark:hover:bg-white/15 transition-colors"
+                    className="px-4 py-2 rounded-button bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-200 dark:hover:bg-white/15 transition-colors"
                   >
                     Cancel
                   </button>
@@ -4807,7 +4916,7 @@ export default function CoursesClient() {
                           else if (createCourseTab === 'PROCEDURES') setCreateCourseTab('SYLLABUS');
                           else if (createCourseTab === 'SYLLABUS') setCreateCourseTab('INFO');
                         }}
-                        className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-200 dark:hover:bg-white/15 transition-colors"
+                        className="px-3.5 py-2 rounded-button bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-200 dark:hover:bg-white/15 transition-colors"
                       >
                         ← Previous
                       </button>
@@ -4821,7 +4930,7 @@ export default function CoursesClient() {
                           else if (createCourseTab === 'SYLLABUS') setCreateCourseTab('PROCEDURES');
                           else if (createCourseTab === 'PROCEDURES') setCreateCourseTab('ASSESSMENT');
                         }}
-                        className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm transition-colors flex items-center gap-1.5"
+                        className="px-4 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm transition-colors flex items-center gap-1.5"
                       >
                         <span>Next: {createCourseTab === 'INFO' ? 'Syllabus' : createCourseTab === 'SYLLABUS' ? 'Procedures' : 'Assessment'}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -4831,7 +4940,7 @@ export default function CoursesClient() {
                     <button
                       type="submit"
                       disabled={isSubmittingCourse}
-                      className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-emerald-500/20 disabled:opacity-50 flex items-center gap-1.5 transition-all"
+                      className="px-5 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-emerald-500/20 disabled:opacity-50 flex items-center gap-1.5 transition-all"
                     >
                       {isSubmittingCourse ? (
                         <>
@@ -4868,7 +4977,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-white font-heading">
@@ -4888,7 +4997,7 @@ export default function CoursesClient() {
                       type="text"
                       value={courseForm.code}
                       onChange={(e) => setCourseForm({ ...courseForm, code: e.target.value.toUpperCase() })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs uppercase"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs uppercase"
                     />
                   </div>
                   <div>
@@ -4896,7 +5005,7 @@ export default function CoursesClient() {
                     <select
                       value={courseForm.category}
                       onChange={(e) => setCourseForm({ ...courseForm, category: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                     >
                       <option value="Safety and Other STCW Courses">Safety and Other STCW Courses (Modular + Practical)</option>
                       <option value="In-House Courses">In-House Courses (Full Modular-Based)</option>
@@ -4916,7 +5025,7 @@ export default function CoursesClient() {
                     type="text"
                     value={courseForm.title}
                     onChange={(e) => setCourseForm({ ...courseForm, title: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none text-xs"
                   />
                 </div>
 
@@ -4926,7 +5035,7 @@ export default function CoursesClient() {
                     required
                     value={courseForm.description}
                     onChange={(e) => setCourseForm({ ...courseForm, description: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none min-h-[80px] text-xs"
+                    className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none min-h-[80px] text-xs"
                   />
                 </div>
 
@@ -4939,7 +5048,7 @@ export default function CoursesClient() {
                       min="1"
                       value={courseForm.durationHours}
                       onChange={(e) => setCourseForm({ ...courseForm, durationHours: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                     />
                     <span className="text-[9px] font-mono text-slate-400 mt-0.5 block">
                       {Math.ceil(parseInt(courseForm.durationHours || '40') / 8)} Days
@@ -4955,7 +5064,7 @@ export default function CoursesClient() {
                       max="24"
                       value={courseForm.capacity}
                       onChange={(e) => setCourseForm({ ...courseForm, capacity: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                     />
                     <span className="text-[9px] font-mono text-slate-400 mt-0.5 block">Max 24 per STCW</span>
                   </div>
@@ -4968,7 +5077,7 @@ export default function CoursesClient() {
                       min="0"
                       value={courseForm.fee}
                       onChange={(e) => setCourseForm({ ...courseForm, fee: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
+                      className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-black/50 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white outline-none font-mono text-xs"
                     />
                     <span className="text-[9px] font-mono text-slate-400 mt-0.5 block">PHP Currency</span>
                   </div>
@@ -4978,13 +5087,13 @@ export default function CoursesClient() {
                   <button
                     type="button"
                     onClick={() => setEditCourseModal(null)}
-                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs"
+                    className="px-4 py-2 rounded-button bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs"
+                    className="px-4 py-2 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs"
                   >
                     Save Changes
                   </button>

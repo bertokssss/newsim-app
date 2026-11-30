@@ -34,7 +34,7 @@ import {
   UserPlus,
   Trash2,
 } from 'lucide-react';
-import { Button, NeuralInput, PasswordStrength, UserAvatar } from '@newsim/ui';
+import { Button, NeuralInput, PasswordStrength, PaginationControls, UserAvatar, toast } from '@newsim/ui';
 import { validatePassword } from '@newsim/utils';
 import { ConfirmationModal } from '@/components/super-admin/ConfirmationModal';
 import { StepUpAuthModal } from '@/components/super-admin/StepUpAuthModal';
@@ -43,6 +43,7 @@ const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function TraineesClient() {
   const [trainees, setTrainees] = useState<any[]>([]);
+  const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 10, totalPages: 1 });
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL ACCOUNTS');
@@ -107,11 +108,16 @@ export default function TraineesClient() {
       const query = new URLSearchParams();
       if (search) query.set('search', search);
       if (statusFilter !== 'ALL ACCOUNTS') query.set('status', statusFilter);
+      query.set('page', String(pagination.page));
+      query.set('limit', String(pagination.limit));
 
       const res = await fetch(`/api/super-admin/trainees?${query.toString()}`);
       const json = await res.json();
       if (json.success) {
-        setTrainees(json.data);
+        setTrainees(json.data || []);
+        if (json.pagination) {
+          setPagination(json.pagination);
+        }
       }
     } catch (err) {
       console.error('Failed to load trainees:', err);
@@ -122,7 +128,7 @@ export default function TraineesClient() {
 
   useEffect(() => {
     fetchTrainees();
-  }, [search, statusFilter]);
+  }, [search, statusFilter, pagination.page, pagination.limit]);
 
   const handleSelectTrainee = async (trainee: any) => {
     setSelectedTrainee(trainee);
@@ -234,17 +240,18 @@ export default function TraineesClient() {
       const res = await fetch('/api/super-admin/trainees/' + id, { method: 'DELETE' });
       const json = await res.json();
       if (json.success) {
+        toast.success('Trainee account deleted.');
         fetchTrainees();
         if (selectedTrainee?.id === id) {
           setSelectedTrainee(null);
           setTraineeDrawerDetails(null);
         }
       } else {
-        alert(json.error || 'Failed to delete trainee');
+        toast.error(json.error || 'Failed to delete trainee');
       }
     } catch (err) {
       console.error(err);
-      alert('Network error while deleting');
+      toast.error('Network error while deleting');
     }
   };
 
@@ -257,13 +264,13 @@ export default function TraineesClient() {
       });
       const data = await res.json();
       if (data.success) {
-        alert('Confirmation email resent successfully.');
+        toast.success('Confirmation email resent successfully.');
       } else {
-        alert(data.error || 'Failed to resend confirmation email.');
+        toast.error(data.error || 'Failed to resend confirmation email.');
       }
     } catch (err) {
       console.error(err);
-      alert('Failed to resend confirmation email.');
+      toast.error('Failed to resend confirmation email.');
     }
   };
 
@@ -293,12 +300,12 @@ export default function TraineesClient() {
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-2xl p-6 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs"
+        className="relative overflow-hidden rounded-card p-6 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/80">
+              <span className="px-2.5 py-0.5 rounded-badge text-xs font-mono font-medium bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/80">
                 Seafarer Database
               </span>
             </div>
@@ -313,7 +320,7 @@ export default function TraineesClient() {
           <div className="flex items-center gap-3">
             <button
               onClick={openCreateModal}
-              className="h-9 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+              className="h-9 px-4 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>Create Trainee Account</span>
@@ -323,16 +330,19 @@ export default function TraineesClient() {
       </motion.div>
 
       {/* Filter and Search Bar */}
-      <div className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="p-3 sm:p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
         {/* Search */}
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPagination((prev) => ({ ...prev, page: 1 }));
+            }}
             placeholder="Search by name, SRN, email, rank..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-2xs transition-colors"
+            className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-2xs transition-colors"
           />
         </div>
 
@@ -341,8 +351,11 @@ export default function TraineesClient() {
           {['ALL ACCOUNTS', 'ACTIVE', 'PENDING', 'SUSPENDED'].map((status) => (
             <button
               key={status}
-              onClick={() => setStatusFilter(status)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-medium uppercase whitespace-nowrap transition-all cursor-pointer ${
+              onClick={() => {
+                setStatusFilter(status);
+                setPagination((prev) => ({ ...prev, page: 1 }));
+              }}
+              className={`px-3 py-1.5 rounded-button text-xs font-mono font-medium uppercase whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === status
                   ? 'bg-sky-600 text-white shadow-2xs font-semibold'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -360,7 +373,7 @@ export default function TraineesClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.35, ease: easeCurve }}
-        className="rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden"
+        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-700 dark:text-slate-200">
@@ -380,10 +393,10 @@ export default function TraineesClient() {
                   <tr key={i} className="animate-pulse">
                     <td className="py-4 px-4"><div className="h-4 w-36 bg-slate-200 dark:bg-slate-800 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-24 bg-slate-100 dark:bg-slate-800/70 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-full" /></td>
+                    <td className="py-4 px-4"><div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-badge" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-20 bg-slate-100 dark:bg-slate-800/70 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-24 bg-slate-100 dark:bg-slate-800/70 rounded" /></td>
-                    <td className="py-4 px-4 text-right"><div className="h-7 w-20 bg-slate-100 dark:bg-slate-800 rounded-lg ml-auto" /></td>
+                    <td className="py-4 px-4 text-right"><div className="h-7 w-20 bg-slate-100 dark:bg-slate-800 rounded-button ml-auto" /></td>
                   </tr>
                 ))
               ) : trainees.length === 0 ? (
@@ -402,7 +415,7 @@ export default function TraineesClient() {
                           firstName={trainee.firstName}
                           lastName={trainee.lastName}
                           alt={`${trainee.firstName || ''} ${trainee.lastName || ''}`.trim() || 'Trainee'}
-                          className="w-8 h-8 rounded-lg border border-sky-200 dark:border-sky-800/80 shadow-2xs"
+                          className="w-8 h-8 rounded-full border border-sky-200 dark:border-sky-800/80 shadow-2xs"
                           fallbackClassName="bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 font-semibold text-xs font-mono"
                         />
                         <div>
@@ -420,7 +433,7 @@ export default function TraineesClient() {
 
                     <td className="py-3 px-4">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-medium ${
                           trainee.status === 'ACTIVE'
                             ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/80'
                             : trainee.status === 'PENDING'
@@ -537,6 +550,15 @@ export default function TraineesClient() {
             </tbody>
           </table>
         </div>
+
+        <PaginationControls
+          page={pagination.page}
+          pageSize={pagination.limit}
+          totalItems={pagination.total}
+          onPageChange={(page) => setPagination((prev) => ({ ...prev, page }))}
+          onPageSizeChange={(limit) => setPagination((prev) => ({ ...prev, limit, page: 1 }))}
+          itemLabel="trainees"
+        />
       </motion.div>
 
       {/* Trainee Details Drawer */}
@@ -559,7 +581,7 @@ export default function TraineesClient() {
                     firstName={selectedTrainee.firstName}
                     lastName={selectedTrainee.lastName}
                     alt={`${selectedTrainee.firstName || ''} ${selectedTrainee.lastName || ''}`.trim() || 'Trainee'}
-                    className="w-10 h-10 rounded-2xl shadow-md"
+                    className="w-10 h-10 rounded-full shadow-md"
                     fallbackClassName="bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-mono font-bold"
                   />
                   <div>
@@ -571,7 +593,7 @@ export default function TraineesClient() {
                 </div>
                 <button
                   onClick={() => setSelectedTrainee(null)}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer shrink-0 ml-4"
+                  className="w-8 h-8 rounded-button flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer shrink-0 ml-4"
                   aria-label="Close drawer"
                 >
                   <X className="w-5 h-5" />
@@ -605,7 +627,7 @@ export default function TraineesClient() {
               <div className="flex-1 overflow-y-auto p-6 space-y-6 text-xs">
                 {activeTab === 'profile' && (
                   <div className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800">
+                    <div className="grid grid-cols-2 gap-4 p-4 rounded-card bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800">
                       <div>
                         <span className="text-[10px] font-mono uppercase text-slate-400">Email</span>
                         <div className="font-semibold text-slate-900 dark:text-[#F8FAFC] flex items-center gap-1 mt-0.5">
@@ -632,7 +654,7 @@ export default function TraineesClient() {
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 space-y-2">
+                    <div className="p-4 rounded-card bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-mono uppercase text-slate-400 font-bold">Seafarer Registration Number (SRN)</span>
                         {!editingSrn && (
@@ -656,7 +678,7 @@ export default function TraineesClient() {
                             value={srnInputValue}
                             onChange={(e) => setSrnInputValue(e.target.value)}
                             placeholder="Enter 10-digit SRN"
-                            className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs text-slate-900 dark:text-white outline-none focus:border-sky-500"
+                            className="flex-1 px-2.5 py-1.5 rounded-input bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs text-slate-900 dark:text-white outline-none focus:border-sky-500"
                           />
                           <button
                             type="button"
@@ -673,17 +695,18 @@ export default function TraineesClient() {
                                 if (json.success) {
                                   setSelectedTrainee({ ...selectedTrainee, srn: srnInputValue.trim() });
                                   setEditingSrn(false);
+                                  toast.success('SRN updated successfully.');
                                   fetchTrainees();
                                 } else {
-                                  alert(json.error || 'Failed to update SRN.');
+                                  toast.error(json.error || 'Failed to update SRN.');
                                 }
                               } catch (e: any) {
-                                alert(e?.message || 'Error updating SRN.');
+                                toast.error(e?.message || 'Error updating SRN.');
                               } finally {
                                 setSavingAdminSrn(false);
                               }
                             }}
-                            className="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-mono font-bold text-xs disabled:opacity-50 cursor-pointer"
+                            className="px-3 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-mono font-bold text-xs disabled:opacity-50 cursor-pointer"
                           >
                             {savingAdminSrn ? 'Saving...' : 'Save'}
                           </button>
@@ -691,28 +714,28 @@ export default function TraineesClient() {
                             type="button"
                             disabled={savingAdminSrn}
                             onClick={() => setEditingSrn(false)}
-                            className="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono text-xs cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-button bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono text-xs cursor-pointer"
                           >
                             Cancel
                           </button>
                         </div>
                       ) : (
                         <div className="font-semibold text-slate-900 dark:text-[#F8FAFC] font-mono text-xs flex items-center gap-1.5 mt-0.5">
-                          <span className="px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                          <span className="px-2 py-0.5 rounded-badge bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
                             {selectedTrainee.srn || 'SRN Not Assigned'}
                           </span>
                         </div>
                       )}
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 space-y-3">
+                    <div className="p-4 rounded-card bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 space-y-3">
                       <span className="text-[10px] font-mono uppercase text-slate-400 font-bold">Operational Status Controls</span>
                       <div className="flex items-center gap-2">
                         {['ACTIVE', 'PENDING', 'SUSPENDED'].map((st) => (
                           <button
                             key={st}
                             onClick={() => handleStatusChange(selectedTrainee.id, st)}
-                            className={`px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold ${
+                            className={`px-3 py-1.5 rounded-button font-mono text-[11px] font-bold ${
                               selectedTrainee.status === st
                                 ? 'bg-gradient-to-r from-sky-500 to-indigo-500 text-white shadow-sm'
                                 : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1]'
@@ -724,7 +747,7 @@ export default function TraineesClient() {
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 space-y-3">
+                    <div className="p-4 rounded-card bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 space-y-3">
                       <span className="text-[10px] font-mono uppercase text-slate-400 font-bold">Trainee Actions</span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {selectedTrainee.status === 'PENDING' && (
@@ -800,17 +823,17 @@ export default function TraineesClient() {
                   <div className="space-y-3">
                     {traineeDrawerDetails?.enrollments?.length ? (
                       traineeDrawerDetails.enrollments.map((e: any) => (
-                        <div key={e.id} className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 space-y-1.5">
+                        <div key={e.id} className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 space-y-1.5">
                           <div className="flex items-center justify-between gap-2">
                             <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{e.courseTitle}</div>
-                            <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/15 text-sky-600 border border-sky-500/30">
+                            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/15 text-sky-600 border border-sky-500/30">
                               {e.status}
                             </span>
                           </div>
                           <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-slate-500">
                             <span>{e.enrollmentNo}</span>
                             <span>•</span>
-                            <span className="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold">
+                            <span className="px-1.5 py-0.5 rounded-badge bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold">
                               {e.courseCategory || 'MODULAR + PRACTICAL'}
                             </span>
                             <span>•</span>
@@ -837,14 +860,14 @@ export default function TraineesClient() {
                       </span>
                       {traineeDrawerDetails?.assessmentAttempts?.length ? (
                         traineeDrawerDetails.assessmentAttempts.map((att: any) => (
-                          <div key={att.id} className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between gap-2">
+                          <div key={att.id} className="p-3 rounded-card bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between gap-2">
                             <div>
                               <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{att.title}</div>
                               <div className="text-[10px] text-slate-400 font-mono">
                                 {att.courseCode} • {att.type === 'POST_TEST' ? 'Course Post-Test' : 'Module Quiz'} • Pass: {att.passingScore}%
                               </div>
                             </div>
-                            <span className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold shrink-0 ${
+                            <span className={`px-2.5 py-1 rounded-badge text-[10px] font-mono font-bold shrink-0 ${
                               att.passed
                                 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                                 : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30'
@@ -864,14 +887,14 @@ export default function TraineesClient() {
                       </span>
                       {traineeDrawerDetails?.grades?.length ? (
                         traineeDrawerDetails.grades.map((g: any) => (
-                          <div key={g.id} className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
+                          <div key={g.id} className="p-3 rounded-card bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
                             <div>
                               <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{g.courseCode} — {g.courseTitle}</div>
                               <div className="text-[10px] text-slate-400 font-mono">
                                 Theory: {g.moduleScore}% • Practical: {g.practicalScore}% • Attendance: {g.attendanceScore}%
                               </div>
                             </div>
-                            <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-sky-500/15 text-sky-600 border border-sky-500/30">
+                            <span className="px-2.5 py-1 rounded-badge text-[10px] font-mono font-bold bg-sky-500/15 text-sky-600 border border-sky-500/30">
                               Final: {g.finalScore}% ({g.status})
                             </span>
                           </div>
@@ -887,12 +910,12 @@ export default function TraineesClient() {
                   <div className="space-y-3">
                     {traineeDrawerDetails?.attendance?.length ? (
                       traineeDrawerDetails.attendance.map((a: any) => (
-                        <div key={a.id} className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
+                        <div key={a.id} className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
                           <div>
                             <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{a.courseTitle}</div>
                             <div className="text-[11px] text-slate-400 font-mono">{a.date} • {a.sessionCode} ({a.room})</div>
                           </div>
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${a.status === 'PRESENT' ? 'bg-sky-500/15 text-sky-600' : 'bg-amber-500/15 text-amber-600'}`}>
+                          <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold ${a.status === 'PRESENT' ? 'bg-sky-500/15 text-sky-600' : 'bg-amber-500/15 text-amber-600'}`}>
                             {a.status}
                           </span>
                         </div>
@@ -917,12 +940,12 @@ export default function TraineesClient() {
                             ? 'bg-rose-500/15 text-rose-600 border-rose-500/30'
                             : 'bg-sky-500/15 text-sky-600 border-sky-500/30';
                         return (
-                          <div key={c.id} className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
+                          <div key={c.id} className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
                             <div>
                               <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{c.courseTitle}</div>
                               <div className="text-[11px] text-slate-400 font-mono">{c.certificateNo} • Exp: {c.expiryDate || 'No Expiration'}</div>
                             </div>
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${badgeStyle}`}>
+                            <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold border ${badgeStyle}`}>
                               {vStatus}
                             </span>
                           </div>
@@ -954,11 +977,11 @@ export default function TraineesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 p-6 shadow-2xl z-10 text-slate-900 dark:text-[#F7F9FC] max-h-[90vh] flex flex-col my-auto"
+              className="relative w-full max-w-2xl rounded-modal bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 p-6 shadow-2xl z-10 text-slate-900 dark:text-[#F7F9FC] max-h-[90vh] flex flex-col my-auto"
             >
               <button
                 onClick={closeCreateModal}
-                className="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer z-30"
+                className="absolute top-5 right-5 w-8 h-8 rounded-button flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer z-30"
                 aria-label="Close"
               >
                 <X className="w-5 h-5" />
@@ -967,17 +990,17 @@ export default function TraineesClient() {
               {/* Step indicator */}
               <div className="shrink-0 flex items-center gap-2 mb-8 mt-10 pr-12 sm:pr-14">
                 <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'form' ? 'text-sky-600 dark:text-sky-400' : 'text-slate-400'}`}>
-                  <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono ${createStep === 'form' ? 'bg-sky-500 text-white' : createStep === 'review' || createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>1</span>
+                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'form' ? 'bg-sky-500 text-white' : createStep === 'review' || createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>1</span>
                   Information
                 </div>
                 <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
                 <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'review' ? 'text-sky-600 dark:text-sky-400' : createStep === 'success' ? 'text-emerald-500' : 'text-slate-400'}`}>
-                  <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono ${createStep === 'review' ? 'bg-sky-500 text-white' : createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>2</span>
+                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'review' ? 'bg-sky-500 text-white' : createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>2</span>
                   Review
                 </div>
                 <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
                 <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'success' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
-                  <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono ${createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>3</span>
+                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>3</span>
                   Complete
                 </div>
               </div>
@@ -987,7 +1010,7 @@ export default function TraineesClient() {
                 <form onSubmit={handleContinueToReview} className="flex flex-col flex-1 overflow-hidden">
                   <div ref={formScrollRef} className="flex-1 overflow-y-auto pr-1 space-y-5">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-sky-500/10 dark:bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
+                      <div className="w-10 h-10 rounded-icon bg-sky-500/10 dark:bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
                         <UserPlus className="w-5 h-5" />
                       </div>
                       <div>
@@ -997,7 +1020,7 @@ export default function TraineesClient() {
                     </div>
 
                     {createError && (
-                      <div ref={errorRef} className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-medium">
+                      <div ref={errorRef} className="p-3 rounded-panel bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-medium">
                         {createError}
                       </div>
                     )}
@@ -1116,7 +1139,7 @@ export default function TraineesClient() {
                 <div className="flex flex-col flex-1 overflow-hidden">
                   <div className="flex-1 overflow-y-auto pr-1 space-y-4">
                     <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-sky-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
+                      <div className="w-10 h-10 rounded-icon bg-indigo-500/10 dark:bg-sky-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
                         <Shield className="w-5 h-5" />
                       </div>
                       <div>
@@ -1126,12 +1149,12 @@ export default function TraineesClient() {
                     </div>
 
                     {createError && (
-                      <div ref={errorRef} className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-medium">
+                      <div ref={errorRef} className="p-3 rounded-panel bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-medium">
                         {createError}
                       </div>
                     )}
 
-                    <div className="rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-white/10">
+                    <div className="rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-white/10">
                       {[
                         ['Full Name', `${formData.firstName} ${formData.lastName}`],
                         ['SRN', formData.srn],
@@ -1151,7 +1174,7 @@ export default function TraineesClient() {
                       ))}
                     </div>
 
-                    <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-400/30 text-sky-700 dark:text-sky-300 text-xs">
+                    <div className="p-3 rounded-panel bg-sky-500/10 border border-sky-400/30 text-sky-700 dark:text-sky-300 text-xs">
                       <Mail className="w-3.5 h-3.5 inline mr-1.5" />
                       An invitation email with a <strong>"Confirm Account"</strong> button will be sent to <strong>{formData.email}</strong>. The account will automatically activate once the email is verified.
                     </div>
@@ -1172,8 +1195,8 @@ export default function TraineesClient() {
 
               {/* ───── STEP 3: Success ───── */}
               {createStep === 'success' && (
-                <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 text-center space-y-4 my-auto">
-                  <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                <div className="p-6 rounded-card bg-emerald-500/10 border border-emerald-400/30 text-center space-y-4 my-auto">
+                  <div className="w-12 h-12 rounded-icon bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <h4 className="text-base font-bold text-slate-900 dark:text-[#F7F9FC]">Account Created & Invitation Sent</h4>

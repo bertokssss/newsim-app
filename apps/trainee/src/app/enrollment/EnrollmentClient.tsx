@@ -273,10 +273,10 @@ export default function EnrollmentClient() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
               Registrar &amp; Admissions
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
               Batch Scheduling Active
             </span>
           </div>
@@ -290,14 +290,14 @@ export default function EnrollmentClient() {
       </div>
 
       {successMessage && (
-        <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-bold flex items-center justify-between gap-2">
+        <div className="p-4 rounded-panel bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-bold flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
             <span>{successMessage}</span>
           </div>
           <Link
             href="/payments"
-            className="px-3 py-1 rounded-xl bg-emerald-600 text-white font-mono text-[11px] font-bold shadow-xs hover:bg-emerald-500 transition-colors"
+            className="px-3 py-1 rounded-button bg-emerald-600 text-white font-mono text-[11px] font-bold shadow-xs hover:bg-emerald-500 transition-colors"
           >
             Pay Tuition →
           </Link>
@@ -305,14 +305,14 @@ export default function EnrollmentClient() {
       )}
 
       {errorMessage && (
-        <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-mono font-bold flex items-center gap-2">
+        <div className="p-4 rounded-panel bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-mono font-bold flex items-center gap-2">
           <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
       {/* Active Enrollments Section */}
-      <div className="rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
+      <div className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
         <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <FileSpreadsheet className="w-4 h-4 text-sky-500" />
@@ -345,7 +345,7 @@ export default function EnrollmentClient() {
               return (
                 <div
                   key={enr.id}
-                  className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="p-5 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1.5 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -354,12 +354,12 @@ export default function EnrollmentClient() {
                       </span>
                       <span className="text-[10px] font-mono text-slate-400">• {enr.courseCode}</span>
                       {enr.batchCode && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/10 text-slate-900 dark:bg-sky-500/10 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+                        <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-slate-900 dark:bg-sky-500/10 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
                           Batch: {enr.batchCode}
                         </span>
                       )}
                       {enr.trainee?.srn && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                        <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                           SRN: {enr.trainee.srn}
                         </span>
                       )}
@@ -388,7 +388,7 @@ export default function EnrollmentClient() {
                     {/* Review / Classification Notes if present */}
                     {enr.reviewNotes && (
                       <div
-                        className={`text-[11px] font-sans p-2 rounded-xl border mt-1 ${
+                        className={`text-[11px] font-sans p-2 rounded-panel border mt-1 ${
                           isRejected
                             ? 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 border-rose-500/20'
                             : 'text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700'
@@ -402,7 +402,7 @@ export default function EnrollmentClient() {
                   <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto shrink-0">
                     {/* Status Badge */}
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-mono font-bold uppercase flex items-center gap-1.5 ${
+                      className={`px-3 py-1 rounded-badge text-xs font-mono font-bold uppercase flex items-center gap-1.5 ${
                         isEnrolled
                           ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                           : isPendingReview
@@ -435,7 +435,7 @@ export default function EnrollmentClient() {
                     {isPaymentPending && (
                       <Link
                         href={`/payments?enrollmentId=${enr.id}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-mono text-xs font-bold shadow-sm transition-opacity"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-mono text-xs font-bold shadow-sm transition-opacity"
                       >
                         <CreditCard className="w-3.5 h-3.5" />
                         <span>Pay via GCash / Maya →</span>
@@ -445,7 +445,7 @@ export default function EnrollmentClient() {
                     {(isPendingReview || isEnrolled || isPaid || isRejected) && (
                       <button
                         onClick={() => handleOpenReceiptFromEnr(enr)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-white font-mono text-xs font-bold shadow-xs transition-opacity cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-button bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-white font-mono text-xs font-bold shadow-xs transition-opacity cursor-pointer"
                       >
                         <Receipt className="w-3.5 h-3.5" />
                         <span>View Receipt</span>
@@ -455,7 +455,7 @@ export default function EnrollmentClient() {
                     {isEnrolled && (
                       <Link
                         href={`/my-courses`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold shadow-sm transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-button bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold shadow-sm transition-colors"
                       >
                         <span>Go to My Courses →</span>
                       </Link>
@@ -474,7 +474,7 @@ export default function EnrollmentClient() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setActiveCatalogTab('COURSES')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-mono font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-button text-xs font-mono font-bold transition-all ${
                 activeCatalogTab === 'COURSES'
                   ? 'bg-sky-600 hover:bg-sky-700 text-white shadow-sm'
                   : 'bg-white dark:bg-[#0c1a2c] text-slate-600 dark:text-[#CBD5E1] border border-slate-200/80 dark:border-slate-800 hover:text-slate-900'
@@ -486,7 +486,7 @@ export default function EnrollmentClient() {
 
             <button
               onClick={() => setActiveCatalogTab('PACKAGES')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-mono font-bold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-button text-xs font-mono font-bold transition-all ${
                 activeCatalogTab === 'PACKAGES'
                   ? 'bg-sky-600 hover:bg-sky-700 text-white shadow-sm'
                   : 'bg-white dark:bg-[#0c1a2c] text-slate-600 dark:text-[#CBD5E1] border border-slate-200/80 dark:border-slate-800 hover:text-slate-900'
@@ -508,7 +508,7 @@ export default function EnrollmentClient() {
                   key={cat.id}
                   type="button"
                   onClick={() => setCategoryFilter(cat.id)}
-                  className={`px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-button text-[11px] font-mono font-bold transition-all cursor-pointer ${
                     categoryFilter === cat.id
                       ? 'bg-slate-900 text-white dark:bg-sky-600'
                       : 'bg-white dark:bg-[#0c1a2c] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-100'
@@ -524,7 +524,7 @@ export default function EnrollmentClient() {
                   placeholder="Search courses..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:border-slate-200/80 dark:border-slate-800"
+                  className="pl-8 pr-3 py-1.5 rounded-search bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:border-slate-200/80 dark:border-slate-800"
                 />
               </div>
             </div>
@@ -537,7 +537,7 @@ export default function EnrollmentClient() {
             {loading ? (
               <div className="py-12 text-center text-xs font-mono text-slate-400">Loading courses from database...</div>
             ) : filteredCourses.length === 0 ? (
-              <div className="py-12 text-center text-xs font-mono text-slate-400 bg-white dark:bg-[#0c1a2c] rounded-3xl border border-slate-200/80 dark:border-slate-800">
+              <div className="py-12 text-center text-xs font-mono text-slate-400 bg-white dark:bg-[#0c1a2c] rounded-card border border-slate-200/80 dark:border-slate-800">
                 No courses found matching your criteria.
               </div>
             ) : (
@@ -555,11 +555,11 @@ export default function EnrollmentClient() {
                   return (
                     <div
                       key={c.id}
-                      className="w-full p-5 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-sky-500/40 hover:shadow-md transition-all group relative overflow-hidden"
+                      className="w-full p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-sky-500/40 hover:shadow-md transition-all group relative overflow-hidden"
                     >
                       <div className="space-y-2 mb-4">
                         <div className="flex items-center justify-between gap-1">
-                          <span className="font-mono font-bold text-[10px] uppercase text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded truncate max-w-[170px]">
+                          <span className="font-mono font-bold text-[10px] uppercase text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-badge truncate max-w-[170px]">
                             {category}
                           </span>
                           <span className="text-[10px] font-mono text-slate-400 font-medium shrink-0">{duration} hrs</span>
@@ -569,11 +569,11 @@ export default function EnrollmentClient() {
                             {c.code}
                           </span>
                           {String(category).toLowerCase().includes('in-house') ? (
-                            <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                            <span className="px-1.5 py-0.5 rounded-badge text-[9px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                               Full Modular-Based
                             </span>
                           ) : (
-                            <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                            <span className="px-1.5 py-0.5 rounded-badge text-[9px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                               Modular + Practical
                             </span>
                           )}
@@ -587,13 +587,13 @@ export default function EnrollmentClient() {
 
                         {/* Schedule & Center Details */}
                         <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-[10px] font-mono">
-                          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-[#CBD5E1] space-y-1">
+                          <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-[#CBD5E1] space-y-1">
                             <div className="font-bold flex items-center justify-between">
                               <span className="flex items-center gap-1 text-sky-600 dark:text-sky-400">
                                 <Calendar className="w-3.5 h-3.5" />
                                 <span>Schedule: Set by Admin</span>
                               </span>
-                              <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold">
+                              <span className="px-1.5 py-0.5 rounded-badge bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[9px] font-bold">
                                 OPEN
                               </span>
                             </div>
@@ -617,7 +617,7 @@ export default function EnrollmentClient() {
                         <button
                           onClick={() => handleOpenEnrollModal(c.id, activeBatch?.id)}
                           disabled={applying}
-                          className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                          className="px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                         >
                           <span>Enroll Now</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -635,7 +635,7 @@ export default function EnrollmentClient() {
         {activeCatalogTab === 'PACKAGES' && (
           <div>
             {availablePackages.length === 0 ? (
-              <div className="py-12 text-center text-xs font-mono text-slate-400 bg-white dark:bg-[#0c1a2c] rounded-3xl border border-slate-200/80 dark:border-slate-800">
+              <div className="py-12 text-center text-xs font-mono text-slate-400 bg-white dark:bg-[#0c1a2c] rounded-card border border-slate-200/80 dark:border-slate-800">
                 No course packages currently available.
               </div>
             ) : (
@@ -648,14 +648,14 @@ export default function EnrollmentClient() {
                   return (
                     <div
                       key={pkg.id}
-                      className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-sky-500/40 transition-all relative overflow-hidden"
+                      className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-sky-500/40 transition-all relative overflow-hidden"
                     >
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                          <span className="px-2.5 py-0.5 rounded font-mono font-bold text-xs bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+                          <span className="px-2.5 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
                             {pkg.package_code}
                           </span>
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                          <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                             {items.length} Bundled Courses
                           </span>
                         </div>
@@ -700,7 +700,7 @@ export default function EnrollmentClient() {
                         {items[0]?.courses?.id && (
                           <button
                             onClick={() => handleOpenEnrollModal(items[0].courses.id, undefined, pkg.id)}
-                            className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all cursor-pointer"
+                            className="px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all cursor-pointer"
                           >
                             <span>Enroll Package</span>
                           </button>
@@ -726,7 +726,7 @@ export default function EnrollmentClient() {
         {currentSelectedCourse && (recentApplication ? (
           /* Success screen inside modal */
           <div className="p-5 sm:p-6 space-y-5 text-center overflow-y-auto overscroll-contain flex-1 min-h-0">
-            <div className="w-16 h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/30">
+            <div className="w-16 h-16 rounded-icon bg-emerald-500 text-white flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/30">
               <CheckCircle2 className="w-8 h-8" />
             </div>
 
@@ -742,7 +742,7 @@ export default function EnrollmentClient() {
               </p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs font-mono text-left space-y-1.5">
+            <div className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs font-mono text-left space-y-1.5">
               <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                 <span className="text-slate-400">Course:</span>
                 <span className="font-bold text-slate-900 dark:text-[#F8FAFC] text-right">{recentApplication.courseTitle}</span>
@@ -761,14 +761,14 @@ export default function EnrollmentClient() {
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-left text-[11px] text-amber-700 dark:text-amber-300">
+            <div className="p-3 rounded-panel bg-amber-500/10 border border-amber-500/20 text-left text-[11px] text-amber-700 dark:text-amber-300">
               Please settle your tuition via PayMongo to finalize your seat reservation. Your training schedule will be coordinated and assigned by administration upon approval.
             </div>
 
             <div className="pt-2 flex flex-col sm:flex-row gap-2 justify-center">
               <Link
                 href={`/payments?enrollmentId=${recentApplication.id}`}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-500/20"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-500/20"
               >
                 <CreditCard className="w-4 h-4" />
                 <span>Pay Tuition with PayMongo (GCash / Maya) →</span>
@@ -776,7 +776,7 @@ export default function EnrollmentClient() {
               <button
                 type="button"
                 onClick={() => setApplyModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-button text-slate-500 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-semibold cursor-pointer"
               >
                 Done
               </button>
@@ -796,7 +796,7 @@ export default function EnrollmentClient() {
               <button
                 type="button"
                 onClick={() => setApplyModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer shrink-0"
+                className="p-1.5 rounded-button text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer shrink-0"
                 aria-label="Close enrollment confirmation"
               >
                 <X className="w-5 h-5" />
@@ -805,7 +805,7 @@ export default function EnrollmentClient() {
 
             <div className="p-4 sm:p-6 space-y-4 text-xs font-mono overflow-y-auto overscroll-contain flex-1 min-h-0">
               {ongoingError && (
-                <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-800 dark:text-rose-300 text-xs font-mono space-y-1">
+                <div className="p-4 rounded-panel bg-rose-500/15 border border-rose-500/30 text-rose-800 dark:text-rose-300 text-xs font-mono space-y-1">
                   <div className="flex items-center gap-2 font-bold">
                     <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
                     <span>Ongoing Course Exists</span>
@@ -815,7 +815,7 @@ export default function EnrollmentClient() {
               )}
 
               {prereqError && (
-                <div className="p-4 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-mono space-y-1">
+                <div className="p-4 rounded-panel bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-mono space-y-1">
                   <div className="flex items-center gap-2 font-bold">
                     <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
                     <span>Prerequisite Required</span>
@@ -825,7 +825,7 @@ export default function EnrollmentClient() {
               )}
 
               {errorMessage && (
-                <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-mono flex items-center gap-2">
+                <div className="p-4 rounded-panel bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-mono flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0 text-rose-500" />
                   <span>{errorMessage}</span>
                 </div>
@@ -836,7 +836,7 @@ export default function EnrollmentClient() {
                 const feeAmount = selectedPkg?.package_price ? Number(selectedPkg.package_price) : Number(currentSelectedCourse.fee || currentSelectedCourse.price || 7500);
 
                 return (
-                  <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                  <div className="p-3.5 sm:p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-slate-200 dark:border-slate-800 pb-2">
                       <span className="text-slate-400">Course:</span>
                       <span className="font-bold text-slate-900 dark:text-[#F8FAFC] text-right">
@@ -880,7 +880,7 @@ export default function EnrollmentClient() {
                               setEnrollmentType(typeOpt);
                               setErrorMessage('');
                             }}
-                            className={`py-1.5 px-3 rounded-xl font-mono text-[11px] font-bold border transition-all cursor-pointer ${
+                            className={`py-1.5 px-3 rounded-button font-mono text-[11px] font-bold border transition-all cursor-pointer ${
                               enrollmentType === typeOpt
                                 ? 'bg-sky-600 text-white border-sky-600 shadow-xs'
                                 : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
@@ -897,7 +897,7 @@ export default function EnrollmentClient() {
                             value={previousCertNo}
                             onChange={(e) => setPreviousCertNo(e.target.value)}
                             placeholder="Enter previous STCW Certificate No. (e.g. CERT-2021-001)"
-                            className="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-sky-500"
+                            className="w-full px-3 py-1.5 rounded-input bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-sky-500"
                           />
                         </div>
                       )}
@@ -962,7 +962,7 @@ export default function EnrollmentClient() {
               <button
                 type="button"
                 onClick={() => setApplyModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-slate-600 dark:text-[#CBD5E1] hover:bg-sky-500/10 dark:hover:bg-white/5 text-xs font-semibold cursor-pointer text-center"
+                className="px-4 py-2 rounded-button text-slate-600 dark:text-[#CBD5E1] hover:bg-sky-500/10 dark:hover:bg-white/5 text-xs font-semibold cursor-pointer text-center"
               >
                 Cancel
               </button>
@@ -970,7 +970,7 @@ export default function EnrollmentClient() {
                 type="button"
                 onClick={handleApply}
                 disabled={applying}
-                className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 sm:py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-emerald-600/25 disabled:opacity-40 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 sm:py-2 rounded-button bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-emerald-600/25 disabled:opacity-40 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{applying ? 'Reserving...' : 'CONTINUE TO PAYMENT'}</span>
@@ -988,7 +988,7 @@ export default function EnrollmentClient() {
         panelClassName="border-amber-500/40"
       >
         <div className="p-5 sm:p-6 text-center space-y-4 overflow-y-auto overscroll-contain flex-1 min-h-0">
-          <div className="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-icon bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto">
             <AlertCircle className="w-7 h-7" />
           </div>
 
@@ -1001,21 +1001,21 @@ export default function EnrollmentClient() {
             </p>
           </div>
 
-          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] font-mono text-amber-700 dark:text-amber-300">
+          <div className="p-3 rounded-panel bg-amber-500/10 border border-amber-500/20 text-[11px] font-mono text-amber-700 dark:text-amber-300">
             A valid Seafarer&apos;s Registration Number (SRN) is required by MARINA compliance before seat reservation.
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2 justify-center pt-2">
             <Link
               href="/settings"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-amber-500/25"
+              className="px-5 py-2.5 rounded-button bg-gradient-to-r from-amber-600 to-amber-500 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-amber-500/25"
             >
               GO TO SETTINGS
             </Link>
             <button
               type="button"
               onClick={() => setMissingSrnModalOpen(false)}
-              className="px-4 py-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-button text-slate-500 hover:bg-slate-100 dark:hover:bg-white/5 text-xs font-semibold cursor-pointer"
             >
               Cancel
             </button>

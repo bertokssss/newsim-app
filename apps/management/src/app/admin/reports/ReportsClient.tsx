@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   BarChart3,
@@ -16,6 +16,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { hasModulePermission } from '@newsim/utils';
+import { PaginationControls, paginateItems } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -34,6 +35,12 @@ export default function ReportsClient() {
   const [loading, setLoading] = useState(false);
   const [permissions, setPermissions] = useState<string[] | null>(null);
   const [userRole, setUserRole] = useState<string>('ADMIN');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  useEffect(() => {
+    setPage(1);
+  }, [selectedReport]);
 
   useEffect(() => {
     let active = true;
@@ -94,6 +101,11 @@ export default function ReportsClient() {
     fetchReport(selectedReport);
   }, [selectedReport, isSelectedVisible]);
 
+  const paginatedReportRows = useMemo(
+    () => paginateItems<any>(Array.isArray(reportData?.data) ? reportData.data : [], page, pageSize),
+    [reportData?.data, page, pageSize]
+  );
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       {/* Header Banner */}
@@ -101,12 +113,12 @@ export default function ReportsClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500/15 to-teal-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
                 Operational Reports
               </span>
             </div>
@@ -123,7 +135,7 @@ export default function ReportsClient() {
           {isSelectedVisible && (
             <a
               href={`/api/admin/reports?type=${selectedReport}&format=csv`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all active:scale-[0.98]"
             >
               <Download className="w-4 h-4" />
               <span>Download Selected CSV</span>
@@ -147,7 +159,7 @@ export default function ReportsClient() {
               transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.04 }}
               whileHover={{ y: -2 }}
               onClick={() => setSelectedReport(cat.id)}
-              className={`p-5 rounded-3xl border transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between ${
+              className={`p-5 rounded-card border transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between ${
                 isSelected
                   ? 'bg-white dark:bg-[#0c1a2c] border-emerald-500 shadow-md ring-2 ring-emerald-500/20'
                   : 'bg-white/60 dark:bg-[#0c1a2c] border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/40 hover:bg-white dark:hover:bg-[#09090c]'
@@ -155,11 +167,11 @@ export default function ReportsClient() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <div className={`w-10 h-10 rounded-2xl bg-gradient-to-br ${cat.gradient} text-white flex items-center justify-center shadow-md`}>
+                  <div className={`w-10 h-10 rounded-icon bg-gradient-to-br ${cat.gradient} text-white flex items-center justify-center shadow-md`}>
                     <Icon className="w-5 h-5" />
                   </div>
                   {isSelected && (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-600 border border-emerald-500/30">
                       ACTIVE PREVIEW
                     </span>
                   )}
@@ -188,9 +200,9 @@ export default function ReportsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.35, ease: easeCurve }}
-        className="p-6 rounded-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
+        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h3 className="font-extrabold text-base text-slate-900 dark:text-[#F8FAFC] font-heading">
               {reportData?.reportTitle || 'Report Preview'}
@@ -202,7 +214,7 @@ export default function ReportsClient() {
 
           <a
             href={`/api/admin/reports?type=${selectedReport}&format=csv`}
-            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-xs font-mono font-bold transition-colors inline-flex items-center gap-1.5 self-start sm:self-auto"
+            className="px-3 py-1.5 rounded-button bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-xs font-mono font-bold transition-colors inline-flex items-center gap-1.5 self-start sm:self-auto"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
@@ -211,9 +223,9 @@ export default function ReportsClient() {
 
         <div className="overflow-x-auto">
           {loading ? (
-            <div className="p-4 space-y-3 animate-pulse">
+            <div className="p-6 space-y-3 animate-pulse">
               {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="h-10 w-full bg-slate-100 dark:bg-slate-800/50 rounded-xl" />
+                <div key={i} className="h-10 w-full bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
               ))}
             </div>
           ) : !reportData?.data || reportData.data.length === 0 ? (
@@ -230,7 +242,7 @@ export default function ReportsClient() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-white/5 font-mono">
-                {reportData.data.slice(0, 10).map((row: any, idx: number) => (
+                {paginatedReportRows.items.map((row: any, idx: number) => (
                   <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-white/5">
                     {Object.values(row).map((val: any, vIdx: number) => (
                       <td key={vIdx} className="py-2.5 px-3 truncate max-w-xs">{String(val)}</td>
@@ -241,6 +253,20 @@ export default function ReportsClient() {
             </table>
           )}
         </div>
+
+        {!loading && paginatedReportRows.totalItems > 0 && (
+          <PaginationControls
+            page={paginatedReportRows.page}
+            pageSize={pageSize}
+            totalItems={paginatedReportRows.totalItems}
+            onPageChange={setPage}
+            onPageSizeChange={(size) => {
+              setPageSize(size);
+              setPage(1);
+            }}
+            itemLabel="records"
+          />
+        )}
       </motion.div>
     </div>
   );

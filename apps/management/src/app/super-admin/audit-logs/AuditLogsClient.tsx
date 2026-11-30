@@ -19,13 +19,13 @@ import {
   Terminal,
   ShieldCheck
 } from 'lucide-react';
-import { Button, UserAvatar } from '@newsim/ui';
+import { Button, PaginationControls, UserAvatar } from '@newsim/ui';
 
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function AuditLogsClient() {
   const [logs, setLogs] = useState<any[]>([]);
-  const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 15, totalPages: 1 });
+  const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 25, totalPages: 1 });
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('ALL');
   const [actionFilter, setActionFilter] = useState('ALL');
@@ -58,7 +58,7 @@ export default function AuditLogsClient() {
 
   useEffect(() => {
     fetchAuditLogs();
-  }, [search, roleFilter, actionFilter, severityFilter, statusFilter, pagination.page]);
+  }, [search, roleFilter, actionFilter, severityFilter, statusFilter, pagination.page, pagination.limit]);
 
   const handleExport = async () => {
     setIsExporting(true);
@@ -104,12 +104,12 @@ export default function AuditLogsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="p-6 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
+        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
       >
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
             <span>Master Audit Ledger</span>
-            <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80">
+            <span className="inline-block px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80">
               IMMUTABLE
             </span>
           </h1>
@@ -122,7 +122,7 @@ export default function AuditLogsClient() {
           <button
             onClick={handleExport}
             disabled={isExporting}
-            className="h-9 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
+            className="h-9 px-4 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{isExporting ? 'Exporting...' : 'Export Audit Log'}</span>
@@ -134,7 +134,7 @@ export default function AuditLogsClient() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-3.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80 text-xs flex items-center gap-2 font-medium"
+          className="p-3.5 rounded-panel bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/80 text-xs flex items-center gap-2 font-medium"
         >
           <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <span>Audit log exported to CSV. Event &apos;SUPER_ADMIN_EXPORTED_REPORT&apos; recorded in ledger.</span>
@@ -147,7 +147,7 @@ export default function AuditLogsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.45, ease: easeCurve }}
-        className="p-4 rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-3 items-center justify-between shadow-xs"
+        className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-3 items-center justify-between shadow-xs"
       >
         <div className="relative w-full sm:w-72">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -155,8 +155,11 @@ export default function AuditLogsClient() {
             type="text"
             placeholder="Search actor, action, target, IP..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 outline-none focus:border-sky-500"
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPagination((prev) => ({ ...prev, page: 1 }));
+            }}
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-search bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 outline-none focus:border-sky-500"
           />
         </div>
 
@@ -164,8 +167,11 @@ export default function AuditLogsClient() {
           {/* Role Filter */}
           <select
             value={roleFilter}
-            onChange={(e) => setRoleFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            onChange={(e) => {
+              setRoleFilter(e.target.value);
+              setPagination((prev) => ({ ...prev, page: 1 }));
+            }}
+            className="px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
           >
             <option value="ALL">All Roles</option>
             <option value="SUPER_ADMIN">SUPER_ADMIN</option>
@@ -176,8 +182,11 @@ export default function AuditLogsClient() {
           {/* Action Filter */}
           <select
             value={actionFilter}
-            onChange={(e) => setActionFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            onChange={(e) => {
+              setActionFilter(e.target.value);
+              setPagination((prev) => ({ ...prev, page: 1 }));
+            }}
+            className="px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
           >
             <option value="ALL">All Actions</option>
             <option value="LOGIN_">Logins</option>
@@ -192,8 +201,11 @@ export default function AuditLogsClient() {
           {/* Severity Filter */}
           <select
             value={severityFilter}
-            onChange={(e) => setSeverityFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            onChange={(e) => {
+              setSeverityFilter(e.target.value);
+              setPagination((prev) => ({ ...prev, page: 1 }));
+            }}
+            className="px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
           >
             <option value="ALL">All Severities</option>
             <option value="INFO">INFO</option>
@@ -204,8 +216,11 @@ export default function AuditLogsClient() {
           {/* Status Filter */}
           <select
             value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              setPagination((prev) => ({ ...prev, page: 1 }));
+            }}
+            className="px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
           >
             <option value="ALL">All Results</option>
             <option value="SUCCESS">SUCCESS</option>
@@ -224,7 +239,7 @@ export default function AuditLogsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
+        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300">
@@ -249,9 +264,9 @@ export default function AuditLogsClient() {
                     <td className="py-4 px-4"><div className="h-4 w-20 bg-slate-100 dark:bg-slate-800/70 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-28 bg-slate-200 dark:bg-slate-800 rounded" /></td>
                     <td className="py-4 px-4"><div className="h-4 w-24 bg-slate-100 dark:bg-slate-800/70 rounded" /></td>
-                    <td className="py-4 px-4"><div className="h-5 w-16 bg-slate-200 dark:bg-slate-800 rounded-full" /></td>
-                    <td className="py-4 px-4"><div className="h-5 w-16 bg-slate-200 dark:bg-slate-800 rounded-full" /></td>
-                    <td className="py-4 px-4 text-right"><div className="h-7 w-8 bg-slate-100 dark:bg-slate-800 rounded-lg ml-auto" /></td>
+                    <td className="py-4 px-4"><div className="h-5 w-16 bg-slate-200 dark:bg-slate-800 rounded-badge" /></td>
+                    <td className="py-4 px-4"><div className="h-5 w-16 bg-slate-200 dark:bg-slate-800 rounded-badge" /></td>
+                    <td className="py-4 px-4 text-right"><div className="h-7 w-8 bg-slate-100 dark:bg-slate-800 rounded-button ml-auto" /></td>
                   </tr>
                 ))
               ) : logs.length === 0 ? (
@@ -273,7 +288,7 @@ export default function AuditLogsClient() {
                           src={log.actorAvatarUrl}
                           name={log.actorName || log.actorEmail}
                           alt={log.actorName || log.actorEmail || 'Actor'}
-                          className="w-7 h-7 rounded-lg"
+                          className="w-7 h-7 rounded-full"
                           fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
                         />
                         <div className="min-w-0">
@@ -298,7 +313,7 @@ export default function AuditLogsClient() {
                     </td>
 
                     <td className="py-3 px-4">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                      <span className={`px-2.5 py-0.5 rounded-badge text-[10px] font-semibold ${
                         log.status === 'SUCCESS' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/80' : 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900/80'
                       }`}>
                         {log.status}
@@ -306,7 +321,7 @@ export default function AuditLogsClient() {
                     </td>
 
                     <td className="py-3 px-4">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                      <span className={`px-2.5 py-0.5 rounded-badge text-[10px] font-semibold ${
                         log.severity === 'CRITICAL'
                           ? 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900/80'
                           : log.severity === 'WARNING'
@@ -335,33 +350,14 @@ export default function AuditLogsClient() {
         </div>
 
         {/* Pagination Footer */}
-        <div className="px-4 py-3 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-mono">
-          <div>
-            Showing {(pagination.page - 1) * pagination.limit + 1} to{' '}
-            {Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total} audit events
-          </div>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={pagination.page <= 1}
-              onClick={() => setPagination((prev) => ({ ...prev, page: prev.page - 1 }))}
-              className="h-7 text-xs px-2 cursor-pointer border-slate-200 dark:border-slate-800"
-            >
-              Previous
-            </Button>
-            <span>Page {pagination.page} of {pagination.totalPages}</span>
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={pagination.page >= pagination.totalPages}
-              onClick={() => setPagination((prev) => ({ ...prev, page: prev.page + 1 }))}
-              className="h-7 text-xs px-2 cursor-pointer border-slate-200 dark:border-slate-800"
-            >
-              Next
-            </Button>
-          </div>
-        </div>
+        <PaginationControls
+          page={pagination.page}
+          pageSize={pagination.limit}
+          totalItems={pagination.total}
+          onPageChange={(page) => setPagination((prev) => ({ ...prev, page }))}
+          onPageSizeChange={(limit) => setPagination((prev) => ({ ...prev, limit, page: 1 }))}
+          itemLabel="audit events"
+        />
       </motion.div>
 
       {/* Drawer: Detailed Audit Log Inspector */}
@@ -385,14 +381,14 @@ export default function AuditLogsClient() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                  <div className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase">Actor</span>
                     <div className="flex items-center gap-2.5 mt-1 min-w-0">
                       <UserAvatar
                         src={selectedLog.actorAvatarUrl}
                         name={selectedLog.actorName || selectedLog.actorEmail}
                         alt={selectedLog.actorName || selectedLog.actorEmail || 'Actor'}
-                        className="w-8 h-8 rounded-lg"
+                        className="w-8 h-8 rounded-full"
                         fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
                       />
                       <div className="min-w-0">
@@ -403,24 +399,24 @@ export default function AuditLogsClient() {
                       </div>
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                  <div className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase">Actor Role</span>
                     <div className="font-mono text-slate-900 dark:text-white mt-0.5">{selectedLog.actorRole}</div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                  <div className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase">Target Entity</span>
                     <div className="font-mono text-slate-900 dark:text-white mt-0.5">{selectedLog.targetType || 'N/A'} : {selectedLog.targetId || 'N/A'}</div>
                   </div>
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                  <div className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase">Status & Severity</span>
                     <div className="font-mono text-slate-900 dark:text-white mt-0.5">{selectedLog.status} • {selectedLog.severity}</div>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-1 text-xs">
+                <div className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-1 text-xs">
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase">Source Telemetry</span>
                   <div className="font-mono text-slate-700 dark:text-slate-300">IP: {selectedLog.ipAddress}</div>
                   <div className="font-mono text-slate-500 dark:text-slate-400 text-[11px] truncate">Agent: {selectedLog.userAgent}</div>
@@ -430,7 +426,7 @@ export default function AuditLogsClient() {
                 {/* Sanitized JSON Payload */}
                 <div className="space-y-1.5">
                   <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase font-mono">Sanitized Event Metadata</span>
-                  <pre className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 font-mono text-xs text-sky-600 dark:text-sky-300 overflow-x-auto">
+                  <pre className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 font-mono text-xs text-sky-600 dark:text-sky-300 overflow-x-auto">
                     {JSON.stringify(selectedLog.details || {}, null, 2)}
                   </pre>
                 </div>
