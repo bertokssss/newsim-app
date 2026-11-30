@@ -91,7 +91,9 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
     receipt.verifiedAt ||
     (receipt.status || '').toUpperCase() === 'VERIFIED'
   );
-  const isTestMode = (receipt.environment || 'TEST').toUpperCase() === 'TEST';
+  const isCashMethod = (receipt.paymentMethod || '').toUpperCase() === 'CASH';
+  const isCashSlip = isCashMethod && !isApproved;
+  const isTestMode = !isCashMethod && (receipt.environment || 'TEST').toUpperCase() === 'TEST';
   const formattedDate = receipt.paidAt
     ? new Date(receipt.paidAt).toLocaleString('en-US', {
         dateStyle: 'medium',
@@ -366,7 +368,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
                   <div class="institution-sub">Non-VAT Reg. TIN: 204-589-112-000</div>
                 </td>
                 <td style="vertical-align: top; width: 220px;" class="receipt-no-box">
-                  <div class="receipt-badge">Official Receipt</div>
+                  <div class="receipt-badge">${isCashSlip ? 'Walk-In Cash Payment Slip' : 'Official Receipt'}</div>
                   <div class="receipt-number">${receipt.receiptNo}</div>
                   <div class="institution-sub">Date: <strong>${formattedDateOnly}</strong></div>
                   <div class="institution-sub">Ref: <strong>${receipt.referenceNumber || receipt.receiptNo}</strong></div>
@@ -379,6 +381,11 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
             <div class="status-banner" style="background: #ECFDF5; border: 1px solid #10B981; border-left: 4px solid #059669;">
               <strong style="color: #065F46;">STATUS: PAYMENT VERIFIED &amp; APPROVED BY REGISTRAR</strong>
               <span style="color: #047857;">Tuition settlement verified and approved by the training center administrator. Enrollment is officially confirmed under MARINA &amp; STCW training regulations. Course modules and training schedule are fully active.</span>
+            </div>
+            ` : isCashSlip ? `
+            <div class="status-banner">
+              <strong>STATUS: WALK-IN CASH PAYMENT SLIP — PRESENT AT NEWSIM CASHIER COUNTER</strong>
+              <span>Please bring and present this Official Cash Payment Slip (${receipt.referenceNumber || receipt.receiptNo}) at the NEWSIM Registrar / Cashier Counter to pay your tuition in cash. Once the Administrator verifies your cash payment, your enrollment and course modules will unlock automatically.</span>
             </div>
             ` : `
             <div class="status-banner">
@@ -443,7 +450,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
                 </div>
                 <div class="data-row">
                   <span class="data-label">Payment Channel:</span>
-                  <span class="data-value">PayMongo (${(receipt.paymentMethod || 'GCASH').toUpperCase()})</span>
+                  <span class="data-value">${isCashMethod ? 'Walk-In Counter (CASH)' : `PayMongo (${(receipt.paymentMethod || 'GCASH').toUpperCase()})`}</span>
                 </div>
               </div>
             </div>
@@ -540,8 +547,13 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-[#3BA7F2]/15 text-[#0B3D91] dark:text-[#3BA7F2] border border-[#3BA7F2]/30 flex items-center gap-1">
                 <Receipt className="w-3 h-3 text-[#3BA7F2]" />
-                <span>OFFICIAL ELECTRONIC RECEIPT</span>
+                <span>{isCashSlip ? 'OFFICIAL WALK-IN CASH PAYMENT SLIP' : 'OFFICIAL ELECTRONIC RECEIPT'}</span>
               </span>
+              {isCashMethod && (
+                <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                  WALK-IN CASH
+                </span>
+              )}
               {isTestMode && (
                 <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
                   PayMongo TEST MODE
@@ -554,7 +566,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-button bg-gradient-to-r from-[#0B3D91] to-[#3BA7F2] hover:opacity-95 text-xs font-mono font-bold text-white shadow-sm transition-opacity cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
-                <span>Print Official Receipt</span>
+                <span>{isCashSlip ? 'Print Cash Payment Slip' : 'Print Official Receipt'}</span>
               </button>
               <button
                 onClick={onClose}
@@ -596,7 +608,9 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
                 </div>
 
                 <div className="text-center sm:text-right font-mono space-y-1 bg-[#E8F6FF]/70 dark:bg-white/5 print:bg-slate-50 p-3 rounded-panel border border-[#3BA7F2]/30 print:border-slate-300 min-w-[200px]">
-                  <div className="text-[10px] uppercase text-slate-400 font-bold tracking-wider">Official Receipt No.</div>
+                  <div className="text-[10px] uppercase text-slate-400 font-bold tracking-wider">
+                    {isCashSlip ? 'Cash Payment Slip No.' : 'Official Receipt No.'}
+                  </div>
                   <div className="text-lg font-extrabold text-[#0B3D91] dark:text-[#3BA7F2] print:text-black">
                     {receipt.receiptNo}
                   </div>
@@ -619,6 +633,18 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
                     </div>
                     <p className="text-[11px] text-emerald-700 dark:text-emerald-200/90 leading-relaxed font-sans">
                       Tuition settlement verified and officially confirmed by administration. Enrollment is active under MARINA and STCW standards.
+                    </p>
+                  </div>
+                </div>
+              ) : isCashSlip ? (
+                <div className="p-3.5 rounded-panel bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/30 print:border-amber-500 flex items-start gap-2.5">
+                  <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                  <div className="space-y-0.5 text-left">
+                    <div className="font-heading font-extrabold text-xs text-amber-800 dark:text-amber-300 print:text-amber-900">
+                      STATUS: WALK-IN CASH PAYMENT SLIP — PRESENT AT NEWSIM CASHIER COUNTER
+                    </div>
+                    <p className="text-[11px] text-amber-700 dark:text-amber-200/90 leading-relaxed font-sans">
+                      Bring and present this Official Cash Payment Slip (<strong>{receipt.referenceNumber || receipt.receiptNo}</strong>) at the NEWSIM Registrar / Cashier Counter to pay your tuition in cash. Once the Administrator verifies your cash payment in the system, your enrollment and course modules will unlock automatically.
                     </p>
                   </div>
                 </div>
@@ -726,13 +752,15 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
                         <div className="text-[10px] text-slate-400 font-sans">Theoretical modules, simulator practical training, and assessment fees</div>
                       </td>
                       <td className="p-3 font-bold text-emerald-600 dark:text-emerald-400 print:text-black">{receipt.course.batchCode}</td>
-                      <td className="p-3">PayMongo ({(receipt.paymentMethod || 'GCASH').toUpperCase()})</td>
+                      <td className="p-3">{isCashMethod ? 'Walk-In Counter (CASH)' : `PayMongo (${(receipt.paymentMethod || 'GCASH').toUpperCase()})`}</td>
                       <td className="p-3 text-right font-bold text-slate-900 dark:text-white print:text-black">
                         ₱{receipt.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                       </td>
                     </tr>
                     <tr className="bg-slate-50/50 dark:bg-white/2 print:bg-transparent">
-                      <td colSpan={3} className="p-3 text-right font-bold uppercase text-slate-500 text-[11px]">Total Tuition Settled:</td>
+                      <td colSpan={3} className="p-3 text-right font-bold uppercase text-slate-500 text-[11px]">
+                        {isCashSlip ? 'Total Cash Amount Due at Counter:' : 'Total Tuition Settled:'}
+                      </td>
                       <td className="p-3 text-right font-extrabold text-base text-emerald-600 dark:text-emerald-400 print:text-black">
                         ₱{receipt.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                       </td>
@@ -788,7 +816,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-button bg-gradient-to-r from-[#0B3D91] to-[#3BA7F2] text-white font-bold text-xs shadow-md shadow-[#0B3D91]/25 hover:opacity-95 transition-opacity cursor-pointer"
             >
               <Printer className="w-4 h-4" />
-              <span>Print Official Receipt</span>
+              <span>{isCashSlip ? 'Print Cash Payment Slip' : 'Print Official Receipt'}</span>
             </button>
           </div>
     </ResponsiveModal>

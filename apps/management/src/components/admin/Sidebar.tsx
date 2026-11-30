@@ -22,7 +22,6 @@ import {
   Anchor,
   ClipboardCheck,
   ChevronDown,
-  Store,
   X,
 } from 'lucide-react';
 import { cn, filterNavGroupsByPermissions } from '@newsim/utils';
@@ -340,11 +339,6 @@ export function Sidebar({
       items: [
         ...(counts.hasFinancialAccess
           ? [
-              {
-                name: 'Walk-In Kiosk',
-                href: '/admin/walk-in',
-                icon: Store,
-              },
               {
                 name: 'Payments',
                 href: '/admin/payments',

@@ -58,6 +58,8 @@ export default function EnrollmentClient() {
   const [docGovIdChecked, setDocGovIdChecked] = useState(true);
   const [docSirbChecked, setDocSirbChecked] = useState(true);
   const [docPriorCertChecked, setDocPriorCertChecked] = useState(false);
+  const [paymentMode, setPaymentMode] = useState<'CASH' | 'GCASH' | 'PAYMAYA'>('CASH');
+  const [generatingSlip, setGeneratingSlip] = useState(false);
 
   const fetchTraineeProfile = useCallback(async () => {
     try {
@@ -219,12 +221,42 @@ export default function EnrollmentClient() {
       });
       const json = await res.json();
       if (json.success) {
-        setRecentApplication(json.data);
+        let appData = { ...json.data, selectedPaymentMode: paymentMode };
+        if (paymentMode === 'CASH' && json.data?.id) {
+          try {
+            const cashRes = await fetch('/api/trainee/payments/paymongo', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                enrollmentId: json.data.id,
+                method: 'cash',
+              }),
+            });
+            const cashJson = await cashRes.json();
+            if (cashJson.success && cashJson.data?.receipt) {
+              appData = {
+                ...appData,
+                cashSlip: cashJson.data.receipt,
+                cashSlipReference: cashJson.data.referenceNumber,
+                cashSlipNumber: cashJson.data.slipNumber,
+              };
+              setActiveReceipt(cashJson.data.receipt);
+            }
+          } catch (cashErr) {
+            console.warn('Could not auto-generate cash slip on apply:', cashErr);
+          }
+        }
+
+        setRecentApplication(appData);
         trackAnalyticsEvent('course_enrollment_submitted', {
           has_batch: Boolean(selectedBatchId),
           has_package: Boolean(selectedPackageId),
         });
-        setSuccessMessage('Enrollment application submitted successfully! Please settle payment via GCash or Maya.');
+        setSuccessMessage(
+          paymentMode === 'CASH'
+            ? 'Enrollment submitted & Walk-In Cash Payment Slip generated! Bring your slip to the NEWSIM Cashier Counter.'
+            : 'Enrollment application submitted successfully! Please settle payment via GCash, Maya, or Walk-In Cash Slip.'
+        );
         fetchEnrollments();
       } else {
         if (json.code === 'MISSING_SRN') {
@@ -732,11 +764,18 @@ export default function EnrollmentClient() {
 
             <div>
               <h3 className="text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">
-                Seat Reserved in Batch!
+                {recentApplication.cashSlip
+                  ? 'Walk-In Cash Payment Slip Generated!'
+                  : 'Seat Reserved in Batch!'}
               </h3>
               <p className="text-xs font-mono text-sky-500 font-bold mt-1">
                 Enrollment Ref: {recentApplication.enrollmentNo}
               </p>
+              {recentApplication.cashSlipReference && (
+                <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">
+                  Cash Payment Slip Ref: {recentApplication.cashSlipReference}
+                </p>
+              )}
               <p className="text-xs text-slate-500 font-mono mt-0.5">
                 Schedule: To be assigned by Admin (No fixed schedule)
               </p>
@@ -747,9 +786,17 @@ export default function EnrollmentClient() {
                 <span className="text-slate-400">Course:</span>
                 <span className="font-bold text-slate-900 dark:text-[#F8FAFC] text-right">{recentApplication.courseTitle}</span>
               </div>
+              {recentApplication.cashSlipNumber && (
+                <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
+                  <span className="text-slate-400">Payment Slip No.:</span>
+                  <span className="font-bold text-sky-600 dark:text-sky-400">{recentApplication.cashSlipNumber}</span>
+                </div>
+              )}
               <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
-                <span className="text-slate-400">Schedule:</span>
-                <span className="font-bold text-sky-600 dark:text-sky-400">To be set by Admin</span>
+                <span className="text-slate-400">Mode of Payment:</span>
+                <span className="font-bold text-slate-900 dark:text-[#F8FAFC]">
+                  {recentApplication.cashSlip ? 'CASH (Walk-In Counter Slip)' : recentApplication.selectedPaymentMode || 'E-Wallet / Cash'}
+                </span>
               </div>
               <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                 <span className="text-slate-400">Tuition Fee:</span>
@@ -757,21 +804,75 @@ export default function EnrollmentClient() {
               </div>
               <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                 <span className="text-slate-400">Status:</span>
-                <span className="font-bold text-amber-600 dark:text-amber-400">PAYMENT_PENDING</span>
+                <span className="font-bold text-amber-600 dark:text-amber-400">
+                  {recentApplication.cashSlip ? 'AWAITING COUNTER CASH PAYMENT' : 'PAYMENT_PENDING'}
+                </span>
               </div>
             </div>
 
             <div className="p-3 rounded-panel bg-amber-500/10 border border-amber-500/20 text-left text-[11px] text-amber-700 dark:text-amber-300">
-              Please settle your tuition via PayMongo to finalize your seat reservation. Your training schedule will be coordinated and assigned by administration upon approval.
+              {recentApplication.cashSlip
+                ? 'Bring and present your Official Walk-In Cash Payment Slip at the NEWSIM Registrar / Cashier Counter to pay in cash. Once verified by the Administrator, your enrollment and course modules will unlock automatically.'
+                : 'Please settle your tuition via PayMongo (GCash / Maya) or generate a Walk-In Cash Payment Slip to bring to the NEWSIM Cashier Counter.'}
             </div>
 
-            <div className="pt-2 flex flex-col sm:flex-row gap-2 justify-center">
+            <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-2 justify-center">
+              {recentApplication.cashSlip ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveReceipt(recentApplication.cashSlip);
+                    setReceiptModalOpen(true);
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm cursor-pointer"
+                >
+                  <Printer className="w-4 h-4" />
+                  <span>View &amp; Print Cash Payment Slip</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={generatingSlip}
+                  onClick={async () => {
+                    try {
+                      setGeneratingSlip(true);
+                      const cashRes = await fetch('/api/trainee/payments/paymongo', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                          enrollmentId: recentApplication.id,
+                          method: 'cash',
+                        }),
+                      });
+                      const cashJson = await cashRes.json();
+                      if (cashJson.success && cashJson.data?.receipt) {
+                        setRecentApplication((prev: any) => ({
+                          ...prev,
+                          cashSlip: cashJson.data.receipt,
+                          cashSlipReference: cashJson.data.referenceNumber,
+                          cashSlipNumber: cashJson.data.slipNumber,
+                        }));
+                        setActiveReceipt(cashJson.data.receipt);
+                        setReceiptModalOpen(true);
+                        fetchEnrollments();
+                      }
+                    } finally {
+                      setGeneratingSlip(false);
+                    }
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm cursor-pointer disabled:opacity-50"
+                >
+                  <Receipt className="w-4 h-4" />
+                  <span>{generatingSlip ? 'Generating Slip...' : 'Pay Cash (Get Walk-In Slip)'}</span>
+                </button>
+              )}
+
               <Link
                 href={`/payments?enrollmentId=${recentApplication.id}`}
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-500/20"
               >
                 <CreditCard className="w-4 h-4" />
-                <span>Pay Tuition with PayMongo (GCash / Maya) →</span>
+                <span>{recentApplication.cashSlip ? 'Go to My Payments →' : 'Pay via GCash / Maya →'}</span>
               </Link>
               <button
                 type="button"
@@ -943,6 +1044,51 @@ export default function EnrollmentClient() {
                       </span>
                     </div>
 
+                    <div className="space-y-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                      <span className="text-slate-400 block">Select Mode of Payment:</span>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        {(
+                          [
+                            {
+                              id: 'CASH',
+                              label: 'PAY CASH (SLIP)',
+                              sub: 'Bring payment slip to counter',
+                            },
+                            {
+                              id: 'GCASH',
+                              label: 'GCASH',
+                              sub: 'PayMongo E-Wallet',
+                            },
+                            {
+                              id: 'PAYMAYA',
+                              label: 'MAYA',
+                              sub: 'PayMongo E-Wallet',
+                            },
+                          ] as const
+                        ).map((mode) => (
+                          <button
+                            key={mode.id}
+                            type="button"
+                            onClick={() => setPaymentMode(mode.id)}
+                            className={`p-2.5 rounded-button border text-left transition-all cursor-pointer ${
+                              paymentMode === mode.id
+                                ? 'bg-sky-600 text-white border-sky-600 shadow-xs'
+                                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                            }`}
+                          >
+                            <div className="font-mono text-[11px] font-extrabold">{mode.label}</div>
+                            <div
+                              className={`text-[10px] font-sans mt-0.5 ${
+                                paymentMode === mode.id ? 'text-white/85' : 'text-slate-400'
+                              }`}
+                            >
+                              {mode.sub}
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
                     <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-1 pt-1">
                       <span className="text-slate-400 uppercase font-bold">Total Tuition Price:</span>
                       <span className="font-extrabold text-base text-emerald-600 dark:text-emerald-400">
@@ -954,7 +1100,9 @@ export default function EnrollmentClient() {
               })()}
 
               <p className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
-                Confirming reserves your seat. An official enrollment record will be created in <strong>PAYMENT_PENDING</strong> status. The training schedule will be set and assigned by administration upon verification.
+                {paymentMode === 'CASH'
+                  ? 'Confirming reserves your seat and generates an Official Walk-In Cash Payment Slip for you to bring and pay at the NEWSIM Registrar / Cashier Counter.'
+                  : 'Confirming reserves your seat in PAYMENT_PENDING status so you can complete your online e-wallet payment via PayMongo.'}
               </p>
             </div>
 
@@ -973,7 +1121,13 @@ export default function EnrollmentClient() {
                 className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 sm:py-2 rounded-button bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-emerald-600/25 disabled:opacity-40 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>{applying ? 'Reserving...' : 'CONTINUE TO PAYMENT'}</span>
+                <span>
+                  {applying
+                    ? 'Processing...'
+                    : paymentMode === 'CASH'
+                    ? 'CONFIRM & GET CASH PAYMENT SLIP'
+                    : 'CONTINUE TO E-WALLET PAYMENT'}
+                </span>
               </button>
             </div>
           </div>

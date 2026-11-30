@@ -37,7 +37,7 @@ function PaymentsContent() {
   const [checkoutModalOpen, setCheckoutModalOpen] = useState(false);
   const [receiptModalOpen, setReceiptModalOpen] = useState(false);
   const [activeReceipt, setActiveReceipt] = useState<OfficialReceiptData | null>(null);
-  const [selectedMethod, setSelectedMethod] = useState<'gcash' | 'paymaya'>('gcash');
+  const [selectedMethod, setSelectedMethod] = useState<'cash' | 'gcash' | 'paymaya'>('cash');
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [page, setPage] = useState(1);
@@ -170,11 +170,16 @@ function PaymentsContent() {
       });
 
       const json = await res.json();
-      if (json.success && json.data?.checkoutUrl) {
+      if (json.success && json.data?.mode === 'CASH' && json.data?.receipt) {
+        setCheckoutModalOpen(false);
+        setActiveReceipt(json.data.receipt);
+        setReceiptModalOpen(true);
+        await fetchPayments();
+      } else if (json.success && json.data?.checkoutUrl) {
         // Direct browser redirect to PayMongo hosted checkout session
         window.location.href = json.data.checkoutUrl;
       } else {
-        setErrorMessage(json.error || 'Failed to initialize PayMongo checkout');
+        setErrorMessage(json.error || 'Failed to initialize payment settlement');
       }
     } catch (err: any) {
       console.error(err);
@@ -529,12 +534,32 @@ function PaymentsContent() {
                 </div>
               </div>
 
-              {/* E-Wallet Channel Selector (GCash or Maya) */}
+              {/* Mode of Payment Selector (Cash Walk-In Slip, GCash, or Maya) */}
               <div className="space-y-2">
                 <label className="font-bold text-slate-900 dark:text-[#F8FAFC] font-heading uppercase text-[10px] block">
-                  Choose PayMongo E-Wallet Channel
+                  Choose Mode of Payment
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {/* Cash Walk-In Slip Option */}
+                  <div
+                    onClick={() => setSelectedMethod('cash')}
+                    className={`p-3.5 rounded-card border transition-all cursor-pointer flex flex-col justify-between space-y-2 ${
+                      selectedMethod === 'cash'
+                        ? 'bg-amber-500/10 border-amber-500 shadow-xs'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-amber-500/50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono font-extrabold text-xs text-amber-700 dark:text-amber-400">
+                        Pay Cash (Slip)
+                      </span>
+                      <Receipt className="w-4 h-4 text-amber-500" />
+                    </div>
+                    <span className="text-[10px] font-mono text-slate-400">
+                      Get Walk-In Slip for Cashier
+                    </span>
+                  </div>
+
                   {/* GCash Option */}
                   <div
                     onClick={() => setSelectedMethod('gcash')}
@@ -578,7 +603,15 @@ function PaymentsContent() {
               </div>
 
               <div className="p-3 rounded-panel bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-700 dark:text-amber-300 leading-relaxed font-sans">
-                Clicking proceed will redirect you to PayMongo&apos;s secure test checkout page. Complete the payment using test credentials, and your application will automatically transition to <strong>PENDING REVIEW</strong>.
+                {selectedMethod === 'cash' ? (
+                  <span>
+                    Generates an <strong>Official Walk-In Cash Payment Slip</strong> with a unique reference number. Print or save the slip and present it at the <strong>NEWSIM Registrar / Cashier Counter</strong> when paying in cash.
+                  </span>
+                ) : (
+                  <span>
+                    Clicking proceed will redirect you to PayMongo&apos;s secure test checkout page. Complete the payment using test credentials, and your application will automatically transition to <strong>PENDING REVIEW</strong>.
+                  </span>
+                )}
               </div>
 
               <button
@@ -589,7 +622,12 @@ function PaymentsContent() {
                 {submitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Connecting to PayMongo...</span>
+                    <span>{selectedMethod === 'cash' ? 'Generating Cash Payment Slip...' : 'Connecting to PayMongo...'}</span>
+                  </>
+                ) : selectedMethod === 'cash' ? (
+                  <>
+                    <Printer className="w-4 h-4" />
+                    <span>Generate Walk-In Cash Payment Slip (₱{payableAmount.toLocaleString()})</span>
                   </>
                 ) : (
                   <>

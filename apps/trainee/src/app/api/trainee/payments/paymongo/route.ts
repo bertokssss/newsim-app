@@ -1,6 +1,17 @@
+import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { supabaseAdmin } from '@newsim/database';
-import { verifyTraineeRequestAsync, createUnauthorizedResponse, createForbiddenResponse, resolveSafeAppOrigin } from '@newsim/auth';
+import {
+  supabaseAdmin,
+  dispatchNotificationEvent,
+  NOTIFICATION_EVENTS,
+  resolveRealSrn,
+} from '@newsim/database';
+import {
+  verifyTraineeRequestAsync,
+  createUnauthorizedResponse,
+  createForbiddenResponse,
+  resolveSafeAppOrigin,
+} from '@newsim/auth';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,7 +19,9 @@ export async function POST(req: NextRequest) {
   try {
     const auth = await verifyTraineeRequestAsync(req, 'PAYMENT_VIEW');
     if (!auth.authorized || !auth.user) {
-      return auth.statusCode === 401 ? createUnauthorizedResponse(auth.error) : createForbiddenResponse(auth.error);
+      return auth.statusCode === 401
+        ? createUnauthorizedResponse(auth.error)
+        : createForbiddenResponse(auth.error);
     }
     const traineeId = auth.user.id;
 
@@ -16,7 +29,10 @@ export async function POST(req: NextRequest) {
     const { enrollmentId, method = 'gcash' } = body;
 
     if (!enrollmentId) {
-      return NextResponse.json({ success: false, error: 'Enrollment ID is required' }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: 'Enrollment ID is required' },
+        { status: 400 }
+      );
     }
 
     // Load enrollment with course, batch, and package
@@ -26,7 +42,7 @@ export async function POST(req: NextRequest) {
         *,
         courses (id, code, name, price),
         course_packages (id, package_code, name, package_price),
-        batches (id, batch_code, start_date)
+        batches (id, batch_code, start_date, end_date)
       `)
       .eq('id', enrollmentId)
       .eq('trainee_id', traineeId)
@@ -39,31 +55,196 @@ export async function POST(req: NextRequest) {
     // Eligibility check: Prevent duplicate checkout on already settled enrollments
     const enrStatus = (enrollment.status || '').toUpperCase();
     if (['ENROLLED', 'ACTIVE', 'APPROVED', 'COMPLETED'].includes(enrStatus)) {
-      return NextResponse.json({ success: false, error: 'This enrollment has already been confirmed and paid.' }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: 'This enrollment has already been confirmed and paid.' },
+        { status: 400 }
+      );
     }
 
     // Prevent duplicate payments
     const { data: priorPayment } = await supabaseAdmin
       .from('payments')
-      .select('id, status')
+      .select('id, status, reference_number, receipt_number')
       .eq('enrollment_id', enrollmentId)
       .maybeSingle();
 
     if (priorPayment && (priorPayment.status === 'PAID' || priorPayment.status === 'VERIFIED')) {
-      return NextResponse.json({ success: false, error: 'A verified payment already exists for this enrollment.' }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: 'A verified payment already exists for this enrollment.' },
+        { status: 400 }
+      );
     }
 
-    // Derive authoritative tuition strictly from verified package or course DB row (never use hardcoded fallbacks)
+    // Derive authoritative tuition strictly from verified package or course DB row (never trust client amount)
     const course = enrollment.courses;
     const pkg = enrollment.course_packages;
     const itemTitle = pkg?.name || course?.name || 'Maritime Training Tuition';
+    const itemCode = pkg?.package_code || course?.code || 'STCW';
     const rawPrice = Number(pkg?.package_price ?? course?.price);
     if (!Number.isFinite(rawPrice) || rawPrice <= 0) {
       return NextResponse.json(
-        { success: false, error: 'Course tuition pricing configuration is missing or invalid. Please contact the registrar.' },
+        {
+          success: false,
+          error:
+            'Course tuition pricing configuration is missing or invalid. Please contact the registrar.',
+        },
         { status: 422 }
       );
     }
+
+    const normMethod = String(method || 'gcash').toLowerCase().trim();
+
+    // =========================================================================
+    // MODE A: WALK-IN CASH PAYMENT SLIP GENERATION
+    // =========================================================================
+    if (normMethod === 'cash') {
+      const now = new Date().toISOString();
+      const datePart = now.slice(0, 10).replace(/-/g, '');
+      const randHex = crypto.randomBytes(3).toString('hex').toUpperCase();
+      const slipNumber =
+        priorPayment?.receipt_number && priorPayment.receipt_number.startsWith('SLIP-')
+          ? priorPayment.receipt_number
+          : `SLIP-${datePart}-${randHex}`;
+      const referenceNumber =
+        priorPayment?.reference_number && priorPayment.reference_number.startsWith('SLIP-CASH-')
+          ? priorPayment.reference_number
+          : `SLIP-CASH-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+
+      let paymentRecord: any = null;
+      const cashPayload = {
+        trainee_id: traineeId,
+        enrollment_id: enrollmentId,
+        amount: rawPrice,
+        payment_method: 'CASH',
+        payment_channel: 'WALK_IN',
+        payment_environment: 'COUNTER',
+        reference_number: referenceNumber,
+        receipt_number: slipNumber,
+        notes: 'Walk-in cash payment slip generated by trainee for counter settlement',
+        status: 'PENDING',
+        updated_at: now,
+      };
+
+      if (priorPayment) {
+        const { data: updated, error: upErr } = await supabaseAdmin
+          .from('payments')
+          .update(cashPayload)
+          .eq('id', priorPayment.id)
+          .neq('status', 'PAID')
+          .neq('status', 'VERIFIED')
+          .select('*')
+          .maybeSingle();
+        if (upErr) throw upErr;
+        paymentRecord = updated;
+      } else {
+        const { data: inserted, error: inErr } = await supabaseAdmin
+          .from('payments')
+          .insert({ ...cashPayload, created_at: now })
+          .select('*')
+          .single();
+        if (inErr) throw inErr;
+        paymentRecord = inserted;
+      }
+
+      // Mark enrollment as WALK_IN channel and PENDING_REVIEW so Admin sees it immediately
+      await supabaseAdmin
+        .from('enrollments')
+        .update({
+          enrollment_channel: 'WALK_IN',
+          status: 'PENDING_REVIEW',
+          review_notes: `Walk-in Cash Payment Slip issued (${referenceNumber}) — awaiting counter cash payment and admin verification.`,
+          updated_at: now,
+        })
+        .eq('id', enrollmentId);
+
+      // Load trainee profile details for the printable Cash Payment Slip
+      const [profileRes, traineeRes] = await Promise.all([
+        supabaseAdmin
+          .from('profiles')
+          .select('first_name, last_name, email, phone')
+          .eq('id', traineeId)
+          .maybeSingle(),
+        supabaseAdmin
+          .from('trainees')
+          .select('trainee_number, srn, address, city, province, nationality')
+          .eq('profile_id', traineeId)
+          .maybeSingle(),
+      ]);
+
+      const receipt = {
+        receiptNo: slipNumber,
+        referenceNumber,
+        amount: rawPrice,
+        paymentMethod: 'CASH',
+        environment: 'COUNTER',
+        status: 'PENDING',
+        isApproved: false,
+        paidAt: now,
+        trainee: {
+          fullName:
+            `${profileRes.data?.first_name || ''} ${profileRes.data?.last_name || ''}`.trim() ||
+            'Maritime Trainee',
+          email: profileRes.data?.email || auth.user.email || '',
+          phone: profileRes.data?.phone || 'N/A',
+          srn: resolveRealSrn(traineeRes.data) || traineeRes.data?.srn || 'SRN-VERIFIED',
+          traineeNumber: traineeRes.data?.trainee_number || 'TRN-ACTIVE',
+          address:
+            [traineeRes.data?.address, traineeRes.data?.city, traineeRes.data?.province]
+              .filter(Boolean)
+              .join(', ') || 'Philippines',
+          nationality: traineeRes.data?.nationality || 'Filipino',
+        },
+        course: {
+          title: itemTitle,
+          code: itemCode,
+          batchCode: enrollment.batches?.batch_code || 'Assigned Cohort',
+          startDate: enrollment.batches?.start_date || '',
+          endDate: enrollment.batches?.end_date || '',
+          centerName: 'NEWSIM Maritime Training Center',
+        },
+        notice:
+          'Bring this Walk-In Cash Payment Slip to the NEWSIM Registrar / Cashier Counter to pay in cash. Your enrollment will unlock upon admin verification.',
+      };
+
+      try {
+        await dispatchNotificationEvent({
+          event: NOTIFICATION_EVENTS.PAYMENT_SUBMITTED,
+          traineeId,
+          courseId: enrollment.course_id,
+          batchId: enrollment.batch_id,
+          entityType: 'PAYMENT',
+          entityId: paymentRecord?.id,
+          metadata: {
+            amount: rawPrice,
+            method: 'CASH',
+            referenceNumber,
+            courseName: itemTitle,
+            batchName: enrollment.batches?.batch_code,
+          },
+        });
+      } catch (notifErr) {
+        console.warn('Cash slip notification notice:', notifErr);
+      }
+
+      return NextResponse.json({
+        success: true,
+        data: {
+          mode: 'CASH',
+          id: paymentRecord?.id,
+          slipNumber,
+          referenceNumber,
+          amount: rawPrice,
+          currency: 'PHP',
+          method: 'CASH',
+          status: 'PENDING',
+          receipt,
+        },
+      });
+    }
+
+    // =========================================================================
+    // MODE B: PAYMONGO E-WALLET CHECKOUT (GCASH / PAYMAYA)
+    // =========================================================================
     const amountInCentavos = Math.round(rawPrice * 100);
 
     const secretKey = process.env.PAYMONGO_SECRET_KEY;
@@ -76,10 +257,9 @@ export async function POST(req: NextRequest) {
     const authHeader = 'Basic ' + Buffer.from(secretKey + ':').toString('base64');
 
     const baseUrl = resolveSafeAppOrigin(req, 'http://localhost:3002');
+    const selectedMethods =
+      normMethod === 'paymaya' || normMethod === 'maya' ? ['paymaya'] : ['gcash'];
 
-    const selectedMethods = method === 'paymaya' || method === 'maya' ? ['paymaya'] : ['gcash'];
-
-    // PayMongo Checkout Session Payload (TEST MODE)
     const paymongoPayload = {
       data: {
         attributes: {
@@ -116,7 +296,7 @@ export async function POST(req: NextRequest) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': authHeader,
+        Authorization: authHeader,
       },
       body: JSON.stringify(paymongoPayload),
     });
@@ -125,64 +305,61 @@ export async function POST(req: NextRequest) {
 
     if (!pmRes.ok || pmData.errors) {
       console.error('PayMongo Checkout Session error:', pmData.errors);
-      const errMsg = pmData.errors?.[0]?.detail || 'Failed to initialize PayMongo checkout session';
+      const errMsg =
+        pmData.errors?.[0]?.detail || 'Failed to initialize PayMongo checkout session';
       return NextResponse.json({ success: false, error: errMsg }, { status: 500 });
     }
 
     const checkoutUrl = pmData.data?.attributes?.checkout_url;
     const checkoutSessionId = pmData.data?.id;
 
-    // Check if a payment record already exists for this enrollment
-    const { data: existingPayment } = await supabaseAdmin
-      .from('payments')
-      .select('id')
-      .eq('enrollment_id', enrollmentId)
-      .maybeSingle();
-
-    const paymentMethodUpper = (method === 'paymaya' || method === 'maya') ? 'MAYA' : 'GCASH';
+    const paymentMethodUpper =
+      normMethod === 'paymaya' || normMethod === 'maya' ? 'MAYA' : 'GCASH';
     const referenceNumber = `PAY-${checkoutSessionId.slice(-8).toUpperCase()}`;
 
-    if (existingPayment) {
-      // Update existing pending record (never overwrite an already-settled payment)
+    if (priorPayment) {
       const { data: updated } = await supabaseAdmin
         .from('payments')
         .update({
           amount: rawPrice,
           payment_method: paymentMethodUpper,
+          payment_channel: 'ONLINE',
           paymongo_checkout_id: checkoutSessionId,
           paymongo_checkout_url: checkoutUrl,
           payment_environment: 'TEST',
           status: 'PENDING',
           updated_at: new Date().toISOString(),
         })
-        .eq('id', existingPayment.id)
+        .eq('id', priorPayment.id)
         .neq('status', 'PAID')
         .neq('status', 'VERIFIED')
         .select('id')
         .maybeSingle();
       if (!updated) {
-        return NextResponse.json({ success: false, error: 'A verified payment already exists for this enrollment.' }, { status: 400 });
+        return NextResponse.json(
+          { success: false, error: 'A verified payment already exists for this enrollment.' },
+          { status: 400 }
+        );
       }
     } else {
-      // Create new payment record
-      await supabaseAdmin
-        .from('payments')
-        .insert({
-          trainee_id: traineeId,
-          enrollment_id: enrollmentId,
-          amount: rawPrice,
-          payment_method: paymentMethodUpper,
-          reference_number: referenceNumber,
-          paymongo_checkout_id: checkoutSessionId,
-          paymongo_checkout_url: checkoutUrl,
-          payment_environment: 'TEST',
-          status: 'PENDING',
-        });
+      await supabaseAdmin.from('payments').insert({
+        trainee_id: traineeId,
+        enrollment_id: enrollmentId,
+        amount: rawPrice,
+        payment_method: paymentMethodUpper,
+        payment_channel: 'ONLINE',
+        reference_number: referenceNumber,
+        paymongo_checkout_id: checkoutSessionId,
+        paymongo_checkout_url: checkoutUrl,
+        payment_environment: 'TEST',
+        status: 'PENDING',
+      });
     }
 
     return NextResponse.json({
       success: true,
       data: {
+        mode: 'EWALLET',
         checkoutUrl,
         sessionId: checkoutSessionId,
         amount: rawPrice,
@@ -191,9 +368,9 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (error: any) {
-    console.error('Failed to create PayMongo checkout:', error);
+    console.error('Failed to create payment checkout:', error);
     return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to create PayMongo checkout session' },
+      { success: false, error: error?.message || 'Failed to create payment checkout' },
       { status: 500 }
     );
   }

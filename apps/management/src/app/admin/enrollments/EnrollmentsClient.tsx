@@ -167,24 +167,16 @@ export default function EnrollmentsClient() {
                 Registrar &amp; Admissions Review
               </span>
               <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-space-grotesk font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
-                Online &amp; Walk-In Sync
+                Online &amp; Walk-In Cash Slip Sync
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--color-heading)] tracking-tight font-heading">
               Enrollment Applications &amp; Review
             </h1>
             <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed font-sans">
-              Review online and walk-in seafarer training applications, batch allocations, and payment verification records.
+              Review seafarer training applications, batch allocations, and payment verification records (GCash, Maya, and Walk-In Cash Payment Slips).
             </p>
           </div>
-
-          <Link
-            href="/admin/walk-in"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#194E72] dark:bg-[#D8C4A5] dark:hover:bg-[#cbb28d] text-white dark:text-[#07111C] font-semibold text-xs shadow-xs transition-all shrink-0"
-          >
-            <Store className="w-4 h-4" />
-            <span>Walk-In Enrollment Kiosk</span>
-          </Link>
         </div>
       </motion.div>
 

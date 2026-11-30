@@ -270,13 +270,6 @@ export default function PaymentsClient() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Link
-              href="/admin/walk-in"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#194E72] dark:bg-[#D8C4A5] dark:hover:bg-[#cbb28d] text-white dark:text-[#07111C] font-semibold text-xs shadow-xs transition-all"
-            >
-              <Store className="w-4 h-4" />
-              <span>Walk-In Payment Kiosk</span>
-            </Link>
             <a
               href="/api/admin/reports?type=PAYMENTS&format=csv"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-[var(--color-muted-surface)] border border-[var(--color-border)] hover:bg-[var(--color-hover-bg)] text-[var(--color-text-primary)] font-semibold text-xs transition-all"
