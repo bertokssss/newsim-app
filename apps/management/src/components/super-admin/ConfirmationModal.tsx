@@ -68,7 +68,7 @@ export function ConfirmationModal({
       btnVariant: 'primary' as const,
     },
     primary: {
-      bg: 'bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-900/60 text-sky-600 dark:text-sky-400',
+      bg: 'bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border-[#1F5F8B]/25 dark:border-[#5FA8D3]/35 text-[#1F5F8B] dark:text-[#5FA8D3]',
       icon: Info,
       btnVariant: 'primary' as const,
     },
@@ -111,7 +111,7 @@ export function ConfirmationModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 15 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain rounded-dialog bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 p-5 sm:p-7 shadow-2xl z-10 text-slate-900 dark:text-slate-100 text-center"
+            className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain rounded-dialog bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 p-5 sm:p-7 shadow-2xl z-10 text-slate-900 dark:text-slate-100 text-center"
           >
             {/* Close Button */}
             <button

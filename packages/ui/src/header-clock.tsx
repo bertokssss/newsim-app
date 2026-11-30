@@ -47,7 +47,7 @@ export const HeaderClock = React.memo(function HeaderClock({
 
   return (
     <div className={className}>
-      <Clock className="w-3.5 h-3.5 text-sky-500" />
+      <Clock className="w-3.5 h-3.5 text-[#1F5F8B] dark:text-[#D8C4A5]" />
       <span className="text-xs font-mono font-medium whitespace-nowrap">
         {currentTime || 'Syncing Time...'}
       </span>

@@ -397,7 +397,7 @@ export default function DashboardClient() {
     return (
       <div className="space-y-6 sm:space-y-8 xl:space-y-10 animate-pulse pb-8">
         {/* 1. Immersive Command Header */}
-        <div className="p-6 rounded-card bg-white/75 dark:bg-[#0c1a2c] backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 h-32">
+        <div className="p-6 rounded-card bg-white/75 dark:bg-[#0E1B2A] backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 h-32">
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-slate-200 dark:bg-slate-800" />
           <div className="relative z-10 w-full">
             <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-badge mb-3" />
@@ -412,7 +412,7 @@ export default function DashboardClient() {
 
         {/* 2. Top Tier Metrics Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 xl:gap-8 min-h-[22rem]">
-          <div className="lg:col-span-7 p-6 sm:p-8 xl:p-10 rounded-card bg-white/80 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col">
+          <div className="lg:col-span-7 p-6 sm:p-8 xl:p-10 rounded-card bg-white/80 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 flex flex-col">
             <div className="flex justify-between items-center mb-10">
               <div className="h-5 w-40 bg-slate-200 dark:bg-slate-800 rounded-panel" />
               <div className="h-6 w-16 bg-slate-200 dark:bg-slate-800 rounded-badge" />
@@ -424,7 +424,7 @@ export default function DashboardClient() {
 
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 sm:gap-6 xl:gap-8">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="p-5 xl:p-6 rounded-card bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col justify-center space-y-3 h-full min-h-[120px]">
+              <div key={i} className="p-5 xl:p-6 rounded-card bg-white/75 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 flex flex-col justify-center space-y-3 h-full min-h-[120px]">
                 <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-panel" />
                 <div className="h-10 w-24 bg-slate-200 dark:bg-slate-800 rounded-panel" />
                 <div className="h-4 w-40 bg-slate-200 dark:bg-slate-800 rounded-panel mt-2" />
@@ -436,7 +436,7 @@ export default function DashboardClient() {
         {/* 3. Operational Focus Zones */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 xl:gap-8 min-h-80">
           {[1, 2].map((i) => (
-            <div key={i} className="p-6 sm:p-8 rounded-card bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800">
+            <div key={i} className="p-6 sm:p-8 rounded-card bg-white/75 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800">
               <div className="flex justify-between items-start mb-6">
                 <div>
                   <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded-panel mb-2" />
@@ -609,7 +609,7 @@ export default function DashboardClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-300 dark:border-slate-800 dark:bg-[#0c1a2c] sm:p-8"
+        className="relative overflow-hidden rounded-card border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-300 dark:border-slate-800 dark:bg-[#0E1B2A] sm:p-8"
       >
         <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-2xl space-y-2">
@@ -667,7 +667,7 @@ export default function DashboardClient() {
               y: -4,
               transition: { duration: 0.2 },
             }}
-            className="group relative flex min-h-[380px] xl:min-h-[440px] 2xl:min-h-[460px] w-full flex-col overflow-hidden rounded-card border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-300 hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-[#0c1a2c] xl:p-8 2xl:p-10"
+            className="group relative flex min-h-[380px] xl:min-h-[440px] 2xl:min-h-[460px] w-full flex-col overflow-hidden rounded-card border border-slate-200/80 bg-white p-6 shadow-xs transition-all duration-300 hover:border-slate-300 hover:shadow-md dark:border-slate-800 dark:bg-[#0E1B2A] xl:p-8 2xl:p-10"
           >
             {/* Ambient Background Glows */}
             <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-emerald-400/10 blur-[80px] transition-colors duration-500 group-hover:bg-emerald-400/20 dark:bg-emerald-500/10" />
@@ -692,7 +692,7 @@ export default function DashboardClient() {
                     onClick={() => setPaymentChannelFilter('ALL')}
                     className={`px-2.5 py-1 rounded-button text-[11px] font-mono font-bold transition-all cursor-pointer ${
                       paymentChannelFilter === 'ALL'
-                        ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-xs'
+                        ? 'bg-white dark:bg-[#0E1B2A] text-slate-900 dark:text-white shadow-xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
@@ -732,7 +732,7 @@ export default function DashboardClient() {
                     title="Smooth Curve View"
                     className={`p-1.5 rounded-button transition-all cursor-pointer ${
                       revenueGraphType === 'area'
-                        ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                        ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                         : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                     }`}
                   >
@@ -744,7 +744,7 @@ export default function DashboardClient() {
                     title="Bar Comparison View"
                     className={`p-1.5 rounded-button transition-all cursor-pointer ${
                       revenueGraphType === 'bar'
-                        ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                        ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                         : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                     }`}
                   >
@@ -884,7 +884,7 @@ export default function DashboardClient() {
                           const mayaShare = totalVal > 0 ? Math.round((mayaVal / totalVal) * 100) : 0;
 
                           return (
-                            <div className="rounded-panel bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[195px]">
+                            <div className="rounded-panel bg-white/95 dark:bg-[#0E1B2A]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[195px]">
                               <div className="font-bold text-slate-900 dark:text-slate-100 pb-1.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                                 <span>{label} Collections</span>
                                 <span className="text-[10px] px-1.5 py-0.5 rounded-badge bg-sky-500/10 text-sky-600 dark:text-sky-400">Live</span>
@@ -993,7 +993,7 @@ export default function DashboardClient() {
                           const mayaVal = Number(dataItem.maya || 0);
                           const totalVal = gcashVal + mayaVal;
                           return (
-                            <div className="rounded-panel bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[185px]">
+                            <div className="rounded-panel bg-white/95 dark:bg-[#0E1B2A]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[185px]">
                               <div className="font-bold text-slate-900 dark:text-slate-100 pb-1.5 border-b border-slate-100 dark:border-slate-800">
                                 {label} Collections
                               </div>
@@ -1122,7 +1122,7 @@ export default function DashboardClient() {
                   x: -4,
                   transition: { duration: 0.2 },
                 }}
-                className="relative flex flex-col justify-center space-y-3 overflow-hidden rounded-card border border-slate-200/80 bg-white p-5 shadow-xs transition-all duration-300 hover:border-sky-500/50 hover:shadow-md dark:border-slate-800 dark:bg-[#0c1a2c] xl:p-6"
+                className="relative flex flex-col justify-center space-y-3 overflow-hidden rounded-card border border-slate-200/80 bg-white p-5 shadow-xs transition-all duration-300 hover:border-[#1F5F8B]/45 dark:hover:border-[#D8C4A5]/45 hover:shadow-md dark:border-slate-800 dark:bg-[#0E1B2A] xl:p-6"
               >
 
                 <span className="relative z-10 font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#CBD5E1] xl:text-sm">
@@ -1165,7 +1165,7 @@ export default function DashboardClient() {
         viewport={{ once: true, margin: '-20px' }}
         onViewportEnter={() => setThroughputChartInView(true)}
         transition={{ duration: 0.45, ease: easeOutCurve }}
-        className="relative overflow-hidden rounded-card border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#0c1a2c]"
+        className="relative overflow-hidden rounded-card border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#0E1B2A]"
       >
         <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 dark:border-slate-800 sm:flex-row sm:items-center">
           <div>
@@ -1199,7 +1199,7 @@ export default function DashboardClient() {
                   onClick={() => setThroughputFilter(tab.id)}
                   className={`px-2.5 py-1 rounded-button text-[11px] font-mono font-bold transition-all cursor-pointer ${
                     throughputFilter === tab.id
-                      ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                      ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -1216,7 +1216,7 @@ export default function DashboardClient() {
                 title="Smooth Area Curve"
                 className={`p-1.5 rounded-button transition-all cursor-pointer ${
                   throughputGraphType === 'area'
-                    ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                    ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                     : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                 }`}
               >
@@ -1228,7 +1228,7 @@ export default function DashboardClient() {
                 title="Bar Comparison"
                 className={`p-1.5 rounded-button transition-all cursor-pointer ${
                   throughputGraphType === 'bar'
-                    ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                    ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                     : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                 }`}
               >
@@ -1275,12 +1275,12 @@ export default function DashboardClient() {
                   >
                     <stop
                       offset="5%"
-                      stopColor="#3BA7F2"
+                      stopColor="#1F5F8B"
                       stopOpacity={0.42}
                     />
                     <stop
                       offset="95%"
-                      stopColor="#3BA7F2"
+                      stopColor="#1F5F8B"
                       stopOpacity={0.02}
                     />
                   </linearGradient>
@@ -1294,13 +1294,13 @@ export default function DashboardClient() {
                   >
                     <stop
                       offset="5%"
-                      stopColor="#10B981"
-                      stopOpacity={0.4}
+                      stopColor="#D8C4A5"
+                      stopOpacity={0.45}
                     />
                     <stop
                       offset="95%"
-                      stopColor="#10B981"
-                      stopOpacity={0.02}
+                      stopColor="#D8C4A5"
+                      stopOpacity={0.04}
                     />
                   </linearGradient>
                 </defs>
@@ -1340,7 +1340,7 @@ export default function DashboardClient() {
                 />
 
                 <Tooltip
-                  cursor={{ stroke: '#3BA7F2', strokeWidth: 1.5, strokeDasharray: '4 4' }}
+                  cursor={{ stroke: '#1F5F8B', strokeWidth: 1.5, strokeDasharray: '4 4' }}
                   content={({ active, payload, label }) => {
                     if (!active || !payload || !payload.length) return null;
                     const row = payload[0]?.payload || {};
@@ -1349,26 +1349,26 @@ export default function DashboardClient() {
                     const convRate = enrollmentsVal > 0 ? Math.round((completionsVal / enrollmentsVal) * 100) : 0;
 
                     return (
-                      <div className="rounded-panel bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[195px]">
-                        <div className="font-bold text-slate-900 dark:text-slate-100 pb-1.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                      <div className="rounded-panel bg-white/95 dark:bg-[#07111C]/95 backdrop-blur-md border border-slate-200 dark:border-[#D8C4A5]/25 p-3.5 shadow-xl text-xs font-space-grotesk space-y-2 min-w-[195px]">
+                        <div className="font-bold text-[#07111C] dark:text-white pb-1.5 border-b border-slate-100 dark:border-[#1C3147] flex items-center justify-between">
                           <span>{label} Cohort</span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded-badge bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-badge bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#D8C4A5]/15 dark:text-[#D8C4A5]">
                             {convRate}% Certified
                           </span>
                         </div>
                         {(throughputFilter === 'ALL' || throughputFilter === 'ENROLLMENTS') && (
-                          <div className="flex items-center justify-between text-sky-600 dark:text-sky-400 gap-3">
+                          <div className="flex items-center justify-between text-[#1F5F8B] dark:text-[#5FA8D3] gap-3">
                             <span className="flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-[#3BA7F2]" />
+                              <span className="w-2 h-2 rounded-full bg-[#1F5F8B] dark:bg-[#5FA8D3]" />
                               New Enrollments:
                             </span>
                             <span className="font-bold tabular-nums">{enrollmentsVal.toLocaleString()}</span>
                           </div>
                         )}
                         {(throughputFilter === 'ALL' || throughputFilter === 'COMPLETIONS') && (
-                          <div className="flex items-center justify-between text-emerald-600 dark:text-emerald-400 gap-3">
+                          <div className="flex items-center justify-between text-[#8C7044] dark:text-[#D8C4A5] gap-3">
                             <span className="flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+                              <span className="w-2 h-2 rounded-full bg-[#D8C4A5]" />
                               Completions:
                             </span>
                             <span className="font-bold tabular-nums">{completionsVal.toLocaleString()}</span>
@@ -1382,7 +1382,7 @@ export default function DashboardClient() {
                 {(throughputFilter === 'ALL' || throughputFilter === 'ENROLLMENTS') && (
                   <Area
                     isAnimationActive={true} animationBegin={0} animationDuration={1850} animationEasing="ease-out" type="monotone" dataKey="enrollments"
-                    stroke="#3BA7F2"
+                    stroke="#1F5F8B"
                     strokeWidth={hoveredThroughputSeries === 'enrollments' ? 3.5 : 2.5}
                     strokeOpacity={hoveredThroughputSeries === 'completions' ? 0.35 : 1}
                     strokeLinecap="round"
@@ -1394,7 +1394,7 @@ export default function DashboardClient() {
                       r: 6,
                       strokeWidth: 2.5,
                       stroke: '#ffffff',
-                      fill: '#3BA7F2',
+                      fill: '#1F5F8B',
                     }}
                   />
                 )}
@@ -1402,7 +1402,7 @@ export default function DashboardClient() {
                 {(throughputFilter === 'ALL' || throughputFilter === 'COMPLETIONS') && (
                   <Area
                     isAnimationActive={true} animationBegin={120} animationDuration={1850} animationEasing="ease-out" type="monotone" dataKey="completions"
-                    stroke="#10B981"
+                    stroke="#D8C4A5"
                     strokeWidth={hoveredThroughputSeries === 'completions' ? 3.5 : 2.5}
                     strokeOpacity={hoveredThroughputSeries === 'enrollments' ? 0.35 : 1}
                     strokeLinecap="round"
@@ -1413,8 +1413,8 @@ export default function DashboardClient() {
                     activeDot={{
                       r: 6,
                       strokeWidth: 2.5,
-                      stroke: '#ffffff',
-                      fill: '#10B981',
+                      stroke: '#07111C',
+                      fill: '#D8C4A5',
                     }}
                   />
                 )}
@@ -1449,7 +1449,7 @@ export default function DashboardClient() {
                   allowDecimals={false}
                 />
                 <Tooltip
-                  cursor={{ fill: resolvedTheme === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(59,167,242,0.06)' }}
+                  cursor={{ fill: resolvedTheme === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(31,95,139,0.06)' }}
                   content={({ active, payload, label }) => {
                     if (!active || !payload || !payload.length) return null;
                     const row = payload[0]?.payload || {};
@@ -1458,26 +1458,26 @@ export default function DashboardClient() {
                     const convRate = enrollmentsVal > 0 ? Math.round((completionsVal / enrollmentsVal) * 100) : 0;
 
                     return (
-                      <div className="rounded-panel bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-700/80 p-3.5 shadow-xl text-xs font-mono space-y-2 min-w-[195px]">
-                        <div className="font-bold text-slate-900 dark:text-slate-100 pb-1.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                      <div className="rounded-panel bg-white/95 dark:bg-[#07111C]/95 backdrop-blur-md border border-slate-200 dark:border-[#D8C4A5]/25 p-3.5 shadow-xl text-xs font-space-grotesk space-y-2 min-w-[195px]">
+                        <div className="font-bold text-[#07111C] dark:text-white pb-1.5 border-b border-slate-100 dark:border-[#1C3147] flex items-center justify-between">
                           <span>{label} Cohort</span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded-badge bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-badge bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#D8C4A5]/15 dark:text-[#D8C4A5]">
                             {convRate}% Certified
                           </span>
                         </div>
                         {(throughputFilter === 'ALL' || throughputFilter === 'ENROLLMENTS') && (
-                          <div className="flex items-center justify-between text-sky-600 dark:text-sky-400 gap-3">
+                          <div className="flex items-center justify-between text-[#1F5F8B] dark:text-[#5FA8D3] gap-3">
                             <span className="flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-[#3BA7F2]" />
+                              <span className="w-2 h-2 rounded-full bg-[#1F5F8B] dark:bg-[#5FA8D3]" />
                               New Enrollments:
                             </span>
                             <span className="font-bold tabular-nums">{enrollmentsVal.toLocaleString()}</span>
                           </div>
                         )}
                         {(throughputFilter === 'ALL' || throughputFilter === 'COMPLETIONS') && (
-                          <div className="flex items-center justify-between text-emerald-600 dark:text-emerald-400 gap-3">
+                          <div className="flex items-center justify-between text-[#8C7044] dark:text-[#D8C4A5] gap-3">
                             <span className="flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+                              <span className="w-2 h-2 rounded-full bg-[#D8C4A5]" />
                               Completions:
                             </span>
                             <span className="font-bold tabular-nums">{completionsVal.toLocaleString()}</span>
@@ -1491,7 +1491,7 @@ export default function DashboardClient() {
                   <Bar
                     isAnimationActive={true} animationBegin={0} animationDuration={1750} animationEasing="ease-out" dataKey="enrollments"
                     name="New Enrollments"
-                    fill="#3BA7F2"
+                    fill="#1F5F8B"
                     radius={[5, 5, 0, 0]}
                     maxBarSize={32}
                   />
@@ -1500,7 +1500,7 @@ export default function DashboardClient() {
                   <Bar
                     isAnimationActive={true} animationBegin={100} animationDuration={1750} animationEasing="ease-out" dataKey="completions"
                     name="Certified Completions"
-                    fill="#10B981"
+                    fill="#D8C4A5"
                     radius={[5, 5, 0, 0]}
                     maxBarSize={32}
                   />
@@ -1513,7 +1513,7 @@ export default function DashboardClient() {
           </AnimatePresence>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between border-t border-slate-100 pt-4 font-mono text-xs text-slate-500 dark:border-slate-800 dark:text-[#CBD5E1] gap-3">
+        <div className="mt-4 flex flex-wrap items-center justify-between border-t border-slate-100 pt-4 font-space-grotesk text-xs text-[#4A5568] dark:border-[#1C3147] dark:text-[#B8C4CF] gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -1522,13 +1522,13 @@ export default function DashboardClient() {
               onClick={() => setThroughputFilter(throughputFilter === 'ENROLLMENTS' ? 'ALL' : 'ENROLLMENTS')}
               className={`flex items-center gap-2 px-2.5 py-1 rounded-button border transition-all cursor-pointer ${
                 throughputFilter === 'ENROLLMENTS'
-                  ? 'bg-sky-500/15 border-sky-500/40 text-sky-600 dark:text-sky-400 font-bold'
-                  : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80'
+                  ? 'bg-[#1F5F8B]/12 border-[#1F5F8B]/40 text-[#1F5F8B] dark:text-[#5FA8D3] font-bold'
+                  : 'border-transparent hover:bg-slate-100 dark:hover:bg-white/[0.06]'
               }`}
             >
-              <span className="h-2.5 w-2.5 rounded-full bg-[#3BA7F2]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#1F5F8B] dark:bg-[#5FA8D3]" />
               <span>New Enrollments</span>
-              <span className="font-bold text-slate-900 dark:text-white tabular-nums">
+              <span className="font-bold text-[#07111C] dark:text-white tabular-nums">
                 ({chartData.reduce((acc, d) => acc + Number(d.enrollments || 0), 0)})
               </span>
             </button>
@@ -1540,13 +1540,13 @@ export default function DashboardClient() {
               onClick={() => setThroughputFilter(throughputFilter === 'COMPLETIONS' ? 'ALL' : 'COMPLETIONS')}
               className={`flex items-center gap-2 px-2.5 py-1 rounded-button border transition-all cursor-pointer ${
                 throughputFilter === 'COMPLETIONS'
-                  ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-600 dark:text-emerald-400 font-bold'
-                  : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80'
+                  ? 'bg-[#D8C4A5]/20 border-[#D8C4A5]/50 text-[#8C7044] dark:text-[#D8C4A5] font-bold'
+                  : 'border-transparent hover:bg-slate-100 dark:hover:bg-white/[0.06]'
               }`}
             >
-              <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#D8C4A5]" />
               <span>Certified Completions</span>
-              <span className="font-bold text-slate-900 dark:text-white tabular-nums">
+              <span className="font-bold text-[#07111C] dark:text-white tabular-nums">
                 ({chartData.reduce((acc, d) => acc + Number(d.completions || 0), 0)})
               </span>
             </button>
@@ -1572,7 +1572,7 @@ export default function DashboardClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -2 }}
-          className="relative flex flex-col justify-between overflow-hidden rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
+          className="relative flex flex-col justify-between overflow-hidden rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#0E1B2A] dark:to-[#0E1B2A]"
         >
           <div className="absolute left-0 right-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500" />
 
@@ -1813,7 +1813,7 @@ export default function DashboardClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -2 }}
-          className="flex flex-col justify-between rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
+          className="flex flex-col justify-between rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#0E1B2A] dark:to-[#0E1B2A]"
         >
           <div>
             <div className="mb-4 flex items-center justify-between">
@@ -1878,7 +1878,7 @@ export default function DashboardClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -2 }}
-          className="flex flex-col justify-between rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
+          className="flex flex-col justify-between rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#0E1B2A] dark:to-[#0E1B2A]"
         >
           <div>
             {data?.hasFinancialAccess !== false && canRoute('/admin/payments') ? (
@@ -2009,7 +2009,7 @@ export default function DashboardClient() {
             duration: 0.35,
             ease: easeCurve,
           }}
-          className="flex flex-col justify-between rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#071521] dark:to-[#0d1512]"
+          className="flex flex-col justify-between rounded-card border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/50 p-5 shadow-sm dark:border-slate-800 dark:from-[#0E1B2A] dark:to-[#0E1B2A]"
         >
           <div className="flex items-center gap-2 mb-3">
             <Sparkles className="h-4 w-4 text-emerald-500" />

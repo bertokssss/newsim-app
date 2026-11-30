@@ -109,7 +109,7 @@ export function TraineeLayoutShell({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <div className="min-h-screen bg-slate-50/60 dark:bg-[#08101E] text-slate-900 dark:text-[#F8FAFC] flex flex-col antialiased selection:bg-sky-500 selection:text-white overflow-x-hidden transition-colors duration-200 relative isolate">
+    <div className="min-h-screen bg-[#F7F9FC] dark:bg-[#07111C] text-[#07111C] dark:text-white flex flex-col antialiased selection:bg-[#D8C4A5] selection:text-[#07111C] overflow-x-clip transition-colors duration-200 relative isolate">
       {/* Subtle Enterprise Ambient Mesh Wash (GPU-light radial gradient) */}
       <div
         data-ambient-bg="true"
@@ -154,8 +154,8 @@ export function TraineeLayoutShell({ children }: { children: React.ReactNode }) 
         />
 
         {/* Dynamic Page Content */}
-        <main className="flex-1 px-3.5 py-4 pb-8 sm:p-6 lg:p-8 2xl:p-12 w-full mx-auto">
-          <div className="w-full h-full">
+        <main className="flex-1 px-3.5 py-4 pb-8 sm:p-6 lg:p-8 2xl:p-10 w-full mx-auto">
+          <div className="w-full h-full max-w-[1440px] mx-auto">
             <PortalAccessGuard
               portal="TRAINEE"
               pathname={pathname}

@@ -104,7 +104,7 @@ export default function AuditLogsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
+        className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
       >
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
@@ -147,7 +147,7 @@ export default function AuditLogsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.45, ease: easeCurve }}
-        className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-3 items-center justify-between shadow-xs"
+        className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-3 items-center justify-between shadow-xs"
       >
         <div className="relative w-full sm:w-72">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -239,7 +239,7 @@ export default function AuditLogsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
+        className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300">
@@ -365,7 +365,7 @@ export default function AuditLogsClient() {
         {selectedLog && (
           <div className="fixed inset-0 z-50 flex justify-end">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedLog(null)} className="fixed inset-0 bg-black/70 backdrop-blur-sm" />
-            <motion.div initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 25 }} className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border-l border-slate-200 dark:border-slate-800 p-6 shadow-2xl z-10 text-slate-900 dark:text-white overflow-y-auto flex flex-col justify-between">
+            <motion.div initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 25 }} className="relative w-full max-w-lg bg-white dark:bg-[#0E1B2A] border-l border-slate-200 dark:border-slate-800 p-6 shadow-2xl z-10 text-slate-900 dark:text-white overflow-y-auto flex flex-col justify-between">
               <div className="space-y-5">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
                   <div className="flex items-center gap-2.5">

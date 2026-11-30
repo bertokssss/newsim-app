@@ -165,7 +165,7 @@ export default function DashboardClient() {
     return (
       <div className="space-y-6 sm:space-y-8 xl:space-y-10 animate-pulse pb-8">
         {/* 1. Immersive Command Header */}
-        <div className="p-6 rounded-card bg-white/75 dark:bg-[#0c1a2c] backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 h-32">
+        <div className="p-6 rounded-card bg-white/75 dark:bg-[#0E1B2A] backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 h-32">
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-slate-200 dark:bg-slate-800" />
           <div className="relative z-10 w-full">
             <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-badge mb-3" />
@@ -180,7 +180,7 @@ export default function DashboardClient() {
 
         {/* 2. Top Tier Metrics Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 xl:gap-8 min-h-[22rem]">
-          <div className="lg:col-span-7 p-6 sm:p-8 xl:p-10 rounded-card bg-white/80 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col">
+          <div className="lg:col-span-7 p-6 sm:p-8 xl:p-10 rounded-card bg-white/80 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 flex flex-col">
             <div className="flex justify-between items-center mb-10">
               <div className="h-5 w-40 bg-slate-200 dark:bg-slate-800 rounded-badge" />
               <div className="h-6 w-16 bg-slate-200 dark:bg-slate-800 rounded-badge" />
@@ -192,7 +192,7 @@ export default function DashboardClient() {
 
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 sm:gap-6 xl:gap-8">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="p-5 xl:p-6 rounded-card bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex flex-col justify-center space-y-3 h-full min-h-[120px]">
+              <div key={i} className="p-5 xl:p-6 rounded-card bg-white/75 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 flex flex-col justify-center space-y-3 h-full min-h-[120px]">
                 <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-badge" />
                 <div className="h-10 w-24 bg-slate-200 dark:bg-slate-800 rounded-input" />
                 <div className="h-4 w-40 bg-slate-200 dark:bg-slate-800 rounded-badge mt-2" />
@@ -204,7 +204,7 @@ export default function DashboardClient() {
         {/* 3. Operational Focus Zones */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 xl:gap-8 min-h-80">
           {[1, 2].map((i) => (
-            <div key={i} className="p-6 sm:p-8 rounded-card bg-white/75 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800">
+            <div key={i} className="p-6 sm:p-8 rounded-card bg-white/75 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800">
               <div className="flex justify-between items-start mb-6">
                 <div>
                   <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded-input mb-2" />
@@ -223,7 +223,7 @@ export default function DashboardClient() {
 
 
         {/* 5. Governance Audit Ledger Skeleton */}
-        <div className="rounded-table bg-white/80 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div className="rounded-table bg-white/80 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 overflow-hidden">
           <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
             <div className="space-y-2">
               <div className="h-5 w-64 bg-slate-200 dark:bg-slate-800 rounded-badge" />
@@ -257,7 +257,7 @@ export default function DashboardClient() {
     const traineeItem = payload.find((p: any) => p.dataKey === 'trainees');
     const enrollmentItem = payload.find((p: any) => p.dataKey === 'enrollments' || p.dataKey === 'totalEnrollments');
     return (
-      <div className="p-3.5 rounded-tooltip border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md shadow-xl text-xs space-y-2 min-w-[190px]">
+      <div className="p-3.5 rounded-tooltip border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#0E1B2A]/95 backdrop-blur-md shadow-xl text-xs space-y-2 min-w-[190px]">
         <div className="font-mono font-bold text-slate-500 dark:text-slate-400 uppercase text-[10px] pb-1 border-b border-slate-100 dark:border-slate-800">
           {label}
         </div>
@@ -292,7 +292,7 @@ export default function DashboardClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
+        className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
       >
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-2">
@@ -365,7 +365,7 @@ export default function DashboardClient() {
             viewport={{ once: true, margin: '-20px' }}
             onViewportEnter={() => setPrimaryChartInView(true)}
             transition={{ duration: 0.45, ease: easeOutCurve }}
-            className="w-full h-full relative p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col justify-between space-y-4 group"
+            className="w-full h-full relative p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col justify-between space-y-4 group"
           >
             <div className="flex justify-between items-center relative z-10">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider">
@@ -424,8 +424,8 @@ export default function DashboardClient() {
               <div className="h-36 sm:h-44 xl:h-48 w-full mt-4 -mx-2 relative overflow-hidden">
                 {!mounted || (!data && loading) ? (
                   <div className="w-full h-full flex items-end px-2 pb-2">
-                    <div className="w-full h-24 sm:h-28 rounded-panel bg-gradient-to-t from-sky-500/15 via-sky-500/5 to-transparent animate-pulse flex items-center justify-center">
-                      <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-sky-400/30 to-transparent" />
+                    <div className="w-full h-24 sm:h-28 rounded-panel bg-gradient-to-t from-[#1F5F8B]/15 via-[#D8C4A5]/5 to-transparent animate-pulse flex items-center justify-center">
+                      <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-[#D8C4A5]/40 to-transparent" />
                     </div>
                   </div>
                 ) : (
@@ -452,20 +452,20 @@ export default function DashboardClient() {
                         >
                           <defs>
                             <linearGradient id="primarySparklineGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="0%" stopColor="#0284c7" stopOpacity={0.42} />
-                              <stop offset="65%" stopColor="#0284c7" stopOpacity={0.14} />
-                              <stop offset="100%" stopColor="#0284c7" stopOpacity={0.0} />
+                              <stop offset="0%" stopColor="#1F5F8B" stopOpacity={0.42} />
+                              <stop offset="65%" stopColor="#1F5F8B" stopOpacity={0.14} />
+                              <stop offset="100%" stopColor="#1F5F8B" stopOpacity={0.0} />
                             </linearGradient>
                           </defs>
                           <Tooltip
-                            cursor={{ stroke: '#0284c7', strokeWidth: 1.5, strokeDasharray: '3 3', strokeOpacity: 0.6 }}
+                            cursor={{ stroke: '#1F5F8B', strokeWidth: 1.5, strokeDasharray: '3 3', strokeOpacity: 0.6 }}
                             content={({ active, payload }) => {
                               if (!active || !payload?.length) return null;
                               const pt = payload[0];
                               return (
-                                <div className="px-3 py-2 rounded-tooltip border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md shadow-xl text-[11px] font-mono space-y-0.5">
+                                <div className="px-3 py-2 rounded-tooltip border border-slate-200/90 dark:border-[#D8C4A5]/25 bg-white/95 dark:bg-[#07111C]/95 backdrop-blur-md shadow-xl text-[11px] font-space-grotesk space-y-0.5">
                                   <span className="text-slate-400 block text-[10px] font-bold">{pt.payload?.name}</span>
-                                  <span className="text-sky-600 dark:text-sky-400 font-bold tabular-nums">{Number(pt.value || 0).toLocaleString()} Registered Trainees</span>
+                                  <span className="text-[#1F5F8B] dark:text-[#D8C4A5] font-bold tabular-nums">{Number(pt.value || 0).toLocaleString()} Registered Trainees</span>
                                 </div>
                               );
                             }}
@@ -473,13 +473,13 @@ export default function DashboardClient() {
                           <Area
                             type="monotone"
                             dataKey="trainees"
-                            stroke="#0284c7"
+                            stroke="#1F5F8B"
                             fill="url(#primarySparklineGrad)"
                             strokeWidth={2.5}
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             dot={false}
-                            activeDot={{ r: 6, fill: '#fff', stroke: '#0284c7', strokeWidth: 2.5 }}
+                            activeDot={{ r: 6, fill: '#fff', stroke: '#1F5F8B', strokeWidth: 2.5 }}
                             isAnimationActive={true}
                             animationBegin={0}
                             animationDuration={1850}
@@ -492,21 +492,21 @@ export default function DashboardClient() {
                           margin={{ top: 10, right: 6, left: 6, bottom: 0 }}
                         >
                           <Tooltip
-                            cursor={{ fill: resolvedTheme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(2,132,199,0.06)' }}
+                            cursor={{ fill: resolvedTheme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(31,95,139,0.06)' }}
                             content={({ active, payload }) => {
                               if (!active || !payload?.length) return null;
                               const pt = payload[0];
                               return (
-                                <div className="px-3 py-2 rounded-tooltip border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md shadow-xl text-[11px] font-mono space-y-0.5">
+                                <div className="px-3 py-2 rounded-tooltip border border-slate-200/90 dark:border-[#D8C4A5]/25 bg-white/95 dark:bg-[#07111C]/95 backdrop-blur-md shadow-xl text-[11px] font-space-grotesk space-y-0.5">
                                   <span className="text-slate-400 block text-[10px] font-bold">{pt.payload?.name}</span>
-                                  <span className="text-sky-600 dark:text-sky-400 font-bold tabular-nums">{Number(pt.value || 0).toLocaleString()} Registered Trainees</span>
+                                  <span className="text-[#1F5F8B] dark:text-[#D8C4A5] font-bold tabular-nums">{Number(pt.value || 0).toLocaleString()} Registered Trainees</span>
                                 </div>
                               );
                             }}
                           />
                           <Bar
                             dataKey="trainees"
-                            fill="#0284c7"
+                            fill="#1F5F8B"
                             radius={[5, 5, 0, 0]}
                             maxBarSize={28}
                             isAnimationActive={true}
@@ -555,7 +555,7 @@ export default function DashboardClient() {
               key={kpi.title}
               variants={cascadeItem}
               whileHover={{ x: -2, transition: { duration: 0.2 } }}
-              className="relative p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col justify-center space-y-2"
+              className="relative p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden flex flex-col justify-center space-y-2"
             >
               <span className="relative z-10 text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider">
                 {kpi.title}
@@ -582,7 +582,7 @@ export default function DashboardClient() {
         viewport={{ once: true, margin: '-20px' }}
         onViewportEnter={() => setTrajectoryChartInView(true)}
         transition={{ duration: 0.45, ease: easeOutCurve }}
-        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 relative overflow-hidden"
+        className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 relative overflow-hidden"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800/80 pb-4">
           <div>
@@ -742,22 +742,22 @@ export default function DashboardClient() {
                   >
                     <defs>
                       <linearGradient id="oceanBlueGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#0284c7" stopOpacity={0.38} />
-                        <stop offset="100%" stopColor="#0284c7" stopOpacity={0.02} />
+                        <stop offset="0%" stopColor="#1F5F8B" stopOpacity={0.38} />
+                        <stop offset="100%" stopColor="#1F5F8B" stopOpacity={0.02} />
                       </linearGradient>
                       <linearGradient id="enrollmentGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#0d9488" stopOpacity={0.35} />
-                        <stop offset="100%" stopColor="#0d9488" stopOpacity={0.02} />
+                        <stop offset="0%" stopColor="#D8C4A5" stopOpacity={0.4} />
+                        <stop offset="100%" stopColor="#D8C4A5" stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke={resolvedTheme === 'dark' ? "#1e293b" : "#f1f5f9"} vertical={false} />
-                    <XAxis dataKey="name" stroke={resolvedTheme === 'dark' ? "#64748b" : "#94a3b8"} fontSize={11} tickLine={false} axisLine={false} minTickGap={16} />
+                    <CartesianGrid strokeDasharray="3 3" stroke={resolvedTheme === 'dark' ? "#1C3147" : "#EDF2F7"} vertical={false} />
+                    <XAxis dataKey="name" stroke={resolvedTheme === 'dark' ? "#7C92A8" : "#94a3b8"} fontSize={11} tickLine={false} axisLine={false} minTickGap={16} />
 
                     {/* Left Y-Axis for Seafarers */}
                     {(chartMode === 'COMBINED' || chartMode === 'TRAINEES') && (
                       <YAxis
                         yAxisId="left"
-                        stroke={resolvedTheme === 'dark' ? "#0284c7" : "#0284c7"}
+                        stroke={resolvedTheme === 'dark' ? "#5FA8D3" : "#1F5F8B"}
                         fontSize={11}
                         tickLine={false}
                         axisLine={false}
@@ -771,7 +771,7 @@ export default function DashboardClient() {
                       <YAxis
                         yAxisId={chartMode === 'COMBINED' ? "right" : "left"}
                         orientation={chartMode === 'COMBINED' ? "right" : "left"}
-                        stroke={resolvedTheme === 'dark' ? "#14b8a6" : "#0d9488"}
+                        stroke={resolvedTheme === 'dark' ? "#D8C4A5" : "#8C7044"}
                         fontSize={11}
                         tickLine={false}
                         axisLine={false}
@@ -781,7 +781,7 @@ export default function DashboardClient() {
                     )}
 
                     <Tooltip
-                      cursor={{ stroke: '#0284c7', strokeWidth: 1.5, strokeDasharray: '4 4' }}
+                      cursor={{ stroke: '#1F5F8B', strokeWidth: 1.5, strokeDasharray: '4 4' }}
                       content={renderTrajectoryTooltip}
                     />
 
@@ -791,14 +791,14 @@ export default function DashboardClient() {
                         type="monotone"
                         name="Registered Seafarers"
                         dataKey="trainees"
-                        stroke="#0284c7"
+                        stroke="#1F5F8B"
                         strokeWidth={hoveredTrajectorySeries === 'trainees' ? 3.5 : 2.5}
                         strokeOpacity={hoveredTrajectorySeries === 'enrollments' ? 0.35 : 1}
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         fillOpacity={hoveredTrajectorySeries === 'enrollments' ? 0.25 : 1}
                         fill="url(#oceanBlueGrad)"
-                        activeDot={{ r: 6, fill: '#fff', stroke: '#0284c7', strokeWidth: 2.5 }}
+                        activeDot={{ r: 6, fill: '#fff', stroke: '#1F5F8B', strokeWidth: 2.5 }}
                         isAnimationActive={true} animationBegin={0} animationDuration={1900} animationEasing="ease-out"
                       />
                     )}
@@ -809,14 +809,14 @@ export default function DashboardClient() {
                         type="monotone"
                         name="Total Enrollments"
                         dataKey="enrollments"
-                        stroke="#0d9488"
+                        stroke="#D8C4A5"
                         strokeWidth={hoveredTrajectorySeries === 'enrollments' ? 3.5 : 2.5}
                         strokeOpacity={hoveredTrajectorySeries === 'trainees' ? 0.35 : 1}
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         fillOpacity={hoveredTrajectorySeries === 'trainees' ? 0.25 : 1}
                         fill="url(#enrollmentGrad)"
-                        activeDot={{ r: 6, fill: '#fff', stroke: '#0d9488', strokeWidth: 2.5 }}
+                        activeDot={{ r: 6, fill: '#fff', stroke: '#D8C4A5', strokeWidth: 2.5 }}
                         isAnimationActive={true} animationBegin={120} animationDuration={1900} animationEasing="ease-out"
                       />
                     )}
@@ -828,13 +828,13 @@ export default function DashboardClient() {
                     data={currentChartData}
                     margin={{ top: 15, right: 20, left: 10, bottom: 0 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke={resolvedTheme === 'dark' ? "#1e293b" : "#f1f5f9"} vertical={false} />
-                    <XAxis dataKey="name" stroke={resolvedTheme === 'dark' ? "#64748b" : "#94a3b8"} fontSize={11} tickLine={false} axisLine={false} minTickGap={16} />
+                    <CartesianGrid strokeDasharray="3 3" stroke={resolvedTheme === 'dark' ? "#1C3147" : "#EDF2F7"} vertical={false} />
+                    <XAxis dataKey="name" stroke={resolvedTheme === 'dark' ? "#7C92A8" : "#94a3b8"} fontSize={11} tickLine={false} axisLine={false} minTickGap={16} />
 
                     {(chartMode === 'COMBINED' || chartMode === 'TRAINEES') && (
                       <YAxis
                         yAxisId="left"
-                        stroke={resolvedTheme === 'dark' ? "#0284c7" : "#0284c7"}
+                        stroke={resolvedTheme === 'dark' ? "#5FA8D3" : "#1F5F8B"}
                         fontSize={11}
                         tickLine={false}
                         axisLine={false}
@@ -847,7 +847,7 @@ export default function DashboardClient() {
                       <YAxis
                         yAxisId={chartMode === 'COMBINED' ? "right" : "left"}
                         orientation={chartMode === 'COMBINED' ? "right" : "left"}
-                        stroke={resolvedTheme === 'dark' ? "#14b8a6" : "#0d9488"}
+                        stroke={resolvedTheme === 'dark' ? "#D8C4A5" : "#8C7044"}
                         fontSize={11}
                         tickLine={false}
                         axisLine={false}
@@ -857,7 +857,7 @@ export default function DashboardClient() {
                     )}
 
                     <Tooltip
-                      cursor={{ fill: resolvedTheme === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(2,132,199,0.05)' }}
+                      cursor={{ fill: resolvedTheme === 'dark' ? 'rgba(255,255,255,0.04)' : 'rgba(31,95,139,0.05)' }}
                       content={renderTrajectoryTooltip}
                     />
 
@@ -866,7 +866,7 @@ export default function DashboardClient() {
                         yAxisId="left"
                         name="Registered Seafarers"
                         dataKey="trainees"
-                        fill="#0284c7"
+                        fill="#1F5F8B"
                         fillOpacity={hoveredTrajectorySeries === 'enrollments' ? 0.35 : 1}
                         radius={[5, 5, 0, 0]}
                         isAnimationActive={true} animationBegin={0} animationDuration={1800} animationEasing="ease-out"
@@ -879,7 +879,7 @@ export default function DashboardClient() {
                         yAxisId={chartMode === 'COMBINED' ? "right" : "left"}
                         name="Total Enrollments"
                         dataKey="enrollments"
-                        fill="#0d9488"
+                        fill="#D8C4A5"
                         fillOpacity={hoveredTrajectorySeries === 'trainees' ? 0.35 : 1}
                         radius={[5, 5, 0, 0]}
                         isAnimationActive={true} animationBegin={100} animationDuration={1800} animationEasing="ease-out"
@@ -905,7 +905,7 @@ export default function DashboardClient() {
           viewport={{ once: true, margin: '-20px' }}
           onViewportEnter={() => setCampusChartInView(true)}
           transition={{ duration: 0.45, ease: easeOutCurve }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4"
         >
           <div className="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
@@ -980,9 +980,9 @@ export default function DashboardClient() {
                           if (!active || !payload?.length) return null;
                           const c = payload[0]?.payload || {};
                           return (
-                            <div className="rounded-tooltip bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3 shadow-xl text-xs font-mono space-y-1">
-                              <div className="font-bold text-slate-900 dark:text-white">{c.center} ({c.code})</div>
-                              <div className="text-sky-600 dark:text-sky-400 font-bold">{c.traineesCount ?? 0} Seafarers Enrolled</div>
+                            <div className="rounded-tooltip bg-white/95 dark:bg-[#07111C]/95 backdrop-blur-md border border-slate-200 dark:border-[#D8C4A5]/25 p-3 shadow-xl text-xs font-space-grotesk space-y-1">
+                              <div className="font-bold text-[#07111C] dark:text-white">{c.center} ({c.code})</div>
+                              <div className="text-[#1F5F8B] dark:text-[#D8C4A5] font-bold">{c.traineesCount ?? 0} Seafarers Enrolled</div>
                               <div className="text-slate-500">{c.activeCoursesCount ?? 0} Active Courses</div>
                             </div>
                           );
@@ -991,7 +991,7 @@ export default function DashboardClient() {
                       <Bar
                         dataKey="traineesCount"
                         name="Seafarers"
-                        fill="#0284c7"
+                        fill="#1F5F8B"
                         radius={[5, 5, 0, 0]}
                         maxBarSize={32}
                         isAnimationActive={true}
@@ -1059,7 +1059,7 @@ export default function DashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-20px' }}
           transition={{ duration: 0.4, delay: 0.05, ease: easeCurve }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4"
         >
           <div className="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
@@ -1168,7 +1168,7 @@ export default function DashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-20px' }}
           transition={{ duration: 0.4, ease: easeCurve }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 relative overflow-hidden"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 relative overflow-hidden"
         >
           <div className="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800">
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Trainee Conversion Funnel</h3>
@@ -1226,7 +1226,7 @@ export default function DashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-20px' }}
           transition={{ duration: 0.4, delay: 0.05, ease: easeCurve }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between relative overflow-hidden"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between relative overflow-hidden"
         >
           <div>
             <div className="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
@@ -1289,9 +1289,9 @@ export default function DashboardClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs relative"
+        className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs relative"
       >
-        <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-[#0c1a2c]">
+        <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-[#0E1B2A]">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">
               System Governance & Security Audit Ledger

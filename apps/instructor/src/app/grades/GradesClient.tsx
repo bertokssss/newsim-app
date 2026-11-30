@@ -252,7 +252,7 @@ export default function GradesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeOutCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2 max-w-3xl">
           <div className="flex items-center gap-2">
@@ -284,7 +284,7 @@ export default function GradesClient() {
         }`}
       >
         {/* Modular Theory Class Average */}
-        <motion.div variants={cascadeItem} className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-blue-200/60 dark:border-blue-900/50 shadow-sm relative overflow-hidden">
+        <motion.div variants={cascadeItem} className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-blue-200/60 dark:border-blue-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
               Modular Quizzes
@@ -303,7 +303,7 @@ export default function GradesClient() {
 
         {/* Practical Simulator Class Average (Only for Modular + Practical courses) */}
         {!isSelectedCourseFullModular && (
-          <motion.div variants={cascadeItem} className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-emerald-200/60 dark:border-emerald-900/50 shadow-sm relative overflow-hidden">
+          <motion.div variants={cascadeItem} className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-emerald-200/60 dark:border-emerald-900/50 shadow-sm relative overflow-hidden">
             <div className="flex items-center justify-between mb-2">
               <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
                 Practical Simulator
@@ -322,7 +322,7 @@ export default function GradesClient() {
         )}
 
         {/* STCW Qualification Status */}
-        <motion.div variants={cascadeItem} className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-violet-200/60 dark:border-violet-900/50 shadow-sm relative overflow-hidden">
+        <motion.div variants={cascadeItem} className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-violet-200/60 dark:border-violet-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20">
               {isSelectedCourseFullModular ? 'Record Qualification' : 'STCW Qualification'}
@@ -341,7 +341,7 @@ export default function GradesClient() {
         </motion.div>
 
         {/* Total Evaluations Logged */}
-        <motion.div variants={cascadeItem} className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
+        <motion.div variants={cascadeItem} className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-slate-500/10 text-slate-700 dark:text-slate-300 border border-slate-500/20">
               Evaluation Battery
@@ -369,7 +369,7 @@ export default function GradesClient() {
           viewport={{ once: true, amount: 0.15 }}
           onViewportEnter={() => setChartInView(true)}
           transition={{ duration: 0.45, ease: easeOutCurve }}
-          className="p-5 sm:p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
+          className="p-5 sm:p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
@@ -392,7 +392,7 @@ export default function GradesClient() {
                   onClick={() => setChartMetric('ALL')}
                   className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                     chartMetric === 'ALL'
-                      ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                      ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                       : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -402,7 +402,7 @@ export default function GradesClient() {
                   onClick={() => setChartMetric('MODULAR')}
                   className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                     chartMetric === 'MODULAR'
-                      ? 'bg-white dark:bg-[#0c1a2c] text-blue-600 dark:text-blue-400 shadow-xs'
+                      ? 'bg-white dark:bg-[#0E1B2A] text-blue-600 dark:text-blue-400 shadow-xs'
                       : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -412,7 +412,7 @@ export default function GradesClient() {
                   onClick={() => setChartMetric('PRACTICAL')}
                   className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                     chartMetric === 'PRACTICAL'
-                      ? 'bg-white dark:bg-[#0c1a2c] text-emerald-600 dark:text-emerald-400 shadow-xs'
+                      ? 'bg-white dark:bg-[#0E1B2A] text-emerald-600 dark:text-emerald-400 shadow-xs'
                       : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -485,7 +485,7 @@ export default function GradesClient() {
       )}
 
       {/* Course Selector, Search, & View Filter Tabs */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <label className="text-xs font-mono font-bold uppercase text-slate-400 shrink-0">Course:</label>
           <select
@@ -510,7 +510,7 @@ export default function GradesClient() {
               onClick={() => setViewFilter('ALL')}
               className={`px-3 py-1 rounded-button text-xs font-mono font-bold transition-all ${
                 viewFilter === 'ALL'
-                  ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-sm'
+                  ? 'bg-white dark:bg-[#0E1B2A] text-slate-900 dark:text-white shadow-sm'
                   : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
@@ -561,7 +561,7 @@ export default function GradesClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.35, ease: easeOutCurve }}
-        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+        className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -841,7 +841,7 @@ export default function GradesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-5 sm:p-6 shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-5 sm:p-6 shadow-2xl z-10 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div>

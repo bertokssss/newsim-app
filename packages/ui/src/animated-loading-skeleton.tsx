@@ -46,7 +46,7 @@ export const DashboardSkeleton: React.FC<{ className?: string }> = ({ className 
             <div className="h-4 w-full max-w-xl rounded-input bg-slate-200/70 dark:bg-slate-800/70" />
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <div className="h-10 w-36 rounded-button bg-[#1F5F8B]/15 dark:bg-[#5FA8D3]/15 border border-sky-500/20" />
+            <div className="h-10 w-36 rounded-button bg-[#1F5F8B]/15 dark:bg-[#5FA8D3]/15 border border-[#1F5F8B]/20 dark:border-[#D8C4A5]/20" />
             <div className="h-10 w-32 rounded-button bg-slate-200/80 dark:bg-slate-800/80" />
           </div>
         </div>
@@ -64,7 +64,7 @@ export const DashboardSkeleton: React.FC<{ className?: string }> = ({ className 
                 <div className="h-3.5 w-24 rounded bg-slate-200/80 dark:bg-slate-800/80" />
                 <div className="h-8 w-16 rounded-input bg-slate-200/90 dark:bg-slate-800/90" />
               </div>
-              <div className="w-11 h-11 rounded-icon bg-sky-500/15 dark:bg-sky-500/15 shrink-0" />
+              <div className="w-11 h-11 rounded-icon bg-[#1F5F8B]/15 dark:bg-[#5FA8D3]/15 shrink-0" />
             </div>
             <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
               <div className="h-3 w-24 rounded bg-slate-200/70 dark:bg-slate-800/70" />
@@ -234,7 +234,7 @@ export const CardGridSkeleton: React.FC<CardGridSkeletonProps> = ({
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <div className="h-5 w-16 rounded-badge bg-sky-500/15 dark:bg-sky-500/15" />
+                <div className="h-5 w-16 rounded-badge bg-[#1F5F8B]/15 dark:bg-[#5FA8D3]/15" />
                 <div className="h-5 w-20 rounded-badge bg-slate-200/80 dark:bg-slate-800/80" />
               </div>
               <div className="space-y-2">

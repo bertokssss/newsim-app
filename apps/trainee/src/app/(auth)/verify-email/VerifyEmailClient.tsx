@@ -41,34 +41,35 @@ export default function VerifyEmailClient() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-slate-50 dark:bg-slate-900/60 flex items-center justify-center p-4 relative">
+    <div className="min-h-screen w-full bg-[#07111C] flex items-center justify-center p-4 relative overflow-hidden">
       
       {/* Background Decor */}
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_#3BA7F2_0%,_transparent_50%)] opacity-20" />
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_rgba(31,95,139,0.32)_0%,_transparent_55%)]" />
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(216,196,165,0.08)_0%,_transparent_55%)]" />
 
       <motion.div 
         initial={{ opacity: 1, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-md bg-white dark:bg-[#0c1a2c] backdrop-blur-md rounded-card overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-800 relative z-10 p-8 sm:p-12 text-center"
+        className="w-full max-w-md bg-white rounded-card overflow-hidden shadow-2xl border border-[#D8C4A5]/30 relative z-10 p-6 sm:p-10 text-center"
       >
         {!verified ? (
           <>
-            <div className="w-20 h-20 bg-sky-500/10 border border-slate-200/80 dark:border-slate-800 rounded-icon flex items-center justify-center mx-auto mb-8 text-slate-900 dark:text-sky-400">
-              <Mail className="w-10 h-10" />
+            <div className="w-16 h-16 bg-[#1F5F8B]/10 border border-[#1F5F8B]/20 rounded-icon flex items-center justify-center mx-auto mb-6 text-[#1F5F8B]">
+              <Mail className="w-8 h-8" />
             </div>
 
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] mb-3 font-heading">Verify Your Email</h1>
-            <p className="text-slate-600 dark:text-[#CBD5E1] mb-8 leading-relaxed">
+            <h1 className="text-2xl font-bold text-[#07111C] mb-3 font-sora">Verify Your Email</h1>
+            <p className="text-[#4A5568] mb-8 leading-relaxed text-sm">
               We've sent a verification link to your email address.
               <br />
-              <strong className="text-slate-900 dark:text-white font-medium mt-2 block">j••••••@gmail.com</strong>
+              <strong className="text-[#07111C] font-semibold mt-2 block">j••••••@gmail.com</strong>
             </p>
 
             <div className="space-y-4">
               <Button 
                 onClick={handleSimulateVerify}
-                className="w-full h-12 bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold shadow-md shadow-sky-500/20"
+                className="w-full h-12 bg-[#07111C] hover:bg-[#1F5F8B] text-white font-semibold border border-[#D8C4A5]/30"
                 isLoading={verifying}
               >
                 {verifying ? "Verifying..." : "Open Email App"}
@@ -78,14 +79,14 @@ export default function VerifyEmailClient() {
                 variant="secondary"
                 onClick={handleResend}
                 disabled={cooldown > 0}
-                className="w-full h-12 border border-slate-200/80 dark:border-slate-800 text-slate-900 dark:text-white"
+                className="w-full h-12 border border-slate-200 text-[#07111C]"
               >
                 {cooldown > 0 ? `Resend available in 00:${cooldown.toString().padStart(2, '0')}` : "Resend Verification Email"}
               </Button>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800">
-              <Link href="/register" className="text-sm text-slate-900 dark:text-sky-400 font-semibold hover:underline transition-colors">
+            <div className="mt-8 pt-6 border-t border-slate-200">
+              <Link href="/login" className="text-sm text-[#1F5F8B] font-semibold hover:text-[#07111C] hover:underline transition-colors">
                 Change Email Address
               </Link>
             </div>
@@ -95,8 +96,8 @@ export default function VerifyEmailClient() {
             initial={{ opacity: 1, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
           >
-            <div className="w-24 h-24 bg-sky-500/10 border border-sky-500/20 rounded-icon flex items-center justify-center mx-auto mb-8 text-slate-900 dark:text-sky-400">
-              <ShieldCheck className="w-12 h-12" />
+            <div className="w-20 h-20 bg-[#1F5F8B]/10 border border-[#1F5F8B]/20 rounded-icon flex items-center justify-center mx-auto mb-6 text-[#1F5F8B]">
+              <ShieldCheck className="w-10 h-10" />
             </div>
 
             <h1 className="text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] mb-3 font-heading">Email Verified</h1>

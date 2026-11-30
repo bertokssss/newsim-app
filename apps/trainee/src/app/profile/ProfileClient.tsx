@@ -328,7 +328,7 @@ export default function ProfileClient() {
       </div>
 
       {/* Profile Completion Meter */}
-      <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-3">
+      <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
@@ -359,7 +359,7 @@ export default function ProfileClient() {
       </div>
 
             {/* PROFILE PHOTO CARD */}
-      <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-4">
+      <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-4">
         <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <Camera className="w-4 h-4 text-sky-500" />
@@ -462,7 +462,7 @@ export default function ProfileClient() {
       </div>
 
       {/* SEAFARER INFORMATION (MANDATORY MARITIME CREDENTIAL PER SECTION 7) */}
-      <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden">
+      <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden">
         <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
             <Anchor className="w-4 h-4 text-sky-500" />
@@ -548,7 +548,7 @@ export default function ProfileClient() {
       {/* Grid: Personal Info + Security */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Personal Details Form */}
-        <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden">
+        <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden">
           <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
             <User className="w-4 h-4 text-sky-500" />
             <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
@@ -641,7 +641,7 @@ export default function ProfileClient() {
         {/* Account Security & Password */}
         <div className="space-y-6">
           {/* Password Change Card */}
-          <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden">
+          <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden">
             <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
               <KeyRound className="w-4 h-4 text-sky-500" />
               <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">

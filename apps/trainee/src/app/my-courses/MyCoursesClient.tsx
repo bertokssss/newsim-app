@@ -77,7 +77,7 @@ export default function MyCoursesClient() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
         <div className="flex flex-col md:flex-row gap-3 items-center justify-between">
           <div className="relative w-full md:w-80">
             <Search className="w-4 h-4 text-sky-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -134,7 +134,7 @@ export default function MyCoursesClient() {
       {loading ? (
         <CardGridSkeleton numCards={6} showHeader={false} />
       ) : courses.length === 0 ? (
-        <div className="py-16 text-center rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
+        <div className="py-16 text-center rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
           <BookOpen className="w-8 h-8 text-sky-500 mx-auto" />
           <p className="text-sm font-bold text-slate-800 dark:text-[#CBD5E1]">No courses match your filter.</p>
           <p className="text-xs text-slate-500 font-mono">Check available programs in the Enrollment catalog.</p>
@@ -158,7 +158,7 @@ export default function MyCoursesClient() {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.05 }}
-                className="relative rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between overflow-hidden group hover:border-sky-500/40 transition-all"
+                className="relative rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between overflow-hidden group hover:border-sky-500/40 transition-all"
               >
                 <div className="p-6 space-y-4">
                   {/* Top Badges */}

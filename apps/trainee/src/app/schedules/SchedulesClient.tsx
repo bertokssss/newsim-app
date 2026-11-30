@@ -243,7 +243,7 @@ export default function SchedulesClient() {
           <span>TRAINING SCHEDULE &amp; MODULE PACING RULES</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-3.5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-1">
+          <div className="p-3.5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-1">
             <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-[#F8FAFC]">
               <BookOpen className="w-3.5 h-3.5 text-sky-500" />
               <span>Online Theory Modules (3-Day Window)</span>
@@ -254,7 +254,7 @@ export default function SchedulesClient() {
             </p>
           </div>
 
-          <div className="p-3.5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-1">
+          <div className="p-3.5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-1">
             <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-[#F8FAFC]">
               <Clock className="w-3.5 h-3.5 text-amber-500" />
               <span>Set Time: In-Person Practical Simulator Drills</span>
@@ -269,28 +269,28 @@ export default function SchedulesClient() {
 
       {/* Tabs & View Mode Filter */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 p-1 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 w-fit shadow-xs">
+        <div className="flex flex-wrap items-center gap-2 p-1 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-[#1C3147] w-full sm:w-fit shadow-xs">
           <button
             onClick={() => setActiveTab('ALL')}
-            className={`px-3.5 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
+            className={`px-3.5 py-1.5 rounded-button text-xs font-space-grotesk font-bold transition-all ${
               activeTab === 'ALL'
-                ? 'bg-sky-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#1F5F8B] dark:bg-[#D8C4A5] text-white dark:text-[#07111C] shadow-xs'
+                : 'text-[#4A5568] dark:text-[#B8C4CF] hover:text-[#07111C] dark:hover:text-white'
             }`}
           >
             All Categories ({schedules.length})
           </button>
           <button
             onClick={() => setActiveTab('DAILY_MODULES')}
-            className={`px-3.5 py-1.5 rounded-button text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
+            className={`px-3.5 py-1.5 rounded-button text-xs font-space-grotesk font-bold flex items-center gap-1.5 transition-all ${
               activeTab === 'DAILY_MODULES'
-                ? 'bg-sky-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#1F5F8B] dark:bg-[#D8C4A5] text-white dark:text-[#07111C] shadow-xs'
+                : 'text-[#4A5568] dark:text-[#B8C4CF] hover:text-[#07111C] dark:hover:text-white'
             }`}
           >
             <span>Online Theory Modules</span>
             {dueTodayCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-badge text-[10px] bg-sky-500 text-white">
+              <span className="px-1.5 py-0.2 rounded-badge text-[10px] bg-[#1F5F8B]/80 text-white">
                 {dueTodayCount} Ready
               </span>
             )}
@@ -302,37 +302,37 @@ export default function SchedulesClient() {
           </button>
           <button
             onClick={() => setActiveTab('PRACTICAL')}
-            className={`px-3.5 py-1.5 rounded-button text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
+            className={`px-3.5 py-1.5 rounded-button text-xs font-space-grotesk font-bold flex items-center gap-1.5 transition-all ${
               activeTab === 'PRACTICAL'
-                ? 'bg-sky-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[#1F5F8B] dark:bg-[#D8C4A5] text-white dark:text-[#07111C] shadow-xs'
+                : 'text-[#4A5568] dark:text-[#B8C4CF] hover:text-[#07111C] dark:hover:text-white'
             }`}
           >
             <span>Practical Simulator Sessions</span>
-            <span className="px-1.5 py-0.2 rounded-badge text-[10px] bg-sky-500/20 text-sky-700 dark:text-sky-300">
+            <span className="px-1.5 py-0.2 rounded-badge text-[10px] bg-[#1F5F8B]/15 text-[#1F5F8B] dark:bg-[#D8C4A5]/20 dark:text-[#D8C4A5]">
               {upcomingPracticalCount}
             </span>
           </button>
         </div>
 
         {/* Upcoming vs All Filter Toggle */}
-        <div className="flex items-center gap-1 p-1 rounded-panel bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 w-fit self-start sm:self-auto">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-panel bg-slate-100 dark:bg-[#0E1B2A] border border-slate-200 dark:border-[#1C3147] w-full sm:w-fit self-start sm:self-auto">
           <button
             onClick={() => setFilterMode('UPCOMING')}
-            className={`px-3 py-1 rounded-button text-xs font-mono font-bold transition-all ${
+            className={`px-3 py-1 rounded-button text-xs font-space-grotesk font-bold transition-all ${
               filterMode === 'UPCOMING'
-                ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-sm'
-                : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                ? 'bg-white dark:bg-[#1C3147] text-[#1F5F8B] dark:text-[#D8C4A5] shadow-xs'
+                : 'text-slate-500 hover:text-[#07111C] dark:hover:text-white'
             }`}
           >
             ✦ Upcoming Only
           </button>
           <button
             onClick={() => setFilterMode('ALL')}
-            className={`px-3 py-1 rounded-button text-xs font-mono font-bold transition-all ${
+            className={`px-3 py-1 rounded-button text-xs font-space-grotesk font-bold transition-all ${
               filterMode === 'ALL'
-                ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-sm'
-                : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                ? 'bg-white dark:bg-[#1C3147] text-[#07111C] dark:text-white shadow-xs'
+                : 'text-slate-500 hover:text-[#07111C] dark:hover:text-white'
             }`}
           >
             All History ({schedules.length})
@@ -341,7 +341,7 @@ export default function SchedulesClient() {
       </div>
 
       {/* Schedule Feed */}
-      <div className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
+      <div className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
         <div className="p-6 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <CalendarDays className="w-4 h-4 text-sky-500" />

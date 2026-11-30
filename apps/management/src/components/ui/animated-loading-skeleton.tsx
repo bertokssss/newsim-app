@@ -14,7 +14,7 @@ export const AnimatedLoadingSkeleton: React.FC<AnimatedLoadingSkeletonProps> = (
 }) => {
   return (
     <div
-      className={`w-full max-w-6xl mx-auto p-6 bg-white dark:bg-[#0c1a2c] rounded-card shadow-xs border border-slate-200/80 dark:border-slate-800 animate-pulse ${className}`}
+      className={`w-full max-w-6xl mx-auto p-6 bg-white dark:bg-[#0E1B2A] rounded-card shadow-xs border border-slate-200/80 dark:border-slate-800 animate-pulse ${className}`}
     >
       {/* Header Skeleton */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100 dark:border-slate-800">

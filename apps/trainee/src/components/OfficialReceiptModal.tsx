@@ -162,21 +162,21 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
               width: 100%;
               max-width: 800px;
               margin: 0 auto;
-              border: 3px double #0B3D91;
+              border: 3px double #1F5F8B;
               padding: 24px;
               border-radius: 8px;
               background: #ffffff;
             }
             .header-table {
               width: 100%;
-              border-bottom: 2px solid #0B3D91;
+              border-bottom: 2px solid #1F5F8B;
               padding-bottom: 14px;
               margin-bottom: 14px;
             }
             .institution-title {
               font-size: 16px;
               font-weight: 900;
-              color: #0B3D91;
+              color: #1F5F8B;
               text-transform: uppercase;
               letter-spacing: 0.5px;
             }
@@ -192,9 +192,9 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
               display: inline-block;
               font-size: 11px;
               font-weight: 800;
-              color: #0B3D91;
-              background: #E8F6FF;
-              border: 1px solid #3BA7F2;
+              color: #1F5F8B;
+              background: #EDF4FA;
+              border: 1px solid #5FA8D3;
               padding: 2px 10px;
               border-radius: 4px;
               text-transform: uppercase;
@@ -202,7 +202,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
             .receipt-number {
               font-size: 16px;
               font-weight: 800;
-              color: #0B3D91;
+              color: #1F5F8B;
               font-family: monospace;
               margin-top: 4px;
             }
@@ -238,7 +238,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
             .col-title {
               font-size: 10px;
               font-weight: 800;
-              color: #0B3D91;
+              color: #1F5F8B;
               text-transform: uppercase;
               letter-spacing: 0.5px;
               border-bottom: 1px solid #e2e8f0;
@@ -275,7 +275,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
               font-size: 10px;
             }
             .billing-table th {
-              background: #0B3D91;
+              background: #1F5F8B;
               color: #ffffff;
               padding: 6px 8px;
               text-align: left;
@@ -309,7 +309,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
             }
             .words-value {
               font-weight: 800;
-              color: #0B3D91;
+              color: #1F5F8B;
               font-style: italic;
             }
             .footer-signatures {
@@ -347,7 +347,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
             .signature-name {
               font-size: 10px;
               font-weight: 800;
-              color: #0B3D91;
+              color: #1F5F8B;
             }
             .signature-sub {
               font-size: 8px;
@@ -404,7 +404,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
                   <span class="data-value">${receipt.trainee.fullName}</span>
                 </div>
                 <div class="data-row" style="margin: 6px 0;">
-                  <span class="data-label" style="font-weight: 700; color: #0B3D91;">Seafarer Reg. No. (SRN):</span>
+                  <span class="data-label" style="font-weight: 700; color: #1F5F8B;">Seafarer Reg. No. (SRN):</span>
                   <span class="srn-highlight">${receipt.trainee.srn}</span>
                 </div>
                 <div class="data-row">
@@ -430,7 +430,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
                 <div class="col-title">Enrolled Program &amp; Batch Assignment</div>
                 <div class="data-row">
                   <span class="data-label">Course Code:</span>
-                  <span class="data-value" style="color: #0B3D91;">${receipt.course.code}</span>
+                  <span class="data-value" style="color: #1F5F8B;">${receipt.course.code}</span>
                 </div>
                 <div class="data-row">
                   <span class="data-label">Course Title:</span>
@@ -486,7 +486,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
                   <td style="text-align: right; color: #64748b;">₱0.00</td>
                 </tr>
                 <tr class="total-row">
-                  <td colspan="4" style="text-align: right; font-size: 12px; font-weight: 900; color: #0B3D91;">TOTAL TUITION PAID:</td>
+                  <td colspan="4" style="text-align: right; font-size: 12px; font-weight: 900; color: #1F5F8B;">TOTAL TUITION PAID:</td>
                   <td style="text-align: right; font-size: 13px; font-weight: 900; color: #047857;">₱${receipt.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
                 </tr>
               </tbody>
@@ -539,14 +539,14 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
       onClose={onClose}
       maxWidthClassName="max-w-3xl"
       backdropClassName="bg-black/70 backdrop-blur-sm print:hidden"
-      panelClassName="bg-white dark:bg-[#0B2447] text-slate-800 dark:text-slate-100 border-[#3BA7F2]/30 sm:max-h-[92dvh] print:max-h-none print:border-none print:shadow-none print:rounded-none print:m-0 print:p-0 print:max-w-none print:bg-white print:text-black"
-      topAccentClassName="h-2 bg-gradient-to-r from-[#0B3D91] via-[#3BA7F2] to-emerald-400 print:hidden"
+      panelClassName="bg-white dark:bg-[#0E1B2A] text-slate-800 dark:text-slate-100 border-[#5FA8D3]/30 sm:max-h-[92dvh] print:max-h-none print:border-none print:shadow-none print:rounded-none print:m-0 print:p-0 print:max-w-none print:bg-white print:text-black"
+      topAccentClassName="h-2 bg-gradient-to-r from-[#1F5F8B] via-[#5FA8D3] to-emerald-400 print:hidden"
     >
           {/* Action Bar (Print / Close) */}
           <div className="p-4 sm:p-6 pb-3 border-b border-slate-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 shrink-0 print:hidden">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-[#3BA7F2]/15 text-[#0B3D91] dark:text-[#3BA7F2] border border-[#3BA7F2]/30 flex items-center gap-1">
-                <Receipt className="w-3 h-3 text-[#3BA7F2]" />
+              <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-[#5FA8D3]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#5FA8D3]/30 flex items-center gap-1">
+                <Receipt className="w-3 h-3 text-[#5FA8D3]" />
                 <span>{isCashSlip ? 'OFFICIAL WALK-IN CASH PAYMENT SLIP' : 'OFFICIAL ELECTRONIC RECEIPT'}</span>
               </span>
               {isCashMethod && (
@@ -563,7 +563,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-button bg-gradient-to-r from-[#0B3D91] to-[#3BA7F2] hover:opacity-95 text-xs font-mono font-bold text-white shadow-sm transition-opacity cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-button bg-gradient-to-r from-[#1F5F8B] to-[#5FA8D3] hover:opacity-95 text-xs font-mono font-bold text-white shadow-sm transition-opacity cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>{isCashSlip ? 'Print Cash Payment Slip' : 'Print Official Receipt'}</span>
@@ -581,20 +581,20 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
           {/* Printable Receipt Body */}
           <div id="official-receipt-print-area" className="p-4 sm:p-8 space-y-5 overflow-y-auto overscroll-contain flex-1 min-h-0 print:overflow-visible print:p-0">
             {/* Outer Border for Official Look */}
-            <div className="border-2 sm:border-3 border-double border-[#0B3D91]/40 dark:border-[#3BA7F2]/40 rounded-card p-5 sm:p-6 space-y-5 bg-white dark:bg-[#071E3D] print:border-3 print:border-double print:border-black print:bg-white print:p-6">
+            <div className="border-2 sm:border-3 border-double border-[#1F5F8B]/40 dark:border-[#5FA8D3]/40 rounded-card p-5 sm:p-6 space-y-5 bg-white dark:bg-[#07111C] print:border-3 print:border-double print:border-black print:bg-white print:p-6">
               
               {/* Institution Brand & Header */}
-              <div className="border-b-2 border-[#0B3D91]/20 dark:border-white/10 pb-4 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 print:border-b-2 print:border-black">
+              <div className="border-b-2 border-[#1F5F8B]/20 dark:border-white/10 pb-4 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 print:border-b-2 print:border-black">
                 <div className="space-y-1">
                   <div className="flex items-center justify-center sm:justify-start gap-2.5">
-                    <div className="w-10 h-10 rounded-icon bg-gradient-to-tr from-[#0B3D91] to-[#3BA7F2] text-white flex items-center justify-center font-black text-lg shadow-sm print:bg-[#0B3D91]">
+                    <div className="w-10 h-10 rounded-icon bg-gradient-to-tr from-[#1F5F8B] to-[#5FA8D3] text-white flex items-center justify-center font-black text-lg shadow-sm print:bg-[#1F5F8B]">
                       N
                     </div>
                     <div>
-                      <h2 className="font-heading font-black text-lg sm:text-xl text-[#0B3D91] dark:text-white tracking-tight leading-none print:text-black">
+                      <h2 className="font-heading font-black text-lg sm:text-xl text-[#1F5F8B] dark:text-white tracking-tight leading-none print:text-black">
                         NEW SIMULATOR TRAINING CENTER OF THE PHILS., INC.
                       </h2>
-                      <span className="text-[11px] font-mono font-bold text-[#3BA7F2] tracking-wider uppercase block mt-0.5 print:text-slate-700">
+                      <span className="text-[11px] font-mono font-bold text-[#5FA8D3] tracking-wider uppercase block mt-0.5 print:text-slate-700">
                         NEWSIM Maritime Training Center • MARINA Accredited
                       </span>
                     </div>
@@ -607,11 +607,11 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
                   </p>
                 </div>
 
-                <div className="text-center sm:text-right font-mono space-y-1 bg-[#E8F6FF]/70 dark:bg-white/5 print:bg-slate-50 p-3 rounded-panel border border-[#3BA7F2]/30 print:border-slate-300 min-w-[200px]">
+                <div className="text-center sm:text-right font-mono space-y-1 bg-[#EDF4FA]/70 dark:bg-white/5 print:bg-slate-50 p-3 rounded-panel border border-[#5FA8D3]/30 print:border-slate-300 min-w-[200px]">
                   <div className="text-[10px] uppercase text-slate-400 font-bold tracking-wider">
                     {isCashSlip ? 'Cash Payment Slip No.' : 'Official Receipt No.'}
                   </div>
-                  <div className="text-lg font-extrabold text-[#0B3D91] dark:text-[#3BA7F2] print:text-black">
+                  <div className="text-lg font-extrabold text-[#1F5F8B] dark:text-[#5FA8D3] print:text-black">
                     {receipt.receiptNo}
                   </div>
                   <div className="text-[10px] text-slate-500 dark:text-slate-400">
@@ -666,8 +666,8 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                 {/* Seafarer Details */}
                 <div className="rounded-panel border border-slate-200 dark:border-white/10 p-3.5 space-y-2.5 bg-slate-50/60 dark:bg-white/2 print:bg-transparent print:border-slate-300">
-                  <div className="flex items-center gap-1.5 font-bold text-[#0B3D91] dark:text-[#3BA7F2] uppercase border-b border-slate-200 dark:border-white/10 pb-1.5 print:text-black">
-                    <User className="w-3.5 h-3.5 text-[#3BA7F2]" />
+                  <div className="flex items-center gap-1.5 font-bold text-[#1F5F8B] dark:text-[#5FA8D3] uppercase border-b border-slate-200 dark:border-white/10 pb-1.5 print:text-black">
+                    <User className="w-3.5 h-3.5 text-[#5FA8D3]" />
                     <span>Seafarer Particulars</span>
                   </div>
                   <div className="space-y-1.5">
@@ -701,14 +701,14 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
 
                 {/* Training Program & Batch Details */}
                 <div className="rounded-panel border border-slate-200 dark:border-white/10 p-3.5 space-y-2.5 bg-slate-50/60 dark:bg-white/2 print:bg-transparent print:border-slate-300">
-                  <div className="flex items-center gap-1.5 font-bold text-[#0B3D91] dark:text-[#3BA7F2] uppercase border-b border-slate-200 dark:border-white/10 pb-1.5 print:text-black">
-                    <Calendar className="w-3.5 h-3.5 text-[#3BA7F2]" />
+                  <div className="flex items-center gap-1.5 font-bold text-[#1F5F8B] dark:text-[#5FA8D3] uppercase border-b border-slate-200 dark:border-white/10 pb-1.5 print:text-black">
+                    <Calendar className="w-3.5 h-3.5 text-[#5FA8D3]" />
                     <span>Enrolled Program &amp; Batch</span>
                   </div>
                   <div className="space-y-1.5">
                     <div className="flex justify-between">
                       <span className="text-slate-400">Program Code:</span>
-                      <span className="font-bold text-[#0B3D91] dark:text-[#3BA7F2] print:text-black">{receipt.course.code}</span>
+                      <span className="font-bold text-[#1F5F8B] dark:text-[#5FA8D3] print:text-black">{receipt.course.code}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-400">Course Title:</span>
@@ -716,7 +716,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-slate-400">Assigned Batch:</span>
-                      <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold bg-[#3BA7F2]/10 text-[#0B3D91] dark:text-[#3BA7F2] border border-[#3BA7F2]/20 print:border-slate-400">
+                      <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold bg-[#5FA8D3]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#5FA8D3]/20 print:border-slate-400">
                         {receipt.course.batchCode}
                       </span>
                     </div>
@@ -737,7 +737,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
               {/* Itemized Financial Settlement Table */}
               <div className="rounded-table border border-slate-200 dark:border-white/10 overflow-x-auto font-mono text-xs print:border-slate-300">
                 <table className="w-full min-w-[460px] text-left">
-                  <thead className="bg-[#E8F6FF]/60 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-[10px] uppercase text-slate-500 font-bold print:bg-slate-100">
+                  <thead className="bg-[#EDF4FA]/60 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-[10px] uppercase text-slate-500 font-bold print:bg-slate-100">
                     <tr>
                       <th className="p-3">Description of Training Service</th>
                       <th className="p-3">Batch</th>
@@ -772,7 +772,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
               {/* Amount in Words */}
               <div className="p-3 rounded-panel bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-mono print:bg-slate-50 print:border-slate-300">
                 <span className="text-[10px] text-slate-400 uppercase font-bold block">Amount in Words:</span>
-                <span className="font-extrabold text-[#0B3D91] dark:text-[#3BA7F2] print:text-black italic">
+                <span className="font-extrabold text-[#1F5F8B] dark:text-[#5FA8D3] print:text-black italic">
                   {wordsAmount}
                 </span>
               </div>
@@ -813,7 +813,7 @@ export default function OfficialReceiptModal({ isOpen, onClose, receipt }: Props
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-button bg-gradient-to-r from-[#0B3D91] to-[#3BA7F2] text-white font-bold text-xs shadow-md shadow-[#0B3D91]/25 hover:opacity-95 transition-opacity cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-button bg-gradient-to-r from-[#1F5F8B] to-[#5FA8D3] text-white font-bold text-xs shadow-md shadow-[#1F5F8B]/25 hover:opacity-95 transition-opacity cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>{isCashSlip ? 'Print Cash Payment Slip' : 'Print Official Receipt'}</span>

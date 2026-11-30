@@ -242,7 +242,7 @@ export default function SettingsClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2">
           <div className="flex items-center gap-2">
@@ -260,7 +260,7 @@ export default function SettingsClient() {
       </motion.div>
 
       {/* Tabs */}
-      <div className="p-1.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-2">
+      <div className="p-1.5 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-2">
         {[
           { id: 'profile', label: 'My Profile', icon: User },
           { id: 'security', label: 'Security & MFA', icon: ShieldCheck },
@@ -313,7 +313,7 @@ export default function SettingsClient() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           onSubmit={handleUpdateProfile}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 text-xs"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 text-xs"
         >
           <div className="flex flex-col sm:flex-row items-center gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
             <div className="relative group shrink-0">
@@ -474,7 +474,7 @@ export default function SettingsClient() {
           {/* Password Form */}
           <form
             onSubmit={handleChangePassword}
-            className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
+            className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
           >
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
               <KeyRound className="w-4 h-4 text-emerald-500" />
@@ -557,7 +557,7 @@ export default function SettingsClient() {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 text-xs"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 text-xs"
         >
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">

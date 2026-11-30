@@ -16,7 +16,7 @@ function FailedContent() {
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-rose-500/30 rounded-card p-6 sm:p-8 shadow-2xl relative overflow-hidden text-center space-y-6"
+        className="w-full max-w-lg bg-white dark:bg-[#0E1B2A] border border-rose-500/30 rounded-card p-6 sm:p-8 shadow-2xl relative overflow-hidden text-center space-y-6"
       >
         <div className="w-20 h-20 rounded-icon bg-rose-500/15 border border-rose-500/30 text-rose-600 flex items-center justify-center mx-auto">
           <AlertCircle className="w-10 h-10" />

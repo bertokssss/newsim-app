@@ -145,7 +145,7 @@ export default function ReportsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
+        className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
       >
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
@@ -202,7 +202,7 @@ export default function ReportsClient() {
               className={`relative p-4 rounded-card text-left border transition-all flex items-start gap-3.5 overflow-hidden cursor-pointer ${
                 isSelected
                   ? 'bg-sky-50/60 dark:bg-sky-950/30 border-sky-500 shadow-xs ring-1 ring-sky-500/30'
-                  : 'bg-white dark:bg-[#0c1a2c] border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-xs'
+                  : 'bg-white dark:bg-[#0E1B2A] border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-xs'
               }`}
             >
               <div className={`w-9 h-9 rounded-icon flex items-center justify-center shrink-0 shadow-xs ${
@@ -227,7 +227,7 @@ export default function ReportsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.45, ease: easeCurve }}
-        className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row gap-3 items-center justify-between shadow-xs"
+        className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row gap-3 items-center justify-between shadow-xs"
       >
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -298,7 +298,7 @@ export default function ReportsClient() {
                 <motion.div
                   key={key}
                   whileHover={{ y: -2, transition: { duration: 0.2 } }}
-                  className={`p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs text-center ${spanClass}`}
+                  className={`p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs text-center ${spanClass}`}
                 >
                   <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider block truncate">
                     {formattedLabel}
@@ -319,7 +319,7 @@ export default function ReportsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
+        className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs transition-colors duration-200"
       >
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/50 dark:bg-slate-900/50">
           <div>

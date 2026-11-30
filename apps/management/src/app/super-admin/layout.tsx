@@ -91,14 +91,14 @@ export default function SuperAdminLayout({ children }: { children: React.ReactNo
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50/60 dark:bg-[#08101E] text-foreground flex flex-col antialiased selection:bg-sky-500 selection:text-white overflow-x-hidden transition-colors duration-200 relative isolate">
-      {/* Subtle enterprise ambient wash (GPU-light radial gradient) */}
+    <div className="min-h-screen bg-[#F7F9FC] dark:bg-[#07111C] text-[#07111C] dark:text-white flex flex-col antialiased selection:bg-[#D8C4A5] selection:text-[#07111C] overflow-x-clip transition-colors duration-200 relative isolate">
+      {/* Subtle Landing-Page Maritime ambient wash (GPU-light radial gradient) */}
       <div
         data-ambient-bg="true"
         className="fixed inset-0 pointer-events-none -z-10"
         style={{
           backgroundImage:
-            'radial-gradient(60% 40% at 100% 0%, rgba(14, 165, 233, 0.045), transparent), radial-gradient(50% 40% at 0% 100%, rgba(99, 102, 241, 0.035), transparent)',
+            'radial-gradient(60% 40% at 100% 0%, rgba(31, 95, 139, 0.06), transparent), radial-gradient(50% 40% at 0% 100%, rgba(216, 196, 165, 0.05), transparent)',
         }}
       />
 
@@ -136,8 +136,8 @@ export default function SuperAdminLayout({ children }: { children: React.ReactNo
         />
 
         {/* Dynamic Page Content */}
-        <main className="flex-1 px-3.5 py-4 pb-8 sm:p-6 lg:p-8 2xl:p-12 w-full mx-auto">
-          <div className="w-full h-full">
+        <main className="flex-1 px-3.5 py-4 pb-8 sm:p-6 lg:p-8 2xl:p-10 w-full mx-auto">
+          <div className="w-full h-full max-w-[1440px] mx-auto">
             <PortalAccessGuard
               portal="SUPER_ADMIN"
               pathname={pathname}

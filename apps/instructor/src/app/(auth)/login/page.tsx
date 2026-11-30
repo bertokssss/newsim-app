@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function InstructorLoginPage() {
   return (
-    <main className="min-h-screen bg-[#E8F6FF]">
+    <main className="min-h-screen bg-[#07111C]">
       <Suspense fallback={null}>
         <InstructorLoginClient />
       </Suspense>

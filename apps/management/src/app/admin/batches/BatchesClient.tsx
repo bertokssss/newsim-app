@@ -288,7 +288,7 @@ export default function BatchesClient() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xs space-y-1">
+        <div className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 shadow-xs space-y-1">
           <div className="text-[11px] font-mono uppercase text-slate-400 font-bold flex items-center justify-between">
             <span>Total Batches</span>
             <Layers className="w-4 h-4 text-teal-500" />
@@ -299,7 +299,7 @@ export default function BatchesClient() {
           <div className="text-[10px] text-slate-500 font-mono">Active cohorts in catalog</div>
         </div>
 
-        <div className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xs space-y-1">
+        <div className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 shadow-xs space-y-1">
           <div className="text-[11px] font-mono uppercase text-slate-400 font-bold flex items-center justify-between">
             <span>Open for Enrollment</span>
             <Calendar className="w-4 h-4 text-emerald-500" />
@@ -310,7 +310,7 @@ export default function BatchesClient() {
           <div className="text-[10px] text-slate-500 font-mono">Accepting applications</div>
         </div>
 
-        <div className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xs space-y-1">
+        <div className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 shadow-xs space-y-1">
           <div className="text-[11px] font-mono uppercase text-slate-400 font-bold flex items-center justify-between">
             <span>Enrolled Trainees</span>
             <Users className="w-4 h-4 text-cyan-500" />
@@ -323,7 +323,7 @@ export default function BatchesClient() {
           </div>
         </div>
 
-        <div className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xs space-y-1">
+        <div className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 shadow-xs space-y-1">
           <div className="text-[11px] font-mono uppercase text-slate-400 font-bold flex items-center justify-between">
             <span>Capacity Utilization</span>
             <ShieldAlert className="w-4 h-4 text-amber-500" />
@@ -338,7 +338,7 @@ export default function BatchesClient() {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Status Pills */}
         <div className="flex flex-wrap items-center gap-1.5">
           {['ALL', 'OPEN', 'QUEUED', 'IN_PROGRESS', 'FULL', 'CLOSED', 'COMPLETED'].map((st) => (
@@ -365,14 +365,14 @@ export default function BatchesClient() {
               placeholder="Search batch code..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-8 pr-3 py-1.5 rounded-search bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-teal-500"
+              className="pl-8 pr-3 py-1.5 rounded-search bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-teal-500"
             />
           </div>
 
           <select
             value={courseFilter}
             onChange={(e) => setCourseFilter(e.target.value)}
-            className="px-3 py-1.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+            className="px-3 py-1.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
           >
             <option value="ALL">All Programs</option>
             {courses.map((c) => (
@@ -385,7 +385,7 @@ export default function BatchesClient() {
       </div>
 
       {/* Batches Table */}
-      <div className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+      <div className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 dark:bg-slate-900/60 text-[10px] font-mono uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-slate-800">
@@ -557,7 +557,7 @@ export default function BatchesClient() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] flex flex-col bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10"
+              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] flex flex-col bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10"
             >
               <div className="h-1.5 bg-gradient-to-r from-teal-500 to-cyan-500 w-full shrink-0" />
 
@@ -590,7 +590,7 @@ export default function BatchesClient() {
                       value={formCourseId}
                       onChange={(e) => setFormCourseId(e.target.value)}
                       required
-                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                     >
                       {courses.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -609,7 +609,7 @@ export default function BatchesClient() {
                       placeholder="e.g. BT-B20261115"
                       value={formBatchCode}
                       onChange={(e) => setFormBatchCode(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono uppercase text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono uppercase text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                     />
                   </div>
 
@@ -623,7 +623,7 @@ export default function BatchesClient() {
                         required
                         value={formStartDate}
                         onChange={(e) => setFormStartDate(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                       />
                     </div>
 
@@ -635,7 +635,7 @@ export default function BatchesClient() {
                         type="date"
                         value={formEndDate}
                         onChange={(e) => setFormEndDate(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                       />
                     </div>
                   </div>
@@ -649,7 +649,7 @@ export default function BatchesClient() {
                         type="time"
                         value={formStartTime}
                         onChange={(e) => setFormStartTime(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                       />
                     </div>
 
@@ -661,7 +661,7 @@ export default function BatchesClient() {
                         type="time"
                         value={formEndTime}
                         onChange={(e) => setFormEndTime(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                       />
                     </div>
                   </div>
@@ -673,7 +673,7 @@ export default function BatchesClient() {
                     <select
                       value={formInstructorId}
                       onChange={(e) => setFormInstructorId(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                     >
                       <option value="">-- No Instructor Assigned --</option>
                       {instructors.map((ins) => (
@@ -695,7 +695,7 @@ export default function BatchesClient() {
                       required
                       value={formCapacity}
                       onChange={(e) => setFormCapacity(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                     />
                   </div>
                 </div>
@@ -738,7 +738,7 @@ export default function BatchesClient() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] flex flex-col bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10"
+              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] flex flex-col bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10"
             >
               <div className="h-1.5 bg-gradient-to-r from-teal-500 to-cyan-500 w-full shrink-0" />
 
@@ -792,7 +792,7 @@ export default function BatchesClient() {
                       required
                       value={formBatchCode}
                       onChange={(e) => setFormBatchCode(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono uppercase text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono uppercase text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                     />
                   </div>
 
@@ -806,7 +806,7 @@ export default function BatchesClient() {
                         required
                         value={formStartDate}
                         onChange={(e) => setFormStartDate(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                       />
                     </div>
 
@@ -818,7 +818,7 @@ export default function BatchesClient() {
                         type="date"
                         value={formEndDate}
                         onChange={(e) => setFormEndDate(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                       />
                     </div>
                   </div>
@@ -832,7 +832,7 @@ export default function BatchesClient() {
                         type="time"
                         value={formStartTime}
                         onChange={(e) => setFormStartTime(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                       />
                     </div>
 
@@ -844,7 +844,7 @@ export default function BatchesClient() {
                         type="time"
                         value={formEndTime}
                         onChange={(e) => setFormEndTime(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                       />
                     </div>
                   </div>
@@ -856,7 +856,7 @@ export default function BatchesClient() {
                     <select
                       value={formInstructorId}
                       onChange={(e) => setFormInstructorId(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                      className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                     >
                       <option value="">-- No Instructor Assigned --</option>
                       {instructors.map((ins) => (
@@ -879,7 +879,7 @@ export default function BatchesClient() {
                         required
                         value={formCapacity}
                         onChange={(e) => setFormCapacity(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                       />
                     </div>
 
@@ -890,7 +890,7 @@ export default function BatchesClient() {
                       <select
                         value={formStatus}
                         onChange={(e) => setFormStatus(e.target.value as any)}
-                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
+                        className="w-full px-3 py-2.5 rounded-input bg-slate-50 dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                       >
                         <option value="OPEN">OPEN (Accepting)</option>
                         <option value="QUEUED">QUEUED (In Queue)</option>

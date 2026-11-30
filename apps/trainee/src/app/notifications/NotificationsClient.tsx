@@ -141,7 +141,7 @@ export default function NotificationsClient() {
         {unreadCount > 0 && (
           <button
             onClick={handleMarkAllRead}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all self-start sm:self-auto shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all self-start sm:self-auto shadow-xs cursor-pointer"
           >
             <CheckCheck className="w-4 h-4 text-sky-500" />
             <span>Mark All as Read ({unreadCount})</span>
@@ -150,7 +150,7 @@ export default function NotificationsClient() {
       </div>
 
       {/* Filter Tabs & Category Filter */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800">
         <div className="flex items-center gap-2">
           {[
             { id: 'ALL', label: 'All Alerts' },
@@ -195,7 +195,7 @@ export default function NotificationsClient() {
       </div>
 
       {/* Notifications Card */}
-      <div className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
+      <div className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
         <div className="divide-y divide-slate-100 dark:divide-white/5">
           {loading ? (
             <div className="py-16 text-center text-xs font-mono text-slate-400">

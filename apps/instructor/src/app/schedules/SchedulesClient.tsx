@@ -110,7 +110,7 @@ export default function SchedulesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeOutCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2 max-w-2xl">
           <div className="flex items-center gap-2">
@@ -128,7 +128,7 @@ export default function SchedulesClient() {
       </motion.div>
 
       {/* View Mode & Filter Switcher */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2">
           {/* Upcoming vs All Filter Toggle */}
           <div className="flex items-center gap-1 p-1 rounded-panel bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold">
@@ -136,7 +136,7 @@ export default function SchedulesClient() {
               onClick={() => setFilterMode('UPCOMING')}
               className={`px-3 py-1.5 rounded-button transition-all cursor-pointer ${
                 filterMode === 'UPCOMING'
-                  ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -146,7 +146,7 @@ export default function SchedulesClient() {
               onClick={() => setFilterMode('ALL')}
               className={`px-3 py-1.5 rounded-button transition-all cursor-pointer ${
                 filterMode === 'ALL'
-                  ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-xs'
+                  ? 'bg-white dark:bg-[#0E1B2A] text-slate-900 dark:text-white shadow-xs'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -187,7 +187,7 @@ export default function SchedulesClient() {
       <AnimatePresence mode="wait">
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="col-span-3">
+            <div className="col-span-full">
               <CardGridSkeleton numCards={6} showHeader={false} />
             </div>
           </div>
@@ -197,7 +197,7 @@ export default function SchedulesClient() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="py-12 text-center text-slate-400 font-mono text-xs rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-2"
+            className="py-12 text-center text-slate-400 font-mono text-xs rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-2"
           >
             <p>
               {filterMode === 'UPCOMING'
@@ -226,7 +226,7 @@ export default function SchedulesClient() {
                 key={s.id}
                 variants={cascadeItem}
                 whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-                className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
+                className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
               >
               <div>
                 <div className="flex items-center justify-between">
@@ -354,7 +354,7 @@ export default function SchedulesClient() {
       </AnimatePresence>
 
       {!loading && (
-        <div className="rounded-panel overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1a2c] shadow-sm">
+        <div className="rounded-panel overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0E1B2A] shadow-sm">
           <PaginationControls
             page={paginatedSchedules.page}
             pageSize={pageSize}

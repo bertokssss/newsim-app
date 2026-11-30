@@ -158,7 +158,7 @@ export default function LeaveClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -210,7 +210,7 @@ export default function LeaveClient() {
 
       {/* Metrics Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono">
-        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
           <div className="w-10 h-10 rounded-icon bg-emerald-500/15 text-emerald-600 flex items-center justify-center font-bold">
             <CalendarCheck className="w-5 h-5" />
           </div>
@@ -220,7 +220,7 @@ export default function LeaveClient() {
           </div>
         </div>
 
-        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
           <div className="w-10 h-10 rounded-icon bg-amber-500/15 text-amber-600 flex items-center justify-center font-bold">
             <Clock className="w-5 h-5" />
           </div>
@@ -230,7 +230,7 @@ export default function LeaveClient() {
           </div>
         </div>
 
-        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
           <div className="w-10 h-10 rounded-icon bg-indigo-500/15 text-indigo-600 flex items-center justify-center font-bold">
             <ShieldCheck className="w-5 h-5" />
           </div>
@@ -249,7 +249,7 @@ export default function LeaveClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.35, ease: easeCurve }}
-        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+        className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
       >
         <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
@@ -372,7 +372,7 @@ export default function LeaveClient() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2 }}
-              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10 flex flex-col"
+              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10 flex flex-col"
             >
               <div className="h-1.5 bg-sky-500 w-full shrink-0" />
 

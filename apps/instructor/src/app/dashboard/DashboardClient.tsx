@@ -104,9 +104,9 @@ export default function InstructorDashboardClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(99,102,241,0.08)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] transition-all duration-300"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-[0_10px_32px_0_rgba(7,17,28,0.08)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] transition-all duration-300"
       >
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-sky-500/10 via-sky-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#1F5F8B]/10 via-[#D8C4A5]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -152,7 +152,7 @@ export default function InstructorDashboardClient() {
 
       {/* Quick Action Navigation Bar (Glassmorphic) */}
       {quickLaunchItems.length > 0 && (
-        <div className="p-3 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_24px_0_rgba(0,0,0,0.04)] flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth">
+        <div className="p-3 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_24px_0_rgba(0,0,0,0.04)] flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth">
           <span className="text-[10px] font-mono uppercase font-bold text-slate-400 px-2 shrink-0">Quick Launch:</span>
           {quickLaunchItems.map((act, idx) => {
             const Icon = act.icon;
@@ -205,7 +205,7 @@ export default function InstructorDashboardClient() {
             viewport={{ once: true }}
             transition={{ duration: 0.35, ease: easeCurve, delay: 0.05 * (idx + 1) }}
             whileHover={{ y: -4 }}
-            className="relative p-5 sm:p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_24px_0_rgba(0,0,0,0.05)] hover:shadow-[0_12px_32px_0_rgba(59,167,242,0.15)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(59,167,242,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300"
+            className="relative p-5 sm:p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_24px_0_rgba(0,0,0,0.05)] hover:shadow-[0_12px_32px_0_rgba(31,95,139,0.15)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(31,95,139,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300"
           >
             <div className="space-y-1.5">
               <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-[#CBD5E1]">
@@ -231,7 +231,7 @@ export default function InstructorDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve }}
-          className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
+          className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
         >
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -301,7 +301,7 @@ export default function InstructorDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve, delay: 0.05 }}
-          className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
+          className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
         >
           <div>
             <div className="flex items-center justify-between mb-3">
@@ -428,7 +428,7 @@ export default function InstructorDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve, delay: 0.1 }}
-          className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
+          className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between relative overflow-hidden"
         >
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -507,7 +507,7 @@ export default function InstructorDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve }}
-          className="lg:col-span-2 p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden"
+          className="lg:col-span-2 p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden"
         >
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <div>
@@ -561,7 +561,7 @@ export default function InstructorDashboardClient() {
                       onClick={() => setChartMetric('PROGRESS')}
                       className={`px-2.5 py-1 rounded-button transition-all ${
                         chartMetric === 'PROGRESS'
-                          ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                          ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                           : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                       }`}
                     >
@@ -571,7 +571,7 @@ export default function InstructorDashboardClient() {
                       onClick={() => setChartMetric('ATTENDANCE')}
                       className={`px-2.5 py-1 rounded-button transition-all ${
                         chartMetric === 'ATTENDANCE'
-                          ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                          ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                           : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                       }`}
                     >
@@ -581,7 +581,7 @@ export default function InstructorDashboardClient() {
                       onClick={() => setChartMetric('GRADE')}
                       className={`px-2.5 py-1 rounded-button transition-all ${
                         chartMetric === 'GRADE'
-                          ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                          ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                           : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                       }`}
                     >
@@ -632,14 +632,14 @@ export default function InstructorDashboardClient() {
                             if (active && payload && payload.length) {
                               const item = payload[0].payload;
                               return (
-                                <div className="p-2.5 rounded-tooltip bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
-                                  <div className="font-bold text-sky-400">{item.fullName}</div>
-                                  <div className="text-[10px] text-slate-400">Course: {item.course}</div>
-                                  <div className="flex justify-between gap-4 pt-1 border-t border-slate-800">
-                                    <span className="text-slate-400">
+                                <div className="p-2.5 rounded-tooltip bg-[#07111C]/95 text-white border border-[#D8C4A5]/25 shadow-xl text-xs space-y-1 font-space-grotesk">
+                                  <div className="font-bold text-[#D8C4A5]">{item.fullName}</div>
+                                  <div className="text-[10px] text-[#B8C4CF]">Course: {item.course}</div>
+                                  <div className="flex justify-between gap-4 pt-1 border-t border-[#1C3147]">
+                                    <span className="text-[#B8C4CF]">
                                       {chartMetric === 'PROGRESS' ? 'Progress:' : chartMetric === 'ATTENDANCE' ? 'Attendance:' : 'Avg Grade:'}
                                     </span>
-                                    <span className="font-bold text-emerald-400">
+                                    <span className="font-bold text-[#5FA8D3]">
                                       {chartMetric === 'PROGRESS' ? `${item.progress}%` : chartMetric === 'ATTENDANCE' ? `${item.attendance}%` : `${item.grade}%`}
                                     </span>
                                   </div>
@@ -651,11 +651,11 @@ export default function InstructorDashboardClient() {
                         />
                         <ReferenceLine
                           y={chartMetric === 'ATTENDANCE' ? 80 : 75}
-                          stroke="#f59e0b"
+                          stroke="#D8C4A5"
                           strokeDasharray="4 4"
                           label={{
                             value: chartMetric === 'ATTENDANCE' ? '80% Quorum' : '75% Pass Benchmark',
-                            fill: '#f59e0b',
+                            fill: '#A68B5B',
                             fontSize: 9,
                             position: 'insideTopRight'
                           }}
@@ -672,7 +672,7 @@ export default function InstructorDashboardClient() {
                             return (
                               <Cell
                                 key={`cell-${index}`}
-                                fill={val >= (chartMetric === 'ATTENDANCE' ? 80 : 75) ? '#0284c7' : '#f59e0b'}
+                                fill={val >= (chartMetric === 'ATTENDANCE' ? 80 : 75) ? '#1F5F8B' : '#D8C4A5'}
                               />
                             );
                           })}
@@ -771,7 +771,7 @@ export default function InstructorDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve, delay: 0.1 }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden"
         >
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">

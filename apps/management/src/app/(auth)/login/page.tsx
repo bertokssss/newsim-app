@@ -25,7 +25,7 @@ export default async function SuperAdminLoginPage(props: {
   }
 
   return (
-    <main className="min-h-screen bg-[#E8F6FF]">
+    <main className="min-h-screen bg-[#07111C]">
       <Suspense>
         <AdminLoginClient />
       </Suspense>

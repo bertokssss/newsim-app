@@ -177,7 +177,7 @@ export default function ProgressClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeOutCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2 max-w-2xl">
           <div className="flex items-center gap-2">
@@ -201,7 +201,7 @@ export default function ProgressClient() {
         viewport={{ once: true, amount: 0.15 }}
         onViewportEnter={() => setChartInView(true)}
         transition={{ duration: 0.45, ease: easeOutCurve }}
-        className="p-5 sm:p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
+        className="p-5 sm:p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
@@ -221,7 +221,7 @@ export default function ProgressClient() {
               onClick={() => setChartMetric('DISTRIBUTION')}
               className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                 chartMetric === 'DISTRIBUTION'
-                  ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
@@ -231,7 +231,7 @@ export default function ProgressClient() {
               onClick={() => setChartMetric('STATUS')}
               className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                 chartMetric === 'STATUS'
-                  ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
@@ -241,7 +241,7 @@ export default function ProgressClient() {
               onClick={() => setChartMetric('PERFORMANCE')}
               className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                 chartMetric === 'PERFORMANCE'
-                  ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
@@ -386,7 +386,7 @@ export default function ProgressClient() {
       </motion.div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -443,7 +443,7 @@ export default function ProgressClient() {
       <AnimatePresence mode="wait">
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="col-span-2">
+            <div className="col-span-full">
               <CardGridSkeleton numCards={4} showHeader={false} />
             </div>
           </div>
@@ -453,7 +453,7 @@ export default function ProgressClient() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="py-12 text-center text-slate-400 font-mono text-xs rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800"
+            className="py-12 text-center text-slate-400 font-mono text-xs rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800"
           >
             No trainee progress records found matching criteria.
           </motion.div>
@@ -470,7 +470,7 @@ export default function ProgressClient() {
                 key={p.id}
                 variants={cascadeItem}
                 whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-                className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
+                className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
               >
               <div>
                 <div className="flex items-start justify-between gap-3">
@@ -523,7 +523,7 @@ export default function ProgressClient() {
                 </div>
 
                 {/* 3 Metric Pills */}
-                <div className="mt-4 grid grid-cols-3 gap-2 text-xs font-mono">
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-space-grotesk">
                   <div className="p-2.5 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800">
                     <span className="text-[10px] text-slate-400 uppercase">Modules</span>
                     <div className="font-bold text-slate-900 dark:text-[#F8FAFC] mt-0.5">{p.modulesCompleted} / {p.totalModules}</div>
@@ -561,7 +561,7 @@ export default function ProgressClient() {
       </AnimatePresence>
 
       {!loading && (
-        <div className="rounded-panel overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1a2c] shadow-sm">
+        <div className="rounded-panel overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0E1B2A] shadow-sm">
           <PaginationControls
             page={paginatedProgress.page}
             pageSize={pageSize}

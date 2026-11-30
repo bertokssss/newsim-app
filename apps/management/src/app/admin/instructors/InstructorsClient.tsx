@@ -61,7 +61,7 @@ export default function InstructorsClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2 max-w-2xl">
           <div className="flex items-center gap-2">
@@ -79,7 +79,7 @@ export default function InstructorsClient() {
       </motion.div>
 
       {/* Search Bar */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center justify-between">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center justify-between">
         <div className="relative w-full sm:w-96">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -99,7 +99,7 @@ export default function InstructorsClient() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {loading ? (
           [1, 2, 3, 4].map((i) => (
-            <div key={i} className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4 animate-pulse">
+            <div key={i} className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-4 animate-pulse">
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0" />
                 <div className="space-y-2 flex-1">
@@ -114,7 +114,7 @@ export default function InstructorsClient() {
             </div>
           ))
         ) : instructors.length === 0 ? (
-          <div className="col-span-2 py-12 text-center text-slate-400 font-mono text-xs">
+          <div className="col-span-full py-12 text-center text-slate-400 font-space-grotesk text-xs">
             No instructors found matching search.
           </div>
         ) : (
@@ -126,7 +126,7 @@ export default function InstructorsClient() {
               viewport={{ once: true }}
               transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.05 }}
               whileHover={{ y: -2 }}
-              className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition-all flex flex-col justify-between relative overflow-hidden"
+              className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition-all flex flex-col justify-between relative overflow-hidden"
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
@@ -184,7 +184,7 @@ export default function InstructorsClient() {
       </div>
 
       {!loading && instructors.length > 0 && (
-        <div className="rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
           <PaginationControls
             page={paginatedInstructors.page}
             pageSize={pageSize}

@@ -428,7 +428,7 @@ export default function AssessmentsClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2 max-w-3xl">
           <div className="flex items-center gap-2">
@@ -447,13 +447,13 @@ export default function AssessmentsClient() {
       </motion.div>
 
       {/* Primary Tab Switcher */}
-      <div className="flex items-center gap-2 p-1.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm w-fit">
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-[#1C3147] shadow-sm w-full sm:w-fit">
         <button
           onClick={() => setActiveTab('ASSESSMENTS')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-button text-xs font-mono font-bold transition-all cursor-pointer ${
+          className={`flex items-center justify-center sm:justify-start gap-2 px-3.5 sm:px-4 py-2 rounded-button text-xs font-space-grotesk font-bold transition-all cursor-pointer flex-1 sm:flex-initial ${
             activeTab === 'ASSESSMENTS'
-              ? 'bg-sky-600 text-white shadow-sm'
-              : 'text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-[#1F5F8B] text-white dark:bg-[#D8C4A5] dark:text-[#07111C] shadow-xs'
+              : 'text-[#4A5568] dark:text-[#B8C4CF] hover:text-[#07111C] dark:hover:text-white'
           }`}
         >
           <Award className="w-4 h-4" />
@@ -491,7 +491,7 @@ export default function AssessmentsClient() {
       {activeTab === 'ASSESSMENTS' && (
         <div className="space-y-6">
           {/* Search & Filter Bar */}
-          <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+          <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
               <div className="relative flex-1 max-w-md">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -547,11 +547,11 @@ export default function AssessmentsClient() {
           {/* Assessments Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {loading ? (
-              <div className="col-span-3">
+              <div className="col-span-full">
                 <CardGridSkeleton numCards={6} showHeader={false} />
               </div>
             ) : assessments.length === 0 ? (
-              <div className="col-span-3 py-12 text-center text-slate-400 font-mono text-xs">
+              <div className="col-span-full py-12 text-center text-slate-400 font-space-grotesk text-xs">
                 No assessments found.
               </div>
             ) : (
@@ -569,7 +569,7 @@ export default function AssessmentsClient() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.04 }}
                     whileHover={{ y: -2 }}
-                    className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
+                    className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
                   >
                     <div>
                       <div className="flex items-center justify-between">
@@ -717,7 +717,7 @@ export default function AssessmentsClient() {
           </div>
 
           {!loading && (
-            <div className="rounded-panel overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0c1a2c] shadow-sm">
+            <div className="rounded-panel overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0E1B2A] shadow-sm">
               <PaginationControls
                 page={paginatedAssessments.page}
                 pageSize={assessmentsPageSize}
@@ -741,7 +741,7 @@ export default function AssessmentsClient() {
       {activeTab === 'RUBRICS' && (
         <div className="space-y-6">
           {/* Course & Rubric Selectors Bar */}
-          <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
                 <label className="text-xs font-mono font-bold uppercase text-slate-400 shrink-0">
@@ -849,7 +849,7 @@ export default function AssessmentsClient() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-emerald-200/70 dark:border-emerald-900/50 shadow-sm space-y-4"
+              className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-emerald-200/70 dark:border-emerald-900/50 shadow-sm space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="space-y-1">
@@ -930,7 +930,7 @@ export default function AssessmentsClient() {
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+            className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
           >
             <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <div>
@@ -1105,7 +1105,7 @@ export default function AssessmentsClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-5 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-3xl bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-5 max-h-[90vh] overflow-y-auto"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
@@ -1419,7 +1419,7 @@ export default function AssessmentsClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-2xl bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div>

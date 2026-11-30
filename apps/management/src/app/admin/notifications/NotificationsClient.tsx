@@ -136,7 +136,7 @@ export default function NotificationsClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -166,7 +166,7 @@ export default function NotificationsClient() {
       </motion.div>
 
       {/* Filter Pills */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {['ALL', 'CRITICAL', 'WARNING', 'INFO'].map((sev) => (
             <button
@@ -215,7 +215,7 @@ export default function NotificationsClient() {
       <div className="space-y-3">
         {loading ? (
           [1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4 animate-pulse">
+            <div key={i} className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4 animate-pulse">
               <div className="space-y-2 flex-1">
                 <div className="h-4 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
                 <div className="h-3.5 w-3/4 bg-slate-100 dark:bg-slate-800/60 rounded" />
@@ -236,8 +236,8 @@ export default function NotificationsClient() {
               transition={{ duration: 0.25, delay: idx * 0.04 }}
               className={`p-5 rounded-card border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                 n.isRead
-                  ? 'bg-white/60 dark:bg-[#0c1a2c] border-slate-200/80 dark:border-slate-800 opacity-80'
-                  : 'bg-white dark:bg-[#0c1a2c] border-emerald-500/40 shadow-sm ring-1 ring-emerald-500/10'
+                  ? 'bg-white/60 dark:bg-[#0E1B2A] border-slate-200/80 dark:border-slate-800 opacity-80'
+                  : 'bg-white dark:bg-[#0E1B2A] border-emerald-500/40 shadow-sm ring-1 ring-emerald-500/10'
               }`}
             >
               <div className="flex items-start gap-4 flex-1 min-w-0">
@@ -306,7 +306,7 @@ export default function NotificationsClient() {
       </div>
 
       {!loading && filtered.length > 0 && (
-        <div className="rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
           <PaginationControls
             page={paginatedNotifications.page}
             pageSize={pageSize}

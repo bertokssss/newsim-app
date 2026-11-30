@@ -521,7 +521,7 @@ export default function TraineeRegisterClient() {
             exit="exit"
             className="w-full"
           >
-            <p className="text-xs text-[#0B3D91]/70 leading-relaxed -mt-8 mb-6 font-sans">
+            <p className="text-xs text-[#1F5F8B]/70 leading-relaxed -mt-8 mb-6 font-sans">
               Create an account to begin your maritime journey, access simulator training, and track your progress across all modules.
             </p>
 
@@ -554,18 +554,18 @@ export default function TraineeRegisterClient() {
                 </div>
               )}
               {googleTermsPrompt && !agreedToTerms && (
-                <div className="rounded-panel border border-[#0B3D91]/25 bg-[#0B3D91]/5 p-3 text-xs text-slate-800 space-y-2.5">
+                <div className="rounded-panel border border-[#1F5F8B]/25 bg-[#07111C]/5 p-3 text-xs text-slate-800 space-y-2.5">
                   <p className="leading-relaxed">
                     To register with Google, confirm that you agree to the NEWSIM{' '}
-                    <Link href="/terms" className="text-[#0B3D91] font-bold underline">Terms and Conditions</Link>
+                    <Link href="/terms" className="text-[#1F5F8B] font-bold underline">Terms and Conditions</Link>
                     {' '}and{' '}
-                    <Link href="/privacy" className="text-[#0B3D91] font-bold underline">Privacy Policy</Link>.
+                    <Link href="/privacy" className="text-[#1F5F8B] font-bold underline">Privacy Policy</Link>.
                   </p>
                   <button
                     type="button"
                     onClick={handleAgreeAndGoogleRegister}
                     disabled={authState === "LOADING"}
-                    className="w-full py-2 px-3 rounded-button bg-[#0B3D91] hover:bg-[#092f73] text-white font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                    className="w-full py-2 px-3 rounded-button bg-[#07111C] hover:bg-[#1F5F8B] text-white font-semibold transition-colors cursor-pointer disabled:opacity-60"
                   >
                     Agree &amp; Continue with Google
                   </button>
@@ -575,11 +575,11 @@ export default function TraineeRegisterClient() {
 
             {/* Vertical Divider */}
             <div className="my-6 flex items-center gap-4">
-              <div className="h-[1px] flex-1 bg-[#0B3D91]/25" />
+              <div className="h-[1px] flex-1 bg-[#07111C]/25" />
               <span className="text-[10px] uppercase tracking-widest text-gray-500 font-mono shrink-0">
                 Or Register With Email
               </span>
-              <div className="h-[1px] flex-1 bg-[#0B3D91]/25" />
+              <div className="h-[1px] flex-1 bg-[#07111C]/25" />
             </div>
 
             {/* Registration Form */}
@@ -750,7 +750,7 @@ export default function TraineeRegisterClient() {
               </div>
 
               {/* Footer Navigation Link */}
-              <footer className="mt-8 pt-6 border-t border-[#0B3D91]/25 flex flex-col items-center gap-3 font-mono text-sm uppercase">
+              <footer className="mt-8 pt-6 border-t border-[#1F5F8B]/25 flex flex-col items-center gap-3 font-mono text-sm uppercase">
                 <div className="flex justify-center items-center">
                   <span className="text-black font-semibold">ALREADY HAVE AN ACCOUNT?</span>
                   <Link 
@@ -760,7 +760,7 @@ export default function TraineeRegisterClient() {
                     SIGN IN
                   </Link>
                 </div>
-                <CookiePreferencesTrigger className="text-xs font-sans normal-case text-[#0B3D91]/80" />
+                <CookiePreferencesTrigger className="text-xs font-sans normal-case text-[#1F5F8B]/80" />
               </footer>
             </form>
           </motion.div>
@@ -779,11 +779,11 @@ export default function TraineeRegisterClient() {
             className="w-full space-y-4"
           >
             <div className="text-center">
-              <h2 className="text-xl font-bold text-[#0B3D91] mb-2 font-heading">
+              <h2 className="text-xl font-bold text-[#1F5F8B] mb-2 font-heading">
                 Email Verification
               </h2>
-              <p className="text-sm text-[#0B3D91]/80">
-                Enter the 6-digit verification code sent to <span className="font-semibold text-[#0B3D91]">{email}</span>.
+              <p className="text-sm text-[#1F5F8B]/80">
+                Enter the 6-digit verification code sent to <span className="font-semibold text-[#1F5F8B]">{email}</span>.
               </p>
             </div>
 
@@ -831,7 +831,7 @@ export default function TraineeRegisterClient() {
                 type="button"
                 onClick={handleResendOtp}
                 disabled={cooldown > 0 || resending}
-                className={`text-xs text-[#0B3D91]/70 hover:text-[#0B3D91] transition-colors ${
+                className={`text-xs text-[#1F5F8B]/70 hover:text-[#1F5F8B] transition-colors ${
                   cooldown > 0 || resending ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
                 }`}
               >
@@ -852,7 +852,7 @@ export default function TraineeRegisterClient() {
                   setInfoMessage(null);
                   setOtp("");
                 }}
-                className="text-xs text-[#0B3D91]/60 hover:text-[#0B3D91] transition-colors cursor-pointer"
+                className="text-xs text-[#1F5F8B]/60 hover:text-[#1F5F8B] transition-colors cursor-pointer"
               >
                 Back to Registration
               </button>
@@ -873,15 +873,15 @@ export default function TraineeRegisterClient() {
             className="w-full space-y-5"
           >
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-3 rounded-icon bg-[#0B3D91]/10 border border-[#0B3D91]/25 flex items-center justify-center">
-                <ShieldCheck className="w-6 h-6 text-[#0B3D91]" />
+              <div className="w-12 h-12 mx-auto mb-3 rounded-icon bg-[#07111C]/10 border border-[#1F5F8B]/25 flex items-center justify-center">
+                <ShieldCheck className="w-6 h-6 text-[#1F5F8B]" />
               </div>
-              <h2 className="text-xl font-bold text-[#0B3D91] mb-1.5 font-heading">
+              <h2 className="text-xl font-bold text-[#1F5F8B] mb-1.5 font-heading">
                 Confirm Your Google Registration
               </h2>
-              <p className="text-xs text-[#0B3D91]/80 leading-relaxed">
+              <p className="text-xs text-[#1F5F8B]/80 leading-relaxed">
                 Open the security email sent to{' '}
-                <span className="font-semibold text-[#0B3D91]">{googleMatchEmail || "your Google email"}</span>{' '}
+                <span className="font-semibold text-[#1F5F8B]">{googleMatchEmail || "your Google email"}</span>{' '}
                 and tap the matching 2-digit number below to verify it&apos;s you.
               </p>
             </div>
@@ -909,8 +909,8 @@ export default function TraineeRegisterClient() {
                     onClick={() => handleVerifyGoogleMatch(num)}
                     className={`h-20 rounded-button border-2 font-mono text-2xl font-extrabold tracking-wider transition-all flex flex-col items-center justify-center shadow-sm ${
                       isSelected
-                        ? "bg-[#0B3D91] text-white border-[#0B3D91] scale-[0.98]"
-                        : "bg-white/90 text-[#0B3D91] border-[#0B3D91]/25 hover:border-[#0B3D91] hover:bg-[#0B3D91]/5 cursor-pointer"
+                        ? "bg-[#07111C] text-white border-[#1F5F8B] scale-[0.98]"
+                        : "bg-white/90 text-[#1F5F8B] border-[#1F5F8B]/25 hover:border-[#1F5F8B] hover:bg-[#07111C]/5 cursor-pointer"
                     } disabled:opacity-60 disabled:cursor-not-allowed`}
                   >
                     <span>{num}</span>
@@ -929,7 +929,7 @@ export default function TraineeRegisterClient() {
                 type="button"
                 onClick={handleResendGoogleMatch}
                 disabled={cooldown > 0 || resending || authState === "VERIFYING_GOOGLE_MATCH"}
-                className={`text-xs text-[#0B3D91]/75 hover:text-[#0B3D91] transition-colors ${
+                className={`text-xs text-[#1F5F8B]/75 hover:text-[#1F5F8B] transition-colors ${
                   cooldown > 0 || resending || authState === "VERIFYING_GOOGLE_MATCH"
                     ? "opacity-50 cursor-not-allowed"
                     : "cursor-pointer"
@@ -953,7 +953,7 @@ export default function TraineeRegisterClient() {
                   setGoogleMatchToken(null);
                   router.replace("/register");
                 }}
-                className="text-xs text-[#0B3D91]/60 hover:text-[#0B3D91] transition-colors cursor-pointer"
+                className="text-xs text-[#1F5F8B]/60 hover:text-[#1F5F8B] transition-colors cursor-pointer"
               >
                 Cancel & Back to Registration
               </button>

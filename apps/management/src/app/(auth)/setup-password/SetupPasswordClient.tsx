@@ -130,33 +130,34 @@ export default function SetupPasswordClient() {
   ];
 
   return (
-    <div className="min-h-screen w-full bg-[var(--color-navy-950)] flex items-center justify-center p-4 relative">
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_var(--color-navy-800)_0%,_transparent_50%)] opacity-40" />
+    <div className="min-h-screen w-full bg-[#07111C] flex items-center justify-center p-4 relative overflow-hidden">
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_rgba(31,95,139,0.32)_0%,_transparent_55%)]" />
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(216,196,165,0.08)_0%,_transparent_55%)]" />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-md bg-[var(--color-navy-900)]/90 backdrop-blur-md rounded-card overflow-hidden shadow-2xl border border-[var(--color-border)] relative z-10 p-8 sm:p-12"
+        className="w-full max-w-md bg-white rounded-card overflow-hidden shadow-2xl border border-[#D8C4A5]/30 relative z-10 p-6 sm:p-10"
       >
         {/* Loading */}
         {step === 'loading' && (
           <div className="text-center space-y-4">
-            <Loader2 className="w-10 h-10 text-[var(--color-ocean-400)] mx-auto animate-spin" />
-            <h1 className="text-xl font-bold text-white font-heading">Verifying Your Invitation...</h1>
-            <p className="text-sm text-[var(--color-text-secondary)]">Please wait while we confirm your email.</p>
+            <Loader2 className="w-10 h-10 text-[#1F5F8B] mx-auto animate-spin" />
+            <h1 className="text-xl font-bold text-[#07111C] font-sora">Verifying Your Invitation...</h1>
+            <p className="text-sm text-[#4A5568]">Please wait while we confirm your email.</p>
           </div>
         )}
 
         {/* Error */}
         {step === 'error' && (
           <div className="text-center space-y-4">
-            <div className="w-20 h-20 bg-rose-500/20 border border-rose-500/30 rounded-icon flex items-center justify-center mx-auto">
-              <XCircle className="w-10 h-10 text-rose-400" />
+            <div className="w-16 h-16 bg-rose-500/10 border border-rose-500/20 rounded-icon flex items-center justify-center mx-auto">
+              <XCircle className="w-8 h-8 text-rose-500" />
             </div>
-            <h1 className="text-xl font-bold text-white font-heading">Verification Failed</h1>
-            <p className="text-sm text-[var(--color-text-secondary)]">{errorMessage}</p>
-            <Button onClick={() => router.push('/login')} className="w-full h-12">
+            <h1 className="text-xl font-bold text-[#07111C] font-sora">Verification Failed</h1>
+            <p className="text-sm text-[#4A5568]">{errorMessage}</p>
+            <Button onClick={() => router.push('/login')} className="w-full h-12 bg-[#07111C] hover:bg-[#1F5F8B] text-white font-semibold">
               Go to Login
             </Button>
           </div>
@@ -166,17 +167,17 @@ export default function SetupPasswordClient() {
         {step === 'setup' && userInfo && (
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="text-center space-y-2">
-              <div className="w-16 h-16 bg-[var(--color-ocean-500)]/20 border border-[var(--color-ocean-500)]/30 rounded-icon flex items-center justify-center mx-auto">
-                <ShieldCheck className="w-8 h-8 text-[var(--color-ocean-500)]" />
+              <div className="w-14 h-14 bg-[#1F5F8B]/10 border border-[#1F5F8B]/20 rounded-icon flex items-center justify-center mx-auto">
+                <ShieldCheck className="w-7 h-7 text-[#1F5F8B]" />
               </div>
-              <h1 className="text-xl font-bold text-white font-heading">Complete Your Admin Account</h1>
-              <p className="text-sm text-[var(--color-text-secondary)]">
+              <h1 className="text-xl font-bold text-[#07111C] font-sora">Complete Your Admin Account</h1>
+              <p className="text-sm text-[#4A5568]">
                 Your email has been verified. Set your password to finish setup.
               </p>
             </div>
 
             {/* Account Info */}
-            <div className="rounded-panel bg-[var(--color-surface)] border border-[var(--color-border)] divide-y divide-[var(--color-border)]">
+            <div className="rounded-panel bg-[#F7F9FC] border border-slate-200 divide-y divide-slate-200">
               {[
                 ['Email', userInfo.email],
                 ['Username', `@${userInfo.username}`],
@@ -184,11 +185,11 @@ export default function SetupPasswordClient() {
                 ['Status', userInfo.status],
               ].map(([label, value]) => (
                 <div key={label} className="flex justify-between items-center px-4 py-2.5">
-                  <span className="text-[11px] text-[var(--color-text-secondary)] font-mono uppercase">{label}</span>
+                  <span className="text-[11px] text-[#4A5568] font-space-grotesk uppercase">{label}</span>
                   <span className={`text-sm font-bold ${
-                    label === 'Status' ? 'text-emerald-400' :
-                    label === 'Role' ? 'text-[var(--color-ocean-400)]' :
-                    'text-white'
+                    label === 'Status' ? 'text-emerald-600' :
+                    label === 'Role' ? 'text-[#1F5F8B]' :
+                    'text-[#07111C]'
                   }`}>{value}</span>
                 </div>
               ))}
@@ -197,36 +198,36 @@ export default function SetupPasswordClient() {
             {/* Password Input */}
             <div className="space-y-3">
               <div className="relative">
-                <label className="block text-xs font-bold text-white mb-1.5 uppercase font-mono">Create Password</label>
+                <label className="block text-xs font-semibold text-[#07111C] mb-1.5 uppercase font-space-grotesk">Create Password</label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)]" />
+                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#4A5568]" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => { setPassword(e.target.value); setPasswordErrors([]); }}
                     placeholder="Enter your password"
-                    className="w-full pl-10 pr-10 py-3 rounded-input bg-[var(--color-surface)] border border-[var(--color-border)] text-white text-sm outline-none focus:border-[var(--color-ocean-500)] transition-colors"
+                    className="w-full pl-10 pr-10 py-3 rounded-input bg-[#F7F9FC] border border-slate-200 text-[#07111C] text-sm outline-none focus:border-[#1F5F8B] transition-colors"
                     required
                   />
-                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)] hover:text-white cursor-pointer">
+                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4A5568] hover:text-[#07111C] cursor-pointer">
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
               <div className="relative">
-                <label className="block text-xs font-bold text-white mb-1.5 uppercase font-mono">Confirm Password</label>
+                <label className="block text-xs font-semibold text-[#07111C] mb-1.5 uppercase font-space-grotesk">Confirm Password</label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)]" />
+                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#4A5568]" />
                   <input
                     type={showConfirm ? 'text' : 'password'}
                     value={confirmPassword}
                     onChange={(e) => { setConfirmPassword(e.target.value); setPasswordErrors([]); }}
                     placeholder="Confirm your password"
-                    className="w-full pl-10 pr-10 py-3 rounded-input bg-[var(--color-surface)] border border-[var(--color-border)] text-white text-sm outline-none focus:border-[var(--color-ocean-500)] transition-colors"
+                    className="w-full pl-10 pr-10 py-3 rounded-input bg-[#F7F9FC] border border-slate-200 text-[#07111C] text-sm outline-none focus:border-[#1F5F8B] transition-colors"
                     required
                   />
-                  <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)] hover:text-white cursor-pointer">
+                  <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4A5568] hover:text-[#07111C] cursor-pointer">
                     {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
@@ -235,7 +236,7 @@ export default function SetupPasswordClient() {
               {/* Password Strength Checks */}
               <div className="grid grid-cols-2 gap-1.5 pt-1">
                 {passwordChecks.map((check) => (
-                  <div key={check.label} className={`flex items-center gap-1.5 text-[10px] ${check.pass ? 'text-emerald-400' : 'text-[var(--color-text-secondary)]'}`}>
+                  <div key={check.label} className={`flex items-center gap-1.5 text-[10px] ${check.pass ? 'text-emerald-600 font-medium' : 'text-[#4A5568]'}`}>
                     {check.pass ? <CheckCircle2 className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
                     <span>{check.label}</span>
                   </div>
@@ -244,9 +245,9 @@ export default function SetupPasswordClient() {
 
               {/* Password Errors */}
               {passwordErrors.length > 0 && (
-                <div className="p-3 rounded-panel bg-rose-500/15 border border-rose-500/30">
+                <div className="p-3 rounded-panel bg-rose-500/10 border border-rose-500/20">
                   {passwordErrors.map((err) => (
-                    <p key={err} className="text-rose-400 text-xs flex items-center gap-1">
+                    <p key={err} className="text-rose-600 text-xs flex items-center gap-1">
                       <XCircle className="w-3 h-3 shrink-0" />
                       {err}
                     </p>
@@ -255,7 +256,7 @@ export default function SetupPasswordClient() {
               )}
             </div>
 
-            <Button type="submit" className="w-full h-12" isLoading={saving}>
+            <Button type="submit" className="w-full h-12 bg-[#07111C] hover:bg-[#1F5F8B] text-white font-semibold border border-[#D8C4A5]/30" isLoading={saving}>
               {saving ? 'Setting Up Account...' : 'Complete Account Setup'}
             </Button>
           </form>
@@ -264,18 +265,18 @@ export default function SetupPasswordClient() {
         {/* Complete */}
         {step === 'complete' && (
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center space-y-6">
-            <div className="w-24 h-24 bg-emerald-500/20 border border-emerald-500/30 rounded-icon flex items-center justify-center mx-auto">
-              <ShieldCheck className="w-12 h-12 text-emerald-400" />
+            <div className="w-20 h-20 bg-emerald-500/10 border border-emerald-500/20 rounded-icon flex items-center justify-center mx-auto">
+              <ShieldCheck className="w-10 h-10 text-emerald-600" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-white mb-2 font-heading">Account Activated ✓</h1>
-              <p className="text-[var(--color-text-secondary)] leading-relaxed">
+              <h1 className="text-2xl font-bold text-[#07111C] mb-2 font-sora">Account Activated</h1>
+              <p className="text-[#4A5568] leading-relaxed text-sm">
                 Your NEWSIM Administrator account is now active. You can log in with your email and the password you just created.
               </p>
             </div>
             <Button
               onClick={() => router.push('/login')}
-              className="w-full h-12 flex items-center justify-center gap-2"
+              className="w-full h-12 flex items-center justify-center gap-2 bg-[#07111C] hover:bg-[#1F5F8B] text-white font-semibold border border-[#D8C4A5]/30"
             >
               Continue to Admin Login
               <ArrowRight className="w-4 h-4" />

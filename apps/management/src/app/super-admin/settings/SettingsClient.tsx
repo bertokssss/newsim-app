@@ -269,7 +269,7 @@ export default function SettingsClient() {
   if (isLoading && settings.length === 0) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="h-7 w-64 bg-slate-200 dark:bg-slate-800 rounded-input" />
             <div className="h-4 w-96 max-w-full bg-slate-100 dark:bg-slate-800/60 rounded" />
@@ -279,10 +279,10 @@ export default function SettingsClient() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-3 space-y-2">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-11 w-full bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 rounded-button" />
+              <div key={i} className="h-11 w-full bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 rounded-button" />
             ))}
           </div>
-          <div className="lg:col-span-9 p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
+          <div className="lg:col-span-9 p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-4">
             <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
             {[1, 2, 3, 4].map((j) => (
               <div key={j} className="h-16 w-full bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
@@ -306,7 +306,7 @@ export default function SettingsClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.5, ease: easeCurve }}
-        className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
+        className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200"
       >
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
@@ -384,7 +384,7 @@ export default function SettingsClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, ease: easeCurve }}
-              className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 transition-colors duration-200"
+              className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 transition-colors duration-200"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
@@ -547,7 +547,7 @@ export default function SettingsClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-20px' }}
             transition={{ duration: 0.45, ease: easeCurve }}
-            className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 transition-colors duration-200"
+            className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4 transition-colors duration-200"
           >
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Change Super Admin Password</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -605,7 +605,7 @@ export default function SettingsClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-20px' }}
             transition={{ duration: 0.45, ease: easeCurve }}
-            className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-200"
+            className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-200"
           >
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white font-heading">Active Privileged Sessions</h3>
@@ -628,7 +628,7 @@ export default function SettingsClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, ease: easeCurve }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
         >
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Authentication & Session Lifetime Policies</h3>
@@ -674,7 +674,7 @@ export default function SettingsClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, ease: easeCurve }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
         >
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Brute-Force Defense & Account Lockout Policies</h3>
@@ -731,7 +731,7 @@ export default function SettingsClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, ease: easeCurve }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6 transition-colors duration-200"
         >
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Security & Digest Notification Triggers</h3>

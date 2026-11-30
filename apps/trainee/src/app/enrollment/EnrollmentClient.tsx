@@ -387,7 +387,7 @@ export default function EnrollmentClient() {
       )}
 
       {/* Active Enrollments Section */}
-      <div className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
+      <div className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
         <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <FileSpreadsheet className="w-4 h-4 text-sky-500" />
@@ -567,7 +567,7 @@ export default function EnrollmentClient() {
               className={`flex items-center gap-2 px-4 py-2 rounded-button text-xs font-mono font-bold transition-all ${
                 activeCatalogTab === 'COURSES'
                   ? 'bg-sky-600 hover:bg-sky-700 text-white shadow-sm'
-                  : 'bg-white dark:bg-[#0c1a2c] text-slate-600 dark:text-[#CBD5E1] border border-slate-200/80 dark:border-slate-800 hover:text-slate-900'
+                  : 'bg-white dark:bg-[#0E1B2A] text-slate-600 dark:text-[#CBD5E1] border border-slate-200/80 dark:border-slate-800 hover:text-slate-900'
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -579,7 +579,7 @@ export default function EnrollmentClient() {
               className={`flex items-center gap-2 px-4 py-2 rounded-button text-xs font-mono font-bold transition-all ${
                 activeCatalogTab === 'PACKAGES'
                   ? 'bg-sky-600 hover:bg-sky-700 text-white shadow-sm'
-                  : 'bg-white dark:bg-[#0c1a2c] text-slate-600 dark:text-[#CBD5E1] border border-slate-200/80 dark:border-slate-800 hover:text-slate-900'
+                  : 'bg-white dark:bg-[#0E1B2A] text-slate-600 dark:text-[#CBD5E1] border border-slate-200/80 dark:border-slate-800 hover:text-slate-900'
               }`}
             >
               <Package className="w-4 h-4" />
@@ -601,7 +601,7 @@ export default function EnrollmentClient() {
                   className={`px-3 py-1.5 rounded-button text-[11px] font-mono font-bold transition-all cursor-pointer ${
                     categoryFilter === cat.id
                       ? 'bg-slate-900 text-white dark:bg-sky-600'
-                      : 'bg-white dark:bg-[#0c1a2c] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-100'
+                      : 'bg-white dark:bg-[#0E1B2A] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-800 hover:bg-slate-100'
                   }`}
                 >
                   {cat.label}
@@ -614,7 +614,7 @@ export default function EnrollmentClient() {
                   placeholder="Search courses..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-8 pr-3 py-1.5 rounded-search bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:border-slate-200/80 dark:border-slate-800"
+                  className="pl-8 pr-3 py-1.5 rounded-search bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:border-slate-200/80 dark:border-slate-800"
                 />
               </div>
             </div>
@@ -627,7 +627,7 @@ export default function EnrollmentClient() {
             {loading ? (
               <div className="py-12 text-center text-xs font-mono text-slate-400">Loading courses from database...</div>
             ) : filteredCourses.length === 0 ? (
-              <div className="py-12 text-center text-xs font-mono text-slate-400 bg-white dark:bg-[#0c1a2c] rounded-card border border-slate-200/80 dark:border-slate-800">
+              <div className="py-12 text-center text-xs font-mono text-slate-400 bg-white dark:bg-[#0E1B2A] rounded-card border border-slate-200/80 dark:border-slate-800">
                 No courses found matching your criteria.
               </div>
             ) : (
@@ -645,7 +645,7 @@ export default function EnrollmentClient() {
                   return (
                     <div
                       key={c.id}
-                      className="w-full p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-sky-500/40 hover:shadow-md transition-all group relative overflow-hidden"
+                      className="w-full p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-sky-500/40 hover:shadow-md transition-all group relative overflow-hidden"
                     >
                       <div className="space-y-2 mb-4">
                         <div className="flex items-center justify-between gap-1">
@@ -725,7 +725,7 @@ export default function EnrollmentClient() {
         {activeCatalogTab === 'PACKAGES' && (
           <div>
             {availablePackages.length === 0 ? (
-              <div className="py-12 text-center text-xs font-mono text-slate-400 bg-white dark:bg-[#0c1a2c] rounded-card border border-slate-200/80 dark:border-slate-800">
+              <div className="py-12 text-center text-xs font-mono text-slate-400 bg-white dark:bg-[#0E1B2A] rounded-card border border-slate-200/80 dark:border-slate-800">
                 No course packages currently available.
               </div>
             ) : (
@@ -738,7 +738,7 @@ export default function EnrollmentClient() {
                   return (
                     <div
                       key={pkg.id}
-                      className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-sky-500/40 transition-all relative overflow-hidden"
+                      className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-sky-500/40 transition-all relative overflow-hidden"
                     >
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">

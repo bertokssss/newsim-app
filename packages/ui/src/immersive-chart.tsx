@@ -88,7 +88,7 @@ export function ImmersiveChartFrame({
                 left: { duration, ease: [0.22, 1, 0.36, 1] },
                 opacity: { duration: duration * 0.95, ease: 'easeIn' },
               }}
-              className="pointer-events-none absolute top-0 bottom-0 w-10 -translate-x-1/2 bg-gradient-to-r from-transparent via-sky-400/20 to-transparent"
+              className="pointer-events-none absolute top-0 bottom-0 w-10 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#5FA8D3]/20 to-transparent"
             />
           )}
         </motion.div>

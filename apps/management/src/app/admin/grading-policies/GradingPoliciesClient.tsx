@@ -205,7 +205,7 @@ export default function GradingPoliciesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
@@ -235,7 +235,7 @@ export default function GradingPoliciesClient() {
       {/* Telemetry Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
         {/* Active Policies */}
-        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold uppercase tracking-wider bg-blue-500/10 text-blue-700 dark:text-blue-300">
               Active Formulas
@@ -249,7 +249,7 @@ export default function GradingPoliciesClient() {
         </div>
 
         {/* Standard Institutional Weights */}
-        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-emerald-200/60 dark:border-emerald-900/50 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-emerald-200/60 dark:border-emerald-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
               Default Weighting
@@ -263,7 +263,7 @@ export default function GradingPoliciesClient() {
         </div>
 
         {/* Passing Benchmark */}
-        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-amber-200/60 dark:border-amber-900/50 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-amber-200/60 dark:border-amber-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-300">
               Passing Standard
@@ -277,7 +277,7 @@ export default function GradingPoliciesClient() {
         </div>
 
         {/* Mandatory Attendance Requirement */}
-        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-purple-200/60 dark:border-purple-900/50 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-purple-200/60 dark:border-purple-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold uppercase tracking-wider bg-purple-500/10 text-purple-700 dark:text-purple-300">
               Attendance Rule
@@ -292,7 +292,7 @@ export default function GradingPoliciesClient() {
       </div>
 
       {/* Search and Filters Bar */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center justify-between gap-4">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -309,13 +309,13 @@ export default function GradingPoliciesClient() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {loading ? (
           [1, 2, 3, 4].map((i) => (
-            <div key={i} className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4 animate-pulse">
+            <div key={i} className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-4 animate-pulse">
               <div className="flex items-center justify-between">
                 <div className="h-5 w-28 bg-slate-200 dark:bg-slate-800 rounded-badge" />
                 <div className="h-6 w-20 bg-slate-100 dark:bg-slate-800/60 rounded-badge" />
               </div>
               <div className="h-6 w-3/4 bg-slate-200 dark:bg-slate-800 rounded-panel" />
-              <div className="grid grid-cols-3 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 <div className="h-14 bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
                 <div className="h-14 bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
                 <div className="h-14 bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
@@ -323,7 +323,7 @@ export default function GradingPoliciesClient() {
             </div>
           ))
         ) : filtered.length === 0 ? (
-          <div className="col-span-2 py-12 text-center text-slate-400 font-mono text-xs">
+          <div className="col-span-full py-12 text-center text-slate-400 font-space-grotesk text-xs">
             No grading policies configured.
           </div>
         ) : (
@@ -346,7 +346,7 @@ export default function GradingPoliciesClient() {
                 key={p.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4 relative overflow-hidden"
+                className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4 relative overflow-hidden"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -480,7 +480,7 @@ export default function GradingPoliciesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-xl bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="space-y-0.5">

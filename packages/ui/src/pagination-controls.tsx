@@ -119,7 +119,7 @@ export function PaginationControls({
               aria-label="Rows per page"
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
-              className="h-7 rounded-input border border-[var(--color-input-border)] bg-[var(--color-input-bg)] px-2 text-xs font-semibold text-[var(--color-text-primary)] outline-none focus:border-[#1F5F8B] dark:focus:border-[#5FA8D3] cursor-pointer"
+              className="compact-select h-7 rounded-input border border-[var(--color-input-border)] bg-[var(--color-input-bg)] px-2 text-xs font-semibold text-[var(--color-text-primary)] outline-none focus:border-[#1F5F8B] dark:focus:border-[#5FA8D3] cursor-pointer"
             >
               {pageSizeOptions.map((opt) => (
                 <option key={opt} value={opt}>

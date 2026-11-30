@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function SuperAdminLoginPage() {
   return (
-    <main className="min-h-screen bg-[var(--color-navy-950)]">
+    <main className="min-h-screen bg-[#07111C]">
       <Suspense fallback={<div>Loading...</div>}>
         <AdminLoginClient />
       </Suspense>

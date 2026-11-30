@@ -312,7 +312,7 @@ function FileDropzone({
               <button
                 type="button"
                 onClick={() => inputRef.current?.click()}
-                className="px-2.5 py-1 rounded-button text-[11px] font-semibold bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600 transition-colors"
+                className="px-2.5 py-1 rounded-button text-[11px] font-semibold bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-emerald-600 transition-colors"
               >
                 Change
               </button>
@@ -1417,21 +1417,21 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
   if (loading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="p-6 sm:p-8 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
+        <div className="p-6 sm:p-8 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-4">
           <div className="h-4 w-32 bg-slate-200 dark:bg-slate-800 rounded-badge" />
           <div className="h-8 w-80 max-w-full bg-slate-200 dark:bg-slate-800 rounded-panel" />
           <div className="h-4 w-2/3 bg-slate-100 dark:bg-slate-800/60 rounded-md" />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div key={i} className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-3">
               <div className="h-4 w-28 bg-slate-200 dark:bg-slate-800 rounded" />
               <div className="h-7 w-20 bg-slate-200 dark:bg-slate-800 rounded-panel" />
               <div className="h-3 w-36 bg-slate-100 dark:bg-slate-800/60 rounded" />
             </div>
           ))}
         </div>
-        <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
+        <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-4">
           <div className="h-6 w-48 bg-slate-200 dark:bg-slate-800 rounded-panel" />
           {[1, 2, 3, 4].map((j) => (
             <div key={j} className="h-14 w-full bg-slate-100 dark:bg-slate-800/50 rounded-panel" />
@@ -1443,7 +1443,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
 
   if (!data || !data.course) {
     return (
-      <div className="max-w-2xl mx-auto my-12 p-8 rounded-card bg-white dark:bg-[#0c1a2c] border border-rose-500/20 shadow-xl text-center space-y-4">
+      <div className="max-w-2xl mx-auto my-12 p-8 rounded-card bg-white dark:bg-[#0E1B2A] border border-rose-500/20 shadow-xl text-center space-y-4">
         <div className="w-12 h-12 rounded-icon bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
           <AlertCircle className="w-6 h-6" />
         </div>
@@ -1481,7 +1481,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         <div className="flex items-center gap-4">
           <Link
             href="/admin/courses"
-            className="p-2 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-emerald-500 transition-colors"
+            className="p-2 rounded-button bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-emerald-500 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -1549,7 +1549,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
 
       {/* Professional Course Overview Specs */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
             <Clock className="w-3.5 h-3.5 text-emerald-500" />
             <span>Duration</span>
@@ -1562,7 +1562,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           </div>
         </div>
 
-        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
             <Users className="w-3.5 h-3.5 text-blue-500" />
             <span>Class Capacity</span>
@@ -1578,7 +1578,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           </div>
         </div>
 
-        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
             <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
             <span>Tuition Rate</span>
@@ -1589,7 +1589,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           <div className="text-[10px] text-slate-400 font-mono">Standard Course Fee</div>
         </div>
 
-        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <div className="p-3.5 rounded-icon bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
             <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
             <span>Status</span>
@@ -1604,7 +1604,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       </div>
 
       {/* Course Schedule Partition & Training Roadmap */}
-      <div className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+      <div className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-icon bg-gradient-to-br from-emerald-500/20 to-blue-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/30 shrink-0">
@@ -1930,7 +1930,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
 
           {/* Live Direct Upload Progress with Running Line and Percentage */}
           {activeUploads.length > 0 && activeUploads.map((upload) => (
-            <div key={upload.id} className="p-4 rounded-panel border-2 border-blue-500/40 bg-white dark:bg-[#0c1a2c] shadow-lg shadow-blue-500/10 space-y-3 animate-in fade-in duration-200">
+            <div key={upload.id} className="p-4 rounded-panel border-2 border-blue-500/40 bg-white dark:bg-[#0E1B2A] shadow-lg shadow-blue-500/10 space-y-3 animate-in fade-in duration-200">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <div
@@ -2000,7 +2000,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           ))}
 
           {materials.length === 0 ? (
-            <div className="p-8 md:p-12 text-center border-2 border-dashed rounded-card transition-all duration-200 select-none space-y-5 border-slate-300 dark:border-slate-800 bg-white/50 dark:bg-[#0c1a2c]">
+            <div className="p-8 md:p-12 text-center border-2 border-dashed rounded-card transition-all duration-200 select-none space-y-5 border-slate-300 dark:border-slate-800 bg-white/50 dark:bg-[#0E1B2A]">
               {/* Drag and Drop Zone */}
               <div
                 onDragOver={(e) => {
@@ -2072,7 +2072,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-slate-200 dark:border-slate-800" />
                 </div>
-                <div className="relative px-3 bg-white/50 dark:bg-[#0c1a2c] text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                <div className="relative px-3 bg-white/50 dark:bg-[#0E1B2A] text-[11px] font-mono text-slate-400 uppercase tracking-wider">
                   Or Paste External Link in Placeholder
                 </div>
               </div>
@@ -2113,7 +2113,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           ) : (
             <div className="space-y-3">
               {/* Quick Drop & Paste Link in Placeholder */}
-              <div className="p-3.5 rounded-panel border-2 border-dashed border-slate-300 dark:border-slate-800 bg-white/40 dark:bg-[#0c1a2c] space-y-3">
+              <div className="p-3.5 rounded-panel border-2 border-dashed border-slate-300 dark:border-slate-800 bg-white/40 dark:bg-[#0E1B2A] space-y-3">
                 <div
                   onDragOver={(e) => {
                     e.preventDefault();
@@ -2213,7 +2213,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               {materials.map((mat) => (
                 <div
                   key={mat.id}
-                  className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-emerald-500/40 transition-colors"
+                  className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-emerald-500/40 transition-colors"
                 >
                   <div className="flex items-start gap-3">
                     <div
@@ -2338,7 +2338,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
             {procedures.map((step, idx) => (
               <div
                 key={step.id}
-                className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:border-blue-500/40 transition-colors"
+                className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs relative flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:border-blue-500/40 transition-colors"
               >
                 <div className="flex items-start gap-3.5 flex-1">
                   {/* Step Number Circle */}
@@ -2460,7 +2460,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
           </div>
 
           {assessments.length === 0 ? (
-            <div className="p-12 text-center border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-card bg-white/50 dark:bg-[#0c1a2c] space-y-3">
+            <div className="p-12 text-center border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-card bg-white/50 dark:bg-[#0E1B2A] space-y-3">
               <GraduationCap className="w-10 h-10 text-slate-400 mx-auto" />
               <div>
                 <h3 className="font-bold text-sm text-slate-800 dark:text-slate-200">No Assessments Created Yet</h3>
@@ -2492,7 +2492,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               {assessments.map((asm) => (
                 <div
                   key={asm.id}
-                  className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-amber-500/40 transition-colors"
+                  className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-amber-500/40 transition-colors"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2613,7 +2613,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               {modules.map((mod: any, idx: number) => (
                 <div
                   key={mod.id}
-                  className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+                  className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
                 >
                   <div className="flex items-start justify-between">
                     <div>
@@ -2747,7 +2747,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -2875,7 +2875,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -2997,7 +2997,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         {moduleModal && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setModuleModal(false)} />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-md bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">{editingModuleId ? 'Edit Curriculum Module' : 'New Curriculum Module'}</h3>
                 <button onClick={() => setModuleModal(false)} className="text-slate-400 hover:text-slate-900"><X className="w-5 h-5" /></button>
@@ -3023,7 +3023,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         {lessonModal.open && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setLessonModal({open: false, moduleId: null})} />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-md bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">Upload Module Lesson</h3>
                 <button onClick={() => setLessonModal({open: false, moduleId: null})} className="text-slate-400 hover:text-slate-900"><X className="w-5 h-5" /></button>
@@ -3097,7 +3097,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
-              className="relative w-full max-w-4xl max-h-[90vh] flex flex-col bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal shadow-2xl z-10 overflow-hidden"
+              className="relative w-full max-w-4xl max-h-[90vh] flex flex-col bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal shadow-2xl z-10 overflow-hidden"
             >
               {/* Modal Header */}
               <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3 bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent shrink-0">
@@ -3456,7 +3456,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                                   className={`p-2 rounded-panel text-xs flex items-center justify-between gap-2 border ${
                                     choice.is_correct
                                       ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-semibold'
-                                      : 'bg-white dark:bg-[#0c1a2c] border-slate-200/60 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                                      : 'bg-white dark:bg-[#0E1B2A] border-slate-200/60 dark:border-slate-800 text-slate-600 dark:text-slate-400'
                                   }`}
                                 >
                                   <div className="flex items-center gap-2 min-w-0 flex-1">

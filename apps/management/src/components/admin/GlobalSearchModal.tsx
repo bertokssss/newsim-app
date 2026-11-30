@@ -169,11 +169,11 @@ export function GlobalSearchModal({
             initial={{ scale: 0.95, opacity: 0, y: -15 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: -15 }}
-            className="relative w-full max-w-2xl rounded-modal bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden z-10 text-slate-900 dark:text-white"
+            className="relative w-full max-w-2xl rounded-modal bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden z-10 text-slate-900 dark:text-white"
           >
             {/* Input Bar */}
-            <div className="flex items-center px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0c1a2c]">
-              <Search className="w-5 h-5 text-sky-500 shrink-0 mr-3" />
+            <div className="flex items-center px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0E1B2A]">
+              <Search className="w-5 h-5 text-[#1F5F8B] dark:text-[#5FA8D3] shrink-0 mr-3" />
               <input
                 type="text"
                 placeholder={
@@ -186,10 +186,10 @@ export function GlobalSearchModal({
                 autoFocus
                 className="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-400 outline-none"
               />
-              {isLoading && <Loader2 className="w-4 h-4 animate-spin text-sky-500 mr-2" />}
+              {isLoading && <Loader2 className="w-4 h-4 animate-spin text-[#1F5F8B] dark:text-[#5FA8D3] mr-2" />}
               <button
                 onClick={onClose}
-                className="p-1 rounded-button text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+                className="p-1 rounded-button text-slate-400 hover:text-[#07111C] dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
                 aria-label="Close search"
               >
                 <X className="w-5 h-5" />
@@ -303,14 +303,14 @@ export function GlobalSearchModal({
               {/* Enrollments Section (Supabase) */}
               {results.enrollments.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[10px] font-mono uppercase font-bold text-sky-600 dark:text-sky-400 px-2 flex items-center gap-1.5">
+                  <div className="text-[10px] font-mono uppercase font-bold text-[#1F5F8B] dark:text-[#D8C4A5] px-2 flex items-center gap-1.5">
                     <FileSpreadsheet className="w-3.5 h-3.5" /> Enrollments ({results.enrollments.length})
                   </div>
                   {results.enrollments.map((e) => (
                     <div
                       key={e.id}
                       onClick={() => handleNavigate(e.link)}
-                      className="p-2.5 rounded-navigation hover:bg-slate-50 dark:hover:bg-white/5 flex items-center justify-between cursor-pointer text-xs group transition-colors border border-transparent hover:border-sky-500/30"
+                      className="p-2.5 rounded-navigation hover:bg-slate-50 dark:hover:bg-white/5 flex items-center justify-between cursor-pointer text-xs group transition-colors border border-transparent hover:border-[#1F5F8B]/35 dark:hover:border-[#D8C4A5]/35"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <UserAvatar
@@ -318,10 +318,10 @@ export function GlobalSearchModal({
                           name={e.title}
                           alt={e.title || 'Trainee'}
                           className="w-8 h-8 rounded-full"
-                          fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
+                          fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5] text-[10px] font-bold"
                         />
                         <div className="min-w-0">
-                          <div className="font-bold text-slate-900 dark:text-[#F8FAFC] group-hover:text-sky-500 transition-colors truncate">
+                          <div className="font-bold text-slate-900 dark:text-[#F8FAFC] group-hover:text-[#1F5F8B] dark:text-[#5FA8D3] transition-colors truncate">
                             {e.title}
                           </div>
                           <div className="text-[11px] text-slate-400 font-mono truncate">{e.subtitle}</div>
@@ -329,7 +329,7 @@ export function GlobalSearchModal({
                       </div>
                       <div className="flex items-center gap-2">
                         {e.status && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-badge font-mono font-medium bg-sky-500/15 text-sky-400 border border-sky-500/30">
+                          <span className="text-[10px] px-2 py-0.5 rounded-badge font-mono font-medium bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/30 dark:border-[#D8C4A5]/30">
                             {e.status}
                           </span>
                         )}
@@ -479,9 +479,9 @@ export function GlobalSearchModal({
             </div>
 
             {/* Footer */}
-            <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#0c1a2c] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+            <div className="px-4 py-2.5 bg-slate-50 dark:bg-[#0E1B2A] border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono">
               <span>Press <kbd className="px-1.5 py-0.5 rounded-badge bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px]">ESC</kbd> to close</span>
-              <span className="text-sky-600 dark:text-sky-400 font-bold text-[10px]">NEWSIM Operational Search</span>
+              <span className="text-[#1F5F8B] dark:text-[#D8C4A5] font-bold text-[10px]">NEWSIM Operational Search</span>
             </div>
           </motion.div>
         </div>

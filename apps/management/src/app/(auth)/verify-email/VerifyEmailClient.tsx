@@ -41,35 +41,36 @@ export default function VerifyEmailClient() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[var(--color-navy-950)] flex items-center justify-center p-4 relative">
+    <div className="min-h-screen w-full bg-[#07111C] flex items-center justify-center p-4 relative overflow-hidden">
       
       {/* Background Decor */}
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_var(--color-navy-800)_0%,_transparent_50%)] opacity-40" />
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_rgba(31,95,139,0.32)_0%,_transparent_55%)]" />
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(216,196,165,0.08)_0%,_transparent_55%)]" />
 
       <motion.div 
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-md bg-[var(--color-navy-900)]/90 backdrop-blur-md rounded-card overflow-hidden shadow-2xl border border-[var(--color-border)] relative z-10 p-8 sm:p-12 text-center"
+        className="w-full max-w-md bg-white rounded-card overflow-hidden shadow-2xl border border-[#D8C4A5]/30 relative z-10 p-6 sm:p-10 text-center"
       >
         
         {!verified ? (
           <>
-            <div className="w-20 h-20 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-icon flex items-center justify-center mx-auto mb-8">
-              <Mail className="w-10 h-10 text-[var(--color-ocean-400)]" />
+            <div className="w-16 h-16 bg-[#1F5F8B]/10 border border-[#1F5F8B]/20 rounded-icon flex items-center justify-center mx-auto mb-6 text-[#1F5F8B]">
+              <Mail className="w-8 h-8" />
             </div>
 
-            <h1 className="text-2xl font-bold text-white mb-3 font-heading">Verify Your Email</h1>
-            <p className="text-[var(--color-text-secondary)] mb-8 leading-relaxed">
+            <h1 className="text-2xl font-bold text-[#07111C] mb-3 font-sora">Verify Your Email</h1>
+            <p className="text-[#4A5568] mb-8 leading-relaxed text-sm">
               We've sent a verification link to your email address.
               <br />
-              <strong className="text-white font-medium mt-2 block">j••••••@gmail.com</strong>
+              <strong className="text-[#07111C] font-semibold mt-2 block">j••••••@gmail.com</strong>
             </p>
 
             <div className="space-y-4">
               <Button 
                 onClick={handleSimulateVerify}
-                className="w-full h-12"
+                className="w-full h-12 bg-[#07111C] hover:bg-[#1F5F8B] text-white font-semibold border border-[#D8C4A5]/30"
                 isLoading={verifying}
               >
                 {verifying ? "Verifying..." : "Open Email App"}
@@ -79,14 +80,14 @@ export default function VerifyEmailClient() {
                 variant="secondary"
                 onClick={handleResend}
                 disabled={cooldown > 0}
-                className="w-full h-12"
+                className="w-full h-12 border border-slate-200 text-[#07111C]"
               >
                 {cooldown > 0 ? `Resend available in 00:${cooldown.toString().padStart(2, '0')}` : "Resend Verification Email"}
               </Button>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[var(--color-border)]">
-              <Link href="/login" className="text-sm text-[var(--color-text-secondary)] hover:text-white transition-colors">
+            <div className="mt-8 pt-6 border-t border-slate-200">
+              <Link href="/login" className="text-sm text-[#1F5F8B] font-semibold hover:text-[#07111C] transition-colors">
                 Return to Management Login
               </Link>
             </div>
@@ -96,20 +97,20 @@ export default function VerifyEmailClient() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
           >
-            <div className="w-24 h-24 bg-[var(--color-ocean-500)]/20 border border-[var(--color-ocean-500)]/30 rounded-icon flex items-center justify-center mx-auto mb-8">
-              <ShieldCheck className="w-12 h-12 text-[var(--color-ocean-500)]" />
+            <div className="w-20 h-20 bg-[#1F5F8B]/10 border border-[#1F5F8B]/20 rounded-icon flex items-center justify-center mx-auto mb-6 text-[#1F5F8B]">
+              <ShieldCheck className="w-10 h-10" />
             </div>
 
-            <h1 className="text-2xl font-bold text-white mb-3 font-heading">Email Verified</h1>
-            <p className="text-[var(--color-text-secondary)] mb-10 leading-relaxed">
-              Your NEWSIM trainee account is ready.
+            <h1 className="text-2xl font-bold text-[#07111C] mb-3 font-sora">Email Verified</h1>
+            <p className="text-[#4A5568] mb-10 leading-relaxed text-sm">
+              Your NEWSIM account is ready.
             </p>
 
             <Button 
               onClick={handleContinue}
-              className="w-full h-12 flex items-center justify-center gap-2"
+              className="w-full h-12 flex items-center justify-center gap-2 bg-[#07111C] hover:bg-[#1F5F8B] text-white font-semibold border border-[#D8C4A5]/30"
             >
-              Continue to Trainee Portal
+              Continue to Management Portal
               <ArrowRight className="w-4 h-4" />
             </Button>
           </motion.div>

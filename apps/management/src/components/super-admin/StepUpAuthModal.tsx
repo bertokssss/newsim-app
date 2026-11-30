@@ -82,7 +82,7 @@ export function StepUpAuthModal({
             initial={{ scale: 0.95, opacity: 0, y: 15 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 15 }}
-            className="relative w-full max-w-md rounded-dialog bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 p-6 shadow-2xl z-10 text-slate-900 dark:text-slate-100"
+            className="relative w-full max-w-md rounded-dialog bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 p-6 shadow-2xl z-10 text-slate-900 dark:text-slate-100"
           >
             <button
               onClick={onClose}
@@ -127,7 +127,7 @@ export function StepUpAuthModal({
                     placeholder="Enter your current password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-10 py-2.5 rounded-input bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all shadow-2xs"
+                    className="w-full pl-10 pr-10 py-2.5 rounded-input bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-[#1F5F8B] focus:ring-2 focus:ring-[#1F5F8B]/20 transition-all shadow-2xs"
                     autoFocus
                     required
                   />
@@ -150,7 +150,7 @@ export function StepUpAuthModal({
                   type="submit"
                   variant="primary"
                   isLoading={isLoading}
-                  className="bg-sky-600 hover:bg-sky-700 text-white font-medium shadow-xs"
+                  className="bg-[#07111C] hover:bg-[#1F5F8B] dark:bg-[#1F5F8B] dark:hover:bg-[#2a73a3] text-white font-medium shadow-xs"
                 >
                   {isLoading ? 'Authorizing...' : 'Authorize Action'}
                 </Button>

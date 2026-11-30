@@ -146,7 +146,7 @@ export default function AnalyticsClient() {
     return (
       <div className="space-y-6 sm:space-y-8 animate-pulse pb-8">
         {/* Header Skeleton */}
-        <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2 w-full">
             <div className="h-8 w-72 bg-slate-200 dark:bg-slate-800 rounded-input" />
             <div className="h-4 w-96 max-w-full bg-slate-200 dark:bg-slate-800 rounded-badge" />
@@ -167,7 +167,7 @@ export default function AnalyticsClient() {
         {/* KPI Cards Skeleton */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div key={i} className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-3">
               <div className="h-3 w-32 bg-slate-200 dark:bg-slate-800 rounded" />
               <div className="h-8 w-20 bg-slate-200 dark:bg-slate-800 rounded-input" />
               <div className="h-3 w-28 bg-slate-200 dark:bg-slate-800 rounded" />
@@ -176,7 +176,7 @@ export default function AnalyticsClient() {
         </div>
 
         {/* Chart Panel Skeleton */}
-        <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
+        <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-4">
           <div className="space-y-2">
             <div className="h-5 w-64 bg-slate-200 dark:bg-slate-800 rounded" />
             <div className="h-4 w-48 bg-slate-200 dark:bg-slate-800 rounded" />
@@ -222,7 +222,7 @@ export default function AnalyticsClient() {
   return (
     <div className="space-y-6">
       {/* Header & Filter Controls */}
-      <div className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors duration-200">
+      <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors duration-200">
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
             <span>Global System Analytics</span>
@@ -332,7 +332,7 @@ export default function AnalyticsClient() {
                   key={kpi.label}
                   variants={cascadeItem}
                   whileHover={{ y: -2, transition: { duration: 0.2 } }}
-                  className="relative p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all overflow-hidden"
+                  className="relative p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all overflow-hidden"
                 >
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider">{kpi.label}</span>
                   <div className={`text-2xl font-bold ${kpi.valueColor} mt-1 font-heading`}>{kpi.value}</div>
@@ -349,7 +349,7 @@ export default function AnalyticsClient() {
               onViewportEnter={() => setChartInView(true)}
               transition={{ duration: 0.45, ease: easeOutCurve }}
             >
-              <Card className="bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs">
+              <Card className="bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs">
                 <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                   <div>
                     <CardTitle className="flex flex-wrap items-center gap-2">
@@ -627,7 +627,7 @@ export default function AnalyticsClient() {
                   viewport={{ once: true, margin: '-20px' }}
                   transition={{ duration: 0.4, delay: idx * 0.06, ease: easeCurve }}
                   whileHover={{ y: -2, transition: { duration: 0.2 } }}
-                  className="relative p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all overflow-hidden"
+                  className="relative p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all overflow-hidden"
                 >
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider">{item.label}</span>
                   <div className={`text-2xl font-bold ${item.color} mt-1 font-heading`}>{item.value}</div>
@@ -643,7 +643,7 @@ export default function AnalyticsClient() {
               viewport={{ once: true, margin: '-20px' }}
               onViewportEnter={() => setTrainingChartInView(true)}
               transition={{ duration: 0.45, ease: easeOutCurve }}
-              className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs space-y-4"
+              className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs space-y-4"
             >
               <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/50">
                 <div className="flex items-center gap-2">
@@ -681,7 +681,7 @@ export default function AnalyticsClient() {
                             if (!active || !payload?.length) return null;
                             const item = payload[0]?.payload || {};
                             return (
-                              <div className="rounded-tooltip bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3 shadow-xl text-xs font-mono space-y-1">
+                              <div className="rounded-tooltip bg-white/95 dark:bg-[#0E1B2A]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3 shadow-xl text-xs font-mono space-y-1">
                                 <div className="font-bold text-slate-900 dark:text-white">{item.code}: {item.name || item.title}</div>
                                 <div className="text-sky-600 dark:text-sky-400 font-bold">{(item.trainees || 0).toLocaleString()} Trainees Enrolled</div>
                                 <div className="text-emerald-600 dark:text-emerald-400 font-bold">{item.completionRate || 'N/A'} Completion Rate</div>
@@ -760,7 +760,7 @@ export default function AnalyticsClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-20px' }}
               transition={{ duration: 0.45, ease: easeCurve }}
-              className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6"
+              className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6"
             >
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Global Trainee Conversion Pipeline</h3>
@@ -832,7 +832,7 @@ export default function AnalyticsClient() {
                   viewport={{ once: true, margin: '-20px' }}
                   transition={{ duration: 0.4, delay: idx * 0.06, ease: easeCurve }}
                   whileHover={{ y: -2, transition: { duration: 0.2 } }}
-                  className="relative p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all overflow-hidden"
+                  className="relative p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all overflow-hidden"
                 >
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider">{item.label}</span>
                   <div className={`text-2xl font-bold ${item.color} mt-1 font-heading`}>{item.value}</div>
@@ -867,7 +867,7 @@ export default function AnalyticsClient() {
                   viewport={{ once: true, margin: '-20px' }}
                   transition={{ duration: 0.4, delay: idx * 0.06, ease: easeCurve }}
                   whileHover={{ y: -2, transition: { duration: 0.2 } }}
-                  className="relative p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all overflow-hidden"
+                  className="relative p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-all overflow-hidden"
                 >
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider">{item.label}</span>
                   <div className={`text-2xl font-bold ${item.color} mt-1 font-heading`}>{item.value}</div>
@@ -882,7 +882,7 @@ export default function AnalyticsClient() {
               viewport={{ once: true, margin: '-20px' }}
               onViewportEnter={() => setFacultyChartInView(true)}
               transition={{ duration: 0.45, ease: easeOutCurve }}
-              className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4"
+              className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4"
             >
               <div className="flex justify-between items-center pb-2 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
@@ -920,7 +920,7 @@ export default function AnalyticsClient() {
                             if (!active || !payload?.length) return null;
                             const item = payload[0]?.payload || {};
                             return (
-                              <div className="rounded-tooltip bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3 shadow-xl text-xs font-mono space-y-1">
+                              <div className="rounded-tooltip bg-white/95 dark:bg-[#0E1B2A]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3 shadow-xl text-xs font-mono space-y-1">
                                 <div className="font-bold text-slate-900 dark:text-white">{item.name}</div>
                                 <div className="text-indigo-600 dark:text-indigo-400 font-bold">{item.count} Certified Instructors</div>
                               </div>

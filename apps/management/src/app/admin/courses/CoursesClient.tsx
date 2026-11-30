@@ -1228,7 +1228,7 @@ export default function CoursesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -1309,7 +1309,7 @@ export default function CoursesClient() {
       </div>
 
       {/* Filters & Search Toolbar */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3.5">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3.5">
         {/* Top Row: Search & Status / Count */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
@@ -1437,7 +1437,7 @@ export default function CoursesClient() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 animate-pulse">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4">
+            <div key={i} className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-badge" />
                 <div className="h-5 w-16 bg-slate-100 dark:bg-slate-800/60 rounded-badge" />
@@ -1481,8 +1481,8 @@ export default function CoursesClient() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.03 }}
-                  className={`rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group ${
-                    isDisabled ? 'opacity-90 bg-slate-50/50 dark:bg-[#0c1a2c]' : ''
+                  className={`rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group ${
+                    isDisabled ? 'opacity-90 bg-slate-50/50 dark:bg-[#0E1B2A]' : ''
                   }`}
                 >
                   <div className="p-5 flex flex-col justify-between flex-1">
@@ -1617,7 +1617,7 @@ export default function CoursesClient() {
               );
             })}
           </div>
-          <div className="rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div className="rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
             <PaginationControls
               page={paginatedCourses.page}
               pageSize={coursePageSize}
@@ -1676,7 +1676,7 @@ export default function CoursesClient() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.03 }}
-                  className={`rounded-card bg-white dark:bg-[#0c1a2c] border ${
+                  className={`rounded-card bg-white dark:bg-[#0E1B2A] border ${
                     isPkgDisabled ? 'border-amber-300/80 dark:border-amber-700/50' : 'border-slate-200/80 dark:border-slate-800'
                   } shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group min-h-[380px]`}
                 >
@@ -1831,7 +1831,7 @@ export default function CoursesClient() {
               );
             })}
           </div>
-          <div className="rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div className="rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
             <PaginationControls
               page={paginatedPackages.page}
               pageSize={packagePageSize}
@@ -1866,7 +1866,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 max-h-[90vh] flex flex-col"
+              className="relative w-full max-w-2xl bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 max-h-[90vh] flex flex-col"
             >
               {/* Modal Header */}
               <div className="flex items-start justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
@@ -2099,7 +2099,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col"
+              className="relative w-full max-w-3xl bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col"
             >
               {/* Modal Header */}
               <div className="flex items-start justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
@@ -2240,7 +2240,7 @@ export default function CoursesClient() {
                       {selectedCourses.map((c) => (
                         <span
                           key={c.id}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-badge bg-white dark:bg-[#0c1a2c] text-slate-800 dark:text-slate-200 border border-blue-200 dark:border-blue-900 text-xs shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-badge bg-white dark:bg-[#0E1B2A] text-slate-800 dark:text-slate-200 border border-blue-200 dark:border-blue-900 text-xs shadow-xs"
                         >
                           <span className="font-mono font-bold text-blue-600 dark:text-blue-400">{c.code}</span>
                           <span className="max-w-[140px] truncate">{c.title || c.name}</span>
@@ -2281,7 +2281,7 @@ export default function CoursesClient() {
                             <div className="flex items-center gap-3 min-w-0">
                               <div className={`w-5 h-5 rounded-md flex items-center justify-center border transition-all ${
                                 isSelected
-                                  ? 'bg-sky-600 border-[#0B3D91] text-white'
+                                  ? 'bg-[#1F5F8B] border-[#1F5F8B] text-white'
                                   : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800'
                               }`}>
                                 {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -2337,7 +2337,7 @@ export default function CoursesClient() {
 
                     {/* Merged Phased Roadmap Summary */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                      <div className="p-3 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/70 dark:border-slate-800 space-y-1">
+                      <div className="p-3 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/70 dark:border-slate-800 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase">
                             1. Merged Syllabus
@@ -2352,7 +2352,7 @@ export default function CoursesClient() {
                         </p>
                       </div>
 
-                      <div className="p-3 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/70 dark:border-slate-800 space-y-1">
+                      <div className="p-3 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/70 dark:border-slate-800 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-mono font-bold text-teal-600 dark:text-teal-400 uppercase">
                             2. Merged Procedures
@@ -2367,7 +2367,7 @@ export default function CoursesClient() {
                         </p>
                       </div>
 
-                      <div className="p-3 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/70 dark:border-slate-800 space-y-1">
+                      <div className="p-3 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/70 dark:border-slate-800 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase">
                             3. Merged Assessments
@@ -2414,7 +2414,7 @@ export default function CoursesClient() {
                         placeholder="0"
                         value={packageForm.discount}
                         onChange={(e) => setPackageForm({ ...packageForm, discount: e.target.value })}
-                        className="w-full px-3 py-1.5 rounded-input bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs font-mono outline-none text-emerald-600 font-bold"
+                        className="w-full px-3 py-1.5 rounded-input bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs font-mono outline-none text-emerald-600 font-bold"
                       />
                     </div>
 
@@ -2482,7 +2482,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-4xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col"
+              className="relative w-full max-w-4xl bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col"
             >
               {/* Header */}
               <div className="flex items-start justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
@@ -2860,7 +2860,7 @@ export default function CoursesClient() {
                                       return (
                                         <div
                                           key={`${mat.id || 'mat'}-${mat.sourceCourseCode || c.code}-${mIdx}`}
-                                          className="p-3.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-blue-500/40 transition-colors group"
+                                          className="p-3.5 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-blue-500/40 transition-colors group"
                                         >
                                           <div className="flex items-start gap-3">
                                             <div
@@ -3038,7 +3038,7 @@ export default function CoursesClient() {
                                   {pkgMaterials.map((mat: any, pIdx: number) => (
                                     <div
                                       key={mat.id || pIdx}
-                                      className="p-3.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-purple-500/40 transition-colors group"
+                                      className="p-3.5 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-purple-500/40 transition-colors group"
                                     >
                                       <div className="flex items-start gap-3">
                                         <div className="p-2.5 rounded-icon shrink-0 mt-0.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
@@ -3440,7 +3440,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2">
@@ -3636,7 +3636,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2">
@@ -3783,7 +3783,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2">
@@ -3937,7 +3937,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-20 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2.5">
@@ -4008,7 +4008,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-3xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 flex flex-col max-h-[92vh] overflow-hidden"
+              className="relative w-full max-w-3xl bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 flex flex-col max-h-[92vh] overflow-hidden"
             >
               {/* ================= ANIMATED UPLOADING & CREATION OVERLAY ================= */}
               <AnimatePresence>
@@ -4017,7 +4017,7 @@ export default function CoursesClient() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="absolute inset-0 z-50 bg-white/95 dark:bg-[#0c1a2c] backdrop-blur-md flex flex-col items-center justify-center p-6 text-center select-none"
+                    className="absolute inset-0 z-50 bg-white/95 dark:bg-[#0E1B2A] backdrop-blur-md flex flex-col items-center justify-center p-6 text-center select-none"
                   >
                     {/* Animated Pulsing Waves & Floating Cloud */}
                     <div className="relative mb-6">
@@ -4184,7 +4184,7 @@ export default function CoursesClient() {
                   onClick={() => setCreateCourseTab('INFO')}
                   className={`py-2 px-2.5 rounded-button text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                     createCourseTab === 'INFO'
-                      ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
+                      ? 'bg-white dark:bg-[#0E1B2A] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -4200,7 +4200,7 @@ export default function CoursesClient() {
                   onClick={() => setCreateCourseTab('SYLLABUS')}
                   className={`py-2 px-2.5 rounded-button text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                     createCourseTab === 'SYLLABUS'
-                      ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
+                      ? 'bg-white dark:bg-[#0E1B2A] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -4220,7 +4220,7 @@ export default function CoursesClient() {
                   onClick={() => setCreateCourseTab('PROCEDURES')}
                   className={`py-2 px-2.5 rounded-button text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                     createCourseTab === 'PROCEDURES'
-                      ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
+                      ? 'bg-white dark:bg-[#0E1B2A] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -4236,7 +4236,7 @@ export default function CoursesClient() {
                   onClick={() => setCreateCourseTab('ASSESSMENT')}
                   className={`py-2 px-2.5 rounded-button text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                     createCourseTab === 'ASSESSMENT'
-                      ? 'bg-white dark:bg-[#0c1a2c] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
+                      ? 'bg-white dark:bg-[#0E1B2A] text-slate-900 dark:text-white shadow-sm ring-1 ring-slate-200 dark:ring-white/10'
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -4977,7 +4977,7 @@ export default function CoursesClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-lg bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-white font-heading">

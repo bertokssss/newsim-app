@@ -185,9 +185,9 @@ export default function TraineeDashboardClient() {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(11,61,145,0.08)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] transition-all duration-300"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(7,17,28,0.08)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] transition-all duration-300"
       >
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-sky-500/10 via-sky-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#1F5F8B]/10 via-[#D8C4A5]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -236,7 +236,7 @@ export default function TraineeDashboardClient() {
             {canRoute('/schedules') && (
               <Link
                 href="/schedules"
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.98] shadow-sm hover:bg-slate-100 dark:hover:bg-slate-700 backdrop-blur-md"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-button bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 hover:border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.98] shadow-sm hover:bg-slate-100 dark:hover:bg-slate-700 backdrop-blur-md"
               >
                 <CalendarDays className="w-4 h-4 text-sky-500" />
                 <span>Timetable</span>
@@ -260,7 +260,7 @@ export default function TraineeDashboardClient() {
           <motion.div
             variants={cascadeItem}
             whileHover={{ y: -4, transition: { duration: 0.2, ease: easeOutCurve } }}
-            className="relative p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 shadow-[0_8px_24px_0_rgba(11,61,145,0.06)] hover:shadow-[0_12px_32px_0_rgba(59,167,242,0.15)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(59,167,242,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300 h-full cursor-pointer"
+            className="relative p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 hover:border-[#1F5F8B]/40 dark:hover:border-[#D8C4A5]/40 shadow-[0_8px_24px_0_rgba(7,17,28,0.06)] hover:shadow-[0_12px_32px_0_rgba(31,95,139,0.15)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(31,95,139,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300 h-full cursor-pointer"
           >
             <div className="flex items-start justify-between">
               <div className="space-y-1">
@@ -289,7 +289,7 @@ export default function TraineeDashboardClient() {
           <motion.div
             variants={cascadeItem}
             whileHover={{ y: -4, transition: { duration: 0.2, ease: easeOutCurve } }}
-            className="relative p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 shadow-[0_8px_24px_0_rgba(11,61,145,0.06)] hover:shadow-[0_12px_32px_0_rgba(59,167,242,0.15)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(59,167,242,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300 h-full cursor-pointer"
+            className="relative p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 hover:border-[#1F5F8B]/40 dark:hover:border-[#D8C4A5]/40 shadow-[0_8px_24px_0_rgba(7,17,28,0.06)] hover:shadow-[0_12px_32px_0_rgba(31,95,139,0.15)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(31,95,139,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300 h-full cursor-pointer"
           >
             <div className="flex items-start justify-between">
               <div className="space-y-1">
@@ -320,7 +320,7 @@ export default function TraineeDashboardClient() {
           <motion.div
             variants={cascadeItem}
             whileHover={{ y: -4, transition: { duration: 0.2, ease: easeOutCurve } }}
-            className="relative p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 shadow-[0_8px_24px_0_rgba(11,61,145,0.06)] hover:shadow-[0_12px_32px_0_rgba(127,231,214,0.2)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(127,231,214,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300 h-full cursor-pointer"
+            className="relative p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 hover:border-[#1F5F8B]/40 dark:hover:border-[#D8C4A5]/40 shadow-[0_8px_24px_0_rgba(7,17,28,0.06)] hover:shadow-[0_12px_32px_0_rgba(216,196,165,0.2)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(216,196,165,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300 h-full cursor-pointer"
           >
             <div className="flex items-start justify-between">
               <div className="space-y-1">
@@ -351,7 +351,7 @@ export default function TraineeDashboardClient() {
           <motion.div
             variants={cascadeItem}
             whileHover={{ y: -4, transition: { duration: 0.2, ease: easeOutCurve } }}
-            className="relative p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 shadow-[0_8px_24px_0_rgba(11,61,145,0.06)] hover:shadow-[0_12px_32px_0_rgba(245,158,11,0.15)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(245,158,11,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300 h-full cursor-pointer"
+            className="relative p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 hover:border-[#1F5F8B]/40 dark:hover:border-[#D8C4A5]/40 shadow-[0_8px_24px_0_rgba(7,17,28,0.06)] hover:shadow-[0_12px_32px_0_rgba(245,158,11,0.15)] dark:shadow-[0_8px_24px_0_rgba(0,0,0,0.4)] dark:hover:shadow-[0_12px_32px_0_rgba(245,158,11,0.2)] flex flex-col justify-between overflow-hidden transition-all duration-300 h-full cursor-pointer"
           >
             <div className="flex items-start justify-between">
               <div className="space-y-1">
@@ -384,7 +384,7 @@ export default function TraineeDashboardClient() {
         viewport={{ once: true, amount: 0.2 }}
         onViewportEnter={() => setChartInView(true)}
         transition={{ duration: 0.5, ease: easeOutCurve }}
-        className="p-6 sm:p-7 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(11,61,145,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] relative overflow-hidden space-y-4"
+        className="p-6 sm:p-7 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(7,17,28,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] relative overflow-hidden space-y-4"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="space-y-1">
@@ -466,8 +466,8 @@ export default function TraineeDashboardClient() {
                 >
                   <defs>
                     <linearGradient id="dashScoreGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#0284c7" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#0284c7" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="#1F5F8B" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#1F5F8B" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#94a3b8" strokeOpacity={0.15} />
@@ -491,17 +491,17 @@ export default function TraineeDashboardClient() {
                         const item = payload[0].payload;
                         const passed = item.verdict === 'PASSED' || Number(item.score) >= Number(item.passingScore ?? 75);
                         return (
-                          <div className="p-2.5 rounded-tooltip bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
+                          <div className="p-2.5 rounded-tooltip bg-[#07111C]/95 text-white border border-[#D8C4A5]/25 shadow-xl text-xs space-y-1 font-space-grotesk">
                             <div className="flex items-center justify-between gap-3">
-                              <span className="font-bold text-sky-400">{item.day}</span>
-                              <span className={`px-1.5 py-0.5 rounded-badge text-[9px] font-bold ${passed ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}`}>
+                              <span className="font-bold text-[#D8C4A5]">{item.day}</span>
+                              <span className={`px-1.5 py-0.5 rounded-badge text-[9px] font-bold ${passed ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}`}>
                                 {item.verdict || (passed ? 'PASSED' : 'FAILED')}
                               </span>
                             </div>
-                            <div className="text-[11px] text-slate-300 font-sans line-clamp-1">{item.title}</div>
-                            <div className="flex justify-between gap-4 pt-1 border-t border-slate-800">
-                              <span className="text-slate-400">Verdict Score:</span>
-                              <span className={`font-bold ${passed ? 'text-emerald-400' : 'text-rose-400'}`}>{item.score}%</span>
+                            <div className="text-[11px] text-[#B8C4CF] font-sans line-clamp-1">{item.title}</div>
+                            <div className="flex justify-between gap-4 pt-1 border-t border-[#1C3147]">
+                              <span className="text-[#B8C4CF]">Verdict Score:</span>
+                              <span className={`font-bold ${passed ? 'text-[#5FA8D3]' : 'text-rose-400'}`}>{item.score}%</span>
                             </div>
                           </div>
                         );
@@ -511,14 +511,14 @@ export default function TraineeDashboardClient() {
                   />
                   <ReferenceLine
                     y={75}
-                    stroke="#f59e0b"
+                    stroke="#D8C4A5"
                     strokeDasharray="4 4"
-                    label={{ value: '75% Pass', fill: '#f59e0b', fontSize: 10, position: 'insideTopRight' }}
+                    label={{ value: '75% Pass', fill: '#A68B5B', fontSize: 10, position: 'insideTopRight' }}
                   />
                   <Area
                     type="monotone"
                     dataKey="score"
-                    stroke="#0284c7"
+                    stroke="#1F5F8B"
                     strokeWidth={2.5}
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -527,7 +527,7 @@ export default function TraineeDashboardClient() {
                     isAnimationActive={true}
                     animationDuration={1850}
                     animationEasing="ease-out"
-                    activeDot={{ r: 5, fill: '#0284c7', stroke: '#ffffff', strokeWidth: 2 }}
+                    activeDot={{ r: 5, fill: '#D8C4A5', stroke: '#07111C', strokeWidth: 2 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -546,7 +546,7 @@ export default function TraineeDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve }}
-          className="lg:col-span-2 p-6 sm:p-7 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(11,61,145,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex flex-col justify-between relative overflow-hidden transition-all duration-300"
+          className="lg:col-span-2 p-6 sm:p-7 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(7,17,28,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex flex-col justify-between relative overflow-hidden transition-all duration-300"
         >
           {continueLearning && currentTraining ? (
             <>
@@ -639,7 +639,7 @@ export default function TraineeDashboardClient() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35, ease: easeCurve, delay: 0.05 }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(11,61,145,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex flex-col justify-between relative overflow-hidden transition-all duration-300"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(7,17,28,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex flex-col justify-between relative overflow-hidden transition-all duration-300"
         >
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -741,7 +741,7 @@ export default function TraineeDashboardClient() {
         {/* Pending Assessments */}
         <motion.div
           variants={cascadeItem}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(11,61,145,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex flex-col justify-between relative overflow-hidden transition-all duration-300"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(7,17,28,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex flex-col justify-between relative overflow-hidden transition-all duration-300"
         >
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -809,7 +809,7 @@ export default function TraineeDashboardClient() {
         {/* Recent Activity Timeline */}
         <motion.div
           variants={cascadeItem}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(11,61,145,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] space-y-4 relative overflow-hidden transition-all duration-300"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(7,17,28,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] space-y-4 relative overflow-hidden transition-all duration-300"
         >
           <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
             <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
@@ -835,40 +835,40 @@ export default function TraineeDashboardClient() {
         {/* Certificates & Achievements */}
         <motion.div
           variants={cascadeItem}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(11,61,145,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex flex-col justify-between relative overflow-hidden transition-all duration-300"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-[#1C3147] shadow-[0_8px_32px_0_rgba(7,17,28,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] flex flex-col justify-between relative overflow-hidden transition-all duration-300"
         >
           <div>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-sky-500" />
-                <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
+                <ShieldCheck className="w-4 h-4 text-[#1F5F8B] dark:text-[#D8C4A5]" />
+                <h3 className="font-bold text-sm text-[#07111C] dark:text-white font-sora">
                   Earned Certificates
                 </h3>
               </div>
               {canRoute('/certificates') && (
-                <Link href="/certificates" className="text-xs text-sky-500 hover:text-slate-900 hover:underline font-mono">
+                <Link href="/certificates" className="text-xs text-[#1F5F8B] dark:text-[#D8C4A5] hover:underline font-space-grotesk font-semibold">
                   View →
                 </Link>
               )}
             </div>
 
             {readyCert ? (
-              <div className="p-4 rounded-card bg-gradient-to-br from-[#7FE7D6]/15 via-[#3BA7F2]/10 to-transparent border border-sky-500/20 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold text-sky-700 dark:text-sky-400">
+              <div className="p-4 rounded-card bg-[#F7F9FC] dark:bg-[#07111C]/70 border border-[#1F5F8B]/20 dark:border-[#D8C4A5]/25 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-space-grotesk text-[10px] font-bold text-[#1F5F8B] dark:text-[#D8C4A5]">
                     {readyCert.certificateNo}
                   </span>
-                  <span className="px-2 py-0.5 rounded-badge text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                  <span className="px-2 py-0.5 rounded-badge text-[9px] font-space-grotesk font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     READY FOR CLAIM
                   </span>
                 </div>
 
                 <div>
-                  <div className="font-bold text-xs text-slate-900 dark:text-[#F8FAFC]">
+                  <div className="font-bold text-xs text-[#07111C] dark:text-white">
                     {readyCert.courseTitle}
                   </div>
-                  <div className="text-[10px] text-slate-500 font-mono mt-0.5">
+                  <div className="text-[10px] text-[#4A5568] dark:text-[#B8C4CF] font-space-grotesk mt-0.5">
                     Issued: {readyCert.issueDate} • Valid to {readyCert.expiryDate}
                   </div>
                 </div>

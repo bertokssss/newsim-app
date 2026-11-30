@@ -44,3 +44,4 @@ export * from './status-badge';
 export * from './pagination-controls';
 export * from './data-table';
 export * from './exam-security-monitor';
+export * from './brand-mark';

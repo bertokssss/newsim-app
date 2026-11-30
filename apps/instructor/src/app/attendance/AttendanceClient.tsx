@@ -602,7 +602,7 @@ export default function AttendanceClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -690,7 +690,7 @@ export default function AttendanceClient() {
       {activeTab === 'ROLL_CALL' ? (
         <>
           {/* Course, Batch, and Date Selectors */}
-          <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
+          <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
             {/* Course Selector */}
             <div>
               <label className="block text-slate-500 dark:text-slate-400 uppercase text-[10px] mb-1 font-bold">
@@ -811,7 +811,7 @@ export default function AttendanceClient() {
 
           {/* Practical Sessions Day Navigator */}
           {practicalSessionDates.length > 0 ? (
-            <div className="p-3.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <div className="p-3.5 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
                   Scheduled Practical Sessions ({practicalSessionDates[0].totalDays} Days):
@@ -865,7 +865,7 @@ export default function AttendanceClient() {
           )}
 
           {/* Completion Progress & Quorum Summary Bar */}
-          <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3 font-mono text-xs">
+          <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3 font-mono text-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-slate-900 dark:text-white">Recording Completion Rate:</span>
@@ -973,7 +973,7 @@ export default function AttendanceClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.35, ease: easeCurve }}
-            className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+            className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
           >
             <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -1135,7 +1135,7 @@ export default function AttendanceClient() {
           className="space-y-4"
         >
           {/* History Filters */}
-          <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+          <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
             <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto">
               {['ALL', 'PRESENT', 'LATE', 'EXCUSED', 'ABSENT'].map((st) => (
                 <button
@@ -1165,7 +1165,7 @@ export default function AttendanceClient() {
           </div>
 
           {/* History Records Table */}
-          <div className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
             <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
                 Historical Attendance Logs ({filteredHistory.length})
@@ -1260,7 +1260,7 @@ export default function AttendanceClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md p-6 rounded-modal bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xl space-y-4 font-sans"
+              className="w-full max-w-md p-6 rounded-modal bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 shadow-xl space-y-4 font-sans"
             >
               <div className="flex items-center gap-3 text-amber-600 dark:text-amber-400">
                 <AlertTriangle className="w-6 h-6 shrink-0" />

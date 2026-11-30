@@ -396,7 +396,7 @@ export default function LearningClient() {
           <button
             onClick={handlePrev}
             disabled={!hasPrev}
-            className="p-2.5 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            className="p-2.5 rounded-button bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             title="Previous lesson"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -458,7 +458,7 @@ export default function LearningClient() {
           <button
             onClick={handleNext}
             disabled={!hasNext}
-            className="p-2.5 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            className="p-2.5 rounded-button bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             title="Next lesson"
           >
             <ChevronRight className="w-4 h-4" />
@@ -469,7 +469,7 @@ export default function LearningClient() {
       {/* Main Workspace Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Left Sidebar: Lesson Navigation List (1 Column) */}
-        <div className="lg:col-span-1 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 space-y-4 overflow-hidden relative">
+        <div className="lg:col-span-1 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 space-y-4 overflow-hidden relative">
           <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-sky-500" />
@@ -543,8 +543,8 @@ export default function LearningClient() {
                         : lesson.isLocked
                         ? 'opacity-60 hover:bg-slate-100/50 dark:hover:bg-white/5 text-slate-400 dark:text-slate-500 cursor-not-allowed'
                         : isActive && !postTestOpen && !practicalOpen
-                        ? 'bg-gradient-to-r from-sky-500/10 via-sky-500/5 to-transparent border-l-4 border-[#0B3D91] text-sky-600 dark:text-sky-400 font-bold'
-                        : 'hover:bg-slate-100 dark:hover:bg-white/5 text-slate-600 dark:text-[#CBD5E1]'
+                        ? 'bg-gradient-to-r from-[#1F5F8B]/12 via-[#1F5F8B]/5 to-transparent border-l-4 border-[#1F5F8B] dark:border-[#D8C4A5] text-[#1F5F8B] dark:text-[#D8C4A5] font-bold'
+                        : 'hover:bg-slate-100 dark:hover:bg-white/5 text-[#4A5568] dark:text-[#B8C4CF]'
                     }`}
                   >
                     <div className="mt-0.5 shrink-0">
@@ -716,7 +716,7 @@ export default function LearningClient() {
         </div>
 
         {/* Right Area: Active Lesson Learning View OR Practical View OR Post-Test View (3 Columns) */}
-        <div className="lg:col-span-3 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 relative overflow-hidden">
+        <div className="lg:col-span-3 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-6 relative overflow-hidden">
           {loading ? (
             <div className="py-24 text-center text-xs font-mono text-slate-400">
               Loading course curriculum...
@@ -734,8 +734,8 @@ export default function LearningClient() {
                 isPracticalCompetent
                   ? 'border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/20'
                   : isPracticalUnlocked
-                  ? 'border-sky-500/30 bg-gradient-to-br from-sky-500/5 to-indigo-500/5 dark:bg-[#0c1a2c]'
-                  : 'border-dashed border-amber-500/40 bg-amber-500/5 dark:bg-[#0c1a2c]'
+                  ? 'border-sky-500/30 bg-gradient-to-br from-sky-500/5 to-indigo-500/5 dark:bg-[#0E1B2A]'
+                  : 'border-dashed border-amber-500/40 bg-amber-500/5 dark:bg-[#0E1B2A]'
               }`}>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
@@ -868,7 +868,7 @@ export default function LearningClient() {
             /* ================= FINAL COURSE POST-TEST VIEW ================= */
             !allModulesRead ? (
               /* Locked State: Trainee attempted to view post-test before all modules are read */
-              <div className="rounded-card border-2 border-dashed border-indigo-500/30 bg-indigo-500/5 dark:bg-[#0c1a2c] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
+              <div className="rounded-card border-2 border-dashed border-indigo-500/30 bg-indigo-500/5 dark:bg-[#0E1B2A] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
                 <div className="w-16 h-16 rounded-icon bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 mx-auto flex items-center justify-center border border-indigo-500/30">
                   <Lock className="w-8 h-8" />
                 </div>
@@ -914,7 +914,7 @@ export default function LearningClient() {
               </div>
             ) : (
               /* ===== Post-Test Ready: answered in the Assessments Center, not in the Learning Player ===== */
-              <div className="rounded-card border border-indigo-500/30 bg-gradient-to-br from-indigo-500/5 to-sky-500/5 dark:bg-[#0c1a2c] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
+              <div className="rounded-card border border-indigo-500/30 bg-gradient-to-br from-indigo-500/5 to-sky-500/5 dark:bg-[#0E1B2A] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
                 <div className="w-16 h-16 rounded-icon bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 mx-auto flex items-center justify-center border border-indigo-500/30">
                   {postTest.isPassed ? (
                     <CheckCircle2 className="w-8 h-8 text-emerald-500" />
@@ -1000,7 +1000,7 @@ export default function LearningClient() {
             )
           ) : activeLesson?.isLocked ? (
             /* ================= LOCKED MODULE PREREQUISITE VIEW ================= */
-            <div className="rounded-card border border-amber-500/30 bg-amber-500/5 dark:bg-[#0c1a2c] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
+            <div className="rounded-card border border-amber-500/30 bg-amber-500/5 dark:bg-[#0E1B2A] p-8 sm:p-12 text-center space-y-5 animate-in fade-in duration-300">
               <div className="w-16 h-16 rounded-icon bg-amber-500/15 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center border border-amber-500/30">
                 <Lock className="w-8 h-8" />
               </div>
@@ -1178,7 +1178,7 @@ export default function LearningClient() {
                 <div id="module-assessment-section" className="space-y-4">
                   {!activeLesson.isRead ? (
                     /* Locked Assessment State: Specifically prompts trainee to finish reading first */
-                    <div className="rounded-card border-2 border-dashed border-amber-500/30 bg-amber-500/5 dark:bg-[#0c1a2c] p-8 text-center space-y-4 shadow-xs">
+                    <div className="rounded-card border-2 border-dashed border-amber-500/30 bg-amber-500/5 dark:bg-[#0E1B2A] p-8 text-center space-y-4 shadow-xs">
                       <div className="w-14 h-14 rounded-icon bg-amber-500/15 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center border border-amber-500/30">
                         <Lock className="w-7 h-7" />
                       </div>
@@ -1212,7 +1212,7 @@ export default function LearningClient() {
                     </div>
                   ) : (
                     /* Unlocked Assessment State -> Navigates to Assessments page in sidebar */
-                    <div className="rounded-card border border-amber-500/30 bg-white dark:bg-[#0c1a2c] p-6 space-y-5 shadow-xs">
+                    <div className="rounded-card border border-amber-500/30 bg-white dark:bg-[#0E1B2A] p-6 space-y-5 shadow-xs">
                       {/* Unlocked Announcement Banner */}
                       <div className="p-3.5 rounded-panel bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs flex items-center justify-between gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
                         <div className="flex items-center gap-2">
@@ -1315,8 +1315,8 @@ export default function LearningClient() {
               {allModulesRead && postTest ? (
                 <div className={`p-5 rounded-card border shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   postTest.isPassed
-                    ? 'border-emerald-500/40 bg-white dark:bg-[#0c1a2c]'
-                    : 'border-indigo-500/40 bg-white dark:bg-[#0c1a2c]'
+                    ? 'border-emerald-500/40 bg-white dark:bg-[#0E1B2A]'
+                    : 'border-indigo-500/40 bg-white dark:bg-[#0E1B2A]'
                 }`}>
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">

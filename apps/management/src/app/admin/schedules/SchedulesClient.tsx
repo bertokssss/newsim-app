@@ -552,7 +552,7 @@ export default function SchedulesClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -609,7 +609,7 @@ export default function SchedulesClient() {
         viewport={{ once: true, margin: '-20px' }}
         onViewportEnter={() => setRoomChartInView(true)}
         transition={{ duration: 0.45, ease: easeOutCurve }}
-        className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3"
+        className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
@@ -683,7 +683,7 @@ export default function SchedulesClient() {
                         if (!active || !payload?.length) return null;
                         const r = payload[0]?.payload || {};
                         return (
-                          <div className="rounded-panel bg-white/95 dark:bg-[#0c1a2c]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-2.5 shadow-xl text-xs font-mono space-y-1">
+                          <div className="rounded-panel bg-white/95 dark:bg-[#0E1B2A]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-2.5 shadow-xl text-xs font-mono space-y-1">
                             <div className="font-bold text-slate-900 dark:text-white">{r.fullName}</div>
                             <div className="text-sky-600 dark:text-sky-400 font-bold">{r.count} Assigned Session{r.count !== 1 ? 's' : ''}</div>
                           </div>
@@ -710,7 +710,7 @@ export default function SchedulesClient() {
       </motion.div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 overflow-x-auto">
           {['ALL', 'SCHEDULED', 'ONGOING', 'COMPLETED', 'CANCELLED'].map((st) => (
             <button
@@ -745,7 +745,7 @@ export default function SchedulesClient() {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 space-y-4 animate-pulse">
+              <div key={i} className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 space-y-4 animate-pulse">
                 <div className="flex items-center justify-between">
                   <div className="h-5 w-24 bg-slate-200 dark:bg-slate-800 rounded-badge" />
                   <div className="h-5 w-20 bg-slate-100 dark:bg-slate-800/60 rounded-badge" />
@@ -765,7 +765,7 @@ export default function SchedulesClient() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="py-16 text-center text-slate-400 font-mono text-xs rounded-card bg-white dark:bg-[#0c1a2c] border border-dashed border-slate-200 dark:border-slate-800 p-8"
+            className="py-16 text-center text-slate-400 font-mono text-xs rounded-card bg-white dark:bg-[#0E1B2A] border border-dashed border-slate-200 dark:border-slate-800 p-8"
           >
             {filterMode === 'UPCOMING'
               ? 'No upcoming training sessions found. Switch to "All History" to view completed and past schedules.'
@@ -785,7 +785,7 @@ export default function SchedulesClient() {
                 key={s.id}
                 variants={cascadeItem}
                 whileHover={{ y: -2 }}
-                className="p-5 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition-all flex flex-col justify-between relative overflow-hidden"
+                className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition-all flex flex-col justify-between relative overflow-hidden"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -1058,7 +1058,7 @@ export default function SchedulesClient() {
       </AnimatePresence>
 
       {!loading && displayedSchedules.length > 0 && (
-        <div className="rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
           <PaginationControls
             page={paginatedSchedules.page}
             pageSize={pageSize}
@@ -1079,7 +1079,7 @@ export default function SchedulesClient() {
         {createModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => !submitting && setCreateModalOpen(false)} />
-            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-5 sm:p-6 shadow-2xl z-10 space-y-4">
+            <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-5 sm:p-6 shadow-2xl z-10 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-emerald-500" />
@@ -1354,7 +1354,7 @@ export default function SchedulesClient() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2 }}
-              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10 flex flex-col"
+              className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10 flex flex-col"
             >
               <div className="h-1.5 bg-sky-500 w-full shrink-0" />
 

@@ -369,7 +369,7 @@ export default function AttendanceClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
@@ -402,7 +402,7 @@ export default function AttendanceClient() {
       </motion.div>
 
       {/* Filter and Search Bar with Course & Session Selectors */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Search Box */}
           <div className="relative flex-1">
@@ -501,7 +501,7 @@ export default function AttendanceClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.35, ease: easeCurve }}
-        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+        className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -655,7 +655,7 @@ export default function AttendanceClient() {
               initial={{ scale: 0.96, opacity: 0, y: 10 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0, y: 10 }}
-              className="relative w-full max-w-4xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-5 max-h-[90vh] flex flex-col"
+              className="relative w-full max-w-4xl bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-5 max-h-[90vh] flex flex-col"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 shrink-0">
@@ -701,7 +701,7 @@ export default function AttendanceClient() {
                             );
                       setSelectedSessionId(matching.length > 0 ? matching[0].id : '');
                     }}
-                    className="w-full px-3 py-2 rounded-input bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none text-xs font-semibold"
+                    className="w-full px-3 py-2 rounded-input bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none text-xs font-semibold"
                   >
                     <option value="ALL">All Courses</option>
                     {attendanceCourses.map((c) => (
@@ -719,7 +719,7 @@ export default function AttendanceClient() {
                   <select
                     value={selectedSessionId}
                     onChange={(e) => setSelectedSessionId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-input bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none text-xs font-semibold"
+                    className="w-full px-3 py-2 rounded-input bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none text-xs font-semibold"
                   >
                     {availableSchedulesForModal.length === 0 ? (
                       <option value="">No sessions scheduled</option>
@@ -764,7 +764,7 @@ export default function AttendanceClient() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <div className="px-3 py-1.5 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 text-xs flex items-center gap-2">
+                      <div className="px-3 py-1.5 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 text-xs flex items-center gap-2">
                         <UserAvatar
                           src={activeModalSession.instructorAvatarUrl}
                           name={activeModalSession.instructorName || 'Assigned Instructor'}
@@ -854,7 +854,7 @@ export default function AttendanceClient() {
               </div>
 
               {/* Trainee Roster Table (Scrollable) */}
-              <div className="flex-1 overflow-y-auto min-h-[220px] rounded-table border border-slate-200 dark:border-slate-800 overflow-hidden">
+              <div className="flex-1 overflow-auto min-h-[220px] rounded-table border border-slate-200 dark:border-slate-800">
                 <table className="w-full text-left text-xs">
                   <thead className="sticky top-0 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 font-mono uppercase text-[10px] tracking-wider z-10">
                     <tr>
@@ -966,7 +966,7 @@ export default function AttendanceClient() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-md bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4"
+              className="relative w-full max-w-md bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal p-6 shadow-2xl z-10 space-y-4"
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div>

@@ -664,7 +664,7 @@ export default function CertificatesClient() {
             setVerifyResult(null);
             setVerifyModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all self-start sm:self-auto shadow-xs"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all self-start sm:self-auto shadow-xs"
         >
           <Search className="w-4 h-4 text-sky-500" />
           <span>Verify Certificate ID</span>
@@ -683,7 +683,7 @@ export default function CertificatesClient() {
       {loading ? (
         <CardGridSkeleton numCards={3} showHeader={false} />
       ) : certificates.length === 0 ? (
-        <div className="py-16 text-center rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
+        <div className="py-16 text-center rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
           <ShieldCheck className="w-8 h-8 text-sky-500 mx-auto" />
           <p className="text-sm font-bold text-slate-800 dark:text-[#CBD5E1]">No certificates earned yet.</p>
           <p className="text-xs text-slate-600 dark:text-[#94A3B8] font-mono">Complete all required modules, pass assessments, and finish any required practical evaluation to earn certification.</p>
@@ -700,7 +700,7 @@ export default function CertificatesClient() {
             return (
             <div
               key={cert.id}
-              className={`relative rounded-card bg-white dark:bg-[#0c1a2c] shadow-sm flex flex-col justify-between overflow-hidden group transition-all ${
+              className={`relative rounded-card bg-white dark:bg-[#0E1B2A] shadow-sm flex flex-col justify-between overflow-hidden group transition-all ${
                 isRevoked
                   ? 'border-2 border-red-500/80 dark:border-red-600/80 bg-red-500/[0.03] dark:bg-red-950/20 shadow-red-500/10'
                   : 'border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40'

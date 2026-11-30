@@ -166,7 +166,7 @@ export default function ProgressClient() {
         <div className="flex items-center gap-2">
           <Link
             href="/grades"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 text-xs font-mono font-bold text-slate-700 dark:text-slate-300 transition-all hover:shadow-xs active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 text-xs font-mono font-bold text-slate-700 dark:text-slate-300 transition-all hover:shadow-xs active:scale-95"
           >
             <Award className="w-3.5 h-3.5 text-sky-500" />
             <span>Grade Breakdown →</span>
@@ -193,7 +193,7 @@ export default function ProgressClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase font-bold text-slate-400">Total Completion</span>
@@ -220,7 +220,7 @@ export default function ProgressClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase font-bold text-slate-400">Online Theory Modules</span>
@@ -246,7 +246,7 @@ export default function ProgressClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase font-bold text-slate-400">Practical Evaluation</span>
@@ -266,7 +266,7 @@ export default function ProgressClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-          className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
+          className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden flex flex-col justify-between transition-all"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase font-bold text-slate-400">Study Momentum</span>
@@ -288,7 +288,7 @@ export default function ProgressClient() {
         viewport={{ once: true, amount: 0.2 }}
         onViewportEnter={() => setChartInView(true)}
         transition={{ duration: 0.5, ease: easeOutCurve }}
-        className="p-6 sm:p-7 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-6"
+        className="p-6 sm:p-7 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-6"
       >
         {/* Chart Header & Interactive Switcher Pills */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800/80">
@@ -309,7 +309,7 @@ export default function ProgressClient() {
               onClick={() => setChartView('SCORE_TREND')}
               className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
                 chartView === 'SCORE_TREND'
-                  ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-sm'
+                  ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-sm'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
@@ -320,7 +320,7 @@ export default function ProgressClient() {
               onClick={() => setChartView('STCW_PILLARS')}
               className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
                 chartView === 'STCW_PILLARS'
-                  ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-sm'
+                  ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-sm'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
@@ -331,7 +331,7 @@ export default function ProgressClient() {
               onClick={() => setChartView('VELOCITY')}
               className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all flex items-center gap-1.5 ${
                 chartView === 'VELOCITY'
-                  ? 'bg-white dark:bg-[#0c1a2c] text-sky-600 dark:text-sky-400 shadow-sm'
+                  ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-sm'
                   : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
@@ -663,7 +663,7 @@ export default function ProgressClient() {
           className="space-y-4"
         >
           {(!progress.courses || progress.courses.length === 0) ? (
-            <div className="p-8 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 text-center text-xs font-mono text-slate-400">
+            <div className="p-8 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 text-center text-xs font-mono text-slate-400">
               No course progress recorded yet. Enroll in an STCW program to start tracking your milestones.
             </div>
           ) : (
@@ -677,7 +677,7 @@ export default function ProgressClient() {
                   key={c.id}
                   variants={cascadeItem}
                   whileHover={{ y: -2, transition: { duration: 0.2, ease: easeOutCurve } }}
-                  className="p-6 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden hover:border-sky-500/30 transition-all"
+                  className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden hover:border-sky-500/30 transition-all"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2.5">

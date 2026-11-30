@@ -795,7 +795,7 @@ export default function AssessmentsClient() {
                 }`
               : `p-3.5 sm:p-4 rounded-button text-xs sm:text-sm gap-3.5 border ${
                   isSelected
-                    ? 'bg-sky-600 border-[#0B3D91] text-white font-bold shadow-md ring-2 ring-[#3BA7F2]/40'
+                    ? 'bg-sky-600 border-[#1F5F8B] text-white font-bold shadow-md ring-2 ring-[#5FA8D3]/40'
                     : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:border-sky-500/40 hover:bg-slate-100 dark:hover:bg-[#0a2544]'
                 }`
           }`}
@@ -899,13 +899,13 @@ export default function AssessmentsClient() {
       {loading ? (
         <CardGridSkeleton numCards={6} showHeader={false} />
       ) : errorMsg ? (
-        <div className="py-16 text-center rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
+        <div className="py-16 text-center rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
           <ShieldAlert className="w-8 h-8 text-sky-500 mx-auto" />
           <p className="text-lg font-bold text-slate-800 dark:text-[#CBD5E1]">Assessments Unavailable</p>
           <p className="text-sm text-slate-500 max-w-md mx-auto">{errorMsg}</p>
         </div>
       ) : grouped.length === 0 ? (
-        <div className="py-16 text-center rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
+        <div className="py-16 text-center rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
           <Award className="w-8 h-8 text-sky-500 mx-auto" />
           <p className="text-sm font-bold text-slate-800 dark:text-[#CBD5E1]">No assessments currently assigned.</p>
         </div>
@@ -957,9 +957,9 @@ export default function AssessmentsClient() {
                 return (
                   <div
                     key={asm.id}
-                    className={`relative rounded-card bg-white dark:bg-[#0c1a2c] border shadow-sm flex flex-col justify-between overflow-hidden transition-all ${
+                    className={`relative rounded-card bg-white dark:bg-[#0E1B2A] border shadow-sm flex flex-col justify-between overflow-hidden transition-all ${
                       isHighlighted
-                        ? 'border-slate-200/80 dark:border-slate-800 ring-2 ring-[#3BA7F2]/40'
+                        ? 'border-slate-200/80 dark:border-slate-800 ring-2 ring-[#5FA8D3]/40'
                         : 'border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40'
                     } ${asm.isLocked ? 'opacity-70' : ''}`}
                   >
@@ -1258,7 +1258,7 @@ export default function AssessmentsClient() {
 
                       let pillClass = 'bg-white dark:bg-white/5 border-slate-300 dark:border-slate-800 text-slate-600 dark:text-slate-300';
                       if (isCurrent) {
-                        pillClass = 'bg-sky-600 text-white border-[#0B3D91] ring-2 ring-[#3BA7F2] font-bold shadow-xs';
+                        pillClass = 'bg-sky-600 text-white border-[#1F5F8B] ring-2 ring-[#5FA8D3] font-bold shadow-xs';
                       } else if (isAnswered) {
                         pillClass = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-400 font-bold';
                       }

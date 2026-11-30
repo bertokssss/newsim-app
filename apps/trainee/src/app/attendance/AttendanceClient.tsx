@@ -141,7 +141,7 @@ export default function AttendanceClient() {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm"
       >
         <div className="relative z-10 space-y-2 max-w-3xl">
           <div className="flex items-center gap-2">
@@ -165,7 +165,7 @@ export default function AttendanceClient() {
       {/* Telemetry Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
         {/* Attendance Rate */}
-        <div className="col-span-2 sm:col-span-1 p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
+        <div className="col-span-2 sm:col-span-1 p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400">
               Attendance Rate
@@ -189,7 +189,7 @@ export default function AttendanceClient() {
         </div>
 
         {/* Present Sessions */}
-        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-emerald-200/70 dark:border-emerald-900/50 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-emerald-200/70 dark:border-emerald-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
               Present
@@ -205,7 +205,7 @@ export default function AttendanceClient() {
         </div>
 
         {/* Late Sessions */}
-        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-amber-200/70 dark:border-amber-900/50 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-amber-200/70 dark:border-amber-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-300">
               Late
@@ -221,7 +221,7 @@ export default function AttendanceClient() {
         </div>
 
         {/* Excused Sessions */}
-        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-blue-200/70 dark:border-blue-900/50 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-blue-200/70 dark:border-blue-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-blue-500/10 text-blue-700 dark:text-blue-300">
               Excused
@@ -237,7 +237,7 @@ export default function AttendanceClient() {
         </div>
 
         {/* Absences */}
-        <div className="p-4 rounded-card bg-white dark:bg-[#0c1a2c] border border-rose-200/70 dark:border-rose-900/50 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-rose-200/70 dark:border-rose-900/50 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
             <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-rose-500/10 text-rose-700 dark:text-rose-300">
               Absences
@@ -269,7 +269,7 @@ export default function AttendanceClient() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           {courses.length > 0 && (
             <div className="flex items-center gap-2">
@@ -325,7 +325,7 @@ export default function AttendanceClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.35, ease: easeCurve }}
-        className="rounded-table bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
+        className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden"
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">

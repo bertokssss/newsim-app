@@ -18,6 +18,7 @@ import {
   ThemeToggle,
   LogoutConfirmationModal,
   HeaderClock,
+  NewsimBrandMark,
   fetchCachedAuthMe,
   NEWSIM_NOTIFICATIONS_SYNC_EVENT,
   type NotificationsSyncedDetail,
@@ -160,23 +161,27 @@ export function Header({
     : 'AD';
 
   return (
-    <header className="sticky top-0 z-30 h-16 pt-[env(safe-area-inset-top,0px)] bg-white/90 dark:bg-[#07111C]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/90 px-3 sm:px-6 flex items-center justify-between transition-colors duration-200 shadow-xs relative select-none">
-      {/* Left: Mobile Toggle & Quick Search */}
-      <div className="flex items-center gap-2 sm:gap-3">
+    <header className="sticky top-0 z-30 h-16 pt-[env(safe-area-inset-top,0px)] bg-white/90 dark:bg-[#07111C]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1C3147] px-3 sm:px-6 flex items-center justify-between transition-colors duration-200 shadow-xs relative select-none">
+      {/* Left: Mobile Toggle, Brand & Quick Search */}
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
           onClick={onMobileMenuToggle}
-          className="p-2 rounded-button text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 lg:hidden focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer transition-colors"
+          className="p-2 rounded-button text-slate-500 hover:text-[#07111C] dark:text-[#B8C4CF] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] lg:hidden focus:outline-none min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer transition-colors shrink-0"
           aria-label="Open sidebar"
         >
           <Menu className="w-5 h-5" />
         </button>
+        <div className="lg:hidden flex items-center shrink-0">
+          <NewsimBrandMark size="sm" collapsed={true} className="sm:hidden" />
+          <NewsimBrandMark size="sm" portalLabel="ADMIN" className="hidden sm:inline-flex" />
+        </div>
 
         {/* Global Search Trigger Bar */}
         <button
           onClick={onOpenSearch}
           className="flex items-center gap-2 px-3 py-2 rounded-search bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600 transition-all w-auto sm:w-72 md:w-80 text-left group shadow-xs min-h-[38px] cursor-pointer"
         >
-          <Search className="w-4 h-4 text-slate-400 group-hover:text-sky-500 transition-colors shrink-0" />
+          <Search className="w-4 h-4 text-slate-400 group-hover:text-[#1F5F8B] dark:group-hover:text-[#D8C4A5] transition-colors shrink-0" />
           <span className="hidden sm:inline truncate">Search trainees, courses, schedules...</span>
           <span className="sm:hidden text-[11px]">Search...</span>
           <kbd className="hidden sm:inline-block ml-auto px-1.5 py-0.5 rounded-badge bg-white dark:bg-slate-900 text-[10px] font-mono text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 shadow-2xs">
@@ -202,27 +207,27 @@ export function Header({
           >
             <Bell className="w-5 h-5" />
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-sky-600 text-white font-mono text-[9px] font-bold flex items-center justify-center shadow-xs">
+              <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#1F5F8B] dark:bg-[#D8C4A5] text-white dark:text-[#07111C] font-mono text-[9px] font-bold flex items-center justify-center shadow-xs">
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
             )}
           </button>
 
           {notifDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-sm rounded-dropdown bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden z-50 text-slate-900 dark:text-slate-100 animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0c1a2c] flex items-center justify-between">
+            <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-sm rounded-dropdown bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden z-50 text-slate-900 dark:text-slate-100 animate-in fade-in zoom-in-95 duration-150">
+              <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0E1B2A] flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Bell className="w-4 h-4 text-sky-500" />
+                  <Bell className="w-4 h-4 text-[#1F5F8B] dark:text-[#5FA8D3]" />
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">Operational Alerts</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] px-2 py-0.5 rounded-badge bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 font-mono font-medium border border-sky-200 dark:border-sky-800">
+                  <span className="text-[10px] px-2 py-0.5 rounded-badge bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#D8C4A5]/15 dark:text-[#D8C4A5] font-mono font-medium border border-[#1F5F8B]/25 dark:border-[#D8C4A5]/30">
                     {unreadCount} new
                   </span>
                   {unreadCount > 0 && (
                     <button
                       onClick={handleMarkAllRead}
-                      className="text-[10px] text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
+                      className="text-[10px] text-[#1F5F8B] dark:text-[#D8C4A5] hover:underline cursor-pointer"
                     >
                       Mark all read
                     </button>
@@ -238,12 +243,12 @@ export function Header({
                     <div
                       key={notif.id}
                       onClick={() => handleNotificationClick(notif)}
-                      className={`p-3 text-xs transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer ${!notif.isRead ? 'bg-sky-50/30 dark:bg-sky-950/20' : ''}`}
+                      className={`p-3 text-xs transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer ${!notif.isRead ? 'bg-[#1F5F8B]/[0.05] dark:bg-[#5FA8D3]/10' : ''}`}
                     >
                       <div className="flex items-start gap-2.5">
                         {notif.severity === 'CRITICAL' && <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />}
                         {notif.severity === 'WARNING' && <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />}
-                        {(!notif.severity || notif.severity === 'INFO') && <Info className="w-4 h-4 text-sky-500 shrink-0 mt-0.5" />}
+                        {(!notif.severity || notif.severity === 'INFO') && <Info className="w-4 h-4 text-[#1F5F8B] dark:text-[#5FA8D3] shrink-0 mt-0.5" />}
                         <div className="flex-1 min-w-0">
                           <div className="font-semibold text-slate-900 dark:text-slate-100 truncate">{notif.title}</div>
                           <p className="text-slate-600 dark:text-slate-400 text-[11px] line-clamp-2 mt-0.5">{notif.message}</p>
@@ -257,11 +262,11 @@ export function Header({
                 )}
               </div>
 
-              <div className="p-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0c1a2c] text-center">
+              <div className="p-2 border-t border-slate-100 dark:border-[#1C3147] bg-[#F7F9FC] dark:bg-[#0E1B2A] text-center">
                 <Link
                   href="/admin/notifications"
                   onClick={() => setNotifDropdownOpen(false)}
-                  className="text-xs text-sky-600 dark:text-sky-400 hover:underline font-semibold block py-1 transition-colors"
+                  className="text-xs text-[#1F5F8B] dark:text-[#D8C4A5] hover:underline font-semibold block py-1 transition-colors"
                 >
                   View All Operational Alerts →
                 </Link>
@@ -274,9 +279,9 @@ export function Header({
         <div className="relative" ref={userDropdownRef}>
           <button
             onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-            className="flex items-center gap-2.5 p-1.5 rounded-button hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all group focus:outline-none cursor-pointer"
+            className="flex items-center gap-2.5 p-1.5 rounded-button hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-all group focus:outline-none cursor-pointer"
           >
-            <div className="inline-flex h-8 w-8 select-none items-center justify-center overflow-hidden rounded-full bg-sky-100 dark:bg-sky-950/60 border border-sky-300 dark:border-sky-700/60 shadow-2xs text-xs font-bold text-sky-700 dark:text-sky-300 font-mono">
+            <div className="inline-flex h-8 w-8 select-none items-center justify-center overflow-hidden rounded-full bg-[#1F5F8B]/10 dark:bg-[#D8C4A5]/15 border border-[#1F5F8B]/30 dark:border-[#D8C4A5]/35 shadow-2xs text-xs font-bold text-[#1F5F8B] dark:text-[#D8C4A5] font-space-grotesk">
               {userProfile?.avatarUrl ? (
                 <img src={userProfile.avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
               ) : (
@@ -284,19 +289,19 @@ export function Header({
               )}
             </div>
             <div className="hidden sm:block text-left">
-              <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+              <div className="text-xs font-semibold text-[#07111C] dark:text-white group-hover:text-[#1F5F8B] dark:group-hover:text-[#D8C4A5] transition-colors">
                 {displayName}
               </div>
-              <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono font-medium">{displayRole}</div>
+              <div className="text-[10px] text-[#4A5568] dark:text-[#B8C4CF] font-space-grotesk font-medium">{displayRole}</div>
             </div>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 transition-colors" />
+            <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#07111C] dark:group-hover:text-white transition-colors" />
           </button>
 
           {userDropdownOpen && (
-            <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-xs rounded-dropdown bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden z-50 text-slate-900 dark:text-slate-100 animate-in fade-in zoom-in-95 duration-150">
-              <div className="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0c1a2c]">
-                <div className="text-sm font-bold text-slate-900 dark:text-white truncate">{displayName}</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 truncate font-mono">{displayEmail}</div>
+            <div className="absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-xs rounded-dropdown bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-[#1C3147] shadow-xl overflow-hidden z-50 text-[#07111C] dark:text-white animate-in fade-in zoom-in-95 duration-150">
+              <div className="p-4 border-b border-slate-100 dark:border-[#1C3147] bg-[#F7F9FC] dark:bg-[#07111C]/70">
+                <div className="text-sm font-bold text-[#07111C] dark:text-white truncate">{displayName}</div>
+                <div className="text-xs text-[#4A5568] dark:text-[#B8C4CF] truncate font-space-grotesk">{displayEmail}</div>
               </div>
 
               <div className="py-2 px-1 text-xs space-y-0.5">
@@ -304,9 +309,9 @@ export function Header({
                   <Link
                     href="/super-admin/dashboard"
                     onClick={() => setUserDropdownOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-navigation text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40 transition-colors font-medium"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-navigation text-[#1F5F8B] dark:text-[#D8C4A5] hover:bg-[#1F5F8B]/10 dark:hover:bg-[#D8C4A5]/10 transition-colors font-medium"
                   >
-                    <ShieldCheck className="w-4 h-4 text-sky-500" />
+                    <ShieldCheck className="w-4 h-4 text-[#1F5F8B] dark:text-[#D8C4A5]" />
                     <span>Switch to Super Admin</span>
                   </Link>
                 )}
@@ -314,14 +319,14 @@ export function Header({
                 <Link
                   href="/admin/settings"
                   onClick={() => setUserDropdownOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-navigation text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors font-medium"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-navigation text-[#4A5568] dark:text-[#B8C4CF] hover:text-[#07111C] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors font-medium"
                 >
-                  <Settings className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                  <Settings className="w-4 h-4 text-[#4A5568] dark:text-[#B8C4CF]" />
                   <span>Account Settings & MFA</span>
                 </Link>
               </div>
 
-              <div className="p-2 border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0c1a2c]">
+              <div className="p-2 border-t border-slate-100 dark:border-[#1C3147] bg-[#F7F9FC] dark:bg-[#07111C]/70">
                 <button
                   onClick={() => {
                     setUserDropdownOpen(false);
