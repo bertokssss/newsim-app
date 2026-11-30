@@ -837,28 +837,50 @@ export async function getInstructorAssessmentSubmissions(assessmentId: string, p
 
   const attemptsList = (attempts || []).filter(
     (att: any) =>
+      String(att.status || '').toUpperCase() !== 'IN_PROGRESS' &&
       !(Number(att.score) === 0 && att.status === 'FAILED' && String(att.submitted_at || '').includes('59:59'))
   );
   const totalQuestions = Array.isArray((asm as any).assessment_questions)
     ? (asm as any).assessment_questions.length || 10
     : 10;
   const traineeIds = Array.from(new Set(attemptsList.map((att: any) => att.trainee_id)));
+  const attemptIds = attemptsList.map((att: any) => att.id).filter(Boolean);
 
   let profilesMap = new Map<string, any>();
   let traineesMap = new Map();
+  const violationsMap = new Map<string, any[]>();
 
   if (traineeIds.length > 0) {
-    const { data: profiles } = await supabaseAdmin
-      .from('profiles')
-      .select('id, first_name, last_name, srn, avatar_url')
-      .in('id', traineeIds);
-    profilesMap = new Map((profiles || []).map((p: any) => [p.id, p]));
+    const [profilesRes, traineesRes, violationsRes] = await Promise.all([
+      supabaseAdmin
+        .from('profiles')
+        .select('id, first_name, last_name, srn, avatar_url')
+        .in('id', traineeIds),
+      supabaseAdmin
+        .from('trainees')
+        .select('profile_id, srn, trainee_number')
+        .in('profile_id', traineeIds),
+      attemptIds.length > 0
+        ? supabaseAdmin
+            .from('assessment_violations')
+            .select('id, attempt_id, violation_type, severity, details, occurred_at')
+            .in('attempt_id', attemptIds)
+            .order('occurred_at', { ascending: false })
+        : Promise.resolve({ data: [] }),
+    ]);
 
-    const { data: trainees } = await supabaseAdmin
-      .from('trainees')
-      .select('profile_id, srn, trainee_number')
-      .in('profile_id', traineeIds);
-    traineesMap = new Map((trainees || []).map((t: any) => [t.profile_id, t.srn || t.trainee_number || '']));
+    profilesMap = new Map((profilesRes.data || []).map((p: any) => [p.id, p]));
+    traineesMap = new Map((traineesRes.data || []).map((t: any) => [t.profile_id, t.srn || t.trainee_number || '']));
+    (violationsRes.data || []).forEach((v: any) => {
+      if (!violationsMap.has(v.attempt_id)) violationsMap.set(v.attempt_id, []);
+      violationsMap.get(v.attempt_id)!.push({
+        id: v.id,
+        type: v.violation_type,
+        severity: v.severity,
+        occurredAt: v.occurred_at,
+        details: v.details || {},
+      });
+    });
   }
 
   const passingThreshold = Number(asm?.passing_score) || 75;
@@ -882,7 +904,16 @@ export async function getInstructorAssessmentSubmissions(assessmentId: string, p
       maxScore: 100,
       status: isPassed ? 'PASSED' : 'FAILED',
       result: isPassed ? 'PASSED' : 'FAILED',
+      startedAt: att.started_at || null,
       submittedAt: att.submitted_at ? new Date(att.submitted_at).toLocaleDateString() : 'Recent',
+      submittedAtIso: att.submitted_at || null,
+      violationCount: Number(att.violation_count) || 0,
+      maxViolations: Number(att.max_violations) || 3,
+      flaggedForReview: Boolean(att.flagged_for_review),
+      flagReason: att.flag_reason || null,
+      reviewStatus: String(att.review_status || 'NONE').toUpperCase(),
+      reviewNotes: att.review_notes || '',
+      violations: violationsMap.get(att.id) || [],
     };
   });
 }

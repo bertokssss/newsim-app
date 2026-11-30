@@ -23,8 +23,13 @@ import {
   HelpCircle,
   Clock,
   RotateCcw,
+  ShieldCheck,
+  Maximize2,
+  Minimize2,
+  AlertTriangle,
+  Wifi,
 } from 'lucide-react';
-import { CardGridSkeleton } from '@newsim/ui';
+import { CardGridSkeleton, StatusBadge, toast, confirmDialog } from '@newsim/ui';
 
 type Choice = { id: string; text: string; isCorrect?: boolean };
 type Question = {
@@ -84,8 +89,40 @@ type Assessment = {
   attemptsUsed?: number;
   attemptsAllowed?: number | null;
   requiresPractical?: boolean;
+  antiCheatEnabled?: boolean;
+  maxViolations?: number;
+  violationCount?: number;
+  flaggedForReview?: boolean;
+  reviewStatus?: string;
+  inProgressAttempt?: {
+    id: string;
+    startedAt: string | null;
+    violationCount: number;
+    maxViolations: number;
+    flaggedForReview: boolean;
+  } | null;
   questions: Question[];
   userAnswers?: Record<string, string>;
+};
+
+type ExamSessionState = {
+  attemptId: string;
+  sessionToken: string;
+  startedAt: string;
+  durationMinutes: number;
+  violationCount: number;
+  maxViolations: number;
+  flaggedForReview: boolean;
+  antiCheatEnabled: boolean;
+  autosaveIntervalSeconds: number;
+};
+
+type ViolationAlertState = {
+  severity: 'WARNING' | 'STRONG_WARNING' | 'CRITICAL';
+  violationCount: number;
+  maxViolations: number;
+  flaggedForReview: boolean;
+  message: string;
 };
 
 type SubmissionResult = {
@@ -102,6 +139,9 @@ type SubmissionResult = {
   canRetry?: boolean;
   requiresPractical?: boolean;
   certificateIssued?: boolean;
+  violationCount?: number;
+  flaggedForReview?: boolean;
+  reviewStatus?: string;
   feedback: string;
   questionResults?: QuestionResult[];
 };
@@ -127,7 +167,35 @@ export default function AssessmentsClient() {
   const [submissionResult, setSubmissionResult] = useState<SubmissionResult | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
 
+  // Anti-Cheating & Monitored Exam Session State
+  const [examSession, setExamSession] = useState<ExamSessionState | null>(null);
+  const [startingSession, setStartingSession] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
+  const [concurrentConflict, setConcurrentConflict] = useState(false);
+  const [autosaveStatus, setAutosaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const [lastAutosavedAt, setLastAutosavedAt] = useState<string | null>(null);
+  const [remainingSeconds, setRemainingSeconds] = useState<number | null>(null);
+  const [violationAlert, setViolationAlert] = useState<ViolationAlertState | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
   const autoOpenedRef = useRef<string | null>(null);
+  const lastViolationTriggerRef = useRef<number>(0);
+  const answersDirtyRef = useRef<boolean>(false);
+  const selectedAnswersRef = useRef<Record<string, string>>({});
+  const examSessionRef = useRef<ExamSessionState | null>(null);
+  const activeExamRef = useRef<Assessment | null>(null);
+
+  useEffect(() => {
+    selectedAnswersRef.current = selectedAnswers;
+  }, [selectedAnswers]);
+
+  useEffect(() => {
+    examSessionRef.current = examSession;
+  }, [examSession]);
+
+  useEffect(() => {
+    activeExamRef.current = activeExam;
+  }, [activeExam]);
 
   const fetchAssessments = async () => {
     try {
@@ -152,78 +220,196 @@ export default function AssessmentsClient() {
     fetchAssessments();
   }, []);
 
-  const openExam = React.useCallback((asm: Assessment, startRetake = false) => {
-    if (asm.isLocked) return;
-    const isRetaking = startRetake && !asm.isPassed;
-    setActiveExam(asm);
-    setCurrentQuestionIndex(0);
-    setViewMode('step');
-    setShowReviewList(false);
-    setSelectedAnswers(isRetaking ? {} : asm.userAnswers || {});
-    setSubmitError(null);
-    setConfirmOpen(false);
+  const getSessionStorageKey = (assessmentId: string) => `newsim_exam_session:${assessmentId}`;
+  const getBackupStorageKey = (assessmentId: string) => `newsim_exam_backup:${assessmentId}`;
 
-    if (asm.isAttempted && !isRetaking) {
-      const qResults: QuestionResult[] = asm.questions.map((q) => {
-        const isIdent = String(q.questionType || 'MULTIPLE_CHOICE').toUpperCase() === 'IDENTIFICATION';
-        const rawUserAnswer = (asm.userAnswers || {})[q.id] || null;
-        const picked = isIdent ? null : q.options.find((opt) => opt.id === rawUserAnswer);
-        const isCorrect = isIdent
-          ? Boolean(
-              rawUserAnswer &&
-                q.correctAnswerText &&
-                rawUserAnswer.trim().toLowerCase() === q.correctAnswerText.trim().toLowerCase()
-            )
-          : Boolean(q.correctChoiceId && q.correctChoiceId === rawUserAnswer);
-        const correctOpt = isIdent ? null : q.options.find((opt) => opt.id === q.correctChoiceId);
-        return {
-          questionId: q.id,
-          questionText: q.question,
-          questionType: q.questionType,
-          selectedChoiceId: isIdent ? null : rawUserAnswer,
-          selectedChoiceText: isIdent ? rawUserAnswer : picked?.text || null,
-          isCorrect,
-          pointsEarned: isCorrect ? (q.points || 1) : 0,
-          pointsPossible: q.points || 1,
-          correctChoiceId: q.correctChoiceId || null,
-          correctChoiceText: q.correctAnswerText || correctOpt?.text || null,
-        };
-      });
+  const beginMonitoredSession = React.useCallback(
+    async (asm: Assessment, forceTakeover = false) => {
+      try {
+        setStartingSession(true);
+        setStartError(null);
+        setConcurrentConflict(false);
 
-      const totalPts = qResults.reduce((acc, q) => acc + q.pointsPossible, 0);
-      const earnedPts = qResults.reduce((acc, q) => acc + q.pointsEarned, 0);
-      const correctCnt = qResults.filter((q) => q.isCorrect).length;
+        let cachedToken: string | null = null;
+        try {
+          cachedToken = sessionStorage.getItem(getSessionStorageKey(asm.id));
+        } catch {}
 
-      setSubmissionResult({
-        score: asm.score ?? 0,
-        passed: asm.isPassed,
-        passingScore: asm.passingScore,
-        earnedPoints: earnedPts,
-        totalPoints: totalPts || asm.questions.length,
-        correctCount: correctCnt,
-        totalQuestions: asm.questions.length,
-        isPostTest: !asm.moduleId,
-        alreadyAttempted: true,
-        canRetry: !asm.isPassed,
-        requiresPractical: asm.requiresPractical,
-        feedback: asm.isPassed
-          ? `Your attempt passed with an official score of ${asm.score ?? 0}%.`
-          : `Your latest attempt scored ${asm.score ?? 0}% (passing mark: ${asm.passingScore}%). You may reattempt this assessment.`,
-        questionResults: qResults,
-      });
-    } else {
-      setSubmissionResult(null);
-    }
-  }, []);
+        const res = await fetch(`/api/trainee/assessments/${asm.id}/start`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sessionToken: cachedToken,
+            forceTakeover,
+          }),
+        });
+        const json = await res.json();
+
+        if (!res.ok || !json.success) {
+          if (res.status === 409 && json.code === 'CONCURRENT_SESSION') {
+            setConcurrentConflict(true);
+            setStartError(
+              json.error ||
+                'Another examination session is already open in a different window or browser.'
+            );
+            return;
+          }
+          setStartError(json.error || 'Unable to start examination session.');
+          return;
+        }
+
+        const data = json.data;
+        if (data.alreadyPassed) {
+          await fetchAssessments();
+          toast.info('This assessment has already been passed.');
+          return;
+        }
+
+        const mergedAnswers: Record<string, string> = { ...(data.savedAnswers || {}) };
+        try {
+          const localRaw = localStorage.getItem(getBackupStorageKey(asm.id));
+          if (localRaw) {
+            const parsedBackup = JSON.parse(localRaw);
+            if (
+              parsedBackup?.attemptId === data.attemptId &&
+              parsedBackup?.answers &&
+              typeof parsedBackup.answers === 'object'
+            ) {
+              Object.entries(parsedBackup.answers).forEach(([k, v]) => {
+                if (typeof v === 'string' && v.trim() && !mergedAnswers[k]) {
+                  mergedAnswers[k] = v;
+                }
+              });
+            }
+          }
+          sessionStorage.setItem(getSessionStorageKey(asm.id), data.sessionToken);
+        } catch {}
+
+        setSelectedAnswers(mergedAnswers);
+        setExamSession({
+          attemptId: data.attemptId,
+          sessionToken: data.sessionToken,
+          startedAt: data.startedAt,
+          durationMinutes: data.durationMinutes || asm.durationMinutes || 45,
+          violationCount: Number(data.violationCount) || 0,
+          maxViolations: Number(data.maxViolations) || 3,
+          flaggedForReview: Boolean(data.flaggedForReview),
+          antiCheatEnabled: data.antiCheatEnabled !== false,
+          autosaveIntervalSeconds: Number(data.policy?.autosaveIntervalSeconds) || 10,
+        });
+
+        if (data.autosavedAt) {
+          setLastAutosavedAt(data.autosavedAt);
+          setAutosaveStatus('saved');
+        }
+        if (data.resumed) {
+          toast.info(
+            'Resumed your active examination session with saved answers restored.',
+            'Session Restored'
+          );
+        }
+      } catch (err) {
+        console.error(err);
+        setStartError('Network error starting examination session. Please try again.');
+      } finally {
+        setStartingSession(false);
+      }
+    },
+    []
+  );
+
+  const openExam = React.useCallback(
+    (asm: Assessment, startRetake = false) => {
+      if (asm.isLocked) return;
+      const isRetaking = startRetake && !asm.isPassed;
+      setActiveExam(asm);
+      setCurrentQuestionIndex(0);
+      setViewMode('step');
+      setShowReviewList(false);
+      setSelectedAnswers(isRetaking ? {} : asm.userAnswers || {});
+      setSubmitError(null);
+      setStartError(null);
+      setConcurrentConflict(false);
+      setViolationAlert(null);
+      setExamSession(null);
+      setAutosaveStatus('idle');
+      setLastAutosavedAt(null);
+      setConfirmOpen(false);
+
+      if (asm.isAttempted && !isRetaking) {
+        const qResults: QuestionResult[] = asm.questions.map((q) => {
+          const isIdent = String(q.questionType || 'MULTIPLE_CHOICE').toUpperCase() === 'IDENTIFICATION';
+          const rawUserAnswer = (asm.userAnswers || {})[q.id] || null;
+          const picked = isIdent ? null : q.options.find((opt) => opt.id === rawUserAnswer);
+          const isCorrect = isIdent
+            ? Boolean(
+                rawUserAnswer &&
+                  q.correctAnswerText &&
+                  rawUserAnswer.trim().toLowerCase() === q.correctAnswerText.trim().toLowerCase()
+              )
+            : Boolean(q.correctChoiceId && q.correctChoiceId === rawUserAnswer);
+          const correctOpt = isIdent ? null : q.options.find((opt) => opt.id === q.correctChoiceId);
+          return {
+            questionId: q.id,
+            questionText: q.question,
+            questionType: q.questionType,
+            selectedChoiceId: isIdent ? null : rawUserAnswer,
+            selectedChoiceText: isIdent ? rawUserAnswer : picked?.text || null,
+            isCorrect,
+            pointsEarned: isCorrect ? q.points || 1 : 0,
+            pointsPossible: q.points || 1,
+            correctChoiceId: q.correctChoiceId || null,
+            correctChoiceText: q.correctAnswerText || correctOpt?.text || null,
+          };
+        });
+
+        const totalPts = qResults.reduce((acc, q) => acc + q.pointsPossible, 0);
+        const earnedPts = qResults.reduce((acc, q) => acc + q.pointsEarned, 0);
+        const correctCnt = qResults.filter((q) => q.isCorrect).length;
+
+        setSubmissionResult({
+          score: asm.score ?? 0,
+          passed: asm.isPassed,
+          passingScore: asm.passingScore,
+          earnedPoints: earnedPts,
+          totalPoints: totalPts || asm.questions.length,
+          correctCount: correctCnt,
+          totalQuestions: asm.questions.length,
+          isPostTest: !asm.moduleId,
+          alreadyAttempted: true,
+          canRetry: !asm.isPassed,
+          requiresPractical: asm.requiresPractical,
+          violationCount: asm.violationCount,
+          flaggedForReview: asm.flaggedForReview,
+          reviewStatus: asm.reviewStatus,
+          feedback: asm.isPassed
+            ? `Your attempt passed with an official score of ${asm.score ?? 0}%.`
+            : `Your latest attempt scored ${asm.score ?? 0}% (passing mark: ${asm.passingScore}%). You may reattempt this assessment.`,
+          questionResults: qResults,
+        });
+      } else {
+        setSubmissionResult(null);
+        // Auto-resume immediately if trainee refreshed mid-exam (or already has IN_PROGRESS attempt)
+        if (asm.inProgressAttempt && !isRetaking) {
+          void beginMonitoredSession(asm, false);
+        }
+      }
+    },
+    [beginMonitoredSession]
+  );
 
   const handleStartRetake = React.useCallback(() => {
     if (!activeExam || activeExam.isPassed) return;
     setSubmissionResult(null);
+    setExamSession(null);
     setSelectedAnswers({});
     setCurrentQuestionIndex(0);
     setViewMode('step');
     setShowReviewList(false);
     setSubmitError(null);
+    setStartError(null);
+    setConcurrentConflict(false);
+    setViolationAlert(null);
     setConfirmOpen(false);
   }, [activeExam]);
 
@@ -256,12 +442,248 @@ export default function AssessmentsClient() {
     return Array.from(map.entries());
   }, [assessments, paramCourseId]);
 
-  const closeExam = () => {
+  const closeExam = async (skipConfirm = false) => {
+    if (!skipConfirm && examSession && !submissionResult && !submitting) {
+      const ok = await confirmDialog({
+        title: 'Leave Active Examination?',
+        message:
+          'Your answers are autosaved on the server, and you can resume this attempt later. Do you want to close the examination window for now?',
+        confirmText: 'Leave Exam Window',
+        cancelText: 'Continue Exam',
+        variant: 'warning',
+      });
+      if (!ok) return;
+    }
+
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    }
+
     setActiveExam(null);
+    setExamSession(null);
+    setViolationAlert(null);
     setConfirmOpen(false);
     setShowReviewList(false);
     if (paramAssessmentId) router.replace(paramCourseId ? `/assessments?courseId=${paramCourseId}` : '/assessments');
   };
+
+  // Persist local answer backup & trigger server autosave during active exam session
+  const performAutosave = React.useCallback(async () => {
+    const sess = examSessionRef.current;
+    const exam = activeExamRef.current;
+    if (!sess || !exam || submissionResult) return;
+
+    const answersToSave = selectedAnswersRef.current;
+    try {
+      localStorage.setItem(
+        getBackupStorageKey(exam.id),
+        JSON.stringify({
+          attemptId: sess.attemptId,
+          answers: answersToSave,
+          savedAt: new Date().toISOString(),
+        })
+      );
+    } catch {}
+
+    try {
+      setAutosaveStatus('saving');
+      const res = await fetch(`/api/trainee/assessments/${exam.id}/autosave`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          attemptId: sess.attemptId,
+          sessionToken: sess.sessionToken,
+          answers: answersToSave,
+        }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        answersDirtyRef.current = false;
+        setAutosaveStatus('saved');
+        setLastAutosavedAt(json.data?.autosavedAt || new Date().toISOString());
+      } else {
+        setAutosaveStatus('error');
+      }
+    } catch {
+      setAutosaveStatus('error');
+    }
+  }, [submissionResult]);
+
+  // Debounced autosave on answer change + interval heartbeat
+  useEffect(() => {
+    if (!examSession || !activeExam || submissionResult) return;
+    const debounce = setTimeout(() => {
+      if (answersDirtyRef.current) {
+        void performAutosave();
+      }
+    }, 1200);
+    return () => clearTimeout(debounce);
+  }, [selectedAnswers, examSession, activeExam, submissionResult, performAutosave]);
+
+  useEffect(() => {
+    if (!examSession || !activeExam || submissionResult) return;
+    const intervalMs = Math.max(5, examSession.autosaveIntervalSeconds || 10) * 1000;
+    const timer = setInterval(() => {
+      if (answersDirtyRef.current) {
+        void performAutosave();
+      }
+    }, intervalMs);
+    return () => clearInterval(timer);
+  }, [examSession, activeExam, submissionResult, performAutosave]);
+
+  // Exam countdown timer
+  useEffect(() => {
+    if (!examSession || submissionResult) {
+      setRemainingSeconds(null);
+      return;
+    }
+    const updateTimer = () => {
+      const startMs = new Date(examSession.startedAt).getTime();
+      const totalMs = (examSession.durationMinutes || 45) * 60 * 1000;
+      const secs = Math.max(0, Math.floor((startMs + totalMs - Date.now()) / 1000));
+      setRemainingSeconds(secs);
+    };
+    updateTimer();
+    const timer = setInterval(updateTimer, 1000);
+    return () => clearInterval(timer);
+  }, [examSession, submissionResult]);
+
+  // Anti-Cheating Browser Activity Detection Listeners
+  useEffect(() => {
+    if (!examSession || !activeExam || submissionResult || !examSession.antiCheatEnabled) {
+      return;
+    }
+
+    const reportViolation = async (
+      violationType: string,
+      details: Record<string, unknown> = {}
+    ) => {
+      const sess = examSessionRef.current;
+      const exam = activeExamRef.current;
+      if (!sess || !exam) return;
+
+      const nowMs = Date.now();
+      if (nowMs - lastViolationTriggerRef.current < 1200) {
+        return;
+      }
+      lastViolationTriggerRef.current = nowMs;
+
+      try {
+        const res = await fetch(`/api/trainee/assessments/${exam.id}/violation`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            attemptId: sess.attemptId,
+            sessionToken: sess.sessionToken,
+            violationType,
+            details,
+          }),
+        });
+        const json = await res.json();
+        if (json.success && json.data && !json.data.ignored) {
+          const d = json.data;
+          setExamSession((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  violationCount: Number(d.violationCount) || prev.violationCount,
+                  maxViolations: Number(d.maxViolations) || prev.maxViolations,
+                  flaggedForReview: Boolean(d.flaggedForReview),
+                }
+              : prev
+          );
+          if (!d.deduplicated) {
+            setViolationAlert({
+              severity: d.severity || 'WARNING',
+              violationCount: Number(d.violationCount) || 1,
+              maxViolations: Number(d.maxViolations) || 3,
+              flaggedForReview: Boolean(d.flaggedForReview),
+              message:
+                d.message ||
+                'Focus loss or restricted navigation activity detected and logged.',
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('Violation telemetry failed:', err);
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        void reportViolation('VISIBILITY_HIDDEN', {
+          reason: 'Browser tab switched or window minimized',
+        });
+      }
+    };
+
+    const onWindowBlur = () => {
+      void reportViolation('WINDOW_BLUR', {
+        reason: 'Examination window lost focus',
+      });
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      const keyLower = (e.key || '').toLowerCase();
+      const isAltSwitch = e.altKey && (keyLower === 'tab' || keyLower === 'escape');
+      const isBrowserNavShortcut =
+        (e.ctrlKey || e.metaKey) &&
+        ['t', 'w', 'n', 'l', 'r', 'tab', 'u'].includes(keyLower);
+      const isDevTools =
+        e.key === 'F12' ||
+        ((e.ctrlKey || e.metaKey) &&
+          e.shiftKey &&
+          ['i', 'j', 'c', 'k'].includes(keyLower));
+      const isPrintScreen = e.key === 'PrintScreen';
+
+      if (isAltSwitch || isBrowserNavShortcut || isDevTools || isPrintScreen) {
+        if (isBrowserNavShortcut || isDevTools) {
+          e.preventDefault();
+        }
+        void reportViolation('SHORTCUT_DETECTED', {
+          key: e.key,
+          altKey: e.altKey,
+          ctrlKey: e.ctrlKey,
+          metaKey: e.metaKey,
+          shiftKey: e.shiftKey,
+        });
+      }
+    };
+
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      void reportViolation('PAGE_LEAVE_ATTEMPT', {
+        reason: 'Attempted to close or reload examination page',
+      });
+      e.preventDefault();
+      e.returnValue = '';
+    };
+
+    const onFullscreenChange = () => {
+      const fsActive = Boolean(document.fullscreenElement);
+      setIsFullscreen((wasFs) => {
+        if (wasFs && !fsActive) {
+          void reportViolation('FULLSCREEN_EXIT', {
+            reason: 'Exited fullscreen mode during active examination',
+          });
+        }
+        return fsActive;
+      });
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('blur', onWindowBlur);
+    window.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('beforeunload', onBeforeUnload);
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('blur', onWindowBlur);
+      window.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
+    };
+  }, [examSession?.attemptId, examSession?.antiCheatEnabled, activeExam?.id, submissionResult]);
 
   const answeredCount = activeExam
     ? activeExam.questions.filter((q) => Boolean(String(selectedAnswers[q.id] || '').trim())).length
@@ -273,6 +695,7 @@ export default function AssessmentsClient() {
   const currentQuestion = activeExam?.questions[currentQuestionIndex];
 
   const handleSelectAnswer = (questionId: string, value: string) => {
+    answersDirtyRef.current = true;
     setSelectedAnswers((prev) => ({
       ...prev,
       [questionId]: value,
@@ -348,18 +771,37 @@ export default function AssessmentsClient() {
       const res = await fetch(`/api/trainee/assessments/${activeExam.id}/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ score: 0, answers: selectedAnswers }),
+        body: JSON.stringify({
+          score: 0,
+          answers: selectedAnswers,
+          attemptId: examSession?.attemptId,
+          sessionToken: examSession?.sessionToken,
+        }),
       });
       const json = await res.json();
       if (!json.success) {
         setSubmitError(json.error || 'Failed to submit assessment.');
         return;
       }
+
+      try {
+        sessionStorage.removeItem(getSessionStorageKey(activeExam.id));
+        localStorage.removeItem(getBackupStorageKey(activeExam.id));
+      } catch {}
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+
       setSubmissionResult(json.data);
+      setExamSession(null);
+      setViolationAlert(null);
+
       if (json.data?.passed) {
         setActiveExam((prev) => (prev ? { ...prev, isPassed: true, isAttempted: true, score: json.data.score } : prev));
+        toast.success(`Assessment passed (${json.data.score}%)!`, 'Assessment Evaluated');
       } else {
         setActiveExam((prev) => (prev ? { ...prev, isAttempted: true, isFailed: true, canRetry: true, score: json.data.score } : prev));
+        toast.warning(`Scored ${json.data.score}%. Review questions or reattempt when ready.`, 'Assessment Submitted');
       }
       setConfirmOpen(false);
       setShowReviewList(false);
@@ -367,6 +809,7 @@ export default function AssessmentsClient() {
     } catch (err) {
       console.error(err);
       setSubmitError('Failed to submit assessment.');
+      toast.error('Failed to submit assessment. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -437,7 +880,10 @@ export default function AssessmentsClient() {
 
                 let badgeText = 'READY';
                 let badgeClass = 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30';
-                if (asm.isAttempted) {
+                if (asm.inProgressAttempt) {
+                  badgeText = `IN PROGRESS • RESUME`;
+                  badgeClass = 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30';
+                } else if (asm.isAttempted) {
                   badgeText = asm.isPassed
                     ? `PASSED • ${correctQ}/${totalQ} (${asm.score ?? 0}%)`
                     : `FAILED • ${correctQ}/${totalQ} (${asm.score ?? 0}%)`;
@@ -512,6 +958,12 @@ export default function AssessmentsClient() {
                           <span>Time Limit:</span>
                           <span>{asm.durationMinutes} Minutes</span>
                         </div>
+                        {asm.antiCheatEnabled !== false && (
+                          <div className="flex justify-between">
+                            <span>Proctoring:</span>
+                            <span className="font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">Focus Monitor Active</span>
+                          </div>
+                        )}
                       </div>
 
                       {(asm.isFailed || (asm.isAttempted && !asm.isPassed)) && (
@@ -569,7 +1021,13 @@ export default function AssessmentsClient() {
                           onClick={() => openExam(asm, false)}
                           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs shadow-sm transition-all cursor-pointer bg-sky-600 hover:bg-sky-500 text-white"
                         >
-                          <span>{asm.isAttempted ? 'View Result' : 'Start Assessment'}</span>
+                          <span>
+                            {asm.inProgressAttempt
+                              ? 'Resume Exam'
+                              : asm.isAttempted
+                              ? 'View Result'
+                              : 'Start Assessment'}
+                          </span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       )}
@@ -590,7 +1048,11 @@ export default function AssessmentsClient() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => !submitting && closeExam()}
+              onClick={() => {
+                if (!submitting && (!examSession || submissionResult)) {
+                  void closeExam(true);
+                }
+              }}
               className="fixed inset-0 bg-black/60 backdrop-blur-sm"
             />
 
@@ -599,18 +1061,18 @@ export default function AssessmentsClient() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2 }}
-              className="relative w-full max-w-3xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[92dvh] bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden z-10 flex flex-col"
+              className="relative w-full max-w-3xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[92dvh] bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[20px] shadow-2xl overflow-hidden z-10 flex flex-col"
             >
-              <div className="h-1.5 bg-sky-500 w-full shrink-0" />
+              <div className="h-1.5 bg-[#1F5F8B] dark:bg-[#5FA8D3] w-full shrink-0" />
 
               {/* Modal Top Header */}
-              <div className="p-4 sm:p-5 border-b border-slate-200/80 dark:border-slate-800 flex items-start justify-between gap-3 shrink-0">
+              <div className="p-4 sm:p-5 border-b border-[var(--color-border)] flex items-start justify-between gap-3 shrink-0">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-400 font-bold border border-sky-500/20">
+                    <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] font-bold border border-[#1F5F8B]/20">
                       {activeExam.moduleId ? 'MODULE ASSESSMENT' : 'COURSE POST-TEST'}
                     </span>
-                    <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/30">
+                    <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#D8C4A5]/25 text-[#6E5631] dark:text-[#D8C4A5] font-bold border border-[#D8C4A5]/40">
                       {activeExam.isPassed
                         ? 'Passed'
                         : activeExam.isAttempted
@@ -624,11 +1086,18 @@ export default function AssessmentsClient() {
                       Passing: <strong>{activeExam.passingScore}% ({Math.ceil((totalQuestionsCount * activeExam.passingScore) / 100)}/{totalQuestionsCount})</strong>
                     </span>
                     <span className="text-xs font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-sky-500" />
-                      <span>{activeExam.durationMinutes} Mins</span>
+                      <Clock className="w-3 h-3 text-[#1F5F8B] dark:text-[#5FA8D3]" />
+                      {remainingSeconds !== null ? (
+                        <strong className={remainingSeconds < 120 ? 'text-rose-600 dark:text-rose-400' : ''}>
+                          {String(Math.floor(remainingSeconds / 60)).padStart(2, '0')}:
+                          {String(remainingSeconds % 60).padStart(2, '0')} left
+                        </strong>
+                      ) : (
+                        <span>{activeExam.durationMinutes} Mins</span>
+                      )}
                     </span>
                   </div>
-                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading leading-snug">
+                  <h2 className="text-base sm:text-lg font-extrabold text-[var(--color-heading)] font-heading leading-snug">
                     {activeExam.title}
                   </h2>
                   {activeExam.moduleTitle && (
@@ -636,29 +1105,86 @@ export default function AssessmentsClient() {
                   )}
                 </div>
 
-                <div className="flex items-center gap-1 shrink-0">
-                  {!submissionResult && activeExam.questions.length > 0 && (
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {!submissionResult && examSession && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (document.fullscreenElement) {
+                          document.exitFullscreen?.().catch(() => {});
+                        } else {
+                          document.documentElement.requestFullscreen?.().catch(() => {});
+                        }
+                      }}
+                      title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen Focus Mode'}
+                      className="p-1.5 rounded-[10px] border border-[var(--color-border)] text-slate-500 hover:text-[var(--color-text-primary)] hover:bg-[var(--color-hover-bg)] transition-colors cursor-pointer"
+                    >
+                      {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                    </button>
+                  )}
+                  {!submissionResult && examSession && activeExam.questions.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setViewMode(viewMode === 'step' ? 'all' : 'step')}
-                      className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:bg-sky-500/10 transition-colors flex items-center gap-1"
+                      className="px-2.5 py-1.5 rounded-[10px] border border-[var(--color-border)] text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:bg-[var(--color-hover-bg)] transition-colors flex items-center gap-1 cursor-pointer"
                     >
-                      <Layers className="w-3.5 h-3.5 text-sky-500" />
+                      <Layers className="w-3.5 h-3.5 text-[#1F5F8B] dark:text-[#5FA8D3]" />
                       <span>{viewMode === 'step' ? 'All Questions' : 'Step-by-Step'}</span>
                     </button>
                   )}
                   <button
-                    onClick={closeExam}
+                    onClick={() => void closeExam()}
                     disabled={submitting}
-                    className="p-1.5 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-sky-500/10 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-[10px] text-slate-400 hover:text-[var(--color-text-primary)] hover:bg-[var(--color-hover-bg)] transition-colors cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
               </div>
 
-              {/* Progress and Question Stepper Bar (Only when taking exam) */}
-              {!submissionResult && activeExam.questions.length > 0 && (
+              {/* Active Proctoring / Autosave Strip */}
+              {!submissionResult && examSession && (
+                <div className="px-4 sm:px-6 py-2 bg-[var(--color-muted-surface)] border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-2 text-[11px] font-space-grotesk shrink-0">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#1F5F8B] dark:text-[#5FA8D3] shrink-0" />
+                    <span className="font-semibold text-[var(--color-text-primary)]">
+                      {examSession.antiCheatEnabled
+                        ? 'Exam Integrity Monitor Active'
+                        : 'Standard Exam Session'}
+                    </span>
+                    {examSession.antiCheatEnabled && (
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                          examSession.flaggedForReview
+                            ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30'
+                            : examSession.violationCount > 0
+                            ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
+                            : 'bg-[#16A34A]/12 text-[#15803D] dark:text-[#4ADE80] border-[#16A34A]/30'
+                        }`}
+                      >
+                        Violations: {examSession.violationCount}/{examSession.maxViolations}
+                        {examSession.flaggedForReview ? ' • FLAGGED FOR REVIEW' : ''}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 text-[10px] text-[var(--color-text-muted)]">
+                    <Wifi className="w-3 h-3 text-[#16A34A]" />
+                    <span>
+                      {autosaveStatus === 'saving'
+                        ? 'Autosaving progress...'
+                        : autosaveStatus === 'error'
+                        ? 'Offline backup saved locally'
+                        : lastAutosavedAt
+                        ? `Autosaved ${new Date(lastAutosavedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
+                        : 'Autosave ready'}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {/* Progress and Question Stepper Bar (Only when taking active exam session) */}
+              {!submissionResult && examSession && activeExam.questions.length > 0 && (
                 <div className="px-4 sm:px-6 py-2.5 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200/80 dark:border-slate-800 shrink-0 space-y-2">
                   <div className="flex items-center justify-between text-[11px] font-mono">
                     <span className="text-sky-700 dark:text-sky-400 font-bold">
@@ -711,7 +1237,55 @@ export default function AssessmentsClient() {
               )}
 
               {/* Modal Body */}
-              <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-5 flex-1 min-h-0">
+              <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-5 flex-1 min-h-0 relative">
+                {/* Graduated Security Violation Alert Banner inside Modal */}
+                {violationAlert && examSession && !submissionResult && (
+                  <div
+                    className={`p-4 rounded-[14px] border flex items-start justify-between gap-3 ${
+                      violationAlert.flaggedForReview || violationAlert.severity === 'CRITICAL'
+                        ? 'bg-rose-500/12 border-rose-500/40 text-rose-800 dark:text-rose-200'
+                        : violationAlert.severity === 'STRONG_WARNING'
+                        ? 'bg-amber-500/15 border-amber-500/40 text-amber-900 dark:text-amber-200'
+                        : 'bg-[#1F5F8B]/12 border-[#1F5F8B]/30 text-[#07111C] dark:text-slate-100'
+                    }`}
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <AlertTriangle
+                        className={`w-5 h-5 shrink-0 mt-0.5 ${
+                          violationAlert.flaggedForReview || violationAlert.severity === 'CRITICAL'
+                            ? 'text-rose-600'
+                            : violationAlert.severity === 'STRONG_WARNING'
+                            ? 'text-amber-600'
+                            : 'text-[#1F5F8B] dark:text-[#5FA8D3]'
+                        }`}
+                      />
+                      <div className="space-y-1 text-xs">
+                        <div className="font-bold font-heading flex items-center gap-2">
+                          <span>
+                            {violationAlert.flaggedForReview
+                              ? 'Examination Flagged for Instructor/Admin Review'
+                              : violationAlert.severity === 'STRONG_WARNING'
+                              ? 'Strong Security Warning'
+                              : 'Examination Focus Warning'}
+                          </span>
+                          <StatusBadge
+                            status={violationAlert.flaggedForReview ? 'FLAGGED' : violationAlert.severity}
+                            label={`${violationAlert.violationCount}/${violationAlert.maxViolations} Logged`}
+                          />
+                        </div>
+                        <p className="leading-relaxed">{violationAlert.message}</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setViolationAlert(null)}
+                      className="px-2.5 py-1 rounded-[8px] bg-white/80 dark:bg-black/20 border border-current/20 text-[11px] font-bold shrink-0 cursor-pointer"
+                    >
+                      Acknowledge
+                    </button>
+                  </div>
+                )}
+
                 {submissionResult ? (
                   /* ========================================================
                      SUBMISSION RESULT VIEW
@@ -809,6 +1383,28 @@ export default function AssessmentsClient() {
                               Reattempt Available
                             </strong>
                             Review the questions below, then click <strong>Reattempt Assessment</strong> to retake this exam and reach the passing score ({submissionResult.passingScore ?? activeExam.passingScore}%).
+                          </div>
+                        </div>
+                      )}
+
+                      {(Number(submissionResult.violationCount) > 0 || submissionResult.flaggedForReview) && (
+                        <div className="max-w-md mx-auto p-3.5 rounded-[14px] bg-rose-500/10 border border-rose-500/30 flex items-start gap-2.5 text-left">
+                          <ShieldAlert className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />
+                          <div className="text-[11px] text-slate-700 dark:text-slate-200 space-y-1">
+                            <div className="flex items-center gap-2">
+                              <strong className="text-rose-700 dark:text-rose-300 font-heading">
+                                Exam Integrity Notice
+                              </strong>
+                              <StatusBadge
+                                status={submissionResult.flaggedForReview ? 'FLAGGED' : 'WARNING'}
+                                label={`${submissionResult.violationCount} Violation(s)`}
+                              />
+                            </div>
+                            <p>
+                              {submissionResult.flaggedForReview
+                                ? 'This attempt exceeded the violation threshold and is flagged for instructor/administrator verification.'
+                                : 'Focus-loss incidents were recorded during this attempt and included in the audit log.'}
+                            </p>
                           </div>
                         </div>
                       )}
@@ -924,6 +1520,85 @@ export default function AssessmentsClient() {
                 ) : activeExam.questions.length === 0 ? (
                   <div className="py-12 text-center text-xs text-slate-500">
                     No questions have been added to this assessment by the instructor yet.
+                  </div>
+                ) : !examSession ? (
+                  /* ========================================================
+                     PRE-EXAMINATION INTEGRITY BRIEFING & SESSION LOCK CHECK
+                     ======================================================== */
+                  <div className="max-w-xl mx-auto py-4 space-y-5">
+                    <div className="p-5 rounded-[20px] bg-[var(--color-muted-surface)] border border-[var(--color-border)] space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-[12px] bg-[#1F5F8B]/12 dark:bg-[#5FA8D3]/15 text-[#1F5F8B] dark:text-[#5FA8D3] flex items-center justify-center shrink-0">
+                          <ShieldCheck className="w-5 h-5" />
+                        </div>
+                        <div>
+                          <h3 className="text-base font-bold text-[var(--color-heading)] font-heading">
+                            Monitored Examination Guidelines
+                          </h3>
+                          <p className="text-xs text-[var(--color-text-muted)]">
+                            Maritime Competency Integrity &amp; Progress Protection
+                          </p>
+                        </div>
+                      </div>
+
+                      <ul className="space-y-2 text-xs text-[var(--color-text-secondary)] leading-relaxed list-disc pl-5">
+                        <li>
+                          <strong>Active Activity Monitoring:</strong> Browser tab switches, window focus changes, restricted keyboard navigation shortcuts, and page-leave attempts are detected and recorded with timestamps.
+                        </li>
+                        <li>
+                          <strong>Graduated Warnings:</strong> The first incident issues a warning, the second issues a stronger warning, and reaching the configured limit (<strong>{activeExam.maxViolations || 3}</strong> events) flags the attempt for instructor and administrator review.
+                        </li>
+                        <li>
+                          <strong>Single-Session Lock &amp; Autosave:</strong> Your answers are saved automatically on the server so accidental browser refreshes do not lose progress. Multiple simultaneous exam tabs are restricted.
+                        </li>
+                      </ul>
+                    </div>
+
+                    {startError && (
+                      <div className="p-4 rounded-[14px] bg-rose-500/12 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 space-y-2">
+                        <div className="flex items-center gap-2 font-bold">
+                          <ShieldAlert className="w-4 h-4 shrink-0" />
+                          <span>{concurrentConflict ? 'Simultaneous Session Detected' : 'Unable to Start Exam'}</span>
+                        </div>
+                        <p>{startError}</p>
+                        {concurrentConflict && (
+                          <button
+                            type="button"
+                            disabled={startingSession}
+                            onClick={() => void beginMonitoredSession(activeExam, true)}
+                            className="px-4 py-2 rounded-[12px] bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs cursor-pointer"
+                          >
+                            {startingSession ? 'Taking Over Session...' : 'Close Other Tab & Resume Here'}
+                          </button>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => void closeExam(true)}
+                        className="px-4 py-2 rounded-[12px] border border-[var(--color-border)] text-xs font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={startingSession}
+                        onClick={() => void beginMonitoredSession(activeExam, false)}
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-[12px] bg-[#1F5F8B] hover:bg-[#184C70] dark:bg-[#D8C4A5] dark:text-[#07111C] dark:hover:bg-[#cbb48e] text-white font-bold text-xs shadow-sm cursor-pointer disabled:opacity-50"
+                      >
+                        <ShieldCheck className="w-4 h-4" />
+                        <span>
+                          {startingSession
+                            ? 'Initializing Monitored Session...'
+                            : activeExam.inProgressAttempt
+                            ? 'Resume Examination Session'
+                            : 'Acknowledge & Begin Examination'}
+                        </span>
+                      </button>
+                    </div>
                   </div>
                 ) : showReviewList || viewMode === 'all' ? (
                   /* ========================================================
@@ -1046,12 +1721,12 @@ export default function AssessmentsClient() {
               </div>
 
               {/* Modal Footer */}
-              <div className="p-4 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+              <div className="p-4 bg-[var(--color-muted-surface)]/70 border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-3 shrink-0">
                 {submissionResult ? (
                   <>
                     <button
-                      onClick={closeExam}
-                      className="px-4 py-2 rounded-xl text-slate-600 dark:text-[#CBD5E1] hover:bg-sky-500/10 text-xs font-semibold cursor-pointer"
+                      onClick={() => void closeExam(true)}
+                      className="px-4 py-2 rounded-[12px] text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] text-xs font-semibold cursor-pointer"
                     >
                       Close
                     </button>
@@ -1100,7 +1775,7 @@ export default function AssessmentsClient() {
                       )}
                     </div>
                   </>
-                ) : (
+                ) : examSession ? (
                   <>
                     <div className="flex items-center gap-3">
                       <span className="text-[11px] font-mono text-slate-500">
@@ -1119,9 +1794,9 @@ export default function AssessmentsClient() {
 
                     <div className="flex items-center gap-2">
                       <button
-                        onClick={closeExam}
+                        onClick={() => void closeExam()}
                         disabled={submitting}
-                        className="px-4 py-2 rounded-xl text-slate-600 dark:text-[#CBD5E1] hover:bg-sky-500/10 text-xs font-semibold cursor-pointer"
+                        className="px-4 py-2 rounded-[12px] text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] text-xs font-semibold cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -1130,7 +1805,7 @@ export default function AssessmentsClient() {
                         <button
                           onClick={handleSubmitExam}
                           disabled={submitting}
-                          className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md disabled:opacity-50 cursor-pointer animate-pulse"
+                          className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[12px] bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-md disabled:opacity-50 cursor-pointer animate-pulse"
                         >
                           <GraduationCap className="w-3.5 h-3.5" />
                           <span>{submitting ? 'Submitting & Grading...' : 'Confirm — Submit Assessment'}</span>
@@ -1139,14 +1814,14 @@ export default function AssessmentsClient() {
                         <button
                           onClick={() => setConfirmOpen(true)}
                           disabled={!allAnswered || submitting}
-                          className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-500/20 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-all"
+                          className="px-5 py-2 rounded-[12px] bg-[#1F5F8B] hover:bg-[#184C70] text-white font-bold text-xs shadow-sm disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-all"
                         >
                           Submit for Evaluation
                         </button>
                       )}
                     </div>
                   </>
-                )}
+                ) : null}
               </div>
             </motion.div>
           </div>

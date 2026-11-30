@@ -1,19 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { League_Spartan, Libre_Baskerville, Inter } from 'next/font/google';
+import { Sora, Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider, CookieConsentBanner, AnalyticsProvider } from '@newsim/ui';
 
-const leagueSpartan = League_Spartan({
+const sora = Sora({
   subsets: ['latin'],
-  variable: '--font-league-spartan',
-  display: 'swap',
-});
-
-const libreBaskerville = Libre_Baskerville({
-  subsets: ['latin'],
-  variable: '--font-libre-baskerville',
-  weight: ['400', '700'],
-  style: ['normal', 'italic'],
+  variable: '--font-sora',
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
@@ -24,6 +17,13 @@ const inter = Inter({
   display: 'swap',
 });
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -31,7 +31,7 @@ export const viewport: Viewport = {
   userScalable: true,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F7F9FC' },
+    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
     { media: '(prefers-color-scheme: dark)', color: '#07111C' },
   ],
 };
@@ -60,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${leagueSpartan.variable} ${libreBaskerville.variable} ${inter.variable} light`}>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${sora.variable} ${inter.variable} ${spaceGrotesk.variable} light`}>
       <body suppressHydrationWarning className="antialiased font-sans bg-background text-foreground transition-colors duration-200 light">
         <ThemeProvider
           attribute="class"

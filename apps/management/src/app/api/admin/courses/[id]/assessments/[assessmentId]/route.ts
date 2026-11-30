@@ -21,7 +21,7 @@ export async function PATCH(
 
   try {
     const body = await request.json();
-    const { title, type, passingScore, durationMinutes, status, moduleId, description } = body;
+    const { title, type, passingScore, durationMinutes, status, moduleId, description, antiCheatEnabled, maxViolations } = body;
 
     const resolvedModule = await resolveAssessmentModuleId(id, moduleId);
     if (resolvedModule.error) {
@@ -36,6 +36,10 @@ export async function PATCH(
     if (type !== undefined) updates.assessment_type = String(type).toUpperCase();
     if (passingScore !== undefined) updates.passing_score = !isNaN(Number(passingScore)) ? Number(passingScore) : 75;
     if (durationMinutes !== undefined) updates.duration_minutes = parseInt(durationMinutes, 10) || 60;
+    if (antiCheatEnabled !== undefined) updates.anti_cheat_enabled = Boolean(antiCheatEnabled);
+    if (maxViolations !== undefined && !isNaN(Number(maxViolations))) {
+      updates.max_violations = Math.min(20, Math.max(1, Number(maxViolations)));
+    }
     if (status !== undefined) updates.status = status;
     if (resolvedModule.provided) updates.module_id = resolvedModule.moduleId;
 

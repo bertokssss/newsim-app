@@ -476,8 +476,12 @@ export function formatEnrollment(row: any, options?: { includeFinancial?: boolea
     paymentMethod: includeFinancial ? (latestPayment?.payment_method || 'GCASH') : null,
     paymentAmount: includeFinancial ? Number(latestPayment?.amount ?? pkg?.package_price ?? course?.price ?? 0) : null,
     paymentEnvironment: includeFinancial ? (latestPayment?.payment_environment || 'TEST') : null,
+    paymentChannel: includeFinancial ? (latestPayment?.payment_channel || row.enrollment_channel || 'ONLINE') : null,
+    receiptNumber: includeFinancial ? (latestPayment?.receipt_number || null) : null,
     paymongoCheckoutId: includeFinancial ? (latestPayment?.paymongo_checkout_id || null) : null,
     paymongoPaymentId: includeFinancial ? (latestPayment?.paymongo_payment_id || null) : null,
+    enrollmentChannel: (row.enrollment_channel || 'ONLINE').toString().toUpperCase(),
+    walkInAssistedBy: row.walk_in_assisted_by || null,
     reviewNotes: row.review_notes || '',
     reviewedBy: row.reviewed_by || '',
     reviewedAt: row.reviewed_at || '',
@@ -657,6 +661,10 @@ export function formatPayment(row: any) {
     courseCode: course?.code || '',
     amount: Number(row.amount || 0),
     method: (row.payment_method || 'OTHER').toString().toUpperCase(),
+    paymentChannel: (row.payment_channel || enrollment?.enrollment_channel || 'ONLINE').toString().toUpperCase(),
+    receiptNumber: row.receipt_number || null,
+    collectedBy: row.collected_by || null,
+    notes: row.notes || '',
     referenceNumber: row.reference_number || '',
     status: isApproved ? 'VERIFIED' : (isRejected ? 'REJECTED' : 'PENDING'),
     rawStatus: row.status,
@@ -719,7 +727,7 @@ export async function resolveAssessmentModuleId(
   return { provided: true, moduleId: modRow.id };
 }
 
-export function formatAssessment(row: any, stats?: { submissions?: number; passed?: number; failed?: number; average?: number }) {
+export function formatAssessment(row: any, stats?: { submissions?: number; passed?: number; failed?: number; average?: number; flagged?: number }) {
   const course = unwrap(row.courses);
   const mod = unwrap(row.course_modules);
   const questions = unwrap(row.assessment_questions) || row.assessment_questions;
@@ -741,11 +749,14 @@ export function formatAssessment(row: any, stats?: { submissions?: number; passe
     totalPoints: calculatedTotalPoints > 0 ? calculatedTotalPoints : (Number(row.total_points) || 100),
     passingScore: passingScoreNum,
     durationMinutes: row.duration_minutes || 0,
+    antiCheatEnabled: row.anti_cheat_enabled !== false,
+    maxViolations: Number(row.max_violations) || 3,
     status: (row.status || 'DRAFT').toString().toUpperCase(),
     submissionsCount: stats?.submissions || 0,
     passedCount: stats?.passed || 0,
     failedCount: stats?.failed || 0,
     averageScore: stats?.average || 0,
+    flaggedCount: stats?.flagged || 0,
     questionsCount: questionsList.length || (row.questions_count ?? 0),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -783,7 +794,7 @@ export function formatNotification(row: any) {
 
 export const COURSE_SELECT = '*, training_centers(name)';
 export const ENROLLMENT_SELECT =
-  '*, trainees(profile_id, trainee_number, srn, profiles(first_name, last_name, email, phone, avatar_url)), courses(code, name, price), course_packages(package_code, name, package_price), batches(id, batch_code, start_date, end_date, capacity, enrolled_count, status, queue_order), training_centers(name), payments(id, status, amount, payment_method, reference_number, paymongo_checkout_id, paymongo_payment_id, payment_environment, paid_at, created_at)';
+  '*, trainees(profile_id, trainee_number, srn, profiles(first_name, last_name, email, phone, avatar_url)), courses(code, name, price), course_packages(package_code, name, package_price), batches(id, batch_code, start_date, end_date, capacity, enrolled_count, status, queue_order), training_centers(name), payments(id, status, amount, payment_method, payment_channel, receipt_number, reference_number, paymongo_checkout_id, paymongo_payment_id, payment_environment, paid_at, created_at)';
 export const BATCH_SELECT =
   '*, courses(code, name, price, duration_hours), course_packages(package_code, name, package_price), training_centers(name)';
 
@@ -821,7 +832,7 @@ export const SCHEDULE_SELECT =
 export const ATTENDANCE_SELECT =
   '*, trainees(trainee_number, srn, profiles(first_name, last_name, avatar_url)), courses(id, code, name, training_center_id), batches(id, batch_code, instructor_id, instructors(profiles(first_name, last_name, avatar_url))), schedules(id, start_at, end_at, room, instructor_id, course_id, training_center_id, courses(id, code, name), instructors(profiles(first_name, last_name, avatar_url)))';
 export const PAYMENT_SELECT =
-  '*, trainees(profiles(first_name, last_name, email, phone, avatar_url)), enrollments(id, status, training_center_id, courses(code, name))';
+  '*, trainees(profiles(first_name, last_name, email, phone, avatar_url)), enrollments(id, status, enrollment_channel, training_center_id, courses(code, name))';
 export const CERTIFICATE_SELECT =
   '*, trainees(profiles(first_name, last_name, email, avatar_url)), courses(code, name, training_center_id)';
 export const ASSESSMENT_SELECT = '*, courses(code, name, training_center_id), course_modules(id, title, sort_order), assessment_questions(id, points)';

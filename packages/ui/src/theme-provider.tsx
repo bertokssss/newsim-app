@@ -1,6 +1,8 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { ToastViewport } from './toast-system';
+import { ConfirmDialogViewport } from './confirm-dialog';
 
 export type Theme = 'dark' | 'light' | 'system';
 export type ResolvedTheme = 'dark' | 'light';
@@ -123,6 +125,8 @@ export function ThemeProvider({
   return (
     <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>
       {children}
+      <ToastViewport />
+      <ConfirmDialogViewport />
     </ThemeContext.Provider>
   );
 }

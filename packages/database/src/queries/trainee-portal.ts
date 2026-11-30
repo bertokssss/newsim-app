@@ -4119,7 +4119,7 @@ export async function recordTraineeLessonCompletion(
  * A module counts as read when a completion row references its ID, its synthetic
  * `les-<moduleId>` lesson ID, or any of its learning_materials IDs.
  */
-async function getReadModuleIds(resolvedTraineeId: string, courseIds: string[]): Promise<Set<string>> {
+export async function getReadModuleIds(resolvedTraineeId: string, courseIds: string[]): Promise<Set<string>> {
   const readIds = new Set<string>();
   if (courseIds.length === 0) return readIds;
 
@@ -4204,7 +4204,7 @@ export async function getTraineeAssessmentsList(traineeId: string, search?: stri
   const [attemptsRes, readModuleIds, modulesRes, trackingRes] = await Promise.all([
     supabaseAdmin
       .from('assessment_attempts')
-      .select('id, assessment_id, attempt_number, score, status, passed, submitted_at')
+      .select('id, assessment_id, attempt_number, score, status, passed, started_at, submitted_at, violation_count, max_violations, flagged_for_review, flag_reason, review_status')
       .eq('trainee_id', resolvedId)
       .order('submitted_at', { ascending: false }),
     getReadModuleIds(resolvedId, courseIds),
@@ -4219,10 +4219,21 @@ export async function getTraineeAssessmentsList(traineeId: string, search?: stri
       .in('course_id', courseIds),
   ]);
 
-  const attempts = (attemptsRes.data || []).filter(
+  const rawAttemptRows = (attemptsRes.data || []).filter(
     (att: any) =>
       !(Number(att.score) === 0 && att.status === 'FAILED' && String(att.submitted_at || '').includes('59:59'))
   );
+  const inProgressByAssessment = new Map<string, any>();
+  const attempts = rawAttemptRows.filter((att: any) => {
+    const st = String(att.status || '').toUpperCase();
+    if (st === 'IN_PROGRESS') {
+      if (!inProgressByAssessment.has(att.assessment_id)) {
+        inProgressByAssessment.set(att.assessment_id, att);
+      }
+      return false;
+    }
+    return true;
+  });
   const allModules = modulesRes.data || [];
   const trackRows = trackingRes.data || [];
   const trackMap = new Map<string, any>();
@@ -4361,6 +4372,9 @@ export async function getTraineeAssessmentsList(traineeId: string, search?: stri
       }
     }
 
+    const inProgressAtt = inProgressByAssessment.get(a.id) || null;
+    const isLockedEffective = isLocked && !inProgressAtt;
+
     return {
       id: a.id,
       code: a.code || `${courseCode}-${a.module_id ? 'PRE' : 'POST'}`,
@@ -4374,6 +4388,20 @@ export async function getTraineeAssessmentsList(traineeId: string, search?: stri
       durationMinutes: a.duration_minutes || 45,
       passingScore: passingThreshold,
       totalPoints: calculatedTotalPoints > 0 ? calculatedTotalPoints : (Number(a.total_points) || 100),
+      antiCheatEnabled: a.anti_cheat_enabled !== false,
+      maxViolations: Number(a.max_violations) || 3,
+      violationCount: Number(att?.violation_count ?? inProgressAtt?.violation_count ?? 0),
+      flaggedForReview: Boolean(att?.flagged_for_review ?? inProgressAtt?.flagged_for_review),
+      reviewStatus: String(att?.review_status || 'NONE').toUpperCase(),
+      inProgressAttempt: inProgressAtt
+        ? {
+            id: inProgressAtt.id,
+            startedAt: inProgressAtt.started_at,
+            violationCount: Number(inProgressAtt.violation_count) || 0,
+            maxViolations: Number(inProgressAtt.max_violations) || Number(a.max_violations) || 3,
+            flaggedForReview: Boolean(inProgressAtt.flagged_for_review),
+          }
+        : null,
       status,
       isAttempted,
       isPassed,
@@ -4394,10 +4422,10 @@ export async function getTraineeAssessmentsList(traineeId: string, search?: stri
       scheduledDate,
       isDueToday,
       isFailed,
-      isLocked,
-      lockReason,
+      isLocked: isLockedEffective,
+      lockReason: isLockedEffective ? lockReason : null,
       userAnswers,
-      questions: isLocked ? [] : rawQuestions,
+      questions: isLockedEffective ? [] : rawQuestions,
     };
   });
 
@@ -4421,7 +4449,8 @@ export async function submitTraineeAssessment(
   assessmentId: string,
   _clientScore: number,
   answers: any,
-  traineeId: string
+  traineeId: string,
+  sessionContext?: { attemptId?: string; sessionToken?: string }
 ) {
   const resolvedId = await resolveTraineeProfileId(traineeId);
 
@@ -4453,13 +4482,18 @@ export async function submitTraineeAssessment(
   // Reattempt Policy: Check if trainee has already PASSED this assessment; failed attempts may be retaken
   const { data: rawExistingAttempts } = await supabaseAdmin
     .from('assessment_attempts')
-    .select('id, score, status, passed, submitted_at')
+    .select('id, attempt_number, score, status, passed, started_at, submitted_at, active_session_token, violation_count, flagged_for_review, review_status')
     .eq('assessment_id', assessmentId)
     .eq('trainee_id', resolvedId)
-    .order('submitted_at', { ascending: false });
+    .order('created_at', { ascending: false });
+
+  const inProgressAttempt = (rawExistingAttempts || []).find(
+    (att: any) => String(att.status || '').toUpperCase() === 'IN_PROGRESS'
+  ) || null;
 
   const existingAttempts = (rawExistingAttempts || []).filter(
     (att: any) =>
+      String(att.status || '').toUpperCase() !== 'IN_PROGRESS' &&
       !(Number(att.score) === 0 && att.status === 'FAILED' && String(att.submitted_at || '').includes('59:59'))
   );
 
@@ -4649,45 +4683,100 @@ export async function submitTraineeAssessment(
     enrollment_status: 'ACTIVE',
   }, { onConflict: 'profile_id', ignoreDuplicates: true });
 
-  // Get next attempt number
-  const { count: attemptCount } = await supabaseAdmin
-    .from('assessment_attempts')
-    .select('id', { count: 'exact', head: true })
-    .eq('assessment_id', assessmentId)
-    .eq('trainee_id', resolvedId);
+  const nowIso = new Date().toISOString();
+  let attemptRecord: any = null;
+  let attemptNumber = existingAttempts.length + 1;
 
-  const attemptNumber = (attemptCount || 0) + 1;
+  // If an explicit attemptId was sent or an IN_PROGRESS session exists, validate and finalize that session atomically
+  const targetActiveAttempt =
+    (sessionContext?.attemptId
+      ? (rawExistingAttempts || []).find((a: any) => a.id === sessionContext.attemptId)
+      : null) || inProgressAttempt;
 
-  const { data, error } = await supabaseAdmin
-    .from('assessment_attempts')
-    .insert({
-      assessment_id: assessmentId,
-      trainee_id: resolvedId,
-      attempt_number: attemptNumber,
-      score,
-      status: isPassed ? 'PASSED' : 'FAILED',
-      passed: isPassed,
-      started_at: new Date().toISOString(),
-      submitted_at: new Date().toISOString(),
-    })
-    .select()
-    .single();
+  if (targetActiveAttempt) {
+    if (String(targetActiveAttempt.status || '').toUpperCase() !== 'IN_PROGRESS') {
+      const err = new Error('This examination attempt has already been submitted and cannot be modified.');
+      (err as any).code = 'ALREADY_SUBMITTED';
+      throw err;
+    }
 
-  if (error) {
-    console.error('Failed to insert assessment attempt:', error);
-    throw error;
+    if (
+      sessionContext?.sessionToken &&
+      targetActiveAttempt.active_session_token &&
+      sessionContext.sessionToken !== targetActiveAttempt.active_session_token
+    ) {
+      const err = new Error('Your examination session was taken over by another window. Please refresh and resume from your active session.');
+      (err as any).code = 'SESSION_CONFLICT';
+      throw err;
+    }
+
+    attemptNumber = Number(targetActiveAttempt.attempt_number) || attemptNumber;
+    const { data: updatedAttempt, error: updErr } = await supabaseAdmin
+      .from('assessment_attempts')
+      .update({
+        score,
+        status: isPassed ? 'PASSED' : 'FAILED',
+        passed: isPassed,
+        submitted_at: nowIso,
+        last_activity_at: nowIso,
+        active_session_token: null,
+      })
+      .eq('id', targetActiveAttempt.id)
+      .eq('status', 'IN_PROGRESS')
+      .select()
+      .single();
+
+    if (updErr) {
+      console.error('Failed to finalize assessment attempt:', updErr);
+      throw updErr;
+    }
+    attemptRecord = updatedAttempt;
+  } else {
+    const { count: attemptCount } = await supabaseAdmin
+      .from('assessment_attempts')
+      .select('id', { count: 'exact', head: true })
+      .eq('assessment_id', assessmentId)
+      .eq('trainee_id', resolvedId);
+
+    attemptNumber = (attemptCount || 0) + 1;
+
+    const { data: insertedAttempt, error } = await supabaseAdmin
+      .from('assessment_attempts')
+      .insert({
+        assessment_id: assessmentId,
+        trainee_id: resolvedId,
+        attempt_number: attemptNumber,
+        score,
+        status: isPassed ? 'PASSED' : 'FAILED',
+        passed: isPassed,
+        started_at: nowIso,
+        submitted_at: nowIso,
+        last_activity_at: nowIso,
+      })
+      .select()
+      .single();
+
+    if (error) {
+      console.error('Failed to insert assessment attempt:', error);
+      throw error;
+    }
+    attemptRecord = insertedAttempt;
   }
 
-  // Insert individual answers into assessment_answers
+  const data = attemptRecord;
+
+  // Upsert individual answers into assessment_answers safely (supports autosaved IN_PROGRESS answers)
   if (answersToInsert.length > 0 && data?.id) {
     const answersWithAttempt = answersToInsert.map((ans) => ({
       ...ans,
       attempt_id: data.id,
     }));
     try {
-      await supabaseAdmin.from('assessment_answers').insert(answersWithAttempt);
+      await supabaseAdmin
+        .from('assessment_answers')
+        .upsert(answersWithAttempt, { onConflict: 'attempt_id,question_id' });
     } catch (ansErr) {
-      console.warn('Could not insert individual assessment_answers:', ansErr);
+      console.warn('Could not upsert individual assessment_answers:', ansErr);
     }
   }
 
@@ -4915,6 +5004,11 @@ export async function submitTraineeAssessment(
     totalQuestions: qs ? qs.length : 0,
     isPostTest: !assessment?.module_id,
     alreadyAttempted: false,
+    violationCount: Number(data?.violation_count ?? 0),
+    flaggedForReview: Boolean(data?.flagged_for_review),
+    reviewStatus: String(data?.review_status || 'NONE').toUpperCase(),
+    startedAt: data?.started_at || null,
+    submittedAt: data?.submitted_at || null,
     feedback: isPassed
       ? (!assessment?.module_id
           ? (isFullModularCourse

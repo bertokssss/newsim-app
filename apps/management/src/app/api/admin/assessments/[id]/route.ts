@@ -70,6 +70,10 @@ export async function PATCH(
     if (body.type !== undefined) updates.assessment_type = String(body.type).toUpperCase();
     if (body.passingScore !== undefined) updates.passing_score = !isNaN(Number(body.passingScore)) ? Number(body.passingScore) : 75;
     if (body.durationMinutes !== undefined) updates.duration_minutes = parseInt(body.durationMinutes, 10);
+    if (body.antiCheatEnabled !== undefined) updates.anti_cheat_enabled = Boolean(body.antiCheatEnabled);
+    if (body.maxViolations !== undefined && !isNaN(Number(body.maxViolations))) {
+      updates.max_violations = Math.min(20, Math.max(1, Number(body.maxViolations)));
+    }
     if (body.status !== undefined) updates.status = String(body.status).toUpperCase();
 
     const { data, error } = await supabaseAdmin

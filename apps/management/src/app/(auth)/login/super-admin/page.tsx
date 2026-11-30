@@ -11,7 +11,7 @@ export default function SuperAdminLoginPage() {
   return (
     <main className="min-h-screen bg-[var(--color-navy-950)]">
       <Suspense fallback={<div>Loading...</div>}>
-        <AdminLoginClient initialRole="SUPER_ADMIN" />
+        <AdminLoginClient />
       </Suspense>
     </main>
   );

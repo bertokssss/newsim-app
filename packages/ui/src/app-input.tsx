@@ -69,8 +69,8 @@ const AppInput = React.forwardRef<HTMLInputElement, AppInputProps>(
           <input
             type={type}
             className={cn(
-              "peer relative z-10 h-12 w-full rounded-xl border border-slate-200 dark:border-[#294052] bg-[var(--color-surface)]/80 backdrop-blur-md text-sm text-[var(--color-text-primary)] transition-all duration-200 ease-in-out placeholder:text-[var(--color-text-muted)] focus:outline-none focus:bg-[var(--color-bg)]/95 focus:border-[var(--color-ocean-400)]/80 focus:ring-2 focus:ring-[var(--color-ocean-400)]/20 disabled:cursor-not-allowed disabled:opacity-50 shadow-inner leading-normal",
-              error && "border-red-500/50 focus:border-red-500 focus:ring-red-500/20",
+              "peer relative z-10 h-11 w-full rounded-[12px] border border-[var(--color-input-border)] bg-[var(--color-input-bg)] text-sm text-[var(--color-text-primary)] transition-all duration-200 ease-in-out placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[#1F5F8B] dark:focus:border-[#5FA8D3] focus:ring-2 focus:ring-[#1F5F8B]/20 dark:focus:ring-[#5FA8D3]/20 disabled:cursor-not-allowed disabled:opacity-50 leading-normal",
+              error && "border-rose-500/50 focus:border-rose-500 focus:ring-rose-500/20",
               className
             )}
             style={{

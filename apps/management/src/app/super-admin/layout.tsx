@@ -35,11 +35,11 @@ export default function SuperAdminLayout({ children }: { children: React.ReactNo
         if (!active || !data) return;
         if (!data.success) {
           if (data.code === 'SESSION_EXPIRED_INACTIVITY') {
-            router.push('/login?role=super-admin&error=inactivity');
+            router.push('/login?error=inactivity');
           } else if (data.code === 'SUPER_ADMIN_REQUIRED' || data.userRole === 'ADMIN') {
             router.push('/admin/dashboard');
           } else {
-            router.push('/login?role=super-admin&error=session_expired');
+            router.push('/login?error=session_expired');
           }
           return;
         }

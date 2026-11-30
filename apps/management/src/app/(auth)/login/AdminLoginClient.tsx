@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Eye, EyeOff, ShieldCheck, Lock, User, AlertCircle, RefreshCw, KeyRound, Copy, Check, Shield } from "lucide-react";
+import { Eye, EyeOff, ShieldCheck, Lock, AlertCircle, RefreshCw, KeyRound, Copy, Check, Shield } from "lucide-react";
 import Link from "next/link";
 import { NeuralAccessLogin, NeuralInput, Button, WaveBackground, MercuryBackground, NeuralButton, Checkbox, HoneypotField, CookiePreferencesTrigger } from "@newsim/ui";
 import { deriveSiblingPortalOrigin } from "@newsim/utils";
@@ -24,25 +24,12 @@ type AuthState =
   | "SESSION_EXPIRED"
   | "SUCCESS";
 
-export default function AdminLoginClient({ initialRole }: { initialRole?: "ADMIN" | "SUPER_ADMIN" } = {}) {
+export default function AdminLoginClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [authState, setAuthState] = useState<AuthState>("LOGIN");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [loginAs, setLoginAs] = useState<"ADMIN" | "SUPER_ADMIN">(initialRole || "ADMIN");
-
-  useEffect(() => {
-    if (initialRole) {
-      setLoginAs(initialRole);
-    } else if (typeof window !== "undefined") {
-      const isSuperAdminUrl = window.location.pathname.includes("super-admin");
-      const roleParam = searchParams.get("role");
-      if (isSuperAdminUrl || roleParam === "super-admin" || roleParam === "super_admin") {
-        setLoginAs("SUPER_ADMIN");
-      }
-    }
-  }, [initialRole, searchParams]);
 
   useEffect(() => {
     const errorParam = searchParams.get("error");
@@ -254,7 +241,6 @@ export default function AdminLoginClient({ initialRole }: { initialRole?: "ADMIN
         body: JSON.stringify({
           identifier,
           password,
-          loginAs,
           rememberMe,
           _hp_website: hpWebsite,
         }),
@@ -536,49 +522,6 @@ export default function AdminLoginClient({ initialRole }: { initialRole?: "ADMIN
 
   return (
     <NeuralAccessLogin title="ADMINISTRATIVE" subtitle="ACCESS" withWaterEffect={true}>
-        {/* Role Toggle - Hidden during TOTP/MFA */}
-        {(authState === "LOGIN" || authState === "LOADING") && (
-          <div className="w-full mb-6">
-            <div className="relative flex bg-[#0B3D91]/5 rounded-lg p-1 border border-[#0B3D91]/10">
-              {/* Animated background slider */}
-              <motion.div
-                className="absolute top-1 bottom-1 rounded-md bg-gradient-to-r from-[#0B3D91] to-[#0B3D91] shadow-lg shadow-[#0B3D91]/30"
-                layout
-                transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                style={{
-                  width: "calc(50% - 4px)",
-                  left: loginAs === "ADMIN" ? "4px" : "calc(50%)",
-                }}
-              />
-              <button
-                type="button"
-                aria-pressed={loginAs === "ADMIN"}
-                onClick={() => { setLoginAs("ADMIN"); setError(null); }}
-                className={`relative z-10 flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md text-xs font-mono tracking-wider transition-colors duration-200 cursor-pointer ${
-                  loginAs === "ADMIN" 
-                    ? "text-white font-semibold" 
-                    : "font-semibold text-[#0B3D91] opacity-70 hover:opacity-100"
-                }`}
-              >
-                <User className="w-3.5 h-3.5" />
-                ADMIN
-              </button>
-              <button
-                type="button"
-                aria-pressed={loginAs === "SUPER_ADMIN"}
-                onClick={() => { setLoginAs("SUPER_ADMIN"); setError(null); }}
-                className={`relative z-10 flex-1 flex items-center justify-center gap-2 py-2.5 rounded-md text-xs font-mono tracking-wider transition-colors duration-200 cursor-pointer ${
-                  loginAs === "SUPER_ADMIN" 
-                    ? "text-white font-semibold" 
-                    : "font-semibold text-[#0B3D91] opacity-70 hover:opacity-100"
-                }`}
-              >
-                <Shield className="w-3.5 h-3.5" />
-                SUPER ADMIN
-              </button>
-            </div>
-          </div>
-        )}
 
         <AnimatePresence mode="wait">
               {/* 1. LOGIN STATE */}
@@ -626,7 +569,7 @@ export default function AdminLoginClient({ initialRole }: { initialRole?: "ADMIN
                     <NeuralInput
                       label="Email Address"
                       type="text"
-                      placeholder={loginAs === "SUPER_ADMIN" ? "superadmin@newsim.com" : "admin@newsim.com"}
+                      placeholder={"admin@newsim.com"}
                       value={identifier}
                       onChange={(e) => setIdentifier(e.target.value)}
                       disabled={authState === "LOADING"}

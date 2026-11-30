@@ -97,7 +97,7 @@ export function LogoutConfirmationModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 15 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 p-5 sm:p-7 shadow-2xl z-10 text-slate-900 dark:text-slate-100 text-center"
+            className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain rounded-[20px] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-7 shadow-2xl z-10 text-[var(--color-text-primary)] text-center"
           >
             {/* Close button */}
             <button

@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Invalid request payload.' }, { status: 400 });
     }
 
-    const { identifier, password, loginAs, rememberMe } = body;
+    const { identifier, password, rememberMe } = body;
 
     if (!identifier || !password) {
       return NextResponse.json(
@@ -55,20 +55,6 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-
-    const rawLoginAs = (loginAs || '').toString().trim().toUpperCase().replace(/[-\s]+/g, '_');
-    if (rawLoginAs !== 'ADMIN' && rawLoginAs !== 'SUPER_ADMIN') {
-      return NextResponse.json(
-        {
-          success: false,
-          code: 'ROLE_SELECTION_REQUIRED',
-          error: 'Please select your access role (Admin or Super Admin) before signing in.',
-        },
-        { status: 400 }
-      );
-    }
-    const requestedRole: 'SUPER_ADMIN' | 'ADMIN' =
-      rawLoginAs === 'SUPER_ADMIN' ? 'SUPER_ADMIN' : 'ADMIN';
 
     const email = sanitizeEmail(identifier);
 

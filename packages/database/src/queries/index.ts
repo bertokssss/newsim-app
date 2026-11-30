@@ -24,3 +24,4 @@ export * from './batches';
 export * from './attendance-sessions';
 export * from './rubrics';
 export * from './grading';
+export * from './exam-security';

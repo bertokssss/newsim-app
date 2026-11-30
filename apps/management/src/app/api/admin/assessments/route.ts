@@ -20,17 +20,19 @@ async function withAttemptStats(rows: any[]) {
 
   const { data: attempts } = await supabaseAdmin
     .from('assessment_attempts')
-    .select('assessment_id, score, status, passed')
+    .select('assessment_id, score, status, passed, flagged_for_review')
     .in('assessment_id', ids);
 
-  const stats = new Map<string, { submissions: number; passed: number; failed: number; total: number }>();
+  const stats = new Map<string, { submissions: number; passed: number; failed: number; total: number; flagged: number }>();
   for (const attempt of attempts || []) {
-    const current = stats.get(attempt.assessment_id) || { submissions: 0, passed: 0, failed: 0, total: 0 };
+    if (String(attempt.status || '').toUpperCase() === 'IN_PROGRESS') continue;
+    const current = stats.get(attempt.assessment_id) || { submissions: 0, passed: 0, failed: 0, total: 0, flagged: 0 };
     current.submissions += 1;
     current.total += Number(attempt.score || 0);
     const passed = attempt.passed ?? (attempt.status || '').toString().toUpperCase() === 'PASSED';
     if (passed) current.passed += 1;
     else current.failed += 1;
+    if (attempt.flagged_for_review) current.flagged += 1;
     stats.set(attempt.assessment_id, current);
   }
 
@@ -42,6 +44,7 @@ async function withAttemptStats(rows: any[]) {
           passed: current.passed,
           failed: current.failed,
           average: current.submissions ? Math.round(current.total / current.submissions) : 0,
+          flagged: current.flagged,
         }
       : undefined);
   });
@@ -91,7 +94,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const { title, courseId, moduleId, description, type, passingScore, durationMinutes, seedDefaultQuestions } = body;
+    const { title, courseId, moduleId, description, type, passingScore, durationMinutes, seedDefaultQuestions, antiCheatEnabled, maxViolations } = body;
     const { ip, userAgent } = requestMeta(request);
 
     if (!title || !courseId) {
@@ -116,6 +119,8 @@ export async function POST(request: NextRequest) {
         assessment_type: (type || 'WRITTEN').toUpperCase(),
         passing_score: !isNaN(Number(passingScore)) ? Number(passingScore) : 75,
         duration_minutes: parseInt(durationMinutes, 10) || 60,
+        anti_cheat_enabled: antiCheatEnabled !== undefined ? Boolean(antiCheatEnabled) : true,
+        max_violations: !isNaN(Number(maxViolations)) ? Math.min(20, Math.max(1, Number(maxViolations))) : 3,
         status: 'PUBLISHED',
       })
       .select(ASSESSMENT_SELECT)

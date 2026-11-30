@@ -6,36 +6,35 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-league-spartan), var(--font-sans), system-ui, sans-serif;
-  --font-serif: var(--font-libre-baskerville), Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-league-spartan: var(--font-league-spartan), sans-serif;
-  --font-libre-baskerville: var(--font-libre-baskerville), serif;
-  --font-space-grotesk: var(--font-league-spartan), sans-serif;
-  
-  /* Ocean Breeze Palette */
-  --color-ocean-primary: #0B3D91;
-  --color-ocean-secondary: #3BA7F2;
-  --color-ocean-tertiary: #7FE7D6;
-  --color-ocean-bg: #E8F6FF;
+  --font-heading: var(--font-sora), var(--font-inter), system-ui, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-league-spartan: var(--font-sora), sans-serif;
+  --font-libre-baskerville: Georgia, serif;
+  --font-space-grotesk: var(--font-space-grotesk), var(--font-inter), monospace;
 
-  /* Surface scale — resolved from CSS custom properties */
+  /* Landing Page 3-Color Maritime Scale (#07111C, #1F5F8B / #5FA8D3, #D8C4A5) */
+  --color-ocean-primary: #1F5F8B;
+  --color-ocean-secondary: #5FA8D3;
+  --color-ocean-tertiary: #D8C4A5;
+  --color-ocean-bg: #F0F6FA;
+
+  /* Surface scale — aligned with NEWSIM Landing Page */
   --color-navy-950: var(--color-bg);
   --color-navy-900: var(--color-surface);
   --color-navy-800: var(--color-muted-surface);
   --color-navy-700: var(--color-border);
 
-  /* Maritime / Ocean accent scale */
-  --color-ocean-900: #0B3D91;
-  --color-ocean-800: #0B3D91;
-  --color-ocean-700: #09327A;
-  --color-ocean-600: #0B3D91;
-  --color-ocean-500: #3BA7F2;
-  --color-ocean-400: #3BA7F2;
-  --color-ocean-300: #7FE7D6;
-  --color-ocean-200: #A8EFE4;
-  --color-ocean-100: #D2F7F2;
-  --color-ocean-50: #E8F6FF;
-  --color-accent: #3BA7F2;
+  --color-ocean-900: #07111C;
+  --color-ocean-800: #0E1B2A;
+  --color-ocean-700: #184C70;
+  --color-ocean-600: #1F5F8B;
+  --color-ocean-500: #5FA8D3;
+  --color-ocean-400: #5FA8D3;
+  --color-ocean-300: #D8C4A5;
+  --color-ocean-200: #E5D7BF;
+  --color-ocean-100: #F2EBD9;
+  --color-ocean-50: #F0F6FA;
+  --color-accent: #D8C4A5;
 
   /* Glass surfaces */
   --color-glass-bg: var(--glass-bg);
@@ -45,182 +44,179 @@
   --color-success: #22C55E;
   --color-warning: #F59E0B;
   --color-error: #EF4444;
-  --color-info: #38BDF8;
+  --color-info: #5FA8D3;
 
-  /* Map hardcoded emerald/teal/cyan/sky/blue/indigo classes to Ocean Breeze */
-  --color-emerald-50: #E8F6FF;
-  --color-emerald-100: #D8EEFF;
-  --color-emerald-200: #BDE0FF;
-  --color-emerald-300: #7FE7D6;
-  --color-emerald-400: #3BA7F2;
-  --color-emerald-500: #0B3D91;
-  --color-emerald-600: #09327A;
-  --color-emerald-700: #072763;
-  --color-emerald-800: #051C4C;
-  --color-emerald-900: #031135;
-  --color-emerald-950: #01061E;
+  /* Unify utility brand scales to Landing Page 3-color palette */
+  --color-emerald-50: #F0F6FA;
+  --color-emerald-100: #DCEAF4;
+  --color-emerald-200: #B9D6EA;
+  --color-emerald-300: #5FA8D3;
+  --color-emerald-400: #5FA8D3;
+  --color-emerald-500: #1F5F8B;
+  --color-emerald-600: #184C70;
+  --color-emerald-700: #133C59;
+  --color-emerald-800: #0E1B2A;
+  --color-emerald-900: #07111C;
+  --color-emerald-950: #050C14;
 
-  --color-teal-50: #E8F6FF;
-  --color-teal-100: #D8EEFF;
-  --color-teal-200: #BDE0FF;
-  --color-teal-300: #7FE7D6;
-  --color-teal-400: #3BA7F2;
-  --color-teal-500: #0B3D91;
-  --color-teal-600: #09327A;
-  --color-teal-700: #072763;
-  --color-teal-800: #051C4C;
-  --color-teal-900: #031135;
-  --color-teal-950: #01061E;
+  --color-teal-50: #F0F6FA;
+  --color-teal-100: #DCEAF4;
+  --color-teal-200: #B9D6EA;
+  --color-teal-300: #D8C4A5;
+  --color-teal-400: #5FA8D3;
+  --color-teal-500: #1F5F8B;
+  --color-teal-600: #184C70;
+  --color-teal-700: #133C59;
+  --color-teal-800: #0E1B2A;
+  --color-teal-900: #07111C;
+  --color-teal-950: #050C14;
 
-  --color-cyan-50: #E8F6FF;
-  --color-cyan-100: #D8EEFF;
-  --color-cyan-200: #BDE0FF;
-  --color-cyan-300: #7FE7D6;
-  --color-cyan-400: #3BA7F2;
-  --color-cyan-500: #0B3D91;
-  --color-cyan-600: #09327A;
-  --color-cyan-700: #072763;
-  --color-cyan-800: #051C4C;
-  --color-cyan-900: #031135;
-  --color-cyan-950: #01061E;
+  --color-cyan-50: #F0F6FA;
+  --color-cyan-100: #DCEAF4;
+  --color-cyan-200: #B9D6EA;
+  --color-cyan-300: #5FA8D3;
+  --color-cyan-400: #5FA8D3;
+  --color-cyan-500: #1F5F8B;
+  --color-cyan-600: #184C70;
+  --color-cyan-700: #133C59;
+  --color-cyan-800: #0E1B2A;
+  --color-cyan-900: #07111C;
+  --color-cyan-950: #050C14;
 
-  --color-sky-50: #E8F6FF;
-  --color-sky-100: #D8EEFF;
-  --color-sky-200: #BDE0FF;
-  --color-sky-300: #7FE7D6;
-  --color-sky-400: #3BA7F2;
-  --color-sky-500: #0B3D91;
-  --color-sky-600: #09327A;
-  --color-sky-700: #072763;
-  --color-sky-800: #051C4C;
-  --color-sky-900: #031135;
-  --color-sky-950: #01061E;
+  --color-sky-50: #F0F6FA;
+  --color-sky-100: #DCEAF4;
+  --color-sky-200: #B9D6EA;
+  --color-sky-300: #5FA8D3;
+  --color-sky-400: #5FA8D3;
+  --color-sky-500: #1F5F8B;
+  --color-sky-600: #1F5F8B;
+  --color-sky-700: #184C70;
+  --color-sky-800: #0E1B2A;
+  --color-sky-900: #07111C;
+  --color-sky-950: #050C14;
 
-  --color-blue-50: #E8F6FF;
-  --color-blue-100: #D8EEFF;
-  --color-blue-200: #BDE0FF;
-  --color-blue-300: #7FE7D6;
-  --color-blue-400: #3BA7F2;
-  --color-blue-500: #0B3D91;
-  --color-blue-600: #09327A;
-  --color-blue-700: #072763;
-  --color-blue-800: #051C4C;
-  --color-blue-900: #031135;
-  --color-blue-950: #01061E;
+  --color-blue-50: #F0F6FA;
+  --color-blue-100: #DCEAF4;
+  --color-blue-200: #B9D6EA;
+  --color-blue-300: #5FA8D3;
+  --color-blue-400: #5FA8D3;
+  --color-blue-500: #1F5F8B;
+  --color-blue-600: #1F5F8B;
+  --color-blue-700: #184C70;
+  --color-blue-800: #0E1B2A;
+  --color-blue-900: #07111C;
+  --color-blue-950: #050C14;
 
-  --color-indigo-50: #E8F6FF;
-  --color-indigo-100: #D8EEFF;
-  --color-indigo-200: #BDE0FF;
-  --color-indigo-300: #7FE7D6;
-  --color-indigo-400: #3BA7F2;
-  --color-indigo-500: #0B3D91;
-  --color-indigo-600: #09327A;
-  --color-indigo-700: #072763;
-  --color-indigo-800: #051C4C;
-  --color-indigo-900: #031135;
-  --color-indigo-950: #01061E;
+  --color-indigo-50: #F0F6FA;
+  --color-indigo-100: #DCEAF4;
+  --color-indigo-200: #B9D6EA;
+  --color-indigo-300: #D8C4A5;
+  --color-indigo-400: #5FA8D3;
+  --color-indigo-500: #1F5F8B;
+  --color-indigo-600: #184C70;
+  --color-indigo-700: #133C59;
+  --color-indigo-800: #0E1B2A;
+  --color-indigo-900: #07111C;
+  --color-indigo-950: #050C14;
 }
 
 /* ====================================================================
-   LIGHT MODE (Ocean Breeze 60/30/10)
+   LIGHT MODE — NEWSIM Unified Design System
    ==================================================================== */
 :root {
-  --font-inter: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-league-spartan: 'League Spartan', system-ui, -apple-system, sans-serif;
-  --font-libre-baskerville: 'Libre Baskerville', Georgia, serif;
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #F8FAFC;
+  --foreground: #07111C;
 
-  --color-ocean-600: #0284c7;
-  --color-ocean-500: #0ea5e9;
-  --color-ocean-400: #38bdf8;
-  --color-ocean-300: #7dd3fc;
-  --color-accent: #0ea5e9;
+  --color-ocean-600: #1F5F8B;
+  --color-ocean-500: #5FA8D3;
+  --color-ocean-400: #5FA8D3;
+  --color-ocean-300: #D8C4A5;
+  --color-accent: #D8C4A5;
 
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-surface-elevated: #ffffff;
-  --color-muted-surface: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-border-subtle: #f1f5f9;
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+  --color-muted-surface: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-border-subtle: #F1F5F9;
 
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748b;
-  --color-heading: #0f172a;
+  --color-text-primary: #07111C;
+  --color-text-secondary: #4A5568;
+  --color-text-muted: #64748B;
+  --color-heading: #07111C;
 
-  --color-input-bg: #ffffff;
-  --color-input-border: #cbd5e1;
-  --color-hover-bg: #f1f5f9;
-  --color-active-bg: #0f172a;
+  --color-input-bg: #FFFFFF;
+  --color-input-border: #CBD5E1;
+  --color-hover-bg: #F1F5F9;
+  --color-active-bg: #1F5F8B;
 
   --glass-bg: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(14, 165, 233, 0.2);
+  --glass-border: rgba(31, 95, 139, 0.16);
 }
 
 html.light, body.light, .light {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #F8FAFC;
+  --foreground: #07111C;
 
-  --color-ocean-600: #0284c7;
-  --color-ocean-500: #0ea5e9;
-  --color-ocean-400: #38bdf8;
-  --color-ocean-300: #7dd3fc;
-  --color-accent: #0ea5e9;
+  --color-ocean-600: #1F5F8B;
+  --color-ocean-500: #5FA8D3;
+  --color-ocean-400: #5FA8D3;
+  --color-ocean-300: #D8C4A5;
+  --color-accent: #D8C4A5;
 
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-surface-elevated: #ffffff;
-  --color-muted-surface: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-border-subtle: #f1f5f9;
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+  --color-muted-surface: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-border-subtle: #F1F5F9;
 
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748b;
-  --color-heading: #0f172a;
+  --color-text-primary: #07111C;
+  --color-text-secondary: #4A5568;
+  --color-text-muted: #64748B;
+  --color-heading: #07111C;
 
-  --color-input-bg: #ffffff;
-  --color-input-border: #cbd5e1;
-  --color-hover-bg: #f1f5f9;
-  --color-active-bg: #0f172a;
+  --color-input-bg: #FFFFFF;
+  --color-input-border: #CBD5E1;
+  --color-hover-bg: #F1F5F9;
+  --color-active-bg: #1F5F8B;
 
   --glass-bg: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(14, 165, 233, 0.2);
+  --glass-border: rgba(31, 95, 139, 0.16);
 }
 
 /* ====================================================================
-   DARK MODE (Deep Nautical Slate / Ocean Navy / Crisp Arctic Accents)
+   DARK MODE — NEWSIM Landing Page Deep Navy (#07111C / #0E1B2A / #D8C4A5)
    ==================================================================== */
 html.dark, body.dark, .dark {
-  --background: #08101E;
-  --foreground: #F8FAFC;
+  --background: #07111C;
+  --foreground: #FFFFFF;
 
-  --color-ocean-600: #F8FAFC;
-  --color-ocean-500: #3BA7F2;
-  --color-ocean-400: #3BA7F2;
-  --color-ocean-300: #7FE7D6;
-  --color-accent: #3BA7F2;
+  --color-ocean-600: #5FA8D3;
+  --color-ocean-500: #5FA8D3;
+  --color-ocean-400: #5FA8D3;
+  --color-ocean-300: #D8C4A5;
+  --color-accent: #D8C4A5;
 
-  --color-bg: #08101E;
-  --color-surface: #0D192B;
-  --color-surface-elevated: #13243C;
-  --color-muted-surface: #101F35;
-  --color-border: #1E385B;
-  --color-border-subtle: #142740;
+  --color-bg: #07111C;
+  --color-surface: #0E1B2A;
+  --color-surface-elevated: #142538;
+  --color-muted-surface: #112031;
+  --color-border: #1C3147;
+  --color-border-subtle: #132539;
 
-  --color-text-primary: #F8FAFC;
-  --color-text-secondary: #CBD5E1;
-  --color-text-muted: #6B8BAA;
-  --color-heading: #F8FAFC;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #B8C4CF;
+  --color-text-muted: #7C92A8;
+  --color-heading: #FFFFFF;
 
-  --color-input-bg: #0A1422;
-  --color-input-border: #1E385B;
-  --color-hover-bg: #142742;
-  --color-active-bg: #1C375C;
+  --color-input-bg: #07111C;
+  --color-input-border: #1C3147;
+  --color-hover-bg: #15283C;
+  --color-active-bg: #1F5F8B;
 
-  --glass-bg: rgba(13, 25, 43, 0.88);
-  --glass-border: rgba(59, 167, 242, 0.2);
+  --glass-bg: rgba(14, 27, 42, 0.88);
+  --glass-border: rgba(95, 168, 211, 0.2);
 }
 
 /* ====================================================================
@@ -272,11 +268,11 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 }
 .dark ::-webkit-scrollbar-thumb,
 html.dark ::-webkit-scrollbar-thumb {
-  background: #294052;
-  border: 1px solid #355268;
+  background: #1C3147;
+  border: 1px solid #294563;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0B8FC4;
+  background: #1F5F8B;
 }
 
 /* ====================================================================
@@ -298,38 +294,26 @@ html, body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Momentum scrolling on iOS */
 .overflow-x-auto, .overflow-y-auto, .overflow-auto {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
 }
 
-/* Prevent iOS Safari auto-zoom on input focus */
 @media screen and (max-width: 768px) {
   input, select, textarea {
     font-size: 16px !important;
   }
 }
 
-/* iOS Safe Area Utilities */
-.pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-.pl-safe {
-  padding-left: env(safe-area-inset-left, 0px);
-}
-.pr-safe {
-  padding-right: env(safe-area-inset-right, 0px);
-}
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pl-safe { padding-left: env(safe-area-inset-left, 0px); }
+.pr-safe { padding-right: env(safe-area-inset-right, 0px); }
 
 @source "../../../../packages";
 .hide-scrollbar::-webkit-scrollbar { display: none; }
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Smooth interactive transitions & horizontal overflow guard */
 html {
   scroll-behavior: smooth;
   max-width: 100vw;
@@ -347,9 +331,6 @@ button, a, input, select, textarea {
   transition-duration: 200ms;
 }
 
-/* ====================================================================
-   PRINT STYLES FOR OFFICIAL RECEIPT & CERTIFICATES
-   ==================================================================== */
 @media print {
   @page {
     size: portrait;
@@ -367,7 +348,6 @@ button, a, input, select, textarea {
     print-color-adjust: exact !important;
   }
 
-  /* When printing, hide background web app navigation & sidebars */
   header, nav, aside, footer, [role="navigation"] {
     display: none !important;
   }

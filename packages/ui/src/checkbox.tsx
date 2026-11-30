@@ -13,7 +13,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
         <input
           type="checkbox"
           className={cn(
-            "peer h-4 w-4 shrink-0 appearance-none rounded-sm border border-[var(--color-border)] bg-[var(--color-surface)] ring-offset-[var(--color-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 checked:bg-[var(--color-ocean-500)] checked:border-[var(--color-ocean-500)] transition-all cursor-pointer",
+            "peer h-4 w-4 shrink-0 appearance-none rounded-[4px] border border-[var(--color-input-border)] bg-[var(--color-input-bg)] ring-offset-[var(--color-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F5F8B] dark:focus-visible:ring-[#5FA8D3] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 checked:bg-[#1F5F8B] checked:border-[#1F5F8B] dark:checked:bg-[#D8C4A5] dark:checked:border-[#D8C4A5] transition-all cursor-pointer",
             className
           )}
           ref={ref}

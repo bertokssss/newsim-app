@@ -252,7 +252,7 @@ export function ResponsiveModal({
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.18 }}
             className={cn(
-              'relative z-10 w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] flex flex-col bg-white dark:bg-[#0c1a2c] border border-slate-200/80 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden',
+              'relative z-10 w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] flex flex-col bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[20px] shadow-2xl overflow-hidden text-[var(--color-text-primary)]',
               maxWidthClassName,
               panelClassName
             )}

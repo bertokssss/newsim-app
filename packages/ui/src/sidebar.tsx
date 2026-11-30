@@ -89,7 +89,7 @@ export const DesktopSidebar = ({
   return (
     <motion.div
       className={cn(
-        "h-full px-4 py-4 hidden md:flex md:flex-col bg-white dark:bg-[#0D192B] border-r border-slate-200 dark:border-[#1E385B] w-[300px] flex-shrink-0 transition-colors duration-200",
+        "h-full px-4 py-4 hidden md:flex md:flex-col bg-[var(--color-surface)] border-r border-[var(--color-border)] w-[300px] flex-shrink-0 transition-colors duration-200",
         className
       )}
       animate={{
@@ -114,7 +114,7 @@ export const MobileSidebar = ({
     <>
       <div
         className={cn(
-          "h-10 px-4 py-4 flex flex-row md:hidden items-center justify-between bg-white dark:bg-[#0D192B] border-b border-slate-200 dark:border-[#1E385B] w-full transition-colors duration-200"
+          "h-10 px-4 py-4 flex flex-row md:hidden items-center justify-between bg-[var(--color-surface)] border-b border-[var(--color-border)] w-full transition-colors duration-200"
         )}
         {...props}
       >
@@ -135,7 +135,7 @@ export const MobileSidebar = ({
                 ease: "easeInOut",
               }}
               className={cn(
-                "fixed h-full w-full inset-0 bg-white dark:bg-[#08101E] p-10 z-[100] flex flex-col justify-between transition-colors duration-200",
+                "fixed h-full w-full inset-0 bg-[var(--color-bg)] p-10 z-[100] flex flex-col justify-between transition-colors duration-200",
                 className
               )}
             >

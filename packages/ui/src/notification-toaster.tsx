@@ -216,14 +216,14 @@ export function NotificationToaster({
             ? 'border-l-rose-500'
             : n.priority === 'LOW'
             ? 'border-l-slate-400'
-            : 'border-l-sky-500';
+            : 'border-l-[#1F5F8B] dark:border-l-[#D8C4A5]';
         return (
           <div
             key={n.id}
             role="status"
-            className={`pointer-events-auto rounded-2xl border border-slate-200/80 dark:border-slate-800 border-l-4 ${accent} bg-white dark:bg-[#0c1a2c] shadow-2xl p-4 flex items-start gap-3 animate-in slide-in-from-right-8 fade-in duration-300`}
+            className={`pointer-events-auto rounded-[16px] border border-[var(--color-border)] border-l-4 ${accent} bg-[var(--color-surface)] shadow-2xl p-4 flex items-start gap-3 animate-in slide-in-from-right-8 fade-in duration-300`}
           >
-            <span className="mt-0.5 shrink-0 w-8 h-8 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300 flex items-center justify-center">
+            <span className="mt-0.5 shrink-0 w-8 h-8 rounded-full bg-[#1F5F8B]/12 dark:bg-[#5FA8D3]/15 text-[#1F5F8B] dark:text-[#5FA8D3] flex items-center justify-center">
               <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
                 <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
