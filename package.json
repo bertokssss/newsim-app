@@ -9,8 +9,8 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace=@newsim/management",
-    "build": "next build",
-    "start": "next start",
+    "build": "npm run build --workspace=@newsim/management",
+    "start": "npm run start --workspace=@newsim/management",
     "dev:management": "npm run dev --workspace=@newsim/management",
     "dev:instructor": "npm run dev --workspace=@newsim/instructor",
     "dev:trainee": "npm run dev --workspace=@newsim/trainee",

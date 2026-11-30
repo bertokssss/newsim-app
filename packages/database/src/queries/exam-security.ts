@@ -610,7 +610,8 @@ export async function recordTraineeExamViolation(params: {
       : 'WARNING';
 
   const now = new Date().toISOString();
-  const shouldFlag = Boolean(policy.autoFlagOnThreshold && nextCount >= maxViolations);
+  const shouldVoid = nextCount >= maxViolations;
+  const shouldFlag = Boolean(shouldVoid || (policy.autoFlagOnThreshold && nextCount >= maxViolations));
   const wasAlreadyFlagged = Boolean(attempt.flagged_for_review);
   const nextFlagged = wasAlreadyFlagged || shouldFlag;
 
@@ -624,14 +625,99 @@ export async function recordTraineeExamViolation(params: {
       ...(params.details || {}),
       ipAddress: params.ipAddress || null,
       userAgent: params.userAgent || null,
+      autoVoided: shouldVoid,
     },
     occurred_at: now,
   });
 
-  const flagReason = nextFlagged
+  const flagReason = shouldVoid
+    ? `Automatically voided upon reaching ${nextCount}/${maxViolations} security violations — latest: ${violationType.replace(/_/g, ' ')}`
+    : nextFlagged
     ? attempt.flag_reason ||
       `Detected ${nextCount} focus/integrity violations (threshold: ${maxViolations}) — latest: ${violationType.replace(/_/g, ' ')}`
     : null;
+
+  if (shouldVoid) {
+    // 3rd Violation (or maxViolations reached): Automatically VOID the examination attempt
+    await supabaseAdmin
+      .from('assessment_attempts')
+      .update({
+        violation_count: nextCount,
+        status: 'FAILED',
+        score: 0,
+        passed: false,
+        submitted_at: now,
+        last_activity_at: now,
+        active_session_token: null,
+        flagged_for_review: true,
+        flag_reason: flagReason,
+        review_status: 'INVALIDATED',
+        review_notes: `Automatically voided by anti-cheating monitor after ${nextCount}/${maxViolations} violations.`,
+      })
+      .eq('id', attempt.id);
+
+    if (assessment?.course_id) {
+      try {
+        await calculateTraineeCourseGrade({
+          traineeId: resolvedId,
+          courseId: assessment.course_id,
+        });
+      } catch (gradeErr) {
+        console.warn('Grade recalculation after auto-void notice:', gradeErr);
+      }
+    }
+
+    try {
+      await supabaseAdmin.from('audit_logs').insert({
+        actor_id: resolvedId,
+        action: 'EXAM_ATTEMPT_AUTO_VOIDED',
+        entity_type: 'ASSESSMENT_ATTEMPT',
+        entity_id: attempt.id,
+        new_values: {
+          assessmentId: params.assessmentId,
+          assessmentTitle: assessment?.title,
+          violationCount: nextCount,
+          maxViolations,
+          latestViolationType: violationType,
+          reviewStatus: 'INVALIDATED',
+          score: 0,
+        },
+        ip_address: params.ipAddress || '127.0.0.1',
+        user_agent: params.userAgent || 'NEWSIM Exam Monitor',
+      });
+    } catch {}
+
+    if (assessment?.course_id) {
+      try {
+        await dispatchNotificationEvent({
+          event: NOTIFICATION_EVENTS.ASSESSMENT_PENDING_GRADING,
+          traineeId: resolvedId,
+          courseId: assessment.course_id,
+          entityType: 'ASSESSMENT_ATTEMPT',
+          entityId: attempt.id,
+          title: 'Examination Automatically Voided (3/3 Violations)',
+          message: `Trainee examination attempt for "${assessment.title}" reached ${nextCount}/${maxViolations} security violations and was automatically voided (0%).`,
+          priority: 'HIGH',
+          actionUrl: '/assessments',
+        });
+      } catch {}
+    }
+
+    return {
+      violationCount: nextCount,
+      maxViolations,
+      flaggedForReview: true,
+      autoVoided: true,
+      reviewStatus: 'INVALIDATED',
+      score: 0,
+      passed: false,
+      severity: 'CRITICAL' as const,
+      violationType,
+      occurredAt: now,
+      message: buildViolationWarningMessage(nextCount, maxViolations, true),
+      policy,
+    };
+  }
 
   await supabaseAdmin
     .from('assessment_attempts')
@@ -647,46 +733,11 @@ export async function recordTraineeExamViolation(params: {
     })
     .eq('id', attempt.id);
 
-  if (!wasAlreadyFlagged && shouldFlag) {
-    try {
-      await supabaseAdmin.from('audit_logs').insert({
-        actor_id: resolvedId,
-        action: 'EXAM_ATTEMPT_FLAGGED',
-        entity_type: 'ASSESSMENT_ATTEMPT',
-        entity_id: attempt.id,
-        new_values: {
-          assessmentId: params.assessmentId,
-          assessmentTitle: assessment?.title,
-          violationCount: nextCount,
-          maxViolations,
-          latestViolationType: violationType,
-        },
-        ip_address: params.ipAddress || '127.0.0.1',
-        user_agent: params.userAgent || 'NEWSIM Exam Monitor',
-      });
-    } catch {}
-
-    if (assessment?.course_id) {
-      try {
-        await dispatchNotificationEvent({
-          event: NOTIFICATION_EVENTS.ASSESSMENT_PENDING_GRADING,
-          traineeId: resolvedId,
-          courseId: assessment.course_id,
-          entityType: 'ASSESSMENT_ATTEMPT',
-          entityId: attempt.id,
-          title: 'Flagged Exam Session Requires Review',
-          message: `A trainee examination attempt for "${assessment.title}" reached ${nextCount} focus/tab-switch violations and has been flagged for review.`,
-          priority: 'HIGH',
-          actionUrl: '/assessments',
-        });
-      } catch {}
-    }
-  }
-
   return {
     violationCount: nextCount,
     maxViolations,
     flaggedForReview: nextFlagged,
+    autoVoided: false,
     severity,
     violationType,
     occurredAt: now,
@@ -701,12 +752,12 @@ function buildViolationWarningMessage(
   flagged: boolean
 ): string {
   if (flagged || count >= maxViolations) {
-    return `Repeated focus/tab-switch activity detected (${count}/${maxViolations}). Your examination attempt has been flagged for instructor and administrator review. You may continue completing your exam.`;
+    return `3rd Violation Detected (${count}/${maxViolations}): You exceeded the maximum allowed security violations. Your examination has been AUTOMATICALLY VOIDED with a score of 0%.`;
   }
-  if (count === 2) {
-    return `Strong Warning (${count}/${maxViolations}): A second tab-switch or window focus loss has been logged with timestamp. Further violations will flag your examination for review.`;
+  if (count === 2 || count === maxViolations - 1) {
+    return `2nd Violation Final Warning (${count}/${maxViolations}): A second tab-switch, window blur, or fullscreen exit has been recorded. ONE MORE VIOLATION (${maxViolations}/${maxViolations}) WILL AUTOMATICALLY VOID YOUR EXAMINATION!`;
   }
-  return `Warning (${count}/${maxViolations}): Leaving the examination window or switching tabs has been detected and logged. Please remain inside the examination view.`;
+  return `1st Violation Warning (${count}/${maxViolations}): Leaving fullscreen mode, switching tabs, or losing window focus has been detected and logged. Please remain inside the fullscreen examination screen.`;
 }
 
 export async function getExamMonitoringAttempts(options?: {

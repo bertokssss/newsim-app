@@ -122,6 +122,9 @@ type ViolationAlertState = {
   violationCount: number;
   maxViolations: number;
   flaggedForReview: boolean;
+  autoVoided?: boolean;
+  violationType?: string;
+  occurredAt?: string;
   message: string;
 };
 
@@ -297,6 +300,16 @@ export default function AssessmentsClient() {
           antiCheatEnabled: data.antiCheatEnabled !== false,
           autosaveIntervalSeconds: Number(data.policy?.autosaveIntervalSeconds) || 10,
         });
+
+        // Automatically enter Fullscreen mode when examination begins
+        try {
+          if (typeof document !== 'undefined' && !document.fullscreenElement) {
+            await document.documentElement.requestFullscreen?.();
+          }
+          setIsFullscreen(Boolean(document.fullscreenElement));
+        } catch {
+          setIsFullscreen(Boolean(typeof document !== 'undefined' && document.fullscreenElement));
+        }
 
         if (data.autosavedAt) {
           setLastAutosavedAt(data.autosavedAt);
@@ -582,26 +595,68 @@ export default function AssessmentsClient() {
         const json = await res.json();
         if (json.success && json.data && !json.data.ignored) {
           const d = json.data;
+          const vCount = Number(d.violationCount) || 1;
+          const vMax = Number(d.maxViolations) || 3;
+          const isAutoVoided = Boolean(d.autoVoided || vCount >= vMax);
+
           setExamSession((prev) =>
             prev
               ? {
                   ...prev,
-                  violationCount: Number(d.violationCount) || prev.violationCount,
-                  maxViolations: Number(d.maxViolations) || prev.maxViolations,
-                  flaggedForReview: Boolean(d.flaggedForReview),
+                  violationCount: vCount,
+                  maxViolations: vMax,
+                  flaggedForReview: Boolean(d.flaggedForReview || isAutoVoided),
                 }
               : prev
           );
-          if (!d.deduplicated) {
+
+          if (!d.deduplicated || isAutoVoided) {
             setViolationAlert({
-              severity: d.severity || 'WARNING',
-              violationCount: Number(d.violationCount) || 1,
-              maxViolations: Number(d.maxViolations) || 3,
-              flaggedForReview: Boolean(d.flaggedForReview),
+              severity: isAutoVoided ? 'CRITICAL' : d.severity || (vCount >= 2 ? 'STRONG_WARNING' : 'WARNING'),
+              violationCount: vCount,
+              maxViolations: vMax,
+              flaggedForReview: Boolean(d.flaggedForReview || isAutoVoided),
+              autoVoided: isAutoVoided,
+              violationType: d.violationType || violationType,
+              occurredAt: d.occurredAt || new Date().toISOString(),
               message:
                 d.message ||
-                'Focus loss or restricted navigation activity detected and logged.',
+                (isAutoVoided
+                  ? `3rd Security Violation Detected (${vCount}/${vMax}): Your examination has been AUTOMATICALLY VOIDED with a score of 0%.`
+                  : vCount === 2
+                  ? `2nd Violation Final Warning (${vCount}/${vMax}): Leaving fullscreen or switching tabs/windows was recorded. ONE MORE VIOLATION WILL AUTOMATICALLY VOID YOUR EXAMINATION!`
+                  : `1st Violation Warning (${vCount}/${vMax}): Leaving fullscreen or switching tabs/windows was detected and logged. Please remain in fullscreen mode.`),
             });
+          }
+
+          if (isAutoVoided) {
+            try {
+              sessionStorage.removeItem(getSessionStorageKey(exam.id));
+              localStorage.removeItem(getBackupStorageKey(exam.id));
+            } catch {}
+
+            setSubmissionResult({
+              score: 0,
+              passed: false,
+              passingScore: exam.passingScore,
+              earnedPoints: 0,
+              totalPoints: exam.questions.length,
+              correctCount: 0,
+              totalQuestions: exam.questions.length,
+              isPostTest: !exam.moduleId,
+              canRetry: true,
+              requiresPractical: exam.requiresPractical,
+              violationCount: vCount,
+              flaggedForReview: true,
+              reviewStatus: 'INVALIDATED',
+              feedback:
+                d.message ||
+                `Examination AUTOMATICALLY VOIDED (0%) upon reaching ${vCount}/${vMax} anti-cheating security violations.`,
+              questionResults: [],
+            });
+            setExamSession(null);
+            setConfirmOpen(false);
+            void fetchAssessments();
           }
         }
       } catch (err) {
@@ -1040,28 +1095,23 @@ export default function AssessmentsClient() {
         ))
       )}
 
-      {/* Assessment Taking Modal */}
+      {/* Assessment Taking Fullscreen Workspace */}
       <AnimatePresence>
         {activeExam && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
+          <div className="fixed inset-0 z-[9998] flex items-center justify-center p-0">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => {
-                if (!submitting && (!examSession || submissionResult)) {
-                  void closeExam(true);
-                }
-              }}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+              className="fixed inset-0 bg-[#07111C]/95 backdrop-blur-md"
             />
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-              className="relative w-full max-w-3xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[92dvh] bg-[var(--color-surface)] border border-[var(--color-border)] rounded-modal shadow-2xl overflow-hidden z-10 flex flex-col"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="relative w-screen h-dvh max-w-none max-h-none bg-[var(--color-surface)] overflow-hidden z-10 flex flex-col"
             >
               <div className="h-1.5 bg-[#1F5F8B] dark:bg-[#5FA8D3] w-full shrink-0" />
 
@@ -1106,20 +1156,17 @@ export default function AssessmentsClient() {
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
-                  {!submissionResult && examSession && (
+                  {!submissionResult && examSession && !isFullscreen && (
                     <button
                       type="button"
                       onClick={() => {
-                        if (document.fullscreenElement) {
-                          document.exitFullscreen?.().catch(() => {});
-                        } else {
-                          document.documentElement.requestFullscreen?.().catch(() => {});
-                        }
+                        document.documentElement.requestFullscreen?.().catch(() => {});
                       }}
-                      title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen Focus Mode'}
-                      className="p-1.5 rounded-button border border-[var(--color-border)] text-slate-500 hover:text-[var(--color-text-primary)] hover:bg-[var(--color-hover-bg)] transition-colors cursor-pointer"
+                      title="Enter Fullscreen Mode"
+                      className="px-2.5 py-1.5 rounded-button bg-[#1F5F8B] text-white text-[11px] font-bold flex items-center gap-1.5 cursor-pointer"
                     >
-                      {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+                      <Maximize2 className="w-3.5 h-3.5" />
+                      <span>Fullscreen</span>
                     </button>
                   )}
                   {!submissionResult && examSession && activeExam.questions.length > 0 && (
@@ -1238,53 +1285,141 @@ export default function AssessmentsClient() {
 
               {/* Modal Body */}
               <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-5 flex-1 min-h-0 relative">
-                {/* Graduated Security Violation Alert Banner inside Modal */}
-                {violationAlert && examSession && !submissionResult && (
-                  <div
-                    className={`p-4 rounded-panel border flex items-start justify-between gap-3 ${
-                      violationAlert.flaggedForReview || violationAlert.severity === 'CRITICAL'
-                        ? 'bg-rose-500/12 border-rose-500/40 text-rose-800 dark:text-rose-200'
-                        : violationAlert.severity === 'STRONG_WARNING'
-                        ? 'bg-amber-500/15 border-amber-500/40 text-amber-900 dark:text-amber-200'
-                        : 'bg-[#1F5F8B]/12 border-[#1F5F8B]/30 text-[#07111C] dark:text-slate-100'
-                    }`}
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <AlertTriangle
-                        className={`w-5 h-5 shrink-0 mt-0.5 ${
-                          violationAlert.flaggedForReview || violationAlert.severity === 'CRITICAL'
-                            ? 'text-rose-600'
-                            : violationAlert.severity === 'STRONG_WARNING'
-                            ? 'text-amber-600'
-                            : 'text-[#1F5F8B] dark:text-[#5FA8D3]'
-                        }`}
-                      />
-                      <div className="space-y-1 text-xs">
-                        <div className="font-bold font-heading flex items-center gap-2">
-                          <span>
-                            {violationAlert.flaggedForReview
-                              ? 'Examination Flagged for Instructor/Admin Review'
+                {/* Blocking Pop-Up Modal for 1st Violation, 2nd Violation, and 3rd Violation Auto-Void */}
+                {violationAlert && (
+                  <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+                    <div
+                      className={`w-full max-w-md rounded-modal border p-6 shadow-2xl space-y-4 bg-[var(--color-surface)] ${
+                        violationAlert.autoVoided || violationAlert.severity === 'CRITICAL'
+                          ? 'border-rose-500'
+                          : violationAlert.severity === 'STRONG_WARNING'
+                          ? 'border-amber-500'
+                          : 'border-[#1F5F8B]'
+                      }`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <div
+                          className={`w-11 h-11 rounded-icon flex items-center justify-center shrink-0 ${
+                            violationAlert.autoVoided || violationAlert.severity === 'CRITICAL'
+                              ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
                               : violationAlert.severity === 'STRONG_WARNING'
-                              ? 'Strong Security Warning'
-                              : 'Examination Focus Warning'}
-                          </span>
-                          <StatusBadge
-                            status={violationAlert.flaggedForReview ? 'FLAGGED' : violationAlert.severity}
-                            label={`${violationAlert.violationCount}/${violationAlert.maxViolations} Logged`}
-                          />
+                              ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                              : 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3]'
+                          }`}
+                        >
+                          <ShieldAlert className="w-6 h-6" />
                         </div>
-                        <p className="leading-relaxed">{violationAlert.message}</p>
+                        <div className="space-y-1 flex-1">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[10px] font-space-grotesk font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+                              Anti-Cheating Security Monitor
+                            </span>
+                            <StatusBadge
+                              status={
+                                violationAlert.autoVoided
+                                  ? 'REJECTED'
+                                  : violationAlert.severity === 'STRONG_WARNING'
+                                  ? 'PENDING'
+                                  : 'ACTIVE'
+                              }
+                              label={`Violation ${violationAlert.violationCount} of ${violationAlert.maxViolations}`}
+                            />
+                          </div>
+                          <h3 className="text-base font-extrabold font-heading text-[var(--color-heading)]">
+                            {violationAlert.autoVoided
+                              ? 'Examination Automatically Voided (3/3 Violations)'
+                              : violationAlert.violationCount === 2
+                              ? '2nd Violation — Final Security Warning!'
+                              : '1st Violation — Examination Focus Warning'}
+                          </h3>
+                        </div>
+                      </div>
+
+                      <div
+                        className={`p-3.5 rounded-panel border text-xs leading-relaxed ${
+                          violationAlert.autoVoided || violationAlert.severity === 'CRITICAL'
+                            ? 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
+                            : violationAlert.severity === 'STRONG_WARNING'
+                            ? 'bg-amber-500/10 border-amber-500/30 text-amber-800 dark:text-amber-200'
+                            : 'bg-[var(--color-muted-surface)] border-[var(--color-border)] text-[var(--color-text-secondary)]'
+                        }`}
+                      >
+                        {violationAlert.message}
+                      </div>
+
+                      {!violationAlert.autoVoided && (
+                        <p className="text-[11px] text-[var(--color-text-muted)]">
+                          Remaining allowed violations before automatic examination voiding:{' '}
+                          <strong className="text-rose-600 dark:text-rose-400">
+                            {Math.max(0, violationAlert.maxViolations - violationAlert.violationCount)}
+                          </strong>
+                        </p>
+                      )}
+
+                      <div className="pt-2 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const wasVoided = Boolean(violationAlert.autoVoided);
+                            setViolationAlert(null);
+                            if (!wasVoided) {
+                              try {
+                                if (!document.fullscreenElement) {
+                                  await document.documentElement.requestFullscreen?.();
+                                }
+                                setIsFullscreen(Boolean(document.fullscreenElement));
+                              } catch {}
+                            }
+                          }}
+                          className={`w-full py-2.5 px-4 rounded-button font-bold text-xs text-white cursor-pointer transition-colors ${
+                            violationAlert.autoVoided
+                              ? 'bg-rose-600 hover:bg-rose-700'
+                              : violationAlert.severity === 'STRONG_WARNING'
+                              ? 'bg-amber-600 hover:bg-amber-700'
+                              : 'bg-[#1F5F8B] hover:bg-[#184C70]'
+                          }`}
+                        >
+                          {violationAlert.autoVoided
+                            ? 'View Voided Examination Record'
+                            : 'I Understand — Return to Fullscreen Examination'}
+                        </button>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setViolationAlert(null)}
-                      className="px-2.5 py-1 rounded-button bg-white/80 dark:bg-black/20 border border-current/20 text-[11px] font-bold shrink-0 cursor-pointer"
-                    >
-                      Acknowledge
-                    </button>
                   </div>
                 )}
+
+                {/* Fullscreen Enforcement Lock Overlay during active exam */}
+                {!submissionResult &&
+                  examSession &&
+                  examSession.antiCheatEnabled &&
+                  !isFullscreen &&
+                  !violationAlert && (
+                    <div className="p-4 rounded-panel bg-amber-500/12 border border-amber-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-start gap-2.5 text-xs">
+                        <Maximize2 className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                        <div>
+                          <strong className="text-[var(--color-heading)] block">
+                            Fullscreen Mode Required for Monitored Examination
+                          </strong>
+                          <span className="text-[var(--color-text-secondary)]">
+                            Keep the examination in fullscreen mode at all times to avoid triggering security violations.
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await document.documentElement.requestFullscreen?.();
+                            setIsFullscreen(Boolean(document.fullscreenElement));
+                          } catch {}
+                        }}
+                        className="px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white text-xs font-bold shrink-0 cursor-pointer"
+                      >
+                        Enter Fullscreen Mode
+                      </button>
+                    </div>
+                  )}
 
                 {submissionResult ? (
                   /* ========================================================
@@ -1309,7 +1444,11 @@ export default function AssessmentsClient() {
                             : 'Assessment Evaluated & Recorded'}
                         </span>
                         <h3 className="text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading mt-0.5">
-                          {submissionResult.passed ? 'Competency Standard Satisfied!' : 'Below Passing Score'}
+                          {submissionResult.reviewStatus === 'INVALIDATED'
+                            ? 'Examination Automatically Voided (3/3 Violations)'
+                            : submissionResult.passed
+                            ? 'Competency Standard Satisfied!'
+                            : 'Below Passing Score'}
                         </h3>
                         <div className="text-2xl font-mono font-extrabold text-sky-600 dark:text-sky-400 mt-1">
                           Total Score: {submissionResult.correctCount ?? 0}/{submissionResult.totalQuestions ?? activeExam.questions.length} ({submissionResult.score}%)
@@ -1344,7 +1483,11 @@ export default function AssessmentsClient() {
                               submissionResult.passed ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
                             }`}
                           >
-                            {submissionResult.passed ? 'PASSED' : 'FAILED'}
+                            {submissionResult.reviewStatus === 'INVALIDATED'
+                              ? 'VOIDED'
+                              : submissionResult.passed
+                              ? 'PASSED'
+                              : 'FAILED'}
                           </span>
                         </div>
                       </div>
@@ -1543,10 +1686,10 @@ export default function AssessmentsClient() {
 
                       <ul className="space-y-2 text-xs text-[var(--color-text-secondary)] leading-relaxed list-disc pl-5">
                         <li>
-                          <strong>Active Activity Monitoring:</strong> Browser tab switches, window focus changes, restricted keyboard navigation shortcuts, and page-leave attempts are detected and recorded with timestamps.
+                          <strong>Mandatory Fullscreen Examination:</strong> The examination launches in full-screen mode. Exiting fullscreen, switching browser tabs, losing window focus, or using restricted shortcuts is monitored and logged with timestamps.
                         </li>
                         <li>
-                          <strong>Graduated Warnings:</strong> The first incident issues a warning, the second issues a stronger warning, and reaching the configured limit (<strong>{activeExam.maxViolations || 3}</strong> events) flags the attempt for instructor and administrator review.
+                          <strong>3-Strike Automatic Void Policy:</strong> The <strong>1st violation</strong> triggers a warning pop-up, the <strong>2nd violation</strong> triggers a final warning pop-up, and the <strong>3rd violation ({activeExam.maxViolations || 3}/{activeExam.maxViolations || 3}) automatically VOIDS the examination</strong> with a score of 0%.
                         </li>
                         <li>
                           <strong>Single-Session Lock &amp; Autosave:</strong> Your answers are saved automatically on the server so accidental browser refreshes do not lose progress. Multiple simultaneous exam tabs are restricted.
