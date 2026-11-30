@@ -83,11 +83,15 @@ export default function LearningClient() {
         setPracticalOpen(false);
         setPostTestOpen(false);
         if (initialLessonId) {
-          const match = json.data.find((l: any) => l.id === initialLessonId);
+          const match = json.data.find((l: any) => l.id === initialLessonId || l.moduleId === initialLessonId);
           setActiveLesson(match || json.data[0]);
         } else {
-          // Default to first incomplete unlocked lesson or first lesson
-          const firstIncomplete = json.data.find((l: any) => !l.isCompleted && !l.isLocked);
+          // If trainee has already progressed into graded modules, prefer the next incomplete graded module
+          const hasGradedProgress = json.data.some((l: any) => l.moduleAssessment && (l.isRead || l.isCompleted));
+          const nextGradedIncomplete = hasGradedProgress
+            ? json.data.find((l: any) => l.moduleAssessment && !l.isCompleted && !l.isLocked)
+            : null;
+          const firstIncomplete = nextGradedIncomplete || json.data.find((l: any) => !l.isCompleted && !l.isLocked);
           setActiveLesson(firstIncomplete || json.data.find((l: any) => !l.isLocked) || json.data[0]);
         }
       }
@@ -102,6 +106,27 @@ export default function LearningClient() {
     fetchLessons();
   }, [rawCourseId, initialLessonId]);
 
+  const currentIndex = lessons.findIndex((l) => l.id === activeLesson?.id);
+  const hasPrev = currentIndex > 0;
+  const hasNext = currentIndex >= 0 && currentIndex < lessons.length - 1;
+
+  const unlockAndAdvanceToIndex = (targetIdx: number, sourceLessons?: any[]) => {
+    const baseList = sourceLessons || lessons;
+    if (targetIdx < 0 || targetIdx >= baseList.length) return;
+    const targetLesson = baseList[targetIdx];
+    const targetModId = targetLesson?.moduleId;
+    const unlockedTarget = { ...targetLesson, isLocked: false, lockReason: null };
+    setLessons((prev) =>
+      prev.map((l, idx) =>
+        idx === targetIdx || (targetModId && l.moduleId === targetModId)
+          ? { ...l, isLocked: false, lockReason: null }
+          : l
+      )
+    );
+    setActiveLesson(unlockedTarget);
+    setPostTestOpen(false);
+    setPracticalOpen(false);
+  };
 
   const handleMarkComplete = async () => {
     if (!activeLesson) return;
@@ -111,6 +136,8 @@ export default function LearningClient() {
       if (assessmentId && !activeLesson.moduleAssessment?.isPassed) {
         const retakeSuffix = activeLesson.moduleAssessment?.isAttempted ? '&retake=1' : '';
         router.push(`/assessments?assessmentId=${assessmentId}&courseId=${courseId}${retakeSuffix}`);
+      } else if (hasNext) {
+        unlockAndAdvanceToIndex(currentIndex + 1);
       }
       return;
     }
@@ -133,18 +160,36 @@ export default function LearningClient() {
         const hasQuiz = Boolean(activeLesson.moduleAssessment);
         const isPassed = Boolean(activeLesson.moduleAssessment?.isPassed);
         const isCompleted = !hasQuiz || isPassed;
+        const nextLesson = hasNext ? lessons[currentIndex + 1] : null;
+        const nextModuleId = nextLesson?.moduleId;
 
         const updated = { ...activeLesson, isRead: true, isCompleted };
+        const updatedList = lessons.map((l, idx) => {
+          if (l.id === activeLesson.id || (activeLesson.moduleId && l.moduleId === activeLesson.moduleId)) {
+            return { ...l, isRead: true, isCompleted };
+          }
+          if (idx === currentIndex + 1 || (nextModuleId && l.moduleId === nextModuleId)) {
+            return { ...l, isLocked: false, lockReason: null };
+          }
+          return l;
+        });
+
+        setLessons(updatedList);
         setActiveLesson(updated);
-        setLessons((prev) =>
-          prev.map((l) => (l.id === activeLesson.id ? { ...l, isRead: true, isCompleted } : l))
-        );
         setTimeout(() => setCompletedSuccess(false), 3000);
 
-        // When module is marked as read and its assessment unlocks, navigate to the Assessments Center (sidebar)
         const assessmentId = activeLesson.moduleAssessment?.id;
         const courseId = activeLesson.courseId || rawCourseId;
-        const nowAllRead = lessons.every((l) => l.id === activeLesson.id || l.isRead);
+        const nowAllRead = updatedList.every((l) => l.isRead);
+
+        // If module has no assessment (e.g. Course Syllabus & Presentation Materials), advance directly to next module
+        if (!hasQuiz && hasNext) {
+          toast.success('Module marked as read! Proceeding to the next module.');
+          setActiveLesson(updatedList[currentIndex + 1]);
+          return;
+        }
+
+        // When module is marked as read and its assessment unlocks, navigate to the Assessments Center
         const targetId = assessmentId && !activeLesson.moduleAssessment?.isAttempted
           ? assessmentId
           : nowAllRead && postTest?.id && !postTest.isAttempted
@@ -163,16 +208,62 @@ export default function LearningClient() {
     }
   };
 
-  const currentIndex = lessons.findIndex((l) => l.id === activeLesson?.id);
-  const hasPrev = currentIndex > 0;
-  const hasNext = currentIndex < lessons.length - 1;
-
   const handlePrev = () => {
-    if (hasPrev) setActiveLesson(lessons[currentIndex - 1]);
+    if (hasPrev) {
+      setActiveLesson(lessons[currentIndex - 1]);
+      setPostTestOpen(false);
+      setPracticalOpen(false);
+    }
   };
 
-  const handleNext = () => {
-    if (hasNext) setActiveLesson(lessons[currentIndex + 1]);
+  const handleNext = async () => {
+    if (!hasNext || !activeLesson) return;
+    const nextIdx = currentIndex + 1;
+
+    // If current module is unlocked and not yet marked read, record completion and unlock the next module automatically
+    if (!activeLesson.isLocked && !activeLesson.isRead) {
+      try {
+        setCompleting(true);
+        const res = await fetch('/api/trainee/learning', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            courseId: activeLesson.courseId || rawCourseId,
+            lessonId: activeLesson.id,
+            moduleId: activeLesson.moduleId,
+            moduleName: activeLesson.moduleName,
+            lessonTitle: activeLesson.title,
+          }),
+        });
+        const json = await res.json();
+        if (json.success) {
+          const hasQuiz = Boolean(activeLesson.moduleAssessment);
+          const isPassed = Boolean(activeLesson.moduleAssessment?.isPassed);
+          const isCompleted = !hasQuiz || isPassed;
+          const nextModId = lessons[nextIdx]?.moduleId;
+          const updatedList = lessons.map((l, idx) => {
+            if (l.id === activeLesson.id || (activeLesson.moduleId && l.moduleId === activeLesson.moduleId)) {
+              return { ...l, isRead: true, isCompleted };
+            }
+            if (idx === nextIdx || (nextModId && l.moduleId === nextModId)) {
+              return { ...l, isLocked: false, lockReason: null };
+            }
+            return l;
+          });
+          setLessons(updatedList);
+          setActiveLesson(updatedList[nextIdx]);
+          setPostTestOpen(false);
+          setPracticalOpen(false);
+          return;
+        }
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setCompleting(false);
+      }
+    }
+
+    unlockAndAdvanceToIndex(nextIdx);
   };
 
   // Progress metrics:
@@ -313,31 +404,53 @@ export default function LearningClient() {
 
           <button
             onClick={handleMarkComplete}
-            disabled={activeLesson?.isCompleted || completing}
+            disabled={(activeLesson?.isCompleted && !hasNext) || completing}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-button font-bold text-xs shadow-md transition-all ${
               activeLesson?.isCompleted
-                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 cursor-default'
+                ? hasNext
+                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer'
+                  : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 cursor-default'
                 : activeLesson?.isRead
                 ? 'bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-400 border border-amber-500/30 cursor-pointer'
                 : 'bg-sky-600 hover:bg-sky-700 text-white shadow-sky-500/20 cursor-pointer'
             }`}
           >
             {activeLesson?.isCompleted ? (
-              <>
-                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                <span>Module Completed ✓</span>
-              </>
+              hasNext ? (
+                <>
+                  <CheckCircle2 className="w-4 h-4 text-white" />
+                  <span>Completed • Next Module →</span>
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                  <span>Module Completed ✓</span>
+                </>
+              )
             ) : activeLesson?.isRead ? (
-              <>
-                <Unlock className="w-4 h-4 text-amber-500" />
-                <span>Read • Open Assessment →</span>
-              </>
+              activeLesson?.moduleAssessment && !activeLesson?.moduleAssessment?.isPassed ? (
+                <>
+                  <Unlock className="w-4 h-4 text-amber-500" />
+                  <span>Read • Open Assessment →</span>
+                </>
+              ) : (
+                <>
+                  <ArrowRight className="w-4 h-4 text-amber-500" />
+                  <span>Proceed to Next Module →</span>
+                </>
+              )
             ) : completing ? (
-              <span>Unlocking Assessment...</span>
+              <span>{activeLesson?.moduleAssessment ? 'Unlocking Assessment...' : 'Completing Module...'}</span>
             ) : (
               <>
                 <Check className="w-4 h-4" />
-                <span>Mark as Read &amp; Open Assessment</span>
+                <span>
+                  {activeLesson?.moduleAssessment
+                    ? 'Mark as Read & Open Assessment'
+                    : hasNext
+                    ? 'Mark as Read & Next Module →'
+                    : 'Mark as Read & Complete'}
+                </span>
               </>
             )}
           </button>
@@ -1005,7 +1118,7 @@ export default function LearningClient() {
               </div>
 
               {/* Mark as Read CTA banner if module reading is not yet completed */}
-              {!activeLesson.isRead && (
+              {!activeLesson.isRead ? (
                 <div className="p-5 rounded-panel bg-gradient-to-r from-sky-500/10 via-sky-500/5 to-transparent border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 animate-in fade-in duration-300">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 font-bold text-xs text-sky-600 dark:text-sky-400 font-heading">
@@ -1013,7 +1126,9 @@ export default function LearningClient() {
                       <span>Finished reviewing {activeLesson.title}?</span>
                     </div>
                     <p className="text-[11px] text-slate-600 dark:text-slate-400 font-sans">
-                      Mark this module as read to unlock its connected competency pre-test below.
+                      {activeLesson.moduleAssessment
+                        ? 'Mark this module as read to unlock its connected competency pre-test below and proceed.'
+                        : 'Mark this module as read to complete it and proceed directly to the next module.'}
                     </p>
                   </div>
                   <button
@@ -1022,16 +1137,41 @@ export default function LearningClient() {
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all shrink-0 cursor-pointer"
                   >
                     {completing ? (
-                      <span>Unlocking Assessment...</span>
+                      <span>{activeLesson.moduleAssessment ? 'Unlocking Assessment...' : 'Proceeding...'}</span>
                     ) : (
                       <>
                         <Check className="w-4 h-4" />
-                        <span>Mark as Read &amp; Open Assessment</span>
+                        <span>
+                          {activeLesson.moduleAssessment
+                            ? 'Mark as Read & Open Assessment'
+                            : hasNext
+                            ? 'Mark as Read & Proceed to Next Module →'
+                            : 'Mark as Read & Complete'}
+                        </span>
                       </>
                     )}
                   </button>
                 </div>
-              )}
+              ) : !activeLesson.moduleAssessment && hasNext ? (
+                <div className="p-5 rounded-panel bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 animate-in fade-in duration-300">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 font-bold text-xs text-emerald-700 dark:text-emerald-300 font-heading">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                      <span>{activeLesson.title} Completed</span>
+                    </div>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 font-sans">
+                      You have reviewed this module. Click below to proceed to the next module in your syllabus.
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => void handleNext()}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md transition-all shrink-0 cursor-pointer"
+                  >
+                    <span>Proceed to Next Module</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : null}
 
               {/* ================= MODULE PRE-TEST / ASSESSMENT SECTION ================= */}
               {activeLesson.moduleAssessment && (
@@ -1138,22 +1278,33 @@ export default function LearningClient() {
                           </p>
                         </div>
 
-                        <button
-                          onClick={() => {
-                            const retakeSuffix = activeLesson.moduleAssessment.isAttempted && !activeLesson.moduleAssessment.isPassed ? '&retake=1' : '';
-                            router.push(`/assessments?assessmentId=${activeLesson.moduleAssessment.id}&courseId=${activeLesson.courseId || rawCourseId}${retakeSuffix}`);
-                          }}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-gradient-to-r from-amber-600 via-amber-700 to-amber-600 hover:from-amber-700 hover:to-amber-800 text-white font-bold text-xs shadow-md shadow-amber-600/25 transition-all cursor-pointer shrink-0"
-                        >
-                          <span>
-                            {activeLesson.moduleAssessment.isPassed
-                              ? 'View in Assessments Page'
-                              : activeLesson.moduleAssessment.isAttempted
-                              ? 'Reattempt in Assessments Page'
-                              : 'Go to Assessments Page to Answer'}
-                          </span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <button
+                            onClick={() => {
+                              const retakeSuffix = activeLesson.moduleAssessment.isAttempted && !activeLesson.moduleAssessment.isPassed ? '&retake=1' : '';
+                              router.push(`/assessments?assessmentId=${activeLesson.moduleAssessment.id}&courseId=${activeLesson.courseId || rawCourseId}${retakeSuffix}`);
+                            }}
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-gradient-to-r from-amber-600 via-amber-700 to-amber-600 hover:from-amber-700 hover:to-amber-800 text-white font-bold text-xs shadow-md shadow-amber-600/25 transition-all cursor-pointer shrink-0"
+                          >
+                            <span>
+                              {activeLesson.moduleAssessment.isPassed
+                                ? 'View in Assessments Page'
+                                : activeLesson.moduleAssessment.isAttempted
+                                ? 'Reattempt in Assessments Page'
+                                : 'Go to Assessments Page to Answer'}
+                            </span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                          {hasNext && (
+                            <button
+                              onClick={() => void handleNext()}
+                              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm transition-all cursor-pointer shrink-0"
+                            >
+                              <span>Next Module</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
                   )}

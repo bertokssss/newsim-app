@@ -3304,6 +3304,8 @@ export async function syncTraineeDailyModules(
       ? Number(modAsm.passing_score)
       : 75;
 
+    const isReferenceSyllabusModule =
+      !modAsm && (Number(mod.sort_order) === 0 || mod.title === 'Course Syllabus & Presentation Materials');
     const isAsmPassed = asmAttempt ? (asmAttempt.passed === true || asmAttempt.status === 'PASSED' || Number(asmAttempt.score) >= passingScore) : false;
     const isAsmFailed = Boolean(asmAttempt) && !isAsmPassed;
     const isRead = completedModuleIds.has(mod.id) || isAsmPassed;
@@ -3315,7 +3317,7 @@ export async function syncTraineeDailyModules(
 
     if (isCompleted) {
       status = 'COMPLETED';
-    } else if (i === 0 || previousModuleDone || isAsmFailed) {
+    } else if (i === 0 || previousModuleDone || isAsmFailed || isReferenceSyllabusModule) {
       // Keep module AVAILABLE when unlocked or when a quiz attempt scored below passing so the trainee can reattempt
       status = 'AVAILABLE';
       if (isAsmFailed) {
@@ -3357,7 +3359,7 @@ export async function syncTraineeDailyModules(
       lockReason = `Locked: Complete Module ${i} first to unlock Module ${dayNumber}.`;
     }
 
-    previousModuleDone = status === 'COMPLETED' || isRead;
+    previousModuleDone = status === 'COMPLETED' || isRead || isReferenceSyllabusModule;
 
     trackingUpserts.push({
       trainee_id: resolvedId,
@@ -3749,8 +3751,9 @@ export async function getTraineeLearningMaterials(
       if (materials.length > 0) {
         for (const mat of materials) {
           const desc = mat.description || 'Official curriculum learning material and maritime study guide.';
-          const isPassed = modQuiz ? Boolean(modQuiz.isPassed) : true;
-          const isRead = completedSet.has(mat.id) || completedSet.has(m.id) || completedSet.has(`les-${m.id}`) || isPassed;
+          const quizPassed = modQuiz ? Boolean(modQuiz.isPassed) : false;
+          const isRead = completedSet.has(mat.id) || completedSet.has(m.id) || completedSet.has(`les-${m.id}`) || quizPassed;
+          const isPassed = modQuiz ? quizPassed : isRead;
           const isCompleted = dailyStatus === 'COMPLETED' || (isRead && isPassed);
           const rawUrl = mat.external_url || mat.file_url || null;
           const resolvedUrl = !isModuleLocked && rawUrl ? await resolveMaterialAccessUrl(rawUrl) : null;
@@ -3791,8 +3794,9 @@ export async function getTraineeLearningMaterials(
         }
       } else {
         const desc = m.description || 'Maritime training lecture and STCW syllabus review.';
-        const isPassed = modQuiz ? Boolean(modQuiz.isPassed) : true;
-        const isRead = completedSet.has(`les-${m.id}`) || completedSet.has(m.id) || isPassed;
+        const quizPassed = modQuiz ? Boolean(modQuiz.isPassed) : false;
+        const isRead = completedSet.has(`les-${m.id}`) || completedSet.has(m.id) || quizPassed;
+        const isPassed = modQuiz ? quizPassed : isRead;
         const isCompleted = dailyStatus === 'COMPLETED' || (isRead && isPassed);
 
         lessons.push({
@@ -3830,21 +3834,37 @@ export async function getTraineeLearningMaterials(
         });
       }
 
-      // Check if this module is passed to unlock subsequent module
-      if (modQuiz) {
-        previousModulePassed = Boolean(modQuiz.isPassed) || isFailed;
+      // Check if this module is passed/read to unlock subsequent module
+      const isReferenceSyllabusModule =
+        !modQuiz && (Number(m.sort_order) === 0 || m.title === 'Course Syllabus & Presentation Materials');
+      const moduleLessons = lessons.filter((l: any) => l.moduleId === m.id);
+      const moduleIsRead = moduleLessons.length > 0 && moduleLessons.every((l: any) => l.isRead);
+      if (isReferenceSyllabusModule) {
+        previousModulePassed = true;
+      } else if (modQuiz) {
+        previousModulePassed = Boolean(modQuiz.isPassed) || moduleIsRead || isFailed;
       } else {
-        const moduleLessons = lessons.filter((l: any) => l.moduleId === m.id);
-        previousModulePassed = (moduleLessons.length > 0 && moduleLessons.every((l: any) => l.isRead)) || isFailed;
+        previousModulePassed = moduleIsRead || isFailed;
       }
       previousModuleName = m.title || `Module ${mIdx + 1}`;
     }
   }
 
-  // Final Course Post-Test lock state: Post-test is only unlocked after all module materials and quizzes are completed/attempted
+  // Final Course Post-Test lock state: Post-test is unlocked once all graded modules are read or completed/attempted
   if (postTestObj) {
-    const allModulesFinished = dailySyncResults.length > 0 && dailySyncResults.every((d) => d.status === 'COMPLETED' || d.status === 'FAILED');
-    postTestObj.isLocked = postTestObj.isAttempted ? false : !allModulesFinished;
+    const gradedModules = (modules || []).filter(
+      (m: any) => !(Number(m.sort_order) === 0 || m.title === 'Course Syllabus & Presentation Materials')
+    );
+    const targetMods = gradedModules.length > 0 ? gradedModules : (modules || []);
+    const allModulesReadOrDone =
+      targetMods.length > 0 &&
+      targetMods.every((m: any) => {
+        const d = dailySyncMap.get(m.id);
+        const modLessons = lessons.filter((l: any) => l.moduleId === m.id);
+        const isModRead = modLessons.length > 0 && modLessons.every((l: any) => l.isRead);
+        return isModRead || d?.status === 'COMPLETED' || d?.status === 'FAILED';
+      });
+    postTestObj.isLocked = postTestObj.isAttempted ? false : !allModulesReadOrDone;
     postTestObj.lockReason = postTestObj.isLocked
       ? 'Comprehensive post-test is locked: Complete all course modules and quizzes first.'
       : null;
@@ -4322,12 +4342,19 @@ export async function getTraineeAssessmentsList(traineeId: string, search?: stri
         lockReason = isLocked ? 'Mark this module as read in the Learning Player to unlock' : null;
       }
     } else {
-      // Course Post-Test: Unlocks when all module assessments have been completed (or already attempted)
-      const courseModules = allModules.filter((m: any) => m.course_id === a.course_id);
-      const courseTrackings = trackRows.filter((t: any) => t.course_id === a.course_id);
-      const allDailyDone = courseTrackings.length > 0 && courseTrackings.every((t: any) => t.status === 'COMPLETED' || t.status === 'FAILED');
-      const allRead = courseModules.length > 0 && courseModules.every((m: any) => readModuleIds.has(m.id));
-      isLocked = !isAttempted && (!allDailyDone || !allRead);
+      // Course Post-Test: Unlocks when all core course modules have been read or completed (or already attempted)
+      const rawCourseModules = allModules.filter((m: any) => m.course_id === a.course_id);
+      const gradedCourseModules = rawCourseModules.filter(
+        (m: any) => !(Number(m.sort_order) === 0 || m.title === 'Course Syllabus & Presentation Materials')
+      );
+      const targetCourseModules = gradedCourseModules.length > 0 ? gradedCourseModules : rawCourseModules;
+      const allCoreReady =
+        targetCourseModules.length > 0 &&
+        targetCourseModules.every((m: any) => {
+          const tr = trackMap.get(m.id);
+          return readModuleIds.has(m.id) || tr?.status === 'COMPLETED' || tr?.status === 'FAILED';
+        });
+      isLocked = !isAttempted && !allCoreReady;
       lockReason = isLocked ? 'Comprehensive post-test is locked: Complete all course modules and quizzes first.' : null;
     }
 
@@ -4563,11 +4590,20 @@ export async function submitTraineeAssessment(
       const isRetryingPostTest = existingAttempts.length > 0;
       const { data: mods } = await supabaseAdmin
         .from('course_modules')
-        .select('id')
+        .select('id, title, sort_order')
         .eq('course_id', assessment.course_id);
-      const allDailyFinished = dailySync.length === 0 || dailySync.every((d) => d.status === 'COMPLETED' || d.status === 'FAILED');
-      const allRead = (mods || []).length > 0 && (mods || []).every((m: any) => readModuleIds.has(m.id));
-      if (!isRetryingPostTest && (!allDailyFinished || !allRead)) {
+      const rawMods = mods || [];
+      const gradedMods = rawMods.filter(
+        (m: any) => !(Number(m.sort_order) === 0 || m.title === 'Course Syllabus & Presentation Materials')
+      );
+      const targetMods = gradedMods.length > 0 ? gradedMods : rawMods;
+      const allCoreReady =
+        targetMods.length === 0 ||
+        targetMods.every((m: any) => {
+          const d = dailySync.find((s) => s.moduleId === m.id);
+          return readModuleIds.has(m.id) || d?.status === 'COMPLETED' || d?.status === 'FAILED';
+        });
+      if (!isRetryingPostTest && !allCoreReady) {
         const err = new Error('ASSESSMENT_LOCKED: Complete and read all course modules before taking the Course Post-Test.');
         (err as any).code = 'ASSESSMENT_LOCKED';
         throw err;
