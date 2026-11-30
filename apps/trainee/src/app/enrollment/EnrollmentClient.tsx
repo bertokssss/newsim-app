@@ -76,6 +76,7 @@ export default function EnrollmentClient() {
   const handleOpenReceiptFromEnr = (enr: any) => {
     const statusUpper = (enr.status || '').toUpperCase();
     const isApproved = ['ENROLLED', 'APPROVED', 'ACTIVE', 'COMPLETED'].includes(statusUpper) || (enr.paymentStatus || '').toUpperCase() === 'VERIFIED';
+    const isCash = String(enr.paymentMethod || '').toUpperCase() === 'CASH' || enr.paymentChannel === 'WALK_IN';
 
     const trainee = enr.trainee || {
       fullName: 'Maritime Trainee',
@@ -85,13 +86,19 @@ export default function EnrollmentClient() {
     };
 
     const receiptData: OfficialReceiptData = {
-      receiptNo: enr.paymentReference ? `REC-${enr.id.slice(0, 8).toUpperCase()}` : `ENR-${enr.id.slice(0, 8).toUpperCase()}`,
+      receiptNo:
+        enr.paymentReceiptNo ||
+        (isCash && !isApproved
+          ? `SLIP-${enr.id.slice(0, 8).toUpperCase()}`
+          : enr.paymentReference
+          ? `REC-${enr.id.slice(0, 8).toUpperCase()}`
+          : `ENR-${enr.id.slice(0, 8).toUpperCase()}`),
       referenceNumber: enr.paymentReference || enr.enrollmentNo,
       paymongoCheckoutId: enr.paymongoCheckoutId,
       paymongoPaymentId: enr.paymongoPaymentId,
       amount: Number(enr.fee) || 0,
-      paymentMethod: enr.paymentMethod || 'GCASH',
-      environment: 'TEST',
+      paymentMethod: isCash ? 'CASH' : (enr.paymentMethod || 'GCASH'),
+      environment: isCash ? 'COUNTER' : 'TEST',
       status: isApproved ? 'VERIFIED' : (enr.paymentStatus === 'VERIFIED' ? 'PAID' : enr.paymentStatus),
       isApproved,
       paidAt: enr.paidAt || enr.appliedAt,
@@ -114,11 +121,43 @@ export default function EnrollmentClient() {
       },
       notice: isApproved
         ? 'Payment verified and approved by training center administrator.'
+        : isCash
+        ? 'Bring this Walk-In Cash Payment Slip to the NEWSIM Registrar / Cashier Counter to pay in cash. Your enrollment will unlock upon admin verification.'
         : 'Your payment is on-going. Please wait for admin verification to proceed.',
     };
 
     setActiveReceipt(receiptData);
     setReceiptModalOpen(true);
+  };
+
+  const handleGenerateAndOpenCashSlip = async (enrollmentId: string) => {
+    try {
+      setGeneratingSlip(true);
+      setErrorMessage('');
+      const cashRes = await fetch('/api/trainee/payments/paymongo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          enrollmentId,
+          method: 'cash',
+        }),
+      });
+      const cashJson = await cashRes.json();
+      if (cashJson.success && cashJson.data?.receipt) {
+        setApplyModalOpen(false);
+        setActiveReceipt(cashJson.data.receipt);
+        setReceiptModalOpen(true);
+        setSuccessMessage('Walk-In Cash Payment Slip generated! Bring your slip to the NEWSIM Cashier Counter for payment.');
+        await fetchEnrollments();
+      } else {
+        setErrorMessage(cashJson.error || 'Failed to generate Walk-In Cash Payment Slip.');
+      }
+    } catch (err) {
+      console.error('Failed to generate cash slip:', err);
+      setErrorMessage('Network error generating Walk-In Cash Payment Slip.');
+    } finally {
+      setGeneratingSlip(false);
+    }
   };
 
   const fetchEnrollments = useCallback(async () => {
@@ -240,7 +279,11 @@ export default function EnrollmentClient() {
                 cashSlipReference: cashJson.data.referenceNumber,
                 cashSlipNumber: cashJson.data.slipNumber,
               };
+              setApplyModalOpen(false);
               setActiveReceipt(cashJson.data.receipt);
+              setReceiptModalOpen(true);
+            } else if (cashJson.error) {
+              setErrorMessage(cashJson.error);
             }
           } catch (cashErr) {
             console.warn('Could not auto-generate cash slip on apply:', cashErr);
@@ -465,13 +508,24 @@ export default function EnrollmentClient() {
 
                     {/* Action depending on status */}
                     {isPaymentPending && (
-                      <Link
-                        href={`/payments?enrollmentId=${enr.id}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-mono text-xs font-bold shadow-sm transition-opacity"
-                      >
-                        <CreditCard className="w-3.5 h-3.5" />
-                        <span>Pay via GCash / Maya →</span>
-                      </Link>
+                      <>
+                        <button
+                          type="button"
+                          disabled={generatingSlip}
+                          onClick={() => void handleGenerateAndOpenCashSlip(enr.id)}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs font-bold shadow-sm transition-colors cursor-pointer disabled:opacity-50"
+                        >
+                          <Receipt className="w-3.5 h-3.5" />
+                          <span>{generatingSlip ? 'Generating Slip...' : 'Walk-In Cash Slip'}</span>
+                        </button>
+                        <Link
+                          href={`/payments?enrollmentId=${enr.id}`}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-mono text-xs font-bold shadow-sm transition-opacity"
+                        >
+                          <CreditCard className="w-3.5 h-3.5" />
+                          <span>Pay via GCash / Maya →</span>
+                        </Link>
+                      </>
                     )}
 
                     {(isPendingReview || isEnrolled || isPaid || isRejected) && (
@@ -480,7 +534,11 @@ export default function EnrollmentClient() {
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-button bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-white font-mono text-xs font-bold shadow-xs transition-opacity cursor-pointer"
                       >
                         <Receipt className="w-3.5 h-3.5" />
-                        <span>View Receipt</span>
+                        <span>
+                          {!isEnrolled && !isPaid && (String(enr.paymentMethod || '').toUpperCase() === 'CASH' || enr.paymentChannel === 'WALK_IN')
+                            ? 'View Cash Payment Slip'
+                            : 'View Receipt'}
+                        </span>
                       </button>
                     )}
 
@@ -821,6 +879,7 @@ export default function EnrollmentClient() {
                 <button
                   type="button"
                   onClick={() => {
+                    setApplyModalOpen(false);
                     setActiveReceipt(recentApplication.cashSlip);
                     setReceiptModalOpen(true);
                   }}
@@ -833,33 +892,7 @@ export default function EnrollmentClient() {
                 <button
                   type="button"
                   disabled={generatingSlip}
-                  onClick={async () => {
-                    try {
-                      setGeneratingSlip(true);
-                      const cashRes = await fetch('/api/trainee/payments/paymongo', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                          enrollmentId: recentApplication.id,
-                          method: 'cash',
-                        }),
-                      });
-                      const cashJson = await cashRes.json();
-                      if (cashJson.success && cashJson.data?.receipt) {
-                        setRecentApplication((prev: any) => ({
-                          ...prev,
-                          cashSlip: cashJson.data.receipt,
-                          cashSlipReference: cashJson.data.referenceNumber,
-                          cashSlipNumber: cashJson.data.slipNumber,
-                        }));
-                        setActiveReceipt(cashJson.data.receipt);
-                        setReceiptModalOpen(true);
-                        fetchEnrollments();
-                      }
-                    } finally {
-                      setGeneratingSlip(false);
-                    }
-                  }}
+                  onClick={() => void handleGenerateAndOpenCashSlip(recentApplication.id)}
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-button bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   <Receipt className="w-4 h-4" />

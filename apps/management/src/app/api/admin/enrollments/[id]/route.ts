@@ -83,12 +83,19 @@ export async function PATCH(
       // An enrollment MUST NOT transition to ENROLLED/ACTIVE status without verified payment
       const { data: payments } = await supabaseAdmin
         .from('payments')
-        .select('status')
+        .select('id, status, payment_method, payment_channel')
         .eq('enrollment_id', id);
 
       const latestPayment = payments && payments.length > 0 ? payments[payments.length - 1] : null;
+      const isWalkInCash =
+        latestPayment &&
+        (String(latestPayment.payment_method || '').toUpperCase() === 'CASH' ||
+          String(latestPayment.payment_channel || '').toUpperCase() === 'WALK_IN');
       const isPaid = latestPayment && ['PAID', 'VERIFIED', 'COMPLETED'].includes(String(latestPayment.status).toUpperCase());
-      const reqPaid = ctx.hasFinancialAccess && paymentStatus && ['PAID', 'VERIFIED', 'COMPLETED'].includes(String(paymentStatus).toUpperCase());
+      const reqPaid =
+        ctx.hasFinancialAccess &&
+        ((paymentStatus && ['PAID', 'VERIFIED', 'COMPLETED'].includes(String(paymentStatus).toUpperCase())) ||
+          Boolean(isWalkInCash));
 
       if (!isPaid && !reqPaid) {
         return NextResponse.json({
@@ -96,6 +103,20 @@ export async function PATCH(
           error: 'Cannot activate enrollment: Payment has not been verified. Trainee payment must be settled before enrollment approval.',
           code: 'PAYMENT_REQUIRED',
         }, { status: 400 });
+      }
+
+      if (isWalkInCash && !isPaid && latestPayment?.id && ctx.hasFinancialAccess) {
+        await supabaseAdmin
+          .from('payments')
+          .update({
+            status: 'PAID',
+            paid_at: now,
+            collected_by: ctx.user.id,
+            verified_by: ctx.user.id,
+            verified_at: now,
+            updated_at: now,
+          })
+          .eq('id', latestPayment.id);
       }
 
       targetStatus = 'ENROLLED';

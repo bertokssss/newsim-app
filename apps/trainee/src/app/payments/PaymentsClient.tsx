@@ -59,14 +59,19 @@ function PaymentsContent() {
       phone: '',
     };
 
+    const isCash = String(p.method || '').toUpperCase() === 'CASH' || p.channel === 'WALK_IN';
     const receiptData: OfficialReceiptData = {
-      receiptNo: p.receiptNo || `REC-${p.id.slice(0, 8).toUpperCase()}`,
+      receiptNo:
+        p.receiptNo ||
+        (isCash && !isApproved
+          ? `SLIP-${p.id.slice(0, 8).toUpperCase()}`
+          : `REC-${p.id.slice(0, 8).toUpperCase()}`),
       referenceNumber: p.referenceNumber || p.paymentNo,
       paymongoCheckoutId: p.paymongoCheckoutId,
       paymongoPaymentId: p.paymongoPaymentId,
       amount: Number(p.amount) || 0,
-      paymentMethod: p.method || 'GCASH',
-      environment: p.environment || 'TEST',
+      paymentMethod: isCash ? 'CASH' : (p.method || 'GCASH'),
+      environment: isCash ? 'COUNTER' : (p.environment || 'TEST'),
       status: isApproved ? 'VERIFIED' : p.status,
       isApproved,
       verifiedAt: p.verifiedAt || p.verified_at,
@@ -90,6 +95,8 @@ function PaymentsContent() {
       },
       notice: isApproved
         ? 'Payment verified and approved by training center administrator.'
+        : isCash
+        ? 'Bring this Walk-In Cash Payment Slip to the NEWSIM Registrar / Cashier Counter to pay in cash. Your enrollment will unlock upon admin verification.'
         : 'Your payment is on-going. Please wait for admin verification to proceed.',
     };
 
@@ -346,9 +353,10 @@ function PaymentsContent() {
                     statusUpper === 'VERIFIED' ||
                     ['ENROLLED', 'APPROVED', 'ACTIVE', 'COMPLETED'].includes(enrStatusUpper)
                   );
+                  const isCash = String(p.method || '').toUpperCase() === 'CASH' || p.channel === 'WALK_IN';
                   const isPaidPending = !isApproved && (statusUpper === 'PAID' || statusUpper === 'PROCESSING' || enrStatusUpper === 'PENDING_REVIEW');
                   const isPendingPayment = statusUpper === 'PENDING' && !isApproved && !isPaidPending;
-                  const isCanViewReceipt = isApproved || isPaidPending || statusUpper === 'PAID';
+                  const isCanViewReceipt = isApproved || isPaidPending || statusUpper === 'PAID' || isCash;
 
                   return (
                     <tr key={p.id} className="hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
@@ -418,7 +426,7 @@ function PaymentsContent() {
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-white font-mono text-[11px] font-bold shadow-xs transition-opacity cursor-pointer"
                           >
                             <Receipt className="w-3.5 h-3.5" />
-                            <span>View Receipt</span>
+                            <span>{isCash && !isApproved ? 'View Cash Slip' : 'View Receipt'}</span>
                           </button>
                         ) : (
                           <span className="text-[10px] font-mono text-slate-400">

@@ -489,7 +489,9 @@ export async function getTraineeEnrollmentsList(traineeId: string) {
           id,
           amount,
           payment_method,
+          payment_channel,
           reference_number,
+          receipt_number,
           status,
           paymongo_checkout_url,
           paymongo_checkout_id,
@@ -667,7 +669,9 @@ export async function getTraineeEnrollmentsList(traineeId: string) {
       paymongoCheckoutId: latestPayment?.paymongo_checkout_id,
       paymongoPaymentId: latestPayment?.paymongo_payment_id,
       paymentReference: latestPayment?.reference_number,
-      paymentMethod: latestPayment?.payment_method || 'GCASH',
+      paymentReceiptNo: latestPayment?.receipt_number || null,
+      paymentMethod: latestPayment?.payment_method || (enr.enrollment_channel === 'WALK_IN' ? 'CASH' : 'GCASH'),
+      paymentChannel: latestPayment?.payment_channel || enr.enrollment_channel || 'ONLINE',
       paidAt: latestPayment?.paid_at,
       fee,
       reviewNotes: enr.review_notes,
@@ -2726,10 +2730,15 @@ export async function getTraineePaymentsList(traineeId: string) {
       paymentStatusUpper === 'PROCESSING'
     );
 
+    const isCashMethod = String(p.payment_method || '').toUpperCase() === 'CASH';
     return {
       id: p.id,
       paymentNo: p.reference_number || `PAY-${p.id.slice(0, 8).toUpperCase()}`,
-      receiptNo: `REC-${p.id.slice(0, 8).toUpperCase()}`,
+      receiptNo:
+        p.receipt_number ||
+        (isCashMethod && !isApproved
+          ? `SLIP-${p.id.slice(0, 8).toUpperCase()}`
+          : `REC-${p.id.slice(0, 8).toUpperCase()}`),
       enrollmentId: p.enrollment_id,
       enrollmentStatus: enr.status || 'PENDING_REVIEW',
       courseTitle: title,
@@ -2740,6 +2749,7 @@ export async function getTraineePaymentsList(traineeId: string) {
       centerName: 'NEWSIM Maritime Training Center',
       amount: Number(p.amount) || 0,
       method: p.payment_method || 'GCASH',
+      channel: p.payment_channel || 'ONLINE',
       referenceNumber: p.reference_number || `REF-${p.id.slice(0, 8).toUpperCase()}`,
       paymongoCheckoutId: p.paymongo_checkout_id || null,
       paymongoPaymentId: p.paymongo_payment_id || null,
@@ -2756,6 +2766,8 @@ export async function getTraineePaymentsList(traineeId: string) {
       trainee: traineeDetails,
       ongoingNotice: isApproved
         ? 'Payment verified and approved by training center administrator.'
+        : isCashMethod
+        ? 'Bring this Walk-In Cash Payment Slip to the NEWSIM Registrar / Cashier Counter to pay in cash. Your enrollment will unlock upon admin verification.'
         : 'Your payment is on-going. Please wait for admin verification to proceed.',
     };
   });

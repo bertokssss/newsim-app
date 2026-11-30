@@ -47,6 +47,8 @@ export async function PATCH(
       .from('payments')
       .update({
         status: dbStatus,
+        ...(isApproval ? { paid_at: existing.paid_at || now } : {}),
+        ...(isApproval && existing.payment_channel === 'WALK_IN' ? { collected_by: existing.collected_by || ctx.user.id } : {}),
         verified_by: ctx.user.id,
         verified_at: now,
         updated_at: now,
