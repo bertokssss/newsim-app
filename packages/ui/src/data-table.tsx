@@ -69,7 +69,7 @@ export function DataTable<T>({
   return (
     <div
       className={cn(
-        'rounded-[20px] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-xs overflow-hidden',
+        'rounded-table border border-[var(--color-border)] bg-[var(--color-surface)] shadow-xs overflow-hidden',
         className
       )}
     >
@@ -134,7 +134,7 @@ export function DataTable<T>({
                     <td key={col.key} className="py-3.5 px-4">
                       <div
                         className={cn(
-                          'h-4 rounded-[6px] bg-slate-200/80 dark:bg-white/10',
+                          'h-4 rounded-badge bg-slate-200/80 dark:bg-white/10',
                           col.align === 'right' ? 'w-20 ml-auto' : 'w-3/4'
                         )}
                       />
@@ -146,7 +146,7 @@ export function DataTable<T>({
               <tr>
                 <td colSpan={columns.length} className="py-12 px-4 text-center">
                   <div className="flex flex-col items-center justify-center max-w-sm mx-auto space-y-2.5">
-                    <div className="w-11 h-11 rounded-[12px] bg-[var(--color-muted-surface)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
+                    <div className="w-11 h-11 rounded-icon bg-[var(--color-muted-surface)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-muted)]">
                       {emptyIcon || <Inbox className="w-5 h-5" />}
                     </div>
                     <p className="text-sm font-semibold text-[var(--color-heading)] font-heading">

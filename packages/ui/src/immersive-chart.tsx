@@ -58,7 +58,7 @@ export function ImmersiveChartFrame({
         placeholder ?? (
           <div
             aria-hidden="true"
-            className="w-full h-full rounded-2xl bg-slate-100/50 dark:bg-slate-800/30 animate-pulse border border-slate-200/40 dark:border-slate-700/30"
+            className="w-full h-full rounded-panel bg-slate-100/50 dark:bg-slate-800/30 animate-pulse border border-slate-200/40 dark:border-slate-700/30"
           />
         )
       ) : prefersReducedMotion ? (

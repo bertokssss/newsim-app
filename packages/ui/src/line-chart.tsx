@@ -181,7 +181,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "border-slate-200 dark:border-white/15 bg-white dark:bg-[#09090c] grid min-w-[8rem] items-start gap-1.5 rounded-xl border px-3 py-2 text-xs shadow-xl text-slate-900 dark:text-white",
+        "border-slate-200 dark:border-white/15 bg-white dark:bg-[#09090c] grid min-w-[8rem] items-start gap-1.5 rounded-tooltip border px-3 py-2 text-xs shadow-xl text-slate-900 dark:text-white",
         className
       )}
     >

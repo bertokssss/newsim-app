@@ -98,8 +98,8 @@ export function TermsConditionsView({
           </Link>
         </div>
 
-        <header className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F1E31] to-[#081320] p-6 sm:p-10 shadow-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#D8C4A5]/30 bg-[#D8C4A5]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#D8C4A5] mb-4">
+        <header className="rounded-card border border-white/10 bg-gradient-to-br from-[#0F1E31] to-[#081320] p-6 sm:p-10 shadow-2xl">
+          <div className="inline-flex items-center gap-2 rounded-badge border border-[#D8C4A5]/30 bg-[#D8C4A5]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#D8C4A5] mb-4">
             <ScrollText className="w-3.5 h-3.5" />
             Maritime Training Portal Agreement
           </div>
@@ -115,14 +115,14 @@ export function TermsConditionsView({
           </div>
         </header>
 
-        <div className="rounded-xl border border-sky-400/20 bg-sky-500/10 p-4 flex items-start gap-3 text-xs sm:text-sm text-sky-100">
+        <div className="rounded-panel border border-sky-400/20 bg-sky-500/10 p-4 flex items-start gap-3 text-xs sm:text-sm text-sky-100">
           <AlertCircle className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
           <p>
             Acceptance of Version <strong className="font-semibold">{TERMS_VERSION}</strong> is recorded securely during trainee registration or account onboarding together with your User ID and acceptance timestamp.
           </p>
         </div>
 
-        <article className="space-y-6 rounded-2xl border border-white/10 bg-[#0D1A2B]/90 p-6 sm:p-10 text-sm text-slate-300 leading-relaxed shadow-xl">
+        <article className="space-y-6 rounded-card border border-white/10 bg-[#0D1A2B]/90 p-6 sm:p-10 text-sm text-slate-300 leading-relaxed shadow-xl">
           {TERMS_SECTIONS.map((section, idx) => (
             <React.Fragment key={section.id}>
               <section id={section.id} className="space-y-2 scroll-mt-6">

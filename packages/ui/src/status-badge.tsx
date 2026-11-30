@@ -101,7 +101,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border font-semibold uppercase tracking-wide whitespace-nowrap font-space-grotesk',
+        'inline-flex items-center gap-1.5 rounded-badge border font-semibold uppercase tracking-wide whitespace-nowrap font-space-grotesk',
         size === 'sm' ? 'px-2.5 py-0.5 text-[10px]' : 'px-3 py-1 text-xs',
         TONE_CLASSES[resolvedTone],
         className

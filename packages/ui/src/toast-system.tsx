@@ -148,13 +148,13 @@ export function ToastViewport({ maxVisible = 5 }: { maxVisible?: number }) {
             key={item.id}
             role="status"
             className={cn(
-              'pointer-events-auto rounded-[14px] border border-[var(--color-border)] border-l-4 bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-xl p-3.5 flex items-start gap-3 animate-in slide-in-from-right-6 fade-in duration-200',
+              'pointer-events-auto rounded-panel border border-[var(--color-border)] border-l-4 bg-[var(--color-surface)] text-[var(--color-text-primary)] shadow-lg p-3.5 flex items-start gap-3 animate-in slide-in-from-right-6 fade-in duration-200',
               style.borderAccent
             )}
           >
             <span
               className={cn(
-                'mt-0.5 shrink-0 w-8 h-8 rounded-[10px] flex items-center justify-center',
+                'mt-0.5 shrink-0 w-8 h-8 rounded-icon flex items-center justify-center',
                 style.iconBg
               )}
             >
@@ -172,7 +172,7 @@ export function ToastViewport({ maxVisible = 5 }: { maxVisible?: number }) {
               type="button"
               onClick={() => dismiss(item.id)}
               aria-label="Dismiss notification"
-              className="shrink-0 p-1 rounded-[8px] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-hover-bg)] cursor-pointer transition-colors"
+              className="shrink-0 p-1 rounded-button text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-hover-bg)] cursor-pointer transition-colors"
             >
               <X className="w-3.5 h-3.5" />
             </button>

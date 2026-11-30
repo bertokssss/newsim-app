@@ -112,14 +112,14 @@ export function ConfirmationModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 15 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain rounded-[20px] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-7 shadow-2xl z-10 text-[var(--color-text-primary)] text-center"
+            className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain rounded-dialog bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-7 shadow-2xl z-10 text-[var(--color-text-primary)] text-center"
           >
             {/* Close Button */}
             <button
               type="button"
               onClick={onClose}
               disabled={isLoading}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer disabled:opacity-40"
+              className="absolute top-4 right-4 w-8 h-8 rounded-button flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer disabled:opacity-40"
               aria-label="Close dialog"
             >
               <X className="w-5 h-5" />
@@ -127,7 +127,7 @@ export function ConfirmationModal({
 
             {/* Centered Icon Badge */}
             <div
-              className={`mx-auto w-12 h-12 rounded-2xl border flex items-center justify-center mb-4 shadow-xs ${variantConfig.bg}`}
+              className={`mx-auto w-12 h-12 rounded-icon border flex items-center justify-center mb-4 shadow-xs ${variantConfig.bg}`}
             >
               <IconComponent className="w-6 h-6" />
             </div>
@@ -143,7 +143,7 @@ export function ConfirmationModal({
             {/* Centered Message Box */}
             <div
               id="confirm-modal-description"
-              className="text-sm font-normal text-slate-600 dark:text-slate-300 mt-4 mb-6 leading-relaxed bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 text-center"
+              className="text-sm font-normal text-slate-600 dark:text-slate-300 mt-4 mb-6 leading-relaxed bg-slate-50 dark:bg-slate-900/60 p-4 rounded-panel border border-slate-200/80 dark:border-slate-800 text-center"
             >
               {message}
             </div>

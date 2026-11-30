@@ -194,11 +194,11 @@ export function CookieConsentBanner({
       role="dialog"
       aria-live="polite"
       aria-label="Cookie Consent Preferences"
-      className="fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-lg z-[95] rounded-2xl border border-[#D8C4A5]/30 bg-[#0A1625]/95 backdrop-blur-xl text-slate-100 shadow-[0_20px_60px_rgba(0,0,0,0.65)] p-4 sm:p-5"
+      className="fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-lg z-[95] rounded-dialog border border-[#D8C4A5]/30 bg-[#0A1625]/95 backdrop-blur-xl text-slate-100 shadow-[0_20px_60px_rgba(0,0,0,0.65)] p-4 sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[#D8C4A5]/15 border border-[#D8C4A5]/30 flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-icon bg-[#D8C4A5]/15 border border-[#D8C4A5]/30 flex items-center justify-center shrink-0">
             <Cookie className="w-4 h-4 text-[#D8C4A5]" />
           </div>
           <div>
@@ -211,7 +211,7 @@ export function CookieConsentBanner({
             type="button"
             onClick={() => setVisible(false)}
             aria-label="Close cookie preferences"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-button text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -231,13 +231,13 @@ export function CookieConsentBanner({
       </p>
 
       {customizeOpen && (
-        <div className="mt-3 space-y-2.5 rounded-xl border border-white/10 bg-[#07111C]/80 p-3 text-xs">
+        <div className="mt-3 space-y-2.5 rounded-panel border border-white/10 bg-[#07111C]/80 p-3 text-xs">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="font-semibold text-white">Essential Session &amp; Security</p>
               <p className="text-[11px] text-slate-400">Login tokens, portal role boundaries, and CSRF security.</p>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 shrink-0">
+            <span className="inline-flex items-center gap-1 rounded-badge bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 shrink-0">
               <ShieldCheck className="w-3 h-3" /> Always Active
             </span>
           </div>
@@ -274,7 +274,7 @@ export function CookieConsentBanner({
         <button
           type="button"
           onClick={() => setCustomizeOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center gap-1.5 rounded-button border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer"
         >
           <SlidersHorizontal className="w-3.5 h-3.5" />
           {customizeOpen ? 'Hide Options' : 'Customize'}
@@ -282,7 +282,7 @@ export function CookieConsentBanner({
         <button
           type="button"
           onClick={() => saveDecision(false, false)}
-          className="rounded-lg border border-white/15 bg-transparent px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer"
+          className="rounded-button border border-white/15 bg-transparent px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors cursor-pointer"
         >
           Reject Non-Essential
         </button>
@@ -290,7 +290,7 @@ export function CookieConsentBanner({
           <button
             type="button"
             onClick={() => saveDecision(analyticsEnabled, preferencesEnabled)}
-            className="rounded-lg bg-[#D8C4A5] px-4 py-2 text-xs font-bold text-[#07111C] hover:bg-[#e5d5bc] transition-colors cursor-pointer"
+            className="rounded-button bg-[#D8C4A5] px-4 py-2 text-xs font-bold text-[#07111C] hover:bg-[#e5d5bc] transition-colors cursor-pointer"
           >
             Save Preferences
           </button>
@@ -298,7 +298,7 @@ export function CookieConsentBanner({
           <button
             type="button"
             onClick={() => saveDecision(true, true)}
-            className="rounded-lg bg-[#D8C4A5] px-4 py-2 text-xs font-bold text-[#07111C] hover:bg-[#e5d5bc] transition-colors cursor-pointer"
+            className="rounded-button bg-[#D8C4A5] px-4 py-2 text-xs font-bold text-[#07111C] hover:bg-[#e5d5bc] transition-colors cursor-pointer"
           >
             Accept All
           </button>

@@ -221,9 +221,9 @@ export function NotificationToaster({
           <div
             key={n.id}
             role="status"
-            className={`pointer-events-auto rounded-[16px] border border-[var(--color-border)] border-l-4 ${accent} bg-[var(--color-surface)] shadow-2xl p-4 flex items-start gap-3 animate-in slide-in-from-right-8 fade-in duration-300`}
+            className={`pointer-events-auto rounded-panel border border-[var(--color-border)] border-l-4 ${accent} bg-[var(--color-surface)] shadow-lg p-4 flex items-start gap-3 animate-in slide-in-from-right-8 fade-in duration-300`}
           >
-            <span className="mt-0.5 shrink-0 w-8 h-8 rounded-full bg-[#1F5F8B]/12 dark:bg-[#5FA8D3]/15 text-[#1F5F8B] dark:text-[#5FA8D3] flex items-center justify-center">
+            <span className="mt-0.5 shrink-0 w-8 h-8 rounded-icon bg-[#1F5F8B]/12 dark:bg-[#5FA8D3]/15 text-[#1F5F8B] dark:text-[#5FA8D3] flex items-center justify-center">
               <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
                 <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
@@ -242,7 +242,7 @@ export function NotificationToaster({
               type="button"
               onClick={() => dismiss(n.id)}
               aria-label="Dismiss notification"
-              className="shrink-0 p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
+              className="shrink-0 p-1 rounded-button text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <path d="M18 6 6 18M6 6l12 12" />

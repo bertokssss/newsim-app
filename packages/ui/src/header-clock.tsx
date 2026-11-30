@@ -22,7 +22,7 @@ function formatManilaHeaderClock(): string {
 }
 
 export const HeaderClock = React.memo(function HeaderClock({
-  className = 'hidden md:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-100/70 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800 text-slate-600 dark:text-slate-400',
+  className = 'hidden md:flex items-center gap-2 px-2.5 py-1 rounded-input bg-slate-100/70 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800 text-slate-600 dark:text-slate-400',
 }: {
   className?: string;
 }) {

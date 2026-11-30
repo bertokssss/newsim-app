@@ -40,7 +40,7 @@ export function PrivacyPolicyView({
             <button
               type="button"
               onClick={openCookiePreferences}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-slate-200 hover:border-[#D8C4A5]/50 hover:text-[#D8C4A5] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-button border border-white/15 bg-white/5 px-3 py-1.5 text-slate-200 hover:border-[#D8C4A5]/50 hover:text-[#D8C4A5] transition-colors cursor-pointer"
             >
               <Cookie className="w-3.5 h-3.5" />
               Cookie Settings
@@ -48,8 +48,8 @@ export function PrivacyPolicyView({
           </div>
         </div>
 
-        <header className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F1E31] to-[#081320] p-6 sm:p-10 shadow-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#D8C4A5]/30 bg-[#D8C4A5]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#D8C4A5] mb-4">
+        <header className="rounded-card border border-white/10 bg-gradient-to-br from-[#0F1E31] to-[#081320] p-6 sm:p-10 shadow-2xl">
+          <div className="inline-flex items-center gap-2 rounded-badge border border-[#D8C4A5]/30 bg-[#D8C4A5]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#D8C4A5] mb-4">
             <Shield className="w-3.5 h-3.5" />
             Philippine Data Privacy Act (RA 10173) Notice
           </div>
@@ -65,7 +65,7 @@ export function PrivacyPolicyView({
           </div>
         </header>
 
-        <nav aria-label="Privacy policy sections" className="rounded-xl border border-white/10 bg-[#0D1A2B]/80 p-4 sm:p-5">
+        <nav aria-label="Privacy policy sections" className="rounded-panel border border-white/10 bg-[#0D1A2B]/80 p-4 sm:p-5">
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Quick Navigation</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
             {[
@@ -80,7 +80,7 @@ export function PrivacyPolicyView({
               <a
                 key={href}
                 href={href}
-                className="rounded-lg border border-white/5 bg-white/[0.02] px-3 py-2 text-slate-300 hover:border-sky-400/40 hover:text-white transition-colors"
+                className="rounded-button border border-white/5 bg-white/[0.02] px-3 py-2 text-slate-300 hover:border-sky-400/40 hover:text-white transition-colors"
               >
                 {label}
               </a>
@@ -88,7 +88,7 @@ export function PrivacyPolicyView({
           </div>
         </nav>
 
-        <article className="space-y-6 rounded-2xl border border-white/10 bg-[#0D1A2B]/90 p-6 sm:p-10 text-sm text-slate-300 leading-relaxed shadow-xl">
+        <article className="space-y-6 rounded-card border border-white/10 bg-[#0D1A2B]/90 p-6 sm:p-10 text-sm text-slate-300 leading-relaxed shadow-xl">
           <section id="collection" className="space-y-3 scroll-mt-6">
             <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
               <Database className="w-5 h-5 text-sky-400 shrink-0" />
@@ -232,7 +232,7 @@ export function PrivacyPolicyView({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <a
                 href="mailto:newsim.superadmin@gmail.com"
-                className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#D8C4A5]/50 transition-colors"
+                className="flex items-center gap-3 rounded-panel border border-white/10 bg-white/[0.03] p-4 hover:border-[#D8C4A5]/50 transition-colors"
               >
                 <Mail className="w-5 h-5 text-[#D8C4A5] shrink-0" />
                 <div className="min-w-0">
@@ -242,7 +242,7 @@ export function PrivacyPolicyView({
               </a>
               <a
                 href="tel:+639398005951"
-                className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 hover:border-[#D8C4A5]/50 transition-colors"
+                className="flex items-center gap-3 rounded-panel border border-white/10 bg-white/[0.03] p-4 hover:border-[#D8C4A5]/50 transition-colors"
               >
                 <Phone className="w-5 h-5 text-[#D8C4A5] shrink-0" />
                 <div>

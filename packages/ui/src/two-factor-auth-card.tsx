@@ -198,7 +198,7 @@ export function TwoFactorAuthCard({
     <div className="space-y-4">
       <div
         className={cn(
-          'p-6 rounded-[20px] bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs space-y-4 flex flex-col justify-between transition-colors duration-200',
+          'p-6 rounded-card bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs space-y-4 flex flex-col justify-between transition-colors duration-200',
           className
         )}
       >
@@ -208,11 +208,11 @@ export function TwoFactorAuthCard({
               Two-Factor Authentication (TOTP)
             </h3>
             {mfaEnabled ? (
-              <span className="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80 text-xs font-mono font-semibold">
+              <span className="px-2.5 py-0.5 rounded-badge bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80 text-xs font-mono font-semibold">
                 Active &amp; Enforced
               </span>
             ) : (
-              <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/80 text-xs font-mono font-semibold">
+              <span className="px-2.5 py-0.5 rounded-badge bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/80 text-xs font-mono font-semibold">
                 Setup Required
               </span>
             )}
@@ -225,7 +225,7 @@ export function TwoFactorAuthCard({
         </div>
 
         {statusError && (
-          <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-medium">
+          <div className="p-3 rounded-panel bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-medium">
             {statusError}
           </div>
         )}
@@ -263,7 +263,7 @@ export function TwoFactorAuthCard({
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="p-6 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60 space-y-4"
+          className="p-6 rounded-card bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/60 space-y-4"
         >
           <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300">
             <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
@@ -273,11 +273,11 @@ export function TwoFactorAuthCard({
             Save these backup recovery codes immediately in a secure vault. Each code may only be used once if you lose access to your authenticator app.
           </p>
 
-          <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-2 font-mono text-xs shadow-xs">
+          <div className="p-4 rounded-panel bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-2 font-mono text-xs shadow-xs">
             {recoveryCodes.map((code, idx) => (
               <div
                 key={idx}
-                className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 text-center font-bold text-sky-600 dark:text-sky-400 border border-slate-200 dark:border-slate-700 select-all"
+                className="p-2 rounded-button bg-slate-50 dark:bg-slate-800 text-center font-bold text-sky-600 dark:text-sky-400 border border-slate-200 dark:border-slate-700 select-all"
               >
                 {code}
               </div>
@@ -325,19 +325,19 @@ export function TwoFactorAuthCard({
               initial={{ scale: 0.95, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 15 }}
-              className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[20px] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-6 shadow-2xl z-10 text-[var(--color-text-primary)]"
+              className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain rounded-modal bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-6 shadow-2xl z-10 text-[var(--color-text-primary)]"
             >
               <button
                 type="button"
                 onClick={() => !stepUpLoading && setStepUpOpen(false)}
-                className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 w-8 h-8 rounded-button flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer"
                 aria-label="Close dialog"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="flex items-center gap-3 mb-4 pr-8">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+                <div className="w-10 h-10 rounded-icon bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                   <ShieldAlert className="w-5 h-5" />
                 </div>
                 <div>
@@ -350,12 +350,12 @@ export function TwoFactorAuthCard({
                 </div>
               </div>
 
-              <div className="text-xs font-normal text-slate-600 dark:text-slate-300 mb-5 leading-relaxed bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800">
+              <div className="text-xs font-normal text-slate-600 dark:text-slate-300 mb-5 leading-relaxed bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-panel border border-slate-200/80 dark:border-slate-800">
                 Regenerating backup recovery codes will immediately invalidate all previously issued recovery codes. Please verify your credentials to confirm.
               </div>
 
               {stepUpError && (
-                <div className="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-medium">
+                <div className="mb-4 p-3 rounded-panel bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-medium">
                   {stepUpError}
                 </div>
               )}
@@ -372,7 +372,7 @@ export function TwoFactorAuthCard({
                         placeholder="Enter your current password"
                         value={stepUpPassword}
                         onChange={(e) => setStepUpPassword(e.target.value)}
-                        className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all shadow-2xs"
+                        className="w-full pl-10 pr-10 py-2.5 rounded-input bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all shadow-2xs"
                         autoFocus
                         required
                       />
@@ -449,12 +449,12 @@ export function TwoFactorAuthCard({
               initial={{ scale: 0.95, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 15 }}
-              className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[20px] bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-6 shadow-2xl z-10 text-[var(--color-text-primary)] space-y-4 text-center"
+              className="relative w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] overflow-y-auto overscroll-contain rounded-modal bg-[var(--color-surface)] border border-[var(--color-border)] p-5 sm:p-6 shadow-2xl z-10 text-[var(--color-text-primary)] space-y-4 text-center"
             >
               <button
                 type="button"
                 onClick={() => !setupVerifyLoading && setSetupOpen(false)}
-                className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 w-8 h-8 rounded-button flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer"
                 aria-label="Close setup dialog"
               >
                 <X className="w-5 h-5" />
@@ -469,7 +469,7 @@ export function TwoFactorAuthCard({
                 </p>
               </div>
 
-              <div className="bg-white p-3 rounded-xl w-44 h-44 mx-auto flex items-center justify-center border border-slate-200 shadow-sm">
+              <div className="bg-white p-3 rounded-panel w-44 h-44 mx-auto flex items-center justify-center border border-slate-200 shadow-xs">
                 {setupOtpUri && renderQr ? (
                   renderQr(setupOtpUri)
                 ) : (
@@ -480,7 +480,7 @@ export function TwoFactorAuthCard({
                 )}
               </div>
 
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">
+              <div className="flex items-center justify-between px-3 py-2 rounded-panel bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">
                 <span className="truncate mr-2 text-left">
                   Key: <span className="font-bold select-all tracking-wider">{setupSecret}</span>
                 </span>
@@ -491,7 +491,7 @@ export function TwoFactorAuthCard({
                     setCopiedSecret(true);
                     setTimeout(() => setCopiedSecret(false), 2000);
                   }}
-                  className="shrink-0 p-1 hover:bg-slate-200/60 dark:hover:bg-slate-800 rounded transition-colors flex items-center gap-1 text-[11px] font-sans font-semibold cursor-pointer"
+                  className="shrink-0 p-1 hover:bg-slate-200/60 dark:hover:bg-slate-800 rounded-button transition-colors flex items-center gap-1 text-[11px] font-sans font-semibold cursor-pointer"
                 >
                   {copiedSecret ? (
                     <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -503,7 +503,7 @@ export function TwoFactorAuthCard({
               </div>
 
               {setupError && (
-                <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-medium">
+                <div className="p-2.5 rounded-panel bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-medium">
                   {setupError}
                 </div>
               )}

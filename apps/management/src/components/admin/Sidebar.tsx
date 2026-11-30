@@ -20,6 +20,8 @@ import {
   Bell,
   Settings,
   Anchor,
+  ClipboardCheck,
+  ChevronDown,
   X,
 } from 'lucide-react';
 import { cn, filterNavGroupsByPermissions } from '@newsim/utils';
@@ -95,6 +97,10 @@ export function Sidebar({
   const pathname = usePathname();
 
   const [internalOpen, setInternalOpen] = useState(false);
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+  const toggleGroup = (groupName: string) => {
+    setCollapsedGroups((prev) => ({ ...prev, [groupName]: !prev[groupName] }));
+  };
 
   const [counts, setCounts] =
     useState<SidebarCounts>(DEFAULT_COUNTS);
@@ -288,6 +294,12 @@ export function Sidebar({
         },
 
         {
+          name: 'Assessments',
+          href: '/admin/assessments',
+          icon: ClipboardCheck,
+        },
+
+        {
           name: 'Enrollments',
           href: '/admin/enrollments',
           icon: FileSpreadsheet,
@@ -428,12 +440,12 @@ export function Sidebar({
         onMouseEnter={() => setIsExpanded(true)}
         onMouseLeave={() => setIsExpanded(false)}
         className={cn(
-          "fixed top-0 bottom-0 left-0 z-40 bg-white/95 dark:bg-[#07111C]/95 border-r border-slate-200/80 dark:border-slate-800/90 hidden lg:flex lg:flex-col overflow-hidden shadow-xl dark:shadow-2xl transition-colors duration-200 select-none"
+          "fixed top-0 bottom-0 left-0 z-40 bg-white/95 dark:bg-[#07111C]/95 border-r border-slate-200/80 dark:border-slate-800/90 hidden lg:flex lg:flex-col overflow-hidden shadow-sm dark:shadow-lg transition-colors duration-200 select-none"
         )}
       >
         {/* Brand Banner */}
         <div className="h-16 px-4 flex items-center gap-3 border-b border-slate-200/80 dark:border-slate-800/90 bg-slate-50/50 dark:bg-[#07111C] shrink-0 backdrop-blur-md">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-sky-600 flex items-center justify-center shadow-md dark:shadow-[0_0_20px_rgba(14,165,233,0.5)] border border-white/20 shrink-0">
+          <div className="w-10 h-10 rounded-icon bg-gradient-to-br from-sky-400 to-sky-600 flex items-center justify-center shadow-sm dark:shadow-[0_0_20px_rgba(14,165,233,0.4)] border border-white/20 shrink-0">
             <Anchor className="w-5 h-5 text-white dark:text-black stroke-[2.5]" />
           </div>
 
@@ -449,7 +461,7 @@ export function Sidebar({
               <span className="font-extrabold text-slate-900 dark:text-white tracking-wider text-base font-heading">
                 NEWSIM
               </span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 font-mono font-bold border border-sky-400/40">
+              <span className="text-[10px] px-1.5 py-0.5 rounded-badge bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 font-mono font-bold border border-sky-400/40">
                 OPERATIONS
               </span>
             </div>
@@ -460,21 +472,43 @@ export function Sidebar({
         </div>
 
         {/* Navigation Link Groups */}
-        <div className="flex-1 overflow-y-auto overflow-x-hidden px-2.5 py-4 space-y-6">
-          {visibleNavGroups.map((group) => (
+        <div className="flex-1 overflow-y-auto overflow-x-hidden px-2.5 py-3.5 space-y-4">
+          {visibleNavGroups.map((group) => {
+            const canCollapse = group.items.length > 1;
+            const isGroupCollapsed = canCollapse && Boolean(collapsedGroups[group.group]);
+
+            return (
             <div key={group.group} className="space-y-1">
               {isExpanded ? (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="px-3 mb-1 text-[10px] font-bold tracking-widest uppercase text-sky-600 dark:text-sky-400 font-mono whitespace-nowrap"
-                >
-                  {group.group}
-                </motion.div>
+                canCollapse ? (
+                  <button
+                    type="button"
+                    onClick={() => toggleGroup(group.group)}
+                    aria-expanded={!isGroupCollapsed}
+                    className="w-full flex items-center justify-between px-3 py-1 mb-0.5 rounded-navigation text-[10px] font-bold tracking-widest uppercase text-sky-600 dark:text-sky-400 font-mono whitespace-nowrap hover:bg-slate-100/80 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                  >
+                    <span>{group.group}</span>
+                    <ChevronDown
+                      className={cn(
+                        'w-3.5 h-3.5 transition-transform duration-200',
+                        isGroupCollapsed && '-rotate-90'
+                      )}
+                    />
+                  </button>
+                ) : (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="px-3 mb-1 text-[10px] font-bold tracking-widest uppercase text-sky-600 dark:text-sky-400 font-mono whitespace-nowrap"
+                  >
+                    {group.group}
+                  </motion.div>
+                )
               ) : (
                 <div className="h-[1px] bg-slate-200 dark:bg-white/5 my-2 mx-1" />
               )}
 
+              {(!isExpanded || !isGroupCollapsed) && (
               <ul className="space-y-1">
                 {group.items.map((item) => {
                   const Icon = item.icon;
@@ -488,9 +522,9 @@ export function Sidebar({
                         href={item.href}
                         title={!isExpanded ? item.name : undefined}
                         className={cn(
-                          "flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all group relative",
+                          "flex items-center gap-3 px-3 py-2 rounded-navigation text-xs font-semibold transition-all group relative",
                           isActive
-                            ? "bg-sky-500/10 dark:bg-sky-500/15 text-sky-700 dark:text-white border border-sky-400/40 shadow-sm dark:shadow-[0_0_15px_rgba(14,165,233,0.2)] font-bold"
+                            ? "bg-sky-500/10 dark:bg-sky-500/15 text-sky-700 dark:text-white border border-sky-400/40 shadow-xs font-bold"
                             : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5"
                         )}
                       >
@@ -523,7 +557,7 @@ export function Sidebar({
                               opacity: isExpanded ? 1 : 0,
                             }}
                             className={cn(
-                              "px-2 py-0.5 rounded-full text-[10px] font-mono font-bold shrink-0",
+                              "px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold shrink-0",
                               isActive
                                 ? "bg-sky-500 text-white dark:text-black"
                                 : "bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-white border border-slate-200 dark:border-white/20"
@@ -537,13 +571,15 @@ export function Sidebar({
                   );
                 })}
               </ul>
+              )}
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Admin Privileged Footer */}
         <div className="p-3 border-t border-slate-200/80 dark:border-slate-800/90 bg-slate-50 dark:bg-[#07111C] shrink-0">
-          <div className="p-2 rounded-xl bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-xs">
+          <div className="p-2 rounded-panel bg-white dark:bg-[#0c1a2c] border border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-xs">
             <div className="flex items-center gap-2.5 min-w-0">
               <UserAvatar
                 src={currentUser?.avatarUrl}
@@ -555,7 +591,7 @@ export function Sidebar({
                     ? `${currentUser.firstName || ''} ${currentUser.lastName || ''}`.trim() || 'Administrator'
                     : 'Administrator'
                 }
-                className="w-8 h-8 rounded-lg border border-sky-400/40 shadow-sm shrink-0"
+                className="w-8 h-8 rounded-full border border-sky-400/40 shadow-xs shrink-0"
                 fallbackClassName="bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 font-bold text-xs"
               />
               {isExpanded && (
@@ -605,22 +641,44 @@ export function Sidebar({
               <div className="flex flex-col h-full overflow-hidden">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-sky-500 text-white dark:text-black flex items-center justify-center font-bold">
+                    <div className="w-8 h-8 rounded-icon bg-sky-500 text-white dark:text-black flex items-center justify-center font-bold">
                       <Anchor className="w-4 h-4" />
                     </div>
                     <span className="font-extrabold text-slate-900 dark:text-white font-heading">NEWSIM</span>
                   </div>
-                  <button onClick={onMobileClose} className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white" aria-label="Close sidebar">
+                  <button onClick={onMobileClose} className="p-2 rounded-button text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white" aria-label="Close sidebar">
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
                 <div className="py-4 space-y-4 overflow-y-auto flex-1 pb-4">
-                  {visibleNavGroups.map((group) => (
+                  {visibleNavGroups.map((group) => {
+                    const canCollapse = group.items.length > 1;
+                    const isGroupCollapsed = canCollapse && Boolean(collapsedGroups[group.group]);
+
+                    return (
                     <div key={group.group}>
-                      <div className="text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase font-mono mb-2 px-2">
-                        {group.group}
-                      </div>
+                      {canCollapse ? (
+                        <button
+                          type="button"
+                          onClick={() => toggleGroup(group.group)}
+                          aria-expanded={!isGroupCollapsed}
+                          className="w-full flex items-center justify-between rounded-navigation text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase font-mono mb-2 px-2 py-1 hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer"
+                        >
+                          <span>{group.group}</span>
+                          <ChevronDown
+                            className={cn(
+                              'w-3.5 h-3.5 transition-transform duration-200',
+                              isGroupCollapsed && '-rotate-90'
+                            )}
+                          />
+                        </button>
+                      ) : (
+                        <div className="text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase font-mono mb-2 px-2">
+                          {group.group}
+                        </div>
+                      )}
+                      {!isGroupCollapsed && (
                       <ul className="space-y-1">
                         {group.items.map((item) => {
                           const Icon = item.icon;
@@ -633,7 +691,7 @@ export function Sidebar({
                                 href={item.href}
                                 onClick={onMobileClose}
                                 className={cn(
-                                  "flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold min-h-[44px]",
+                                  "flex items-center justify-between px-3 py-2 rounded-navigation text-xs font-semibold min-h-[44px]",
                                   isActive
                                     ? "bg-sky-500 text-white dark:text-black font-bold"
                                     : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5"
@@ -644,7 +702,7 @@ export function Sidebar({
                                   <span>{item.name}</span>
                                 </div>
                                 {item.badge && (
-                                  <span className="px-1.5 py-0.2 rounded bg-slate-200 dark:bg-white/20 text-[10px] font-mono">
+                                  <span className="px-1.5 py-0.5 rounded-badge bg-slate-200 dark:bg-white/20 text-[10px] font-mono">
                                     {item.badge}
                                   </span>
                                 )}
@@ -653,8 +711,10 @@ export function Sidebar({
                           );
                         })}
                       </ul>
+                      )}
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 <div className="pt-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 shrink-0">

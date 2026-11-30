@@ -26,7 +26,7 @@ export function SocialAuthButton({
     switch (provider) {
       case "Google":
         return (
-          <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center p-0.5 shrink-0 transition-transform duration-300 group-hover:scale-105 shadow-xs">
+          <div className="w-6 h-6 rounded-icon bg-white flex items-center justify-center p-0.5 shrink-0 transition-transform duration-300 group-hover:scale-105 shadow-xs">
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
               <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -37,7 +37,7 @@ export function SocialAuthButton({
         );
       case "Microsoft":
         return (
-          <div className="w-6 h-6 rounded-md bg-white flex items-center justify-center p-0.5 shrink-0 transition-transform duration-300 group-hover:scale-105 shadow-xs">
+          <div className="w-6 h-6 rounded-icon bg-white flex items-center justify-center p-0.5 shrink-0 transition-transform duration-300 group-hover:scale-105 shadow-xs">
             <svg className="w-4 h-4" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="1" y="1" width="9" height="9" fill="#F25022"/>
               <rect x="11" y="1" width="9" height="9" fill="#7FBA00"/>
@@ -80,7 +80,7 @@ export function SocialAuthButton({
         disabled={disabled}
         title={`Continue with ${provider}`}
         className={cn(
-          "group flex items-center justify-center p-3 rounded-lg border transition-all duration-300 h-12 flex-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+          "group flex items-center justify-center p-3 rounded-button border transition-all duration-300 h-12 flex-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
           isDark 
             ? "bg-white/5 text-white border-white/10 hover:bg-[#0B3D91] hover:text-white hover:border-[#0B3D91] hover:shadow-[0_8px_25px_rgba(11,61,145,0.25)] focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 hover:scale-[1.03]" 
             : "bg-white/90 text-black border-black/10 hover:border-[#0B3D91] hover:bg-[#0B3D91] hover:text-white hover:shadow-[0_8px_25px_rgba(11,61,145,0.25)] focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/20 hover:scale-[1.03]",
@@ -98,7 +98,7 @@ export function SocialAuthButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "group w-full flex items-center justify-center gap-3 px-4 py-3 h-12 rounded-lg border transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed font-semibold",
+        "group w-full flex items-center justify-center gap-3 px-4 py-3 h-12 rounded-button border transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed font-semibold",
         isDark 
           ? "bg-white/5 text-white border-white/10 hover:bg-[#0B3D91] hover:text-white hover:border-[#0B3D91] hover:shadow-[0_8px_25px_rgba(11,61,145,0.25)] focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 hover:scale-[1.01]" 
           : "bg-white/90 text-black border-black/10 hover:border-[#0B3D91] hover:bg-[#0B3D91] hover:text-white hover:shadow-[0_8px_25px_rgba(11,61,145,0.25)] focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/20 hover:scale-[1.01]",

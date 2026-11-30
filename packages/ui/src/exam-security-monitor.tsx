@@ -249,7 +249,7 @@ export function ExamSecurityMonitorPanel({
       render: (row) => (
         <div className="flex items-center gap-1.5">
           <span
-            className={`px-2 py-0.5 rounded-full text-[11px] font-bold font-space-grotesk border ${
+            className={`px-2 py-0.5 rounded-badge text-[11px] font-bold font-space-grotesk border ${
               row.flaggedForReview || row.violationCount >= row.maxViolations
                 ? 'bg-rose-500/12 text-rose-600 dark:text-rose-400 border-rose-500/30'
                 : row.violationCount > 0
@@ -299,7 +299,7 @@ export function ExamSecurityMonitorPanel({
             setSelectedAttempt(row);
             setReviewNotes(row.reviewNotes || '');
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-muted-surface)] hover:bg-[var(--color-hover-bg)] text-xs font-semibold text-[var(--color-text-primary)] cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button border border-[var(--color-border)] bg-[var(--color-muted-surface)] hover:bg-[var(--color-hover-bg)] text-xs font-semibold text-[var(--color-text-primary)] cursor-pointer"
         >
           <Eye className="w-3.5 h-3.5 text-[#1F5F8B] dark:text-[#5FA8D3]" />
           <span>Inspect ({row.violations.length})</span>
@@ -310,7 +310,7 @@ export function ExamSecurityMonitorPanel({
 
   return (
     <div className="space-y-4">
-      <div className="p-5 rounded-[20px] bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-5 rounded-panel bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#1F5F8B] dark:text-[#5FA8D3]" />
@@ -320,20 +320,20 @@ export function ExamSecurityMonitorPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs font-space-grotesk">
-          <span className="px-3 py-1 rounded-full bg-rose-500/12 text-rose-600 dark:text-rose-400 border border-rose-500/30 font-semibold">
+          <span className="px-3 py-1 rounded-badge bg-rose-500/12 text-rose-600 dark:text-rose-400 border border-rose-500/30 font-semibold">
             Flagged: {flaggedCount}
           </span>
-          <span className="px-3 py-1 rounded-full bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold">
+          <span className="px-3 py-1 rounded-badge bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold">
             Incidents Logged: {withViolationsCount}
           </span>
-          <span className="px-3 py-1 rounded-full bg-[#1F5F8B]/12 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/25 font-semibold">
+          <span className="px-3 py-1 rounded-badge bg-[#1F5F8B]/12 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/25 font-semibold">
             Live Sessions: {activeCount}
           </span>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="p-4 rounded-[16px] bg-[var(--color-surface)] border border-[var(--color-border)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="p-4 rounded-panel bg-[var(--color-surface)] border border-[var(--color-border)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 text-[var(--color-text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -341,7 +341,7 @@ export function ExamSecurityMonitorPanel({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search trainee, SRN, course, assessment..."
-            className="w-full h-9 pl-9 pr-3 rounded-[12px] bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-xs text-[var(--color-text-primary)] outline-none focus:border-[#1F5F8B] dark:focus:border-[#5FA8D3]"
+            className="w-full h-9 pl-9 pr-3 rounded-search bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-xs text-[var(--color-text-primary)] outline-none focus:border-[#1F5F8B] dark:focus:border-[#5FA8D3]"
           />
         </div>
 
@@ -358,7 +358,7 @@ export function ExamSecurityMonitorPanel({
               key={f.key}
               type="button"
               onClick={() => setFilterMode(f.key)}
-              className={`px-3 py-1.5 rounded-[10px] text-xs font-semibold cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 rounded-button text-xs font-semibold cursor-pointer transition-colors ${
                 filterMode === f.key
                   ? 'bg-[#1F5F8B] text-white dark:bg-[#D8C4A5] dark:text-[#07111C]'
                   : 'bg-[var(--color-muted-surface)] text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)]'
@@ -373,7 +373,7 @@ export function ExamSecurityMonitorPanel({
             onClick={() => void fetchMonitorData()}
             disabled={loading}
             aria-label="Refresh exam monitoring table"
-            className="h-8 w-8 rounded-[10px] border border-[var(--color-border)] bg-[var(--color-muted-surface)] flex items-center justify-center text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] cursor-pointer"
+            className="h-8 w-8 rounded-button border border-[var(--color-border)] bg-[var(--color-muted-surface)] flex items-center justify-center text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -404,7 +404,7 @@ export function ExamSecurityMonitorPanel({
       {/* Inspection & Review Modal */}
       {selectedAttempt && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[20px] bg-[var(--color-surface)] border border-[var(--color-border)] p-6 shadow-2xl space-y-5">
+          <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-modal bg-[var(--color-surface)] border border-[var(--color-border)] p-6 shadow-2xl space-y-5">
             <div className="flex items-start justify-between gap-3 pb-3 border-b border-[var(--color-border)]">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -430,32 +430,32 @@ export function ExamSecurityMonitorPanel({
               <button
                 type="button"
                 onClick={() => setSelectedAttempt(null)}
-                className="p-1.5 rounded-[10px] text-[var(--color-text-muted)] hover:bg-[var(--color-hover-bg)] cursor-pointer"
+                className="p-1.5 rounded-button text-[var(--color-text-muted)] hover:bg-[var(--color-hover-bg)] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div className="p-3 rounded-[12px] bg-[var(--color-muted-surface)] border border-[var(--color-border)]">
+              <div className="p-3 rounded-card bg-[var(--color-muted-surface)] border border-[var(--color-border)]">
                 <span className="text-[10px] uppercase text-[var(--color-text-muted)] block">Score</span>
                 <strong className="text-sm text-[var(--color-text-primary)]">
                   {selectedAttempt.score !== null ? `${selectedAttempt.score}%` : 'In Progress'}
                 </strong>
               </div>
-              <div className="p-3 rounded-[12px] bg-[var(--color-muted-surface)] border border-[var(--color-border)]">
+              <div className="p-3 rounded-card bg-[var(--color-muted-surface)] border border-[var(--color-border)]">
                 <span className="text-[10px] uppercase text-[var(--color-text-muted)] block">Violations</span>
                 <strong className="text-sm text-rose-600 dark:text-rose-400">
                   {selectedAttempt.violationCount} / {selectedAttempt.maxViolations}
                 </strong>
               </div>
-              <div className="p-3 rounded-[12px] bg-[var(--color-muted-surface)] border border-[var(--color-border)]">
+              <div className="p-3 rounded-card bg-[var(--color-muted-surface)] border border-[var(--color-border)]">
                 <span className="text-[10px] uppercase text-[var(--color-text-muted)] block">Started</span>
                 <strong className="text-[11px] text-[var(--color-text-primary)]">
                   {new Date(selectedAttempt.startedAt).toLocaleString()}
                 </strong>
               </div>
-              <div className="p-3 rounded-[12px] bg-[var(--color-muted-surface)] border border-[var(--color-border)]">
+              <div className="p-3 rounded-card bg-[var(--color-muted-surface)] border border-[var(--color-border)]">
                 <span className="text-[10px] uppercase text-[var(--color-text-muted)] block">Submitted</span>
                 <strong className="text-[11px] text-[var(--color-text-primary)]">
                   {selectedAttempt.submittedAt ? new Date(selectedAttempt.submittedAt).toLocaleString() : 'Not Submitted'}
@@ -464,7 +464,7 @@ export function ExamSecurityMonitorPanel({
             </div>
 
             {selectedAttempt.flagReason && (
-              <div className="p-3.5 rounded-[12px] bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 flex items-start gap-2">
+              <div className="p-3.5 rounded-panel bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 flex items-start gap-2">
                 <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{selectedAttempt.flagReason}</span>
               </div>
@@ -477,7 +477,7 @@ export function ExamSecurityMonitorPanel({
               </h4>
 
               {selectedAttempt.violations.length === 0 ? (
-                <div className="p-4 rounded-[12px] bg-[var(--color-muted-surface)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)]">
+                <div className="p-4 rounded-panel bg-[var(--color-muted-surface)] border border-[var(--color-border)] text-xs text-[var(--color-text-muted)]">
                   No browser focus or shortcut violations were recorded during this session.
                 </div>
               ) : (
@@ -485,7 +485,7 @@ export function ExamSecurityMonitorPanel({
                   {selectedAttempt.violations.map((v) => (
                     <div
                       key={v.id}
-                      className="p-3 rounded-[12px] bg-[var(--color-muted-surface)] border border-[var(--color-border)] flex items-center justify-between gap-3 text-xs"
+                      className="p-3 rounded-panel bg-[var(--color-muted-surface)] border border-[var(--color-border)] flex items-center justify-between gap-3 text-xs"
                     >
                       <div className="space-y-0.5 min-w-0">
                         <div className="flex items-center gap-2">
@@ -529,7 +529,7 @@ export function ExamSecurityMonitorPanel({
                     value={reviewNotes}
                     onChange={(e) => setReviewNotes(e.target.value)}
                     placeholder="Document review findings (e.g. verified accidental focus loss vs confirmed external aid)..."
-                    className="w-full p-3 rounded-[12px] bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-xs text-[var(--color-text-primary)] outline-none focus:border-[#1F5F8B]"
+                    className="w-full p-3 rounded-input bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-xs text-[var(--color-text-primary)] outline-none focus:border-[#1F5F8B]"
                   />
                 </div>
 
@@ -538,7 +538,7 @@ export function ExamSecurityMonitorPanel({
                     type="button"
                     disabled={submittingReview}
                     onClick={() => void handleReviewAction('CLEARED')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] bg-[#16A34A]/12 text-[#15803D] dark:text-[#4ADE80] border border-[#16A34A]/30 text-xs font-bold cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-[#16A34A]/12 text-[#15803D] dark:text-[#4ADE80] border border-[#16A34A]/30 text-xs font-bold cursor-pointer disabled:opacity-50"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Clear &amp; Accept</span>
@@ -547,7 +547,7 @@ export function ExamSecurityMonitorPanel({
                     type="button"
                     disabled={submittingReview}
                     onClick={() => void handleReviewAction('CONFIRMED_VIOLATION')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold cursor-pointer disabled:opacity-50"
                   >
                     <AlertTriangle className="w-3.5 h-3.5" />
                     <span>Confirm Incident</span>
@@ -556,7 +556,7 @@ export function ExamSecurityMonitorPanel({
                     type="button"
                     disabled={submittingReview}
                     onClick={() => void handleReviewAction('INVALIDATED')}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
                   >
                     <XCircle className="w-3.5 h-3.5" />
                     <span>Invalidate Attempt (0%)</span>

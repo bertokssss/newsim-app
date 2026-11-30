@@ -82,7 +82,7 @@ export function UserAvatar({
   return (
     <div
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl select-none',
+        'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full select-none',
         showImage
           ? 'bg-slate-100'
           : cn('bg-slate-800 text-white font-bold', fallbackClassName),

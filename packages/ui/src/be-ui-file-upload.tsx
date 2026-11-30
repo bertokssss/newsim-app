@@ -375,14 +375,14 @@ function FileUploadRow({
       }
       transition={ROW_TRANSITION}
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-border bg-background p-3",
+        "relative overflow-hidden rounded-panel border border-border bg-background p-3",
         classNames?.item,
       )}
     >
       <div className="flex items-center gap-3">
         <div
           className={cn(
-            "grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground",
+            "grid h-11 w-11 shrink-0 place-items-center rounded-icon bg-muted text-muted-foreground",
             classNames?.leading,
           )}
         >
@@ -421,7 +421,7 @@ function FileUploadRow({
                   onClick={() => onRetry(item)}
                   aria-label={`Retry ${item.name}`}
                   className={cn(
-                    "grid h-7 w-7 place-items-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground active:scale-95",
+                    "grid h-7 w-7 place-items-center rounded-button text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground active:scale-95",
                     classNames?.action,
                   )}
                 >
@@ -434,7 +434,7 @@ function FileUploadRow({
                 onClick={() => onRemove(item)}
                 aria-label={`Remove ${item.name}`}
                 className={cn(
-                  "grid h-7 w-7 place-items-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground active:scale-95",
+                  "grid h-7 w-7 place-items-center rounded-button text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground active:scale-95",
                   classNames?.action,
                 )}
               >
@@ -634,7 +634,7 @@ export function FileUpload({
           addFiles(Array.from(event.dataTransfer.files));
         }}
         className={cn(
-          "group relative flex w-full overflow-hidden rounded-3xl border border-dashed border-border bg-background outline-none",
+          "group relative flex w-full overflow-hidden rounded-card border border-dashed border-border bg-background outline-none",
           "transition-[border-color,transform] duration-200 active:scale-[0.99]",
           "hover:border-foreground/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "data-[dragging=true]:border-foreground",
@@ -650,8 +650,8 @@ export function FileUpload({
           className={cn(
             "grid shrink-0 place-items-center bg-muted text-foreground",
             centered
-              ? "h-16 w-16 rounded-[1.35rem] border border-border"
-              : "h-14 w-14 rounded-[1.25rem]",
+              ? "h-16 w-16 rounded-icon border border-border"
+              : "h-14 w-14 rounded-icon",
           )}
           animate={
             reduce
@@ -687,7 +687,7 @@ export function FileUpload({
 
         <span
           className={cn(
-            "shrink-0 rounded-full border border-border text-xs font-medium text-foreground transition-colors duration-150 group-hover:bg-muted",
+            "shrink-0 rounded-button border border-border text-xs font-medium text-foreground transition-colors duration-150 group-hover:bg-muted",
             centered ? "mt-1 px-4 py-2" : "px-3.5 py-2",
           )}
         >

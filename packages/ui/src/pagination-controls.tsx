@@ -119,7 +119,7 @@ export function PaginationControls({
               aria-label="Rows per page"
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
-              className="h-7 rounded-[8px] border border-[var(--color-input-border)] bg-[var(--color-input-bg)] px-2 text-xs font-semibold text-[var(--color-text-primary)] outline-none focus:border-[#1F5F8B] dark:focus:border-[#5FA8D3] cursor-pointer"
+              className="h-7 rounded-input border border-[var(--color-input-border)] bg-[var(--color-input-bg)] px-2 text-xs font-semibold text-[var(--color-text-primary)] outline-none focus:border-[#1F5F8B] dark:focus:border-[#5FA8D3] cursor-pointer"
             >
               {pageSizeOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -142,7 +142,7 @@ export function PaginationControls({
             onClick={() => onPageChange(1)}
             disabled={safePage <= 1}
             aria-label="First page"
-            className="h-8 w-8 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] flex items-center justify-center text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+            className="h-8 w-8 rounded-button border border-[var(--color-border)] bg-[var(--color-surface)] flex items-center justify-center text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
           >
             <ChevronsLeft className="w-3.5 h-3.5" />
           </button>
@@ -153,7 +153,7 @@ export function PaginationControls({
           onClick={() => onPageChange(safePage - 1)}
           disabled={safePage <= 1}
           aria-label="Previous page"
-          className="h-8 px-2.5 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] inline-flex items-center gap-1 font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+          className="h-8 px-2.5 rounded-button border border-[var(--color-border)] bg-[var(--color-surface)] inline-flex items-center gap-1 font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Prev</span>
@@ -173,7 +173,7 @@ export function PaginationControls({
                   onClick={() => onPageChange(p)}
                   aria-current={p === safePage ? 'page' : undefined}
                   className={cn(
-                    'h-8 min-w-8 px-2 rounded-[8px] text-xs font-space-grotesk font-semibold border transition-colors cursor-pointer',
+                    'h-8 min-w-8 px-2 rounded-button text-xs font-space-grotesk font-semibold border transition-colors cursor-pointer',
                     p === safePage
                       ? 'bg-[#1F5F8B] text-white border-[#1F5F8B] dark:bg-[#D8C4A5] dark:text-[#07111C] dark:border-[#D8C4A5]'
                       : 'bg-[var(--color-surface)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:bg-[var(--color-hover-bg)]'
@@ -191,7 +191,7 @@ export function PaginationControls({
           onClick={() => onPageChange(safePage + 1)}
           disabled={safePage >= totalPages}
           aria-label="Next page"
-          className="h-8 px-2.5 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] inline-flex items-center gap-1 font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+          className="h-8 px-2.5 rounded-button border border-[var(--color-border)] bg-[var(--color-surface)] inline-flex items-center gap-1 font-semibold text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
         >
           <span className="hidden sm:inline">Next</span>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -203,7 +203,7 @@ export function PaginationControls({
             onClick={() => onPageChange(totalPages)}
             disabled={safePage >= totalPages}
             aria-label="Last page"
-            className="h-8 w-8 rounded-[8px] border border-[var(--color-border)] bg-[var(--color-surface)] flex items-center justify-center text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+            className="h-8 w-8 rounded-button border border-[var(--color-border)] bg-[var(--color-surface)] flex items-center justify-center text-[var(--color-text-secondary)] hover:bg-[var(--color-hover-bg)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
           >
             <ChevronsRight className="w-3.5 h-3.5" />
           </button>

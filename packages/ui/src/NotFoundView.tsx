@@ -62,8 +62,8 @@ export function NotFoundView({ portal }: NotFoundViewProps) {
         <div className="absolute w-[220px] h-[220px] sm:w-[360px] sm:h-[360px] rounded-full border border-[#D8C4A5]/25" />
       </div>
 
-      <div className="relative z-10 w-full max-w-lg rounded-2xl border border-white/10 bg-[#0D1A2B]/90 backdrop-blur-xl p-6 sm:p-10 text-center shadow-2xl">
-        <div className="mx-auto mb-5 w-16 h-16 rounded-2xl bg-[#D8C4A5]/10 border border-[#D8C4A5]/30 flex items-center justify-center">
+      <div className="relative z-10 w-full max-w-lg rounded-card border border-white/10 bg-[#0D1A2B]/90 backdrop-blur-xl p-6 sm:p-10 text-center shadow-2xl">
+        <div className="mx-auto mb-5 w-16 h-16 rounded-icon bg-[#D8C4A5]/10 border border-[#D8C4A5]/30 flex items-center justify-center">
           <Compass className="w-8 h-8 text-[#D8C4A5]" />
         </div>
 
@@ -80,7 +80,7 @@ export function NotFoundView({ portal }: NotFoundViewProps) {
         <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
           <Link
             href={targetHref}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D8C4A5] px-5 py-3 text-sm font-bold text-[#07111C] hover:bg-[#e5d5bc] transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-button bg-[#D8C4A5] px-5 py-3 text-sm font-bold text-[#07111C] hover:bg-[#e5d5bc] transition-colors"
           >
             {isAuthenticated ? (
               <LayoutDashboard className="w-4 h-4" />
@@ -92,7 +92,7 @@ export function NotFoundView({ portal }: NotFoundViewProps) {
 
           <Link
             href={landingUrl}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10 transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-button border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10 transition-colors"
           >
             <Home className="w-4 h-4" />
             <span>Homepage</span>

@@ -113,10 +113,52 @@
   --color-indigo-950: #050C14;
 }
 
+@theme {
+  /* NEWSIM Premium Maritime Radius Utilities */
+  --radius-card: 6px;
+  --radius-content: 6px;
+  --radius-table: 6px;
+  --radius-panel: 6px;
+  --radius-modal: 8px;
+  --radius-dialog: 8px;
+  --radius-button: 4px;
+  --radius-input: 4px;
+  --radius-dropdown: 4px;
+  --radius-search: 4px;
+  --radius-navigation: 4px;
+  --radius-badge: 3px;
+  --radius-icon: 4px;
+  --radius-tooltip: 4px;
+}
+
 /* ====================================================================
    LIGHT MODE — NEWSIM Unified Design System
    ==================================================================== */
 :root {
+  /* NEWSIM Premium Maritime Radius System */
+
+  /* Content containers */
+  --radius-card: 6px;
+  --radius-content: 6px;
+  --radius-table: 6px;
+  --radius-panel: 6px;
+
+  /* Overlays */
+  --radius-modal: 8px;
+  --radius-dialog: 8px;
+
+  /* Interactive components */
+  --radius-button: 4px;
+  --radius-input: 4px;
+  --radius-dropdown: 4px;
+  --radius-search: 4px;
+  --radius-navigation: 4px;
+
+  /* Small components */
+  --radius-badge: 3px;
+  --radius-icon: 4px;
+  --radius-tooltip: 4px;
+
   --background: #F8FAFC;
   --foreground: #07111C;
 
@@ -257,7 +299,7 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 }
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
-  border-radius: 4px;
+  border-radius: var(--radius-icon);
 }
 .dark ::-webkit-scrollbar-thumb,
 html.dark ::-webkit-scrollbar-thumb {
