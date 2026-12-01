@@ -148,15 +148,16 @@ export function Sidebar({
   );
 
   const renderNavContent = (expanded: boolean, isMobile: boolean) => (
-    <div className="flex flex-col h-full bg-white/95 dark:bg-[#07111C]/95 border-r border-slate-200/80 dark:border-[#1C3147] text-slate-700 dark:text-slate-200 relative overflow-hidden select-none shadow-sm dark:shadow-lg transition-colors duration-200">
+    <div className="flex flex-col h-full bg-[#07111C] border-r border-white/[0.08] text-white relative overflow-hidden select-none shadow-2xl transition-colors duration-200">
       {/* Header / Brand Logo */}
       <div className={cn(
-        "flex items-center justify-between px-4 border-b border-slate-200/80 dark:border-[#1C3147] bg-[#F7F9FC] dark:bg-[#07111C] relative z-20 shrink-0 overflow-hidden backdrop-blur-md",
+        "flex items-center justify-between px-4 border-b border-white/[0.08] bg-[#07111C] relative z-20 shrink-0 overflow-hidden backdrop-blur-md",
         isMobile ? "pt-[max(0.75rem,env(safe-area-inset-top,0.75rem))] pb-3 h-auto" : "h-16"
       )}>
         <Link href="/dashboard" className="flex items-center overflow-hidden group min-w-0">
           <NewsimBrandMark
             size="md"
+            surface="on-dark"
             portalLabel="FACULTY"
             subtitle="Instructor Portal"
             collapsed={!expanded}
@@ -167,7 +168,7 @@ export function Sidebar({
         {isMobile && (
           <button
             onClick={onMobileClose}
-            className="p-1.5 rounded-button text-slate-400 hover:text-[#07111C] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5"
+            className="p-1.5 rounded-button text-[#B8C4CF] hover:text-white hover:bg-white/[0.08]"
             aria-label="Close sidebar"
           >
             <X className="w-5 h-5" />
@@ -189,7 +190,7 @@ export function Sidebar({
                   type="button"
                   onClick={() => toggleGroup(group.group)}
                   aria-expanded={!isGroupCollapsed}
-                  className="w-full flex items-center justify-between px-3 py-1 rounded-navigation text-[10px] font-mono font-bold tracking-widest text-[#1F5F8B] dark:text-[#D8C4A5] uppercase mb-0.5 whitespace-nowrap hover:bg-slate-100/80 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between px-3 py-1 rounded-navigation text-[10px] font-space-grotesk font-bold tracking-[0.14em] text-[#D8C4A5]/85 uppercase mb-0.5 whitespace-nowrap hover:bg-white/[0.05] transition-colors cursor-pointer"
                 >
                   <span>{group.group}</span>
                   <ChevronDown
@@ -203,13 +204,13 @@ export function Sidebar({
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="px-3 text-[10px] font-mono font-bold tracking-widest text-[#1F5F8B] dark:text-[#D8C4A5] uppercase mb-1 whitespace-nowrap"
+                  className="px-3 text-[10px] font-space-grotesk font-bold tracking-[0.14em] text-[#D8C4A5]/85 uppercase mb-1 whitespace-nowrap"
                 >
                   {group.group}
                 </motion.div>
               )
             ) : (
-              <div className="h-[1px] bg-slate-200 dark:bg-white/5 my-2 mx-1" />
+              <div className="h-[1px] bg-white/[0.08] my-2 mx-1" />
             )}
 
             {(!expanded || !isGroupCollapsed) && (
@@ -228,16 +229,16 @@ export function Sidebar({
                     className={cn(
                       'group relative flex items-center gap-3 px-3 py-2 rounded-navigation text-xs font-semibold transition-all duration-200 outline-none',
                       isActive
-                        ? 'bg-[#1F5F8B]/10 dark:bg-[#D8C4A5]/12 text-[#07111C] dark:text-[#D8C4A5] border border-[#1F5F8B]/25 dark:border-[#D8C4A5]/35 shadow-xs font-bold'
-                        : 'text-[#4A5568] dark:text-[#B8C4CF] hover:text-[#07111C] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
+                        ? 'bg-[#D8C4A5]/14 text-[#D8C4A5] border border-[#D8C4A5]/30 shadow-xs font-bold'
+                        : 'text-[#B8C4CF] hover:text-white hover:bg-white/[0.06]'
                     )}
                   >
                     <Icon
                       className={cn(
                         "w-5 h-5 shrink-0 transition-colors",
                         isActive
-                          ? "text-[#1F5F8B] dark:text-[#D8C4A5]"
-                          : "text-slate-400 group-hover:text-[#07111C] dark:group-hover:text-white"
+                          ? "text-[#D8C4A5]"
+                          : "text-[#7C92A8] group-hover:text-white"
                       )}
                     />
 
@@ -259,8 +260,8 @@ export function Sidebar({
                         className={cn(
                           'px-2 py-0.5 rounded-badge text-[10px] font-space-grotesk font-bold shrink-0',
                           isActive
-                            ? 'bg-[#1F5F8B] dark:bg-[#D8C4A5] text-white dark:text-[#07111C]'
-                            : 'bg-slate-100 dark:bg-white/10 text-[#4A5568] dark:text-white border border-slate-200 dark:border-white/20'
+                            ? 'bg-[#D8C4A5] text-[#07111C]'
+                            : 'bg-white/10 text-white border border-white/15'
                         )}
                       >
                         {item.badge}
@@ -269,11 +270,11 @@ export function Sidebar({
 
                     {/* Tooltip on Collapsed Desktop View when hovered */}
                     {!expanded && !isMobile && hoveredItem === item.name && (
-                      <div className="absolute left-full ml-3 px-3 py-1.5 rounded-tooltip bg-[#07111C] dark:bg-[#0E1B2A] text-white text-xs font-sans whitespace-nowrap shadow-lg z-50 pointer-events-none border border-[#D8C4A5]/25 animate-in fade-in zoom-in-95 duration-150">
+                      <div className="absolute left-full ml-3 px-3 py-1.5 rounded-tooltip bg-[#07111C] text-white text-xs font-sans whitespace-nowrap shadow-lg z-50 pointer-events-none border border-[#D8C4A5]/25 animate-in fade-in zoom-in-95 duration-150">
                         <div className="font-bold flex items-center gap-1.5">
                           <span>{item.name}</span>
                           {item.badge && (
-                            <span className="px-1.5 py-0.5 rounded-badge bg-[#1F5F8B] text-[10px] text-white">
+                            <span className="px-1.5 py-0.5 rounded-badge bg-[#D8C4A5] text-[10px] text-[#07111C] font-space-grotesk font-bold">
                               {item.badge}
                             </span>
                           )}
@@ -291,8 +292,8 @@ export function Sidebar({
       </div>
 
       {/* Footer Profile */}
-      <div className={cn("p-3 border-t border-slate-200/80 dark:border-[#1C3147] bg-[#F7F9FC] dark:bg-[#07111C] shrink-0", isMobile && "pb-[max(1.5rem,env(safe-area-inset-bottom,1.5rem))]")}>
-        <div className="p-2 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-[#1C3147] flex items-center justify-between shadow-xs">
+      <div className={cn("p-3 border-t border-white/[0.08] bg-[#07111C] shrink-0", isMobile && "pb-[max(1.5rem,env(safe-area-inset-bottom,1.5rem))]")}>
+        <div className="p-2 rounded-panel bg-[#0E1B2A] border border-white/[0.08] flex items-center justify-between shadow-xs">
           <div className="flex items-center gap-2.5 min-w-0">
             <UserAvatar
               src={currentUser?.avatarUrl}
@@ -300,8 +301,8 @@ export function Sidebar({
               lastName={currentUser?.lastName}
               fallback="IN"
               alt={currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : 'Instructor'}
-              className="w-8 h-8 rounded-full border border-[#1F5F8B]/30 dark:border-[#D8C4A5]/35 shadow-xs shrink-0"
-              fallbackClassName="bg-[#1F5F8B]/10 dark:bg-[#D8C4A5]/15 text-[#1F5F8B] dark:text-[#D8C4A5] font-space-grotesk font-bold text-xs"
+              className="w-8 h-8 rounded-full border border-[#D8C4A5]/35 shadow-xs shrink-0"
+              fallbackClassName="bg-[#D8C4A5]/15 text-[#D8C4A5] font-space-grotesk font-bold text-xs"
             />
             {expanded && (
               <motion.div
@@ -309,17 +310,17 @@ export function Sidebar({
                 animate={{ opacity: 1 }}
                 className="truncate"
               >
-                <div className="text-xs font-bold text-[#07111C] dark:text-white truncate">
+                <div className="text-xs font-bold text-white truncate">
                   {currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : 'Instructor'}
                 </div>
-                <div className="text-[10px] text-[#1F5F8B] dark:text-[#D8C4A5] font-space-grotesk font-semibold truncate">
+                <div className="text-[10px] text-[#D8C4A5] font-space-grotesk font-semibold truncate">
                   {currentUser?.role || 'Instructor Staff'}
                 </div>
               </motion.div>
             )}
           </div>
           {expanded && (
-            <span className="w-2.5 h-2.5 rounded-full bg-[#1F5F8B] dark:bg-[#D8C4A5] shadow-[0_0_8px_rgba(216,196,165,0.65)] shrink-0" title="Instructor Active" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#D8C4A5] shadow-[0_0_8px_rgba(216,196,165,0.65)] shrink-0" title="Instructor Active" />
           )}
         </div>
       </div>
@@ -337,7 +338,7 @@ export function Sidebar({
         onMouseEnter={() => setIsExpanded(true)}
         onMouseLeave={() => setIsExpanded(false)}
         className={cn(
-          'fixed top-0 bottom-0 left-0 z-40 hidden lg:flex flex-col bg-white/95 dark:bg-[#07111C]/95 border-r border-slate-200/80 dark:border-[#1C3147] select-none overflow-hidden shadow-xl dark:shadow-2xl transition-colors duration-200'
+          'fixed top-0 bottom-0 left-0 z-40 hidden lg:flex flex-col bg-[#07111C] border-r border-white/[0.08] select-none overflow-hidden shadow-2xl transition-colors duration-200'
         )}
       >
         {renderNavContent(isExpanded, false)}

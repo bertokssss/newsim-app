@@ -220,11 +220,11 @@ export function CookieConsentBanner({
 
       <p className="mt-3 text-xs text-slate-300 leading-relaxed">
         We use <strong className="text-white">essential cookies</strong> to keep your authentication session secure and protect your account. Optional <strong className="text-white">analytics</strong> and preference cookies are disabled until you consent. Read our{' '}
-        <Link href={privacyHref} className="text-sky-400 hover:text-sky-300 underline underline-offset-2">
+        <Link href={privacyHref} className="text-[#D8C4A5] hover:text-[#e6d6bc] underline underline-offset-2">
           Privacy Policy
         </Link>{' '}
         and{' '}
-        <Link href={cookiePolicyHref} className="text-sky-400 hover:text-sky-300 underline underline-offset-2">
+        <Link href={cookiePolicyHref} className="text-[#D8C4A5] hover:text-[#e6d6bc] underline underline-offset-2">
           Cookie Policy
         </Link>
         .

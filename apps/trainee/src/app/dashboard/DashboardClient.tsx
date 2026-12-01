@@ -180,33 +180,33 @@ export default function TraineeDashboardClient() {
         </motion.div>
       )}
 
-      {/* Personalized Welcome Banner (Glassmorphism) */}
+      {/* Personalized Welcome Banner (Landing Page Navy) */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-[0_8px_32px_0_rgba(7,17,28,0.08)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] transition-all duration-300"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-gradient-to-br from-[#07111C] via-[#0E1B2A] to-[#12263A] border border-[#D8C4A5]/25 shadow-[0_16px_40px_rgba(7,17,28,0.22)] transition-all duration-300 text-white"
       >
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#1F5F8B]/10 via-[#D8C4A5]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#5FA8D3]/15 via-[#D8C4A5]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20 backdrop-blur-md">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-space-grotesk font-semibold uppercase tracking-[0.14em] bg-[#D8C4A5]/15 text-[#D8C4A5] border border-[#D8C4A5]/30 backdrop-blur-md">
                 Seafarer Workspace
               </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 backdrop-blur-md">
-                <Flame className="w-3 h-3 fill-amber-500 text-amber-500 animate-pulse" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-badge text-[10px] font-space-grotesk font-semibold bg-[#D8C4A5]/15 text-[#D8C4A5] border border-[#D8C4A5]/30 backdrop-blur-md">
+                <Flame className="w-3 h-3 fill-[#D8C4A5] text-[#D8C4A5] animate-pulse" />
                 {trainee.currentStreak} Day Learning Streak
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-[#F8FAFC] tracking-tight font-heading">
+            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-sora">
               Good day{trainee.firstName ? `, ${trainee.firstName}` : ''}.
             </h1>
-            <p className="text-sm text-slate-600 dark:text-[#CBD5E1] max-w-2xl leading-relaxed font-sans">
+            <p className="text-sm text-[#B8C4CF] max-w-2xl leading-relaxed font-sans">
               Continue your maritime training journey.
               {continueLearning?.lessonTitle ? (
-                <> Next up: <span className="font-bold text-slate-900 dark:text-[#F8FAFC]">{continueLearning.lessonTitle}</span> ({currentTraining?.courseCode || 'STCW'}).</>
+                <> Next up: <span className="font-semibold text-[#D8C4A5]">{continueLearning.lessonTitle}</span> ({currentTraining?.courseCode || 'STCW'}).</>
               ) : (
                 ' Explore certified STCW maritime courses and advance your maritime career.'
               )}
@@ -218,7 +218,7 @@ export default function TraineeDashboardClient() {
               canRoute('/learning') ? (
                 <Link
                   href={`/learning?courseId=${continueLearning.courseId}&lessonId=${continueLearning.lessonId}`}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-lg shadow-sky-500/20 transition-all active:scale-[0.98]"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-button bg-[#D8C4A5] hover:bg-[#cbb48e] text-[#07111C] font-semibold text-xs shadow-[0_4px_14px_rgba(216,196,165,0.28)] transition-all active:scale-[0.98]"
                 >
                   <PlayCircle className="w-4 h-4" />
                   <span>Continue Learning</span>
@@ -227,7 +227,7 @@ export default function TraineeDashboardClient() {
             ) : canRoute('/enrollment') ? (
               <Link
                 href="/enrollment"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-lg shadow-sky-500/20 transition-all active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-button bg-[#D8C4A5] hover:bg-[#cbb48e] text-[#07111C] font-semibold text-xs shadow-[0_4px_14px_rgba(216,196,165,0.28)] transition-all active:scale-[0.98]"
               >
                 <PlayCircle className="w-4 h-4" />
                 <span>Enroll in Course</span>
@@ -236,9 +236,9 @@ export default function TraineeDashboardClient() {
             {canRoute('/schedules') && (
               <Link
                 href="/schedules"
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-button bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 hover:border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.98] shadow-sm hover:bg-slate-100 dark:hover:bg-slate-700 backdrop-blur-md"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-button bg-white/[0.06] border border-white/15 hover:bg-white/[0.12] text-white font-semibold text-xs transition-all active:scale-[0.98] shadow-sm backdrop-blur-md"
               >
-                <CalendarDays className="w-4 h-4 text-sky-500" />
+                <CalendarDays className="w-4 h-4 text-[#D8C4A5]" />
                 <span>Timetable</span>
               </Link>
             )}
@@ -271,12 +271,12 @@ export default function TraineeDashboardClient() {
                   {loading ? '--' : metrics.activeCourses}
                 </div>
               </div>
-              <div className="w-11 h-11 rounded-icon bg-sky-600 text-white flex items-center justify-center shadow-md shadow-sky-500/20">
+              <div className="w-11 h-11 rounded-icon bg-[#1F5F8B] text-white flex items-center justify-center shadow-md shadow-[#1F5F8B]/20">
                 <BookOpen className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-              <span className="text-sky-600 dark:text-sky-400 font-bold">{metrics.completedCourses} Completed</span>
+              <span className="text-[#1F5F8B] dark:text-[#5FA8D3] font-bold">{metrics.completedCourses} Completed</span>
               <span>STCW Programs</span>
             </div>
           </motion.div>
@@ -300,12 +300,12 @@ export default function TraineeDashboardClient() {
                   {loading ? '--' : `${metrics.overallProgress}%`}
                 </div>
               </div>
-              <div className="w-11 h-11 rounded-icon bg-gradient-to-br from-sky-500 to-sky-600 text-slate-900 flex items-center justify-center shadow-md shadow-sky-500/20">
+              <div className="w-11 h-11 rounded-icon bg-gradient-to-br from-[#1F5F8B] to-[#0E1B2A] text-[#D8C4A5] flex items-center justify-center shadow-md shadow-[#1F5F8B]/20">
                 <TrendingUp className="w-5 h-5" />
               </div>
             </div>
             <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500">
-              <span className="text-sky-700 dark:text-sky-400 font-bold">
+              <span className="text-[#1F5F8B] dark:text-[#5FA8D3] font-bold">
                 {metrics.overallProgress >= 75 ? 'Near Completion' : metrics.overallProgress >= 40 ? 'On-Track' : 'In-Progress'}
               </span>
               <span>Milestone {Math.min(4, Math.max(1, Math.ceil((metrics.overallProgress || 1) / 25)))} of 4</span>
@@ -331,7 +331,7 @@ export default function TraineeDashboardClient() {
                   {loading ? '--' : metrics.earnedCertificates}
                 </div>
               </div>
-              <div className="w-11 h-11 rounded-icon bg-sky-600 text-white flex items-center justify-center shadow-md shadow-sky-500/20">
+              <div className="w-11 h-11 rounded-icon bg-[#1F5F8B] text-white flex items-center justify-center shadow-md shadow-[#1F5F8B]/20">
                 <ShieldCheck className="w-5 h-5" />
               </div>
             </div>
@@ -389,7 +389,7 @@ export default function TraineeDashboardClient() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-sky-500" />
+              <Activity className="w-4 h-4 text-[#1F5F8B]" />
               <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-[#F8FAFC] font-heading">
                 Study Momentum &amp; Assessment Benchmark
               </h3>
@@ -402,7 +402,7 @@ export default function TraineeDashboardClient() {
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 text-xs font-mono">
               <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#1F5F8B] inline-block" />
                 <span>Assessment Score</span>
               </span>
               <span className="flex items-center gap-1.5 text-amber-500">
@@ -413,7 +413,7 @@ export default function TraineeDashboardClient() {
             {canRoute('/progress') && (
               <Link
                 href="/progress"
-                className="text-xs font-mono font-bold text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1 shrink-0"
+                className="text-xs font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3] hover:underline inline-flex items-center gap-1 shrink-0"
               >
                 <span>Full Telemetry →</span>
               </Link>
@@ -436,7 +436,7 @@ export default function TraineeDashboardClient() {
               {canRoute('/assessments') && (
                 <Link
                   href="/assessments"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sky-600 dark:text-sky-400 hover:underline pt-0.5"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3] hover:underline pt-0.5"
                 >
                   <span>Go to Assessments</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -553,14 +553,14 @@ export default function TraineeDashboardClient() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20 backdrop-blur-md">
+                    <span className="px-2.5 py-0.5 rounded-badge font-mono font-bold text-xs bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20 backdrop-blur-md">
                       {continueLearning.courseCode || currentTraining.courseCode}
                     </span>
                     <span className="text-xs font-mono text-slate-500">
                       Last accessed: {continueLearning.lastAccessed}
                     </span>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 backdrop-blur-md">
+                  <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] backdrop-blur-md">
                     Lesson {continueLearning.lessonNumber} of {continueLearning.totalLessons}
                   </span>
                 </div>
@@ -578,14 +578,14 @@ export default function TraineeDashboardClient() {
                 <div className="space-y-1.5 font-mono text-xs">
                   <div className="flex justify-between text-slate-600 dark:text-[#CBD5E1]">
                     <span>Progress</span>
-                    <span className="font-bold text-sky-600 dark:text-sky-400">{continueLearning.progressPercent}%</span>
+                    <span className="font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">{continueLearning.progressPercent}%</span>
                   </div>
                   <div className="w-full h-3 rounded-full bg-slate-50 dark:bg-slate-900/60 overflow-hidden border border-slate-200/80 dark:border-slate-800">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${continueLearning.progressPercent || 0}%` }}
                       transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-                      className="h-full bg-gradient-to-r from-sky-500 to-teal-500 rounded-full"
+                      className="h-full bg-gradient-to-r from-[#1F5F8B] to-teal-500 rounded-full"
                     />
                   </div>
                 </div>
@@ -593,13 +593,13 @@ export default function TraineeDashboardClient() {
 
               <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="text-xs font-mono text-slate-500 flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-sky-500" />
+                  <Clock className="w-4 h-4 text-[#1F5F8B]" />
                   <span>Est. completion: 15 minutes</span>
                 </div>
                 {canRoute('/learning') && (
                   <Link
                     href={`/learning?courseId=${continueLearning.courseId}&lessonId=${continueLearning.lessonId}`}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-bold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all"
                   >
                     <span>{continueLearning.progressPercent >= 100 ? 'Review Module' : 'Resume Study Session'}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -609,7 +609,7 @@ export default function TraineeDashboardClient() {
             </>
           ) : (
             <div className="py-8 text-center space-y-4">
-              <div className="w-12 h-12 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center mx-auto text-sky-600 dark:text-sky-400">
+              <div className="w-12 h-12 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center mx-auto text-[#1F5F8B] dark:text-[#5FA8D3]">
                 <BookOpen className="w-6 h-6" />
               </div>
               <div className="space-y-1 max-w-md mx-auto">
@@ -623,7 +623,7 @@ export default function TraineeDashboardClient() {
               {canRoute('/enrollment') && (
                 <Link
                   href="/enrollment"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-500/20 hover:opacity-95 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-bold text-xs shadow-md shadow-[#1F5F8B]/20 hover:opacity-95 transition-all"
                 >
                   <span>Browse Available Courses</span>
                   <ArrowRight className="w-4 h-4" />
@@ -644,13 +644,13 @@ export default function TraineeDashboardClient() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <CalendarDays className="w-4 h-4 text-sky-500" />
+                <CalendarDays className="w-4 h-4 text-[#1F5F8B]" />
                 <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
                   Upcoming Timetable
                 </h3>
               </div>
               {canRoute('/schedules') && (
-                <Link href="/schedules" className="text-xs text-sky-500 hover:text-slate-900 hover:underline font-mono">
+                <Link href="/schedules" className="text-xs text-[#1F5F8B] hover:text-slate-900 hover:underline font-mono">
                   Full Calendar →
                 </Link>
               )}
@@ -659,7 +659,7 @@ export default function TraineeDashboardClient() {
             <div className="space-y-3">
               {upcomingSchedule.length === 0 ? (
                 <div className="py-8 text-center space-y-2">
-                  <div className="w-10 h-10 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center mx-auto text-sky-600 dark:text-sky-400">
+                  <div className="w-10 h-10 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center mx-auto text-[#1F5F8B] dark:text-[#5FA8D3]">
                     <CalendarDays className="w-5 h-5" />
                   </div>
                   <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -687,7 +687,7 @@ export default function TraineeDashboardClient() {
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-mono">
-                          <span className={`font-bold ${isDaily ? 'text-sky-600 dark:text-sky-400' : 'text-amber-500'}`}>
+                          <span className={`font-bold ${isDaily ? 'text-[#1F5F8B] dark:text-[#5FA8D3]' : 'text-amber-500'}`}>
                             {isDaily ? `${s.sessionCode || 'MODULE'} • ${s.formattedDate || s.date}` : `PRACTICAL • ${s.formattedDate || s.date}`}
                           </span>
                           <span className="text-[10px] text-slate-500 font-semibold">
@@ -752,7 +752,7 @@ export default function TraineeDashboardClient() {
                 </h3>
               </div>
               {canRoute('/assessments') && (
-                <Link href="/assessments" className="text-xs text-sky-500 hover:text-slate-900 hover:underline font-mono">
+                <Link href="/assessments" className="text-xs text-[#1F5F8B] hover:text-slate-900 hover:underline font-mono">
                   View All →
                 </Link>
               )}
@@ -761,7 +761,7 @@ export default function TraineeDashboardClient() {
             <div className="space-y-3">
               {pendingAssessmentsList.length === 0 ? (
                 <div className="py-8 text-center space-y-2">
-                  <div className="w-10 h-10 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center mx-auto text-sky-600 dark:text-sky-400">
+                  <div className="w-10 h-10 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center mx-auto text-[#1F5F8B] dark:text-[#5FA8D3]">
                     <CheckCircle2 className="w-5 h-5 text-emerald-500" />
                   </div>
                   <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -786,7 +786,7 @@ export default function TraineeDashboardClient() {
                       {canRoute('/assessments') && (
                         <Link
                           href={`/assessments?assessmentId=${a.id}`}
-                          className="px-2.5 py-1 rounded-button text-[10px] font-mono font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition-colors"
+                          className="px-2.5 py-1 rounded-button text-[10px] font-mono font-bold bg-[#1F5F8B] hover:bg-[#1F5F8B] text-white shadow-sm transition-colors"
                         >
                           Start Exam →
                         </Link>
@@ -821,7 +821,7 @@ export default function TraineeDashboardClient() {
           <div className="space-y-3">
             {recentActivity.map((act: any, idx: number) => (
               <div key={act.id || idx} className="flex items-start gap-3 text-xs">
-                <div className="w-2 h-2 rounded-full bg-sky-500 mt-1.5 shrink-0" />
+                <div className="w-2 h-2 rounded-full bg-[#1F5F8B] mt-1.5 shrink-0" />
                 <div className="min-w-0">
                   <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{act.title}</div>
                   <div className="text-[11px] text-slate-600 dark:text-[#CBD5E1] line-clamp-1">{act.description}</div>
@@ -875,16 +875,16 @@ export default function TraineeDashboardClient() {
 
                 {/* Personal Claim Guidance Banner */}
                 <div className="p-2.5 rounded-panel bg-white/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-start gap-2">
-                  <Building2 className="w-3.5 h-3.5 text-sky-500 shrink-0 mt-0.5" />
+                  <Building2 className="w-3.5 h-3.5 text-[#1F5F8B] shrink-0 mt-0.5" />
                   <div className="text-[10px] text-slate-600 dark:text-[#CBD5E1] font-sans leading-tight">
-                    <strong className="text-sky-700 dark:text-sky-400">Personal Claim:</strong> Official dry-sealed certificate must be claimed personally at the NEWSIM Campus Registrar (Room 204). Bring valid ID & SRN.
+                    <strong className="text-[#1F5F8B] dark:text-[#5FA8D3]">Personal Claim:</strong> Official dry-sealed certificate must be claimed personally at the NEWSIM Campus Registrar (Room 204). Bring valid ID & SRN.
                   </div>
                 </div>
               </div>
             ) : (
               <div className="py-8 text-center space-y-2">
-                <div className="w-10 h-10 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center mx-auto text-sky-600 dark:text-sky-400">
-                  <ShieldCheck className="w-5 h-5 text-sky-500" />
+                <div className="w-10 h-10 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center mx-auto text-[#1F5F8B] dark:text-[#5FA8D3]">
+                  <ShieldCheck className="w-5 h-5 text-[#1F5F8B]" />
                 </div>
                 <p className="text-xs font-bold text-slate-800 dark:text-[#CBD5E1]">No Certificates Ready Yet</p>
                 <p className="text-[11px] font-mono text-slate-400">Complete course practicals to release certificate for campus claim.</p>
@@ -897,7 +897,7 @@ export default function TraineeDashboardClient() {
               {certificatesSummary.length} Ready Credential{certificatesSummary.length === 1 ? '' : 's'}
             </span>
             {canRoute('/certificates') && (
-              <Link href="/certificates" className="text-sky-500 hover:text-slate-900 font-bold hover:underline flex items-center gap-1">
+              <Link href="/certificates" className="text-[#1F5F8B] hover:text-slate-900 font-bold hover:underline flex items-center gap-1">
                 <span>Personal Claim Details →</span>
               </Link>
             )}

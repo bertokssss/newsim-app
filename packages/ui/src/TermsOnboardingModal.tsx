@@ -80,14 +80,14 @@ export function TermsOnboardingModal({
           <Link
             href="/terms"
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-button border border-white/15 bg-white/5 px-3 py-2 font-semibold text-sky-400 hover:bg-white/10 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-button border border-white/15 bg-white/5 px-3 py-2 font-semibold text-[#D8C4A5] hover:bg-white/10 transition-colors"
           >
             Read Terms and Conditions
           </Link>
           <Link
             href="/privacy"
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-button border border-white/15 bg-white/5 px-3 py-2 font-semibold text-sky-400 hover:bg-white/10 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-button border border-white/15 bg-white/5 px-3 py-2 font-semibold text-[#D8C4A5] hover:bg-white/10 transition-colors"
           >
             Read Privacy Policy
           </Link>

@@ -36,7 +36,7 @@ function getAttendanceBadgeClass(status: string): string {
     case 'LATE':
       return 'bg-amber-500/15 text-amber-600 border border-amber-500/30';
     case 'EXCUSED':
-      return 'bg-sky-500/15 text-sky-600 border border-sky-500/30';
+      return 'bg-[#1F5F8B]/15 text-[#1F5F8B] border border-[#1F5F8B]/30';
     case 'NOT_MARKED':
       return 'bg-slate-500/15 text-slate-600 dark:text-slate-300 border border-slate-400/30';
     default:
@@ -392,7 +392,7 @@ export default function AttendanceClient() {
           <div className="flex flex-wrap items-center gap-2.5">
             <a
               href="/api/admin/reports?type=ATTENDANCE&format=csv"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-600/25 transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#1F5F8B] text-white font-semibold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all active:scale-[0.98]"
             >
               <Download className="w-4 h-4 text-white" />
               <span>Export CSV</span>
@@ -439,7 +439,7 @@ export default function AttendanceClient() {
 
             {/* Session Selector Filter */}
             <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-input px-2.5 py-1.5">
-              <Calendar className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+              <Calendar className="w-3.5 h-3.5 text-[#1F5F8B] shrink-0" />
               <select
                 value={sessionFilter}
                 onChange={(e) => setSessionFilter(e.target.value)}
@@ -484,7 +484,7 @@ export default function AttendanceClient() {
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
                   statusFilter === st
-                    ? 'bg-sky-600 text-white shadow-xs'
+                    ? 'bg-[#1F5F8B] text-white shadow-xs'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -549,7 +549,7 @@ export default function AttendanceClient() {
                           name={r.traineeName}
                           alt={r.traineeName || 'Trainee'}
                           className="w-8 h-8 rounded-full"
-                          fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold"
+                          fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] text-[11px] font-bold"
                         />
                         <div className="min-w-0">
                           <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">
@@ -808,9 +808,9 @@ export default function AttendanceClient() {
                         {sessionStats.absent}
                       </div>
                     </div>
-                    <div className="p-2 rounded-panel bg-sky-500/10">
-                      <div className="text-[10px] text-sky-600 dark:text-sky-400 font-mono uppercase">Excused</div>
-                      <div className="text-base font-extrabold text-sky-600 dark:text-sky-400 font-mono">
+                    <div className="p-2 rounded-panel bg-[#1F5F8B]/10">
+                      <div className="text-[10px] text-[#1F5F8B] dark:text-[#5FA8D3] font-mono uppercase">Excused</div>
+                      <div className="text-base font-extrabold text-[#1F5F8B] dark:text-[#5FA8D3] font-mono">
                         {sessionStats.excused}
                       </div>
                     </div>
@@ -890,7 +890,7 @@ export default function AttendanceClient() {
                                 name={trainee.traineeName}
                                 alt={trainee.traineeName || 'Trainee'}
                                 className="w-6 h-6 rounded-full"
-                                fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[9px] font-bold"
+                                fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] text-[9px] font-bold"
                               />
                               <span>{trainee.traineeName}</span>
                             </div>
@@ -932,7 +932,7 @@ export default function AttendanceClient() {
                   <button
                     type="button"
                     onClick={exportSessionCsv}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-600/25 transition-all active:scale-[0.98]"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#1F5F8B] text-white font-semibold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all active:scale-[0.98]"
                   >
                     <Download className="w-3.5 h-3.5 text-white" />
                     <span>Export Session CSV</span>
@@ -997,7 +997,7 @@ export default function AttendanceClient() {
                       name={selectedRecord.traineeName}
                       alt={selectedRecord.traineeName || 'Trainee'}
                       className="w-8 h-8 rounded-full"
-                      fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold"
+                      fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] text-[11px] font-bold"
                     />
                     <div className="min-w-0">
                       <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">

@@ -62,7 +62,7 @@ export function PasswordStrength({
     switch (strength) {
       case "Weak": return "bg-rose-500";
       case "Fair": return "bg-amber-500";
-      case "Good": return "bg-sky-500";
+      case "Good": return "bg-[#1F5F8B]";
       case "Strong": return "bg-emerald-500";
       default: return "bg-slate-300 dark:bg-slate-700";
     }
@@ -94,7 +94,7 @@ export function PasswordStrength({
           password.length === 0 ? 'text-slate-400 dark:text-slate-500' : 
           strength === "Weak" ? 'text-rose-500 dark:text-rose-400' :
           strength === "Fair" ? 'text-amber-500 dark:text-amber-400' :
-          strength === "Good" ? 'text-sky-500 dark:text-sky-400' :
+          strength === "Good" ? 'text-[#1F5F8B] dark:text-[#5FA8D3]' :
           'text-emerald-600 dark:text-emerald-400'
         }`}>
           {password.length === 0 ? "Strength" : strength}

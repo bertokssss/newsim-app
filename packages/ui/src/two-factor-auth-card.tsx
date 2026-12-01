@@ -208,7 +208,7 @@ export function TwoFactorAuthCard({
               Two-Factor Authentication (TOTP)
             </h3>
             {mfaEnabled ? (
-              <span className="px-2.5 py-0.5 rounded-badge bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80 text-xs font-mono font-semibold">
+              <span className="px-2.5 py-0.5 rounded-badge bg-[#1F5F8B]/10 text-[#1F5F8B] border border-[#1F5F8B]/25 dark:bg-[#D8C4A5]/15 dark:text-[#D8C4A5] dark:border-[#D8C4A5]/30 text-xs font-mono font-semibold">
                 Active &amp; Enforced
               </span>
             ) : (
@@ -249,9 +249,9 @@ export function TwoFactorAuthCard({
               size="sm"
               isLoading={setupInitLoading}
               onClick={handleStartSetup}
-              className="w-full text-xs cursor-pointer border-sky-200 dark:border-sky-800/80 bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-900/50 text-sky-700 dark:text-sky-300 font-semibold"
+              className="w-full text-xs cursor-pointer border-[#1F5F8B]/25 dark:border-[#D8C4A5]/30 bg-[#1F5F8B]/10 hover:bg-[#1F5F8B]/15 dark:bg-[#1F5F8B]/20 dark:hover:bg-[#1F5F8B]/30 text-[#1F5F8B] dark:text-[#D8C4A5] font-semibold"
             >
-              <ShieldCheck className="w-3.5 h-3.5 mr-1.5 text-sky-600 dark:text-sky-400" />
+              <ShieldCheck className="w-3.5 h-3.5 mr-1.5 text-[#1F5F8B] dark:text-[#D8C4A5]" />
               Enable &amp; Configure Authenticator (TOTP)
             </Button>
           )}
@@ -277,7 +277,7 @@ export function TwoFactorAuthCard({
             {recoveryCodes.map((code, idx) => (
               <div
                 key={idx}
-                className="p-2 rounded-button bg-slate-50 dark:bg-slate-800 text-center font-bold text-sky-600 dark:text-sky-400 border border-slate-200 dark:border-slate-700 select-all"
+                className="p-2 rounded-button bg-slate-50 dark:bg-[#0E1B2A] text-center font-bold text-[#1F5F8B] dark:text-[#D8C4A5] border border-slate-200 dark:border-white/10 select-all"
               >
                 {code}
               </div>
@@ -372,7 +372,7 @@ export function TwoFactorAuthCard({
                         placeholder="Enter your current password"
                         value={stepUpPassword}
                         onChange={(e) => setStepUpPassword(e.target.value)}
-                        className="w-full pl-10 pr-10 py-2.5 rounded-input bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all shadow-2xs"
+                        className="w-full pl-10 pr-10 py-2.5 rounded-input bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-white/15 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-[#1F5F8B] focus:ring-2 focus:ring-[#1F5F8B]/20 transition-all shadow-2xs"
                         autoFocus
                         required
                       />
@@ -474,7 +474,7 @@ export function TwoFactorAuthCard({
                   renderQr(setupOtpUri)
                 ) : (
                   <div className="flex flex-col items-center justify-center text-slate-500 text-xs p-2">
-                    <KeyRound className="w-8 h-8 text-sky-500 mb-1" />
+                    <KeyRound className="w-8 h-8 text-[#1F5F8B] dark:text-[#D8C4A5] mb-1" />
                     <span className="font-mono">Use Manual Setup Key</span>
                   </div>
                 )}

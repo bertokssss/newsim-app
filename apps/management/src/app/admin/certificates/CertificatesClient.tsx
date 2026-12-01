@@ -128,7 +128,7 @@ export default function CertificatesClient() {
     });
     return [
       { name: 'Issued & Active', count: issued, color: '#10b981' },
-      { name: 'Claimed by Trainee', count: claimed, color: '#0ea5e9' },
+      { name: 'Claimed by Trainee', count: claimed, color: '#1F5F8B' },
       { name: 'Revoked', count: revoked, color: '#f43f5e' },
     ];
   }, [certificates]);
@@ -342,7 +342,7 @@ export default function CertificatesClient() {
                 setEligibilityResult(null);
                 setIssueModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all active:scale-[0.98]"
             >
               <Plus className="w-4 h-4" />
               <span>Issue Certificate</span>
@@ -386,8 +386,8 @@ export default function CertificatesClient() {
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               Issued: {certTelemetry[0]?.count || 0}
             </span>
-            <span className="flex items-center gap-1.5 text-sky-600 dark:text-sky-400 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[#0ea5e9]" />
+            <span className="flex items-center gap-1.5 text-[#1F5F8B] dark:text-[#5FA8D3] font-semibold">
+              <span className="w-2 h-2 rounded-full bg-[#1F5F8B] dark:bg-[#5FA8D3]" />
               Claimed: {certTelemetry[1]?.count || 0}
             </span>
             {certTelemetry[2]?.count > 0 && (
@@ -474,7 +474,7 @@ export default function CertificatesClient() {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
                 statusFilter === st
-                  ? 'bg-sky-600 text-white shadow-sm'
+                  ? 'bg-[#1F5F8B] text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -548,7 +548,7 @@ export default function CertificatesClient() {
                           src={c.traineeAvatarUrl}
                           name={c.traineeName}
                           className="w-8 h-8 rounded-full text-[11px]"
-                          fallbackClassName="bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-mono font-bold"
+                          fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30 font-mono font-bold"
                         />
                         <div className="min-w-0">
                           <div className="font-bold text-slate-900 dark:text-[#F8FAFC] truncate">{c.traineeName}</div>
@@ -580,7 +580,7 @@ export default function CertificatesClient() {
                       <span
                         className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-badge text-[10px] font-mono font-bold ${
                           c.status === 'CLAIMED'
-                            ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30'
+                            ? 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30'
                             : c.status === 'ISSUED' || c.status === 'ACTIVE'
                             ? 'bg-emerald-500/15 text-emerald-600 border border-emerald-500/30'
                             : c.status === 'REVOKED'
@@ -588,7 +588,7 @@ export default function CertificatesClient() {
                             : 'bg-amber-500/15 text-amber-600 border border-amber-500/30'
                         }`}
                       >
-                        {c.status === 'CLAIMED' && <CheckCircle2 className="w-3 h-3 text-sky-500" />}
+                        {c.status === 'CLAIMED' && <CheckCircle2 className="w-3 h-3 text-[#1F5F8B]" />}
                         {c.status}
                       </span>
                     </td>
@@ -794,7 +794,7 @@ export default function CertificatesClient() {
                   <button
                     type="submit"
                     disabled={submitting || (eligibilityResult && !eligibilityResult.isEligible)}
-                    className="px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 disabled:opacity-50 text-white font-semibold shadow-md transition-all"
+                    className="px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] disabled:opacity-50 text-white font-semibold shadow-md transition-all"
                   >
                     {submitting ? 'Issuing...' : 'Verify & Issue Certificate'}
                   </button>
@@ -865,7 +865,7 @@ export default function CertificatesClient() {
                       src={selectedCert.traineeAvatarUrl}
                       name={selectedCert.traineeName}
                       className="w-9 h-9 rounded-full text-xs"
-                      fallbackClassName="bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 font-mono font-bold"
+                      fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30 font-mono font-bold"
                     />
                     <div>
                       <span className="text-[10px] font-mono uppercase text-slate-400">Seafarer Trainee</span>

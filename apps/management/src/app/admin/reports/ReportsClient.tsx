@@ -22,11 +22,11 @@ const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const reportCategories = [
   { id: 'TRAINEES', requiredPermission: 'ENROLLMENT_VIEW', title: 'Trainees Roster', description: 'Seafarer directory, rank, vessel type, campus, and attendance ratings.', icon: Users, gradient: 'from-emerald-500 to-teal-500' },
-  { id: 'ENROLLMENTS', requiredPermission: 'ENROLLMENT_VIEW', title: 'Enrollment Pipeline', description: 'Active cohort applications, approved admissions, and payment state.', icon: FileSpreadsheet, gradient: 'from-teal-500 to-cyan-500' },
+  { id: 'ENROLLMENTS', requiredPermission: 'ENROLLMENT_VIEW', title: 'Enrollment Pipeline', description: 'Active cohort applications, approved admissions, and payment state.', icon: FileSpreadsheet, gradient: 'from-teal-500 to-[#1F5F8B]' },
   { id: 'PAYMENTS', requiredPermission: 'PAYMENT_VIEW', title: 'Payment Ledger', description: 'Settled transactions, QR Ph reference codes, and tuition totals.', icon: CreditCard, gradient: 'from-emerald-500 to-amber-500' },
-  { id: 'ATTENDANCE', requiredPermission: 'ATTENDANCE_VIEW', title: 'Attendance Logs', description: 'Daily session roll calls, punctuality, and audited status modifications.', icon: CalendarCheck2, gradient: 'from-sky-500 to-indigo-500' },
+  { id: 'ATTENDANCE', requiredPermission: 'ATTENDANCE_VIEW', title: 'Attendance Logs', description: 'Daily session roll calls, punctuality, and audited status modifications.', icon: CalendarCheck2, gradient: 'from-[#1F5F8B] to-[#5FA8D3]' },
   { id: 'CERTIFICATES', requiredPermission: 'CERTIFICATE_VIEW', title: 'Certificates Ledger', description: 'Issued credentials, expiration dates, and QR verification codes.', icon: ShieldCheck, gradient: 'from-teal-500 to-emerald-500' },
-  { id: 'SCHEDULES', requiredPermission: 'SCHEDULE_VIEW', title: 'Training Schedules', description: 'Classroom and simulator timetable sessions and instructor assignments.', icon: CalendarDays, gradient: 'from-indigo-500 to-purple-500' },
+  { id: 'SCHEDULES', requiredPermission: 'SCHEDULE_VIEW', title: 'Training Schedules', description: 'Classroom and simulator timetable sessions and instructor assignments.', icon: CalendarDays, gradient: 'from-[#5FA8D3] to-[#5FA8D3]' },
 ];
 
 export default function ReportsClient() {

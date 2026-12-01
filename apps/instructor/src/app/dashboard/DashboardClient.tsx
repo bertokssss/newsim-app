@@ -99,30 +99,30 @@ export default function InstructorDashboardClient() {
 
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-500">
-      {/* Hero Header Banner (Glassmorphism) */}
+      {/* Hero Header Banner (Landing Page Navy) */}
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-[0_10px_32px_0_rgba(7,17,28,0.08)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] transition-all duration-300"
+        className="relative overflow-hidden rounded-card p-6 sm:p-8 bg-gradient-to-br from-[#07111C] via-[#0E1B2A] to-[#12263A] border border-[#D8C4A5]/25 shadow-[0_16px_40px_rgba(7,17,28,0.22)] transition-all duration-300 text-white"
       >
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#1F5F8B]/10 via-[#D8C4A5]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#5FA8D3]/15 via-[#D8C4A5]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20 backdrop-blur-md">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-space-grotesk font-semibold uppercase tracking-[0.14em] bg-[#D8C4A5]/15 text-[#D8C4A5] border border-[#D8C4A5]/30 backdrop-blur-md">
                 Instruction & Simulation Command
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border border-slate-200/50 dark:border-slate-800 backdrop-blur-md">
-                <span className={`w-1.5 h-1.5 rounded-full ${overview.activeCourses > 0 ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-badge text-[10px] font-space-grotesk font-semibold bg-white/[0.08] text-white border border-white/15 backdrop-blur-md">
+                <span className={`w-1.5 h-1.5 rounded-full ${overview.activeCourses > 0 ? 'bg-emerald-400 animate-pulse' : 'bg-[#B8C4CF]'}`} />
                 {overview.activeCourses > 0 ? 'Active Teaching Session' : 'Standby Mode'}
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-[#F8FAFC] tracking-tight font-heading">
+            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-sora">
               Instructor Command Center
             </h1>
-            <p className="text-sm text-slate-600 dark:text-[#CBD5E1] max-w-2xl leading-relaxed font-sans">
+            <p className="text-sm text-[#B8C4CF] max-w-2xl leading-relaxed font-sans">
               Welcome back. Deliver STCW training, conduct simulator scenarios, grade submissions, and track seafarer cohort progress.
             </p>
           </div>
@@ -131,7 +131,7 @@ export default function InstructorDashboardClient() {
             {canRoute('/attendance') && (
               <Link
                 href="/attendance"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-button bg-[#D8C4A5] hover:bg-[#cbb48e] text-[#07111C] font-semibold text-xs shadow-[0_4px_14px_rgba(216,196,165,0.28)] transition-all active:scale-[0.98]"
               >
                 <CalendarCheck2 className="w-4 h-4" />
                 <span>Record Attendance</span>
@@ -140,9 +140,9 @@ export default function InstructorDashboardClient() {
             {canRoute('/grades') && (
               <Link
                 href="/grades"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-button bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/20 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all active:scale-[0.98] shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 backdrop-blur-md"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-button bg-white/[0.06] border border-white/15 hover:bg-white/[0.12] text-white font-semibold text-xs transition-all active:scale-[0.98] shadow-sm backdrop-blur-md"
               >
-                <GraduationCap className="w-4 h-4 text-sky-500" />
+                <GraduationCap className="w-4 h-4 text-[#D8C4A5]" />
                 <span>Gradebook Matrix</span>
               </Link>
             )}
@@ -160,7 +160,7 @@ export default function InstructorDashboardClient() {
               <Link
                 key={idx}
                 href={act.href}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-xs font-mono font-bold text-slate-600 dark:text-[#CBD5E1] bg-slate-50 dark:bg-slate-800 hover:bg-sky-600 hover:text-white dark:hover:bg-slate-700 transition-all whitespace-nowrap shadow-sm border border-slate-200/50 dark:border-slate-800 backdrop-blur-md"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-xs font-mono font-bold text-slate-600 dark:text-[#CBD5E1] bg-slate-50 dark:bg-slate-800 hover:bg-[#1F5F8B] hover:text-white dark:hover:bg-slate-700 transition-all whitespace-nowrap shadow-sm border border-slate-200/50 dark:border-slate-800 backdrop-blur-md"
               >
                 <Icon className="w-3.5 h-3.5" />
                 <span>{act.label}</span>
@@ -216,7 +216,7 @@ export default function InstructorDashboardClient() {
               </div>
             </div>
             <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
-              <span className="text-sky-600 dark:text-sky-400 font-bold">{card.primary}</span>
+              <span className="text-[#1F5F8B] dark:text-[#5FA8D3] font-bold">{card.primary}</span>
               <span>{card.secondary}</span>
             </div>
           </motion.div>
@@ -236,13 +236,13 @@ export default function InstructorDashboardClient() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <CalendarDays className="w-4 h-4 text-sky-500" />
+                <CalendarDays className="w-4 h-4 text-[#1F5F8B]" />
                 <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
                   Today&apos;s Training Schedule
                 </h3>
               </div>
               {canRoute('/schedules') && (
-                <Link href="/schedules" className="text-xs text-sky-600 dark:text-sky-400 hover:underline font-mono">
+                <Link href="/schedules" className="text-xs text-[#1F5F8B] dark:text-[#5FA8D3] hover:underline font-mono">
                   Full Calendar →
                 </Link>
               )}
@@ -261,11 +261,11 @@ export default function InstructorDashboardClient() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.25, delay: idx * 0.05 }}
-                    className="p-3 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between gap-3 hover:border-sky-500/20 transition-colors"
+                    className="p-3 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-center justify-between gap-3 hover:border-[#1F5F8B]/20 transition-colors"
                   >
                     <div className="space-y-0.5 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] font-bold text-sky-600 dark:text-sky-400">
+                        <span className="font-mono text-[11px] font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">
                           {s.startTime}
                         </span>
                         <span className="px-1.5 py-0.2 rounded-badge text-[9px] font-mono bg-slate-200 dark:bg-slate-800 font-bold">
@@ -280,7 +280,7 @@ export default function InstructorDashboardClient() {
                       </p>
                     </div>
 
-                    <span className="px-2 py-0.5 rounded-badge text-[9px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0">
+                    <span className="px-2 py-0.5 rounded-badge text-[9px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] shrink-0">
                       {s.status}
                     </span>
                   </motion.div>
@@ -291,7 +291,7 @@ export default function InstructorDashboardClient() {
 
           <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
             <span>{todaySessions.length} Sessions Scheduled</span>
-            <span className="text-sky-600 dark:text-sky-400 font-bold">Classroom & Simulators</span>
+            <span className="text-[#1F5F8B] dark:text-[#5FA8D3] font-bold">Classroom & Simulators</span>
           </div>
         </motion.div>
 
@@ -306,24 +306,24 @@ export default function InstructorDashboardClient() {
           <div>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-icon bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center border border-sky-500/20 shadow-inner">
+                <div className="w-8 h-8 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] flex items-center justify-center border border-[#1F5F8B]/20 shadow-inner">
                   <CalendarCheck2 className="w-4 h-4" />
                 </div>
                 <div>
                   <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
                     Today&apos;s Attendance
                   </h3>
-                  <div className="flex items-center gap-1.5 text-[10px] font-mono text-sky-600 dark:text-sky-400">
+                  <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#1F5F8B] dark:text-[#5FA8D3]">
                     <span className="relative flex h-1.5 w-1.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-sky-600" />
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5FA8D3] opacity-75" />
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#1F5F8B]" />
                     </span>
                     Classroom Roll-Call
                   </div>
                 </div>
               </div>
               {canRoute('/attendance') && (
-                <Link href="/attendance" className="text-xs text-sky-600 dark:text-sky-400 hover:underline font-mono font-semibold">
+                <Link href="/attendance" className="text-xs text-[#1F5F8B] dark:text-[#5FA8D3] hover:underline font-mono font-semibold">
                   Record →
                 </Link>
               )}
@@ -334,7 +334,7 @@ export default function InstructorDashboardClient() {
                 {/* Circular Animated Radial Quorum Meter */}
                 <motion.div
                   whileHover={{ scale: 1.01 }}
-                  className="my-3 p-3.5 rounded-panel bg-gradient-to-br from-sky-500/5 via-sky-500/5 to-transparent border border-sky-500/20 flex items-center justify-between gap-3 transition-all"
+                  className="my-3 p-3.5 rounded-panel bg-gradient-to-br from-[#1F5F8B]/5 via-[#1F5F8B]/5 to-transparent border border-[#1F5F8B]/20 flex items-center justify-between gap-3 transition-all"
                 >
                   <div className="flex items-center gap-3">
                     <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
@@ -347,7 +347,7 @@ export default function InstructorDashboardClient() {
                           d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                         />
                         <motion.path
-                          className="text-sky-500"
+                          className="text-[#1F5F8B]"
                           strokeDasharray="100, 100"
                           initial={{ strokeDashoffset: 100 }}
                           animate={{
@@ -384,7 +384,7 @@ export default function InstructorDashboardClient() {
 
                 {/* Attendance Progress Bars */}
                 <div className="space-y-2.5">
-                  <motion.div whileHover={{ x: 2 }} className="p-1.5 -mx-1.5 rounded-panel hover:bg-sky-500/5 transition-colors">
+                  <motion.div whileHover={{ x: 2 }} className="p-1.5 -mx-1.5 rounded-panel hover:bg-[#1F5F8B]/5 transition-colors">
                     <div className="flex justify-between text-xs font-mono mb-1 text-slate-600 dark:text-[#CBD5E1]">
                       <span className="flex items-center gap-1.5 font-semibold">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> Present (
@@ -398,7 +398,7 @@ export default function InstructorDashboardClient() {
                           width: `${data.todayAttendance.attendanceBreakdown?.present || 0}%`,
                         }}
                         transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-                        className="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full"
+                        className="h-full bg-gradient-to-r from-[#1F5F8B] to-emerald-500 rounded-full"
                       />
                     </div>
                   </motion.div>
@@ -415,7 +415,7 @@ export default function InstructorDashboardClient() {
           <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
             <span>Roll-call Quorum: {data?.todayAttendance?.attendanceBreakdown?.present || 0}%</span>
             {canRoute('/attendance') && (
-              <Link href="/attendance" className="text-sky-600 dark:text-sky-400 font-bold hover:underline">
+              <Link href="/attendance" className="text-[#1F5F8B] dark:text-[#5FA8D3] font-bold hover:underline">
                 Take Attendance →
               </Link>
             )}
@@ -439,7 +439,7 @@ export default function InstructorDashboardClient() {
                 </h3>
               </div>
               {canRoute('/assessments') && (
-                <Link href="/assessments" className="text-xs text-sky-600 dark:text-sky-400 hover:underline font-mono">
+                <Link href="/assessments" className="text-xs text-[#1F5F8B] dark:text-[#5FA8D3] hover:underline font-mono">
                   View All →
                 </Link>
               )}
@@ -466,7 +466,7 @@ export default function InstructorDashboardClient() {
                         name={sub.traineeName}
                         alt={sub.traineeName || 'Trainee'}
                         className="w-8 h-8 rounded-full"
-                        fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
+                        fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] text-[10px] font-bold"
                       />
                       <div className="space-y-0.5 min-w-0">
                         <div className="font-bold text-xs text-slate-900 dark:text-[#F8FAFC] truncate">
@@ -481,7 +481,7 @@ export default function InstructorDashboardClient() {
                     {canRoute('/grades') && (
                       <Link
                         href="/grades"
-                        className="px-2.5 py-1 rounded-button text-[10px] font-mono font-bold bg-sky-600 hover:bg-sky-700 text-white shrink-0 shadow-sm"
+                        className="px-2.5 py-1 rounded-button text-[10px] font-mono font-bold bg-[#1F5F8B] hover:bg-[#184C70] text-white shrink-0 shadow-sm"
                       >
                         {sub.status === 'SUBMITTED' ? 'Score' : 'Review'}
                       </Link>
@@ -494,7 +494,7 @@ export default function InstructorDashboardClient() {
 
           <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
             <span>Pass Threshold: 80%</span>
-            <span className="text-sky-600 dark:text-sky-400 font-bold">STCW Benchmark</span>
+            <span className="text-[#1F5F8B] dark:text-[#5FA8D3] font-bold">STCW Benchmark</span>
           </div>
         </motion.div>
       </div>
@@ -521,7 +521,7 @@ export default function InstructorDashboardClient() {
             {canRoute('/progress') && (
               <Link
                 href="/progress"
-                className="text-xs font-mono font-bold text-sky-600 dark:text-sky-400 hover:underline"
+                className="text-xs font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3] hover:underline"
               >
                 Full Analytics →
               </Link>
@@ -551,7 +551,7 @@ export default function InstructorDashboardClient() {
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-sky-500" />
+                    <TrendingUp className="w-4 h-4 text-[#1F5F8B]" />
                     <span className="font-extrabold text-xs text-slate-900 dark:text-[#F8FAFC] font-heading">
                       Cohort Telemetry Visualizer
                     </span>
@@ -561,7 +561,7 @@ export default function InstructorDashboardClient() {
                       onClick={() => setChartMetric('PROGRESS')}
                       className={`px-2.5 py-1 rounded-button transition-all ${
                         chartMetric === 'PROGRESS'
-                          ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
+                          ? 'bg-white dark:bg-[#0E1B2A] text-[#1F5F8B] dark:text-[#5FA8D3] shadow-xs'
                           : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                       }`}
                     >
@@ -571,7 +571,7 @@ export default function InstructorDashboardClient() {
                       onClick={() => setChartMetric('ATTENDANCE')}
                       className={`px-2.5 py-1 rounded-button transition-all ${
                         chartMetric === 'ATTENDANCE'
-                          ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
+                          ? 'bg-white dark:bg-[#0E1B2A] text-[#1F5F8B] dark:text-[#5FA8D3] shadow-xs'
                           : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                       }`}
                     >
@@ -581,7 +581,7 @@ export default function InstructorDashboardClient() {
                       onClick={() => setChartMetric('GRADE')}
                       className={`px-2.5 py-1 rounded-button transition-all ${
                         chartMetric === 'GRADE'
-                          ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
+                          ? 'bg-white dark:bg-[#0E1B2A] text-[#1F5F8B] dark:text-[#5FA8D3] shadow-xs'
                           : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                       }`}
                     >
@@ -716,7 +716,7 @@ export default function InstructorDashboardClient() {
                             name={p.traineeName}
                             alt={p.traineeName || 'Trainee'}
                             className="w-7 h-7 rounded-full"
-                            fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
+                            fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] text-[10px] font-bold"
                           />
                           <div className="min-w-0">
                             <div className="font-bold text-slate-900 dark:text-[#F8FAFC] font-sans">{p.traineeName}</div>
@@ -734,7 +734,7 @@ export default function InstructorDashboardClient() {
                               initial={{ width: 0 }}
                               animate={{ width: `${p.progressPercent || 0}%` }}
                               transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-                              className="h-full bg-sky-600 rounded-full"
+                              className="h-full bg-[#1F5F8B] rounded-full"
                             />
                           </div>
                           <span className="font-bold text-[11px] tabular-nums">{p.progressPercent}%</span>
@@ -751,7 +751,7 @@ export default function InstructorDashboardClient() {
                           p.status === 'COMPLETED'
                             ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                             : p.status === 'ON_TRACK'
-                            ? 'bg-sky-500/10 text-sky-600 dark:text-sky-400'
+                            ? 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3]'
                             : 'bg-rose-500/15 text-rose-600 animate-pulse'
                         }`}>
                           {(p.status || 'ON_TRACK').replace(/_/g, ' ')}
@@ -775,12 +775,12 @@ export default function InstructorDashboardClient() {
         >
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <Bell className="w-4 h-4 text-sky-500" />
+              <Bell className="w-4 h-4 text-[#1F5F8B]" />
               <h3 className="font-extrabold text-base text-slate-900 dark:text-[#F8FAFC] font-heading">
                 Operational Dispatch
               </h3>
             </div>
-            <Link href="/notifications" className="text-xs font-mono text-sky-600 dark:text-sky-400 hover:underline">
+            <Link href="/notifications" className="text-xs font-mono text-[#1F5F8B] dark:text-[#5FA8D3] hover:underline">
               All →
             </Link>
           </div>

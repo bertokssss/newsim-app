@@ -59,7 +59,7 @@ export default async function InstructorDetailsPage({
               firstName={instructor.firstName}
               lastName={instructor.lastName}
               className="w-16 h-16 rounded-full text-lg shadow-md border border-slate-200 dark:border-slate-700"
-              fallbackClassName="bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 text-white font-bold font-mono"
+              fallbackClassName="bg-gradient-to-br from-emerald-500 via-teal-500 to-[#1F5F8B] text-white font-bold font-mono"
             />
             <div>
               <h2 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -108,7 +108,7 @@ export default async function InstructorDetailsPage({
                 </div>
                 <div className="flex items-center gap-2">
                   {schedule.substitute_instructor_id === id && schedule.instructor_id !== id && (
-                    <span className="px-2 py-1 rounded-badge text-[10px] font-mono font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/30">
+                    <span className="px-2 py-1 rounded-badge text-[10px] font-mono font-bold bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/30">
                       SUBSTITUTE
                     </span>
                   )}

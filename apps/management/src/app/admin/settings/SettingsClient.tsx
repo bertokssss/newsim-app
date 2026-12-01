@@ -276,7 +276,7 @@ export default function SettingsClient() {
               }}
               className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-button text-xs font-mono font-bold transition-all ${
                 activeTab === tab.id
-                  ? 'bg-sky-600 text-white shadow-sm'
+                  ? 'bg-[#1F5F8B] text-white shadow-sm'
                   : 'text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
               }`}
             >

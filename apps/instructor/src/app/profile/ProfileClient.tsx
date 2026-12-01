@@ -220,7 +220,7 @@ export default function ProfileClient() {
       >
         <div className="relative z-10 space-y-2">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
               Instructor Identity & Security
             </span>
           </div>
@@ -249,7 +249,7 @@ export default function ProfileClient() {
               }}
               className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-button text-xs font-mono font-bold transition-all cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-sky-600 text-white shadow-sm'
+                  ? 'bg-[#1F5F8B] text-white shadow-sm'
                   : 'text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
               }`}
             >
@@ -291,7 +291,7 @@ export default function ProfileClient() {
           {/* Avatar Upload Banner */}
           <div className="flex flex-col sm:flex-row items-center gap-4 pb-6 border-b border-slate-100 dark:border-slate-800">
             <div className="relative group shrink-0">
-              <div className="w-20 h-20 rounded-full bg-sky-100 dark:bg-sky-950/60 border border-sky-300 dark:border-sky-700/60 flex items-center justify-center overflow-hidden shadow-md text-sky-700 dark:text-sky-300 font-mono font-extrabold text-2xl">
+              <div className="w-20 h-20 rounded-full bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border border-[#1F5F8B]/30 dark:border-[#5FA8D3]/30 flex items-center justify-center overflow-hidden shadow-md text-[#1F5F8B] dark:text-[#5FA8D3] font-mono font-extrabold text-2xl">
                 {avatarUrl ? (
                   <img src={avatarUrl} alt="Instructor Avatar" className="w-full h-full object-cover" />
                 ) : (
@@ -333,7 +333,7 @@ export default function ProfileClient() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-3 py-1 rounded-button bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800 text-[11px] font-mono hover:bg-sky-100 transition-colors cursor-pointer"
+                  className="px-3 py-1 rounded-button bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 text-[11px] font-mono hover:bg-[#1F5F8B]/10 transition-colors cursor-pointer"
                 >
                   Change Profile Photo
                 </button>
@@ -455,7 +455,7 @@ export default function ProfileClient() {
             <button
               type="submit"
               disabled={savingProfile}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-500 text-white font-semibold shadow-md shadow-sky-500/20 transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#1F5F8B] text-white font-semibold shadow-md shadow-[#1F5F8B]/20 transition-all cursor-pointer disabled:opacity-50"
             >
               {savingProfile ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               <span>Save Profile Changes</span>
@@ -477,7 +477,7 @@ export default function ProfileClient() {
             className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4"
           >
             <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-              <KeyRound className="w-4 h-4 text-sky-500" />
+              <KeyRound className="w-4 h-4 text-[#1F5F8B]" />
               <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
                 Change Password
               </h3>
@@ -527,7 +527,7 @@ export default function ProfileClient() {
               <button
                 type="submit"
                 disabled={savingPassword}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-500 text-white font-semibold shadow-md transition-all cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#1F5F8B] text-white font-semibold shadow-md transition-all cursor-pointer disabled:opacity-50"
               >
                 {savingPassword ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 <span>Update Password</span>

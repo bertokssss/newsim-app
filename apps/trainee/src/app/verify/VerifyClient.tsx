@@ -68,18 +68,18 @@ export function VerifyClient() {
   const isExpired = result?.status === 'EXPIRED' || (cert?.expiryDate && new Date(cert.expiryDate) < new Date());
 
   return (
-    <div className="min-h-screen bg-[#070E1A] text-slate-100 flex flex-col selection:bg-sky-500 selection:text-white">
+    <div className="min-h-screen bg-[#07111C] text-slate-100 flex flex-col selection:bg-[#1F5F8B] selection:text-white">
       {/* Top Navigation / Branding */}
-      <header className="border-b border-slate-800/80 bg-[#0A1628]/80 backdrop-blur-md sticky top-0 z-20">
+      <header className="border-b border-white/10 bg-[#0E1B2A]/85 backdrop-blur-md sticky top-0 z-20">
         <div className="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-icon bg-gradient-to-tr from-sky-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-600/20 border border-sky-400/30">
+            <div className="h-10 w-10 rounded-icon bg-gradient-to-tr from-[#1F5F8B] to-[#5FA8D3] flex items-center justify-center shadow-lg shadow-[#1F5F8B]/20 border border-[#5FA8D3]/30">
               <Anchor className="h-5 w-5 text-white" />
             </div>
             <div>
               <div className="font-heading font-extrabold text-white text-base tracking-wide flex items-center gap-2">
                 NEWSIM
-                <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded-badge bg-sky-500/20 text-sky-400 border border-sky-500/30">
+                <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded-badge bg-[#1F5F8B]/20 text-[#5FA8D3] border border-[#1F5F8B]/30">
                   Registry
                 </span>
               </div>
@@ -103,10 +103,10 @@ export function VerifyClient() {
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-8 sm:py-12 flex flex-col gap-6">
         {/* Verification Search Box */}
         <div className="rounded-card border border-slate-800 bg-[#0D1B2E] p-6 shadow-xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-sky-500/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#1F5F8B]/5 rounded-full blur-3xl pointer-events-none" />
 
           <div className="flex items-center gap-2.5 mb-2">
-            <ShieldCheck className="h-5 w-5 text-sky-400" />
+            <ShieldCheck className="h-5 w-5 text-[#5FA8D3]" />
             <h1 className="text-lg font-bold font-heading text-white">
               Official Credential Verification
             </h1>
@@ -123,13 +123,13 @@ export function VerifyClient() {
                 value={inputCode}
                 onChange={(e) => setInputCode(e.target.value)}
                 placeholder="e.g. NEWSIM-CERT-2026-123456"
-                className="w-full pl-10 pr-4 py-2.5 rounded-search border border-slate-700 bg-slate-900 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors"
+                className="w-full pl-10 pr-4 py-2.5 rounded-search border border-slate-700 bg-slate-900 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-[#1F5F8B] transition-colors"
               />
             </div>
             <button
               type="submit"
               disabled={loading || !inputCode.trim()}
-              className="px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-mono text-xs font-bold transition-all shadow-md shadow-sky-600/30 cursor-pointer flex items-center justify-center gap-2"
+              className="px-5 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#1F5F8B] disabled:opacity-50 text-white font-mono text-xs font-bold transition-all shadow-md shadow-[#1F5F8B]/20 cursor-pointer flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -200,7 +200,7 @@ export function VerifyClient() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="rounded-card bg-slate-900/60 border border-slate-800/80 p-4">
                   <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-1.5">
-                    <User className="h-3.5 w-3.5 text-sky-400" />
+                    <User className="h-3.5 w-3.5 text-[#5FA8D3]" />
                     <span>TRAINEE CREDENTIAL HOLDER</span>
                   </div>
                   <div className="flex items-center gap-2.5">
@@ -209,47 +209,47 @@ export function VerifyClient() {
                       name={cert.traineeName}
                       alt={cert.traineeName || 'Trainee'}
                       className="w-8 h-8 rounded-full border border-slate-700"
-                      fallbackClassName="bg-sky-500/20 text-sky-300 text-xs font-bold"
+                      fallbackClassName="bg-[#1F5F8B]/20 text-[#D8C4A5] text-xs font-bold"
                     />
                     <div className="text-sm font-bold text-white font-heading">
                       {cert.traineeName}
                     </div>
                   </div>
                   <div className="text-xs font-mono text-slate-400 mt-1">
-                    MARINA SRN: <span className="text-sky-300 font-bold">{cert.srn || 'N/A'}</span>
+                    MARINA SRN: <span className="text-[#D8C4A5] font-bold">{cert.srn || 'N/A'}</span>
                   </div>
                 </div>
 
                 <div className="rounded-card bg-slate-900/60 border border-slate-800/80 p-4">
                   <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-1.5">
-                    <Award className="h-3.5 w-3.5 text-sky-400" />
+                    <Award className="h-3.5 w-3.5 text-[#5FA8D3]" />
                     <span>MARITIME COURSE / PROGRAM</span>
                   </div>
                   <div className="text-sm font-bold text-white font-heading">
                     {cert.courseTitle}
                   </div>
                   <div className="text-xs font-mono text-slate-400 mt-1">
-                    STCW Code: <span className="text-sky-300 font-bold">{cert.courseCode || 'STCW'}</span>
+                    STCW Code: <span className="text-[#D8C4A5] font-bold">{cert.courseCode || 'STCW'}</span>
                   </div>
                 </div>
 
                 <div className="rounded-card bg-slate-900/60 border border-slate-800/80 p-4">
                   <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-sky-400" />
+                    <Calendar className="h-3.5 w-3.5 text-[#5FA8D3]" />
                     <span>VALIDITY PERIOD & CLAIMS</span>
                   </div>
                   <div className="text-xs font-mono space-y-1">
                     <div>Issued: <span className="text-white font-bold">{cert.issueDate || 'N/A'}</span></div>
                     <div>Expires: <span className="text-white font-bold">{cert.expiryDate || 'N/A'}</span></div>
                     {cert.scheduledClaimDate && (
-                      <div>Claim Date: <span className="text-sky-300">{cert.scheduledClaimDate}</span></div>
+                      <div>Claim Date: <span className="text-[#D8C4A5]">{cert.scheduledClaimDate}</span></div>
                     )}
                   </div>
                 </div>
 
                 <div className="rounded-card bg-slate-900/60 border border-slate-800/80 p-4">
                   <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-1.5">
-                    <Building2 className="h-3.5 w-3.5 text-sky-400" />
+                    <Building2 className="h-3.5 w-3.5 text-[#5FA8D3]" />
                     <span>SECURITY & ISSUING AUTHORITY</span>
                   </div>
                   <div className="text-xs font-bold text-white mb-1">

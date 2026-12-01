@@ -331,7 +331,7 @@ export function GlobalSearchModal({
               {/* Audit Logs Group (Supabase) */}
               {results.auditLogs.length > 0 && (
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1F5F8B] dark:text-[#D8C4A5] mb-2">
                     <FileText className="w-3.5 h-3.5" />
                     <span>Audit Events ({results.auditLogs.length})</span>
                   </div>
@@ -341,7 +341,7 @@ export function GlobalSearchModal({
                         key={item.id}
                         href={item.link}
                         onClick={onClose}
-                        className="flex items-center justify-between p-2.5 rounded-navigation bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-indigo-500/30"
+                        className="flex items-center justify-between p-2.5 rounded-navigation bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-700 transition-colors group border border-transparent hover:border-[#1F5F8B]/30"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <UserAvatar
@@ -349,10 +349,10 @@ export function GlobalSearchModal({
                             name={item.subtitle || item.title}
                             alt={item.subtitle || item.title || 'Actor'}
                             className="w-7 h-7 rounded-full"
-                            fallbackClassName="bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-[10px] font-bold"
+                            fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5] text-[10px] font-bold"
                           />
                           <div className="min-w-0">
-                            <div className="text-xs font-mono font-medium text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors truncate">
+                            <div className="text-xs font-mono font-medium text-slate-900 dark:text-white group-hover:text-[#1F5F8B] dark:group-hover:text-[#D8C4A5] transition-colors truncate">
                               {item.title}
                             </div>
                             <div className="text-xs text-slate-500 dark:text-slate-400 truncate">{item.subtitle}</div>

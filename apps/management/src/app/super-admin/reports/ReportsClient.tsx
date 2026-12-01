@@ -27,10 +27,10 @@ import { Button, PaginationControls, paginateItems } from '@newsim/ui';
 const easeCurve: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const REPORT_TYPES = [
-  { id: 'USER_REPORT', label: 'User Directory & Account Audit', icon: Users, desc: 'All registered trainees, instructors, and administrators', topBar: 'from-sky-500 to-sky-600' },
+  { id: 'USER_REPORT', label: 'User Directory & Account Audit', icon: Users, desc: 'All registered trainees, instructors, and administrators', topBar: 'from-[#1F5F8B] to-[#1F5F8B]' },
   { id: 'TRAINING_REPORT', label: 'Maritime Training Performance', icon: GraduationCap, desc: 'Course completions, pass rates, and session throughput', topBar: 'from-teal-500 to-emerald-500' },
-  { id: 'ENROLLMENT_REPORT', label: 'Global Enrollment Pipeline', icon: Layers, desc: 'Applications, approved admissions, and campus cohorts', topBar: 'from-indigo-500 to-sky-500' },
-  { id: 'ACCOUNT_LIFECYCLE', label: 'Account Governance & Lifecycle', icon: UserCheck, desc: 'Account origins, MFA adoption, and security audit records', topBar: 'from-purple-500 to-indigo-500' },
+  { id: 'ENROLLMENT_REPORT', label: 'Global Enrollment Pipeline', icon: Layers, desc: 'Applications, approved admissions, and campus cohorts', topBar: 'from-[#5FA8D3] to-[#1F5F8B]' },
+  { id: 'ACCOUNT_LIFECYCLE', label: 'Account Governance & Lifecycle', icon: UserCheck, desc: 'Account origins, MFA adoption, and security audit records', topBar: 'from-[#5FA8D3] to-[#5FA8D3]' },
   { id: 'SECURITY_REPORT', label: 'Security Events & Threat Ledger', icon: ShieldCheck, desc: 'Lockouts, failed attempts, and MFA compliance', topBar: 'from-rose-500 to-amber-500' },
   { id: 'SYSTEM_REPORT', label: 'Infrastructure & Activity Logs', icon: FileText, desc: 'System governance events and configuration changes', topBar: 'from-amber-500 to-orange-500' },
 ];
@@ -150,7 +150,7 @@ export default function ReportsClient() {
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
             <span>System-Wide Reports & Exports</span>
-            <span className="inline-block px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80">
+            <span className="inline-block px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-[#1F5F8B]/10 text-[#1F5F8B] border border-[#1F5F8B]/20 dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] dark:border-[#5FA8D3]/30">
               LEDGER
             </span>
           </h1>
@@ -163,7 +163,7 @@ export default function ReportsClient() {
           <button
             onClick={() => handleExport('CSV')}
             disabled={isExporting}
-            className="h-9 px-4 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
+            className="h-9 px-4 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{isExporting ? 'Exporting...' : 'Export as CSV'}</span>
@@ -201,17 +201,17 @@ export default function ReportsClient() {
               onClick={() => handleSelectType(rep.id)}
               className={`relative p-4 rounded-card text-left border transition-all flex items-start gap-3.5 overflow-hidden cursor-pointer ${
                 isSelected
-                  ? 'bg-sky-50/60 dark:bg-sky-950/30 border-sky-500 shadow-xs ring-1 ring-sky-500/30'
+                  ? 'bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border-[#1F5F8B] shadow-xs ring-1 ring-[#1F5F8B]/30'
                   : 'bg-white dark:bg-[#0E1B2A] border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-xs'
               }`}
             >
               <div className={`w-9 h-9 rounded-icon flex items-center justify-center shrink-0 shadow-xs ${
-                isSelected ? 'bg-sky-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                isSelected ? 'bg-[#1F5F8B] text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
               }`}>
                 <Icon className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <div className={`text-xs font-bold font-heading truncate ${isSelected ? 'text-sky-700 dark:text-sky-300' : 'text-slate-900 dark:text-white'}`}>
+                <div className={`text-xs font-bold font-heading truncate ${isSelected ? 'text-[#1F5F8B] dark:text-[#5FA8D3]' : 'text-slate-900 dark:text-white'}`}>
                   {rep.label}
                 </div>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">{rep.desc}</p>
@@ -239,13 +239,13 @@ export default function ReportsClient() {
               setSearch(e.target.value);
               setPage(1);
             }}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-search bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 outline-none focus:border-sky-500"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-search bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 outline-none focus:border-[#1F5F8B]"
           />
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <span className="text-xs text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1">
-            <Calendar className="w-3.5 h-3.5 text-sky-500" /> Range:
+            <Calendar className="w-3.5 h-3.5 text-[#1F5F8B]" /> Range:
           </span>
           <select
             value={timeRange}
@@ -253,7 +253,7 @@ export default function ReportsClient() {
               setTimeRange(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            className="px-3 py-2 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-[#1F5F8B] font-mono cursor-pointer"
           >
             <option value="today">Today</option>
             <option value="7d">Last 7 Days</option>
@@ -303,7 +303,7 @@ export default function ReportsClient() {
                   <span className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider block truncate">
                     {formattedLabel}
                   </span>
-                  <div className="text-base sm:text-xl font-bold text-sky-600 dark:text-sky-400 mt-1 font-heading truncate">
+                  <div className="text-base sm:text-xl font-bold text-[#1F5F8B] dark:text-[#5FA8D3] mt-1 font-heading truncate">
                     {String(val)}
                   </div>
                 </motion.div>
@@ -328,7 +328,7 @@ export default function ReportsClient() {
               Generated: {reportData?.generatedAt ? new Date(reportData.generatedAt).toLocaleString() : 'Loading...'}
             </span>
           </div>
-          <div className="text-xs font-mono text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40 px-2.5 py-1 rounded-badge border border-sky-200 dark:border-sky-800/80 font-semibold">
+          <div className="text-xs font-mono text-[#1F5F8B] dark:text-[#5FA8D3] bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 px-2.5 py-1 rounded-badge border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 font-semibold">
             {records.length} records available
           </div>
         </div>

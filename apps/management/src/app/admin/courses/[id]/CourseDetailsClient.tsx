@@ -184,10 +184,10 @@ function FileDropzone({
       return { label: ext, color: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30' };
     }
     if (['DOC', 'DOCX'].includes(ext)) {
-      return { label: ext, color: 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30' };
+      return { label: ext, color: 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border-[#1F5F8B]/30' };
     }
     if (['MP4', 'MOV', 'WEBM'].includes(ext)) {
-      return { label: ext, color: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30' };
+      return { label: ext, color: 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5] border-[#1F5F8B]/30' };
     }
     return { label: ext, color: 'bg-slate-500/15 text-slate-600 dark:text-slate-400 border-slate-500/30' };
   };
@@ -231,7 +231,7 @@ function FileDropzone({
             isDragging
               ? isEmerald
                 ? 'border-emerald-500 bg-emerald-500/15 shadow-lg shadow-emerald-500/10'
-                : 'border-blue-500 bg-blue-500/15 shadow-lg shadow-blue-500/10'
+                : 'border-[#1F5F8B] bg-[#1F5F8B]/15 shadow-lg shadow-[#1F5F8B]/20'
               : 'border-slate-300 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/60 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 hover:bg-emerald-50/10'
           }`}
         >
@@ -253,7 +253,7 @@ function FileDropzone({
                   ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30'
                   : isEmerald
                   ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                  : 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
+                  : 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3]'
               }`}
             >
               <FileUp className="w-6 h-6" />
@@ -281,7 +281,7 @@ function FileDropzone({
             isDragging
               ? isEmerald
                 ? 'border-emerald-500 bg-emerald-500/15'
-                : 'border-blue-500 bg-blue-500/15'
+                : 'border-[#1F5F8B] bg-[#1F5F8B]/15'
               : 'border-emerald-500/40 bg-emerald-500/5 dark:bg-emerald-500/10'
           }`}
         >
@@ -333,7 +333,7 @@ function FileDropzone({
               initial={{ width: '0%' }}
               animate={{ width: '100%' }}
               transition={{ duration: 0.45, ease: 'easeOut' }}
-              className="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full"
+              className="h-full bg-gradient-to-r from-[#1F5F8B] to-emerald-500 rounded-full"
             />
           </div>
 
@@ -1502,11 +1502,11 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               </span>
               <span className="text-xs text-slate-500 font-mono uppercase">{course.category || 'Safety and Other STCW Courses'}</span>
               {String(course.category || '').toLowerCase().includes('in-house') ? (
-                <span className="px-2 py-0.5 rounded font-mono font-bold text-[10px] bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                <span className="px-2 py-0.5 rounded font-mono font-bold text-[10px] bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20">
                   Full Modular-Based Course (100% Modular)
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded font-mono font-bold text-[10px] bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                <span className="px-2 py-0.5 rounded font-mono font-bold text-[10px] bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                   Modular Lessons + Course Practical ({course.code})
                 </span>
               )}
@@ -1564,11 +1564,11 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
 
         <div className="p-3.5 rounded-icon bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
-            <Users className="w-3.5 h-3.5 text-blue-500" />
+            <Users className="w-3.5 h-3.5 text-[#1F5F8B]" />
             <span>Class Capacity</span>
           </div>
           <div className="font-extrabold text-sm text-slate-900 dark:text-white">
-            <span className={(course.enrolledCount ?? 0) >= (course.capacity ?? 24) ? 'text-rose-600' : 'text-blue-600'}>
+            <span className={(course.enrolledCount ?? 0) >= (course.capacity ?? 24) ? 'text-rose-600' : 'text-[#1F5F8B]'}>
               {course.enrolledCount ?? 0}
             </span>
             <span className="text-slate-400 font-normal"> / {course.capacity ?? 24}</span>
@@ -1591,7 +1591,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
 
         <div className="p-3.5 rounded-icon bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs">
           <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#1F5F8B]" />
             <span>Status</span>
           </div>
           <div className={`font-bold font-mono text-xs ${
@@ -1607,7 +1607,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       <div className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-icon bg-gradient-to-br from-emerald-500/20 to-blue-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/30 shrink-0">
+            <div className="w-10 h-10 rounded-icon bg-gradient-to-br from-emerald-500/20 to-[#1F5F8B]/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/30 shrink-0">
               <Calendar className="w-5 h-5" />
             </div>
             <div>
@@ -1637,7 +1637,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 onClick={() => setIsEditingPartition(true)}
                 className="px-3.5 py-1.5 rounded-button border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-white/5 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
               >
-                <Edit3 className="w-3.5 h-3.5 text-blue-500" />
+                <Edit3 className="w-3.5 h-3.5 text-[#1F5F8B]" />
                 <span>Configure Partition</span>
               </button>
             ) : (
@@ -1671,13 +1671,13 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
         {/* Partition Details & Controls */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
           {/* Theory Phase Card */}
-          <div className="p-4 rounded-panel bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-500/20 space-y-2">
+          <div className="p-4 rounded-panel bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/20 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono font-bold uppercase text-blue-700 dark:text-blue-400 flex items-center gap-1.5">
+              <span className="text-[11px] font-mono font-bold uppercase text-[#1F5F8B] dark:text-[#5FA8D3] flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5" />
                 Phase 1: Theory &amp; Modules
               </span>
-              <span className="text-xs font-mono font-extrabold text-blue-700 dark:text-blue-300">
+              <span className="text-xs font-mono font-extrabold text-[#1F5F8B] dark:text-[#5FA8D3]">
                 {Math.round((customTheoryDays / (Math.ceil((course.duration_hours || 40) / 8) || 1)) * 100)}% of Course
               </span>
             </div>
@@ -1696,13 +1696,13 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     setCustomTheoryDays(val);
                     setCustomPracticalDays(Math.max(0, total - val));
                   }}
-                  className="w-16 px-2.5 py-1 rounded-input border border-blue-300 dark:border-blue-500/30 bg-white dark:bg-slate-900/60 text-center font-mono font-bold text-xs"
+                  className="w-16 px-2.5 py-1 rounded-input border border-[#1F5F8B]/30 dark:border-[#5FA8D3]/30 bg-white dark:bg-slate-900/60 text-center font-mono font-bold text-xs"
                 />
                 <span className="text-xs text-slate-500 font-mono">Day(s)</span>
               </div>
             ) : (
               <div className="flex items-baseline gap-1.5">
-                <span className="text-2xl font-black text-blue-900 dark:text-blue-200 font-heading">
+                <span className="text-2xl font-black text-[#1F5F8B] dark:text-[#5FA8D3] font-heading">
                   {course.theory_days ?? course.theoryDays ?? customTheoryDays}
                 </span>
                 <span className="text-xs font-mono text-slate-500">Day(s) Allotted</span>
@@ -1825,7 +1825,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   key={dayNum}
                   className={`p-2.5 rounded-panel border text-center space-y-1 transition-all ${
                     isTheory
-                      ? 'bg-blue-50/80 dark:bg-blue-950/30 border-blue-200 dark:border-blue-500/30 text-blue-900 dark:text-blue-200'
+                      ? 'bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 text-[#1F5F8B] dark:text-[#5FA8D3]'
                       : 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-500/30 text-emerald-900 dark:text-emerald-200'
                   }`}
                 >
@@ -1833,7 +1833,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                     Day {dayNum}
                   </div>
                   <div className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase inline-block ${
-                    isTheory ? 'bg-blue-200/60 dark:bg-blue-500/30 text-blue-800 dark:text-blue-300' : 'bg-emerald-200/60 dark:bg-emerald-500/30 text-emerald-800 dark:text-emerald-300'
+                    isTheory ? 'bg-[#1F5F8B]/10 dark:bg-[#5FA8D3]/30 text-[#1F5F8B] dark:text-[#5FA8D3]' : 'bg-emerald-200/60 dark:bg-emerald-500/30 text-emerald-800 dark:text-emerald-300'
                   }`}>
                     {isTheory ? 'Theory Phase' : 'Practical Phase'}
                   </div>
@@ -1930,7 +1930,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
 
           {/* Live Direct Upload Progress with Running Line and Percentage */}
           {activeUploads.length > 0 && activeUploads.map((upload) => (
-            <div key={upload.id} className="p-4 rounded-panel border-2 border-blue-500/40 bg-white dark:bg-[#0E1B2A] shadow-lg shadow-blue-500/10 space-y-3 animate-in fade-in duration-200">
+            <div key={upload.id} className="p-4 rounded-panel border-2 border-[#1F5F8B]/40 bg-white dark:bg-[#0E1B2A] shadow-lg shadow-[#1F5F8B]/20 space-y-3 animate-in fade-in duration-200">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <div
@@ -1938,7 +1938,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       upload.materialType === 'PRESENTATION'
                         ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
                         : upload.materialType === 'VIDEO'
-                        ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
+                        ? 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20'
                         : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                     }`}
                   >
@@ -1957,7 +1957,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           upload.materialType === 'PRESENTATION'
                             ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30'
                             : upload.materialType === 'VIDEO'
-                            ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30'
+                            ? 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/30'
                             : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
                         }`}
                       >
@@ -1972,7 +1972,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       </span>
                     </div>
                     <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-600 dark:text-blue-400" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1F5F8B] dark:text-[#5FA8D3]" />
                       {upload.progress < 100
                         ? 'Uploading file data to server...'
                         : 'Finalizing & attaching to course syllabus...'}
@@ -1981,7 +1981,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-sm font-mono font-extrabold px-3 py-1 rounded-badge bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                  <span className="text-sm font-mono font-extrabold px-3 py-1 rounded-badge bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                     {upload.progress}%
                   </span>
                 </div>
@@ -1990,7 +1990,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
               {/* Running Line Progress Track */}
               <div className="w-full bg-slate-100 dark:bg-slate-900/60 rounded-full h-2.5 overflow-hidden p-0.5 border border-slate-200 dark:border-slate-800 shadow-inner">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-600 via-sky-400 to-emerald-500 transition-all duration-300 ease-out relative overflow-hidden"
+                  className="h-full rounded-full bg-gradient-to-r from-[#1F5F8B] via-[#5FA8D3] to-emerald-500 transition-all duration-300 ease-out relative overflow-hidden"
                   style={{ width: `${Math.max(6, upload.progress)}%` }}
                 >
                   <div className="absolute inset-0 bg-white/30 animate-pulse" />
@@ -2099,7 +2099,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   <button
                     type="submit"
                     disabled={!pastedLink.trim() || isSavingLink}
-                    className="px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-md disabled:opacity-40 transition-all shrink-0 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white text-xs font-semibold shadow-md disabled:opacity-40 transition-all shrink-0 inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>{isSavingLink ? 'Adding...' : 'Add Link'}</span>
@@ -2223,8 +2223,8 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           : mat.materialType === 'SYLLABUS'
                           ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                           : mat.materialType === 'VIDEO'
-                          ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
-                          : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
+                          ? 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20'
+                          : 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20'
                       }`}
                     >
                       {mat.materialType === 'PRESENTATION' ? (
@@ -2243,7 +2243,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                               ? 'bg-amber-500/15 text-amber-600'
                               : mat.materialType === 'SYLLABUS'
                               ? 'bg-emerald-500/15 text-emerald-600'
-                              : 'bg-blue-500/15 text-blue-600'
+                              : 'bg-[#1F5F8B]/15 text-[#1F5F8B]'
                           }`}
                         >
                           {mat.materialType}
@@ -2287,7 +2287,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           href={mat.externalUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-2.5 py-1 rounded-button bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors"
+                          className="px-2.5 py-1 rounded-button bg-[#1F5F8B]/10 hover:bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] font-semibold text-[11px] inline-flex items-center gap-1 transition-colors"
                         >
                           <span>Open Link</span>
                         </a>
@@ -2312,10 +2312,10 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
       {/* ================= TAB 2: PROCEDURAL WORKFLOW ("WHAT TRAINEE MUST UNDERGO") ================= */}
       {activeTab === 'PROCEDURAL' && (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-panel bg-gradient-to-r from-blue-500/10 via-indigo-500/5 to-transparent border border-blue-500/20">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-panel bg-gradient-to-r from-[#1F5F8B]/10 via-[#5FA8D3]/5 to-transparent border border-[#1F5F8B]/20">
             <div>
               <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                <Compass className="w-5 h-5 text-blue-500" />
+                <Compass className="w-5 h-5 text-[#1F5F8B]" />
                 Procedural Roadmap: What Trainee Must Undergo
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -2325,7 +2325,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
             <div className="flex items-center gap-2">
               <button
                 onClick={handleOpenAddProcedureModal}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/25 transition-all"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Step</span>
@@ -2338,11 +2338,11 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
             {procedures.map((step, idx) => (
               <div
                 key={step.id}
-                className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs relative flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:border-blue-500/40 transition-colors"
+                className="p-4 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs relative flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:border-[#1F5F8B]/40 transition-colors"
               >
                 <div className="flex items-start gap-3.5 flex-1">
                   {/* Step Number Circle */}
-                  <div className="w-8 h-8 rounded-icon bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">
+                  <div className="w-8 h-8 rounded-icon bg-gradient-to-br from-[#1F5F8B] to-[#5FA8D3] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">
                     {step.stepNumber}
                   </div>
 
@@ -2351,9 +2351,9 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       <span
                         className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase ${
                           step.phase === 'PREREQUISITE'
-                            ? 'bg-purple-500/15 text-purple-600 border border-purple-500/30'
+                            ? 'bg-[#1F5F8B]/15 text-[#1F5F8B] border border-[#1F5F8B]/30'
                             : step.phase === 'THEORY'
-                            ? 'bg-blue-500/15 text-blue-600 border border-blue-500/30'
+                            ? 'bg-[#1F5F8B]/15 text-[#1F5F8B] border border-[#1F5F8B]/30'
                             : step.phase === 'SIMULATOR'
                             ? 'bg-emerald-500/15 text-emerald-600 border border-emerald-500/30'
                             : step.phase === 'ASSESSMENT'
@@ -2407,7 +2407,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   </button>
                   <button
                     onClick={() => handleOpenEditProcedureModal(step)}
-                    className="p-1.5 rounded-button text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-colors"
+                    className="p-1.5 rounded-button text-slate-400 hover:text-[#1F5F8B] hover:bg-[#1F5F8B]/10 dark:hover:bg-[#1F5F8B]/20 transition-colors"
                     title="Edit Step"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
@@ -2503,8 +2503,8 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                         <span
                           className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${
                             asm.moduleId
-                              ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25'
-                              : 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25'
+                              ? 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border-[#1F5F8B]/25'
+                              : 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border-[#1F5F8B]/25'
                           }`}
                         >
                           {asm.moduleId ? `Module: ${asm.moduleTitle || 'Assigned Module'}` : 'Course Post-Test'}
@@ -2645,7 +2645,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       <button
                         type="button"
                         onClick={() => setLessonModal({ open: true, moduleId: mod.id })}
-                        className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1 bg-blue-50 hover:bg-blue-100 dark:bg-blue-500/10 dark:text-blue-400 dark:hover:bg-blue-500/20 px-2.5 py-1.5 rounded-button transition-colors cursor-pointer"
+                        className="text-xs font-semibold text-[#1F5F8B] hover:text-[#1F5F8B] flex items-center gap-1 bg-[#1F5F8B]/10 hover:bg-[#1F5F8B]/10 dark:bg-[#5FA8D3]/10 dark:text-[#5FA8D3] dark:hover:bg-[#5FA8D3]/20 px-2.5 py-1.5 rounded-button transition-colors cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add Lesson</span>
@@ -2679,7 +2679,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                           >
                             <div className="flex items-center gap-3 min-w-0 flex-1">
                               {lesson.material_type === 'VIDEO' ? (
-                                <PlayCircle className="w-5 h-5 text-indigo-500 shrink-0" />
+                                <PlayCircle className="w-5 h-5 text-[#1F5F8B] shrink-0" />
                               ) : (
                                 <FileText className="w-5 h-5 text-slate-400 shrink-0" />
                               )}
@@ -2692,7 +2692,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                                     href={lesson.external_url}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="text-[10px] text-blue-500 hover:underline font-mono truncate max-w-[200px] block"
+                                    className="text-[10px] text-[#1F5F8B] hover:underline font-mono truncate max-w-[200px] block"
                                   >
                                     [Link] {lesson.external_url}
                                   </a>
@@ -2751,7 +2751,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Compass className="w-5 h-5 text-blue-500" />
+                  <Compass className="w-5 h-5 text-[#1F5F8B]" />
                   {editingProcedureId ? 'Edit Procedural Step' : 'Add Procedural Training Step'}
                 </h3>
                 <button onClick={() => setProcedureModalOpen(false)} className="text-slate-400 hover:text-slate-900 dark:hover:text-white">
@@ -2830,7 +2830,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                       id="mandatory_check"
                       checked={procedureForm.mandatory}
                       onChange={(e) => setProcedureForm({ ...procedureForm, mandatory: e.target.checked })}
-                      className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 w-4 h-4"
+                      className="rounded border-slate-300 text-[#1F5F8B] focus:ring-[#1F5F8B] w-4 h-4"
                     />
                     <label htmlFor="mandatory_check" className="font-semibold text-slate-700 dark:text-slate-300">
                       Mandatory Step
@@ -2849,7 +2849,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                   <button
                     type="submit"
                     disabled={isSavingProcedures}
-                    className="px-4 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md disabled:opacity-50"
+                    className="px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold shadow-md disabled:opacity-50"
                   >
                     {isSavingProcedures ? 'Saving...' : editingProcedureId ? 'Update Step' : 'Add Step to Roadmap'}
                   </button>
@@ -3063,7 +3063,7 @@ export default function CourseDetailsClient({ courseId }: { courseId: string }) 
                 <button
                   disabled={isUploadingLesson}
                   type="submit"
-                  className="w-full py-2.5 rounded-button bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-md shadow-blue-500/20 disabled:opacity-50 flex items-center justify-center gap-2 transition-all"
+                  className="w-full py-2.5 rounded-button bg-gradient-to-r from-[#1F5F8B] to-[#5FA8D3] hover:from-[#1F5F8B] hover:to-[#5FA8D3] text-white font-semibold text-sm shadow-md shadow-[#1F5F8B]/20 disabled:opacity-50 flex items-center justify-center gap-2 transition-all"
                 >
                   {isUploadingLesson ? (
                     <>

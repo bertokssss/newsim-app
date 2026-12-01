@@ -762,7 +762,7 @@ export default function AssessmentsClient() {
     if (qType === 'IDENTIFICATION') {
       return (
         <div className="space-y-1.5">
-          <label className="block text-[10px] font-mono font-bold uppercase text-sky-600 dark:text-sky-400">
+          <label className="block text-[10px] font-mono font-bold uppercase text-[#1F5F8B] dark:text-[#5FA8D3]">
             Identification / Direct Answer
           </label>
           <input
@@ -771,7 +771,7 @@ export default function AssessmentsClient() {
             value={selectedAnswers[q.id] || ''}
             onChange={(e) => handleSelectAnswer(q.id, e.target.value)}
             placeholder="Type your exact answer here..."
-            className="w-full px-3.5 py-2.5 rounded-input bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-[#F8FAFC] outline-none focus:ring-2 focus:ring-sky-500/40"
+            className="w-full px-3.5 py-2.5 rounded-input bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-[#F8FAFC] outline-none focus:ring-2 focus:ring-[#1F5F8B]/40"
           />
         </div>
       );
@@ -790,13 +790,13 @@ export default function AssessmentsClient() {
             compact
               ? `p-3 rounded-button text-xs gap-3 ${
                   isSelected
-                    ? 'bg-sky-600 text-white font-bold shadow-xs'
+                    ? 'bg-[#1F5F8B] text-white font-bold shadow-xs'
                     : 'bg-white dark:bg-slate-900/60 text-slate-600 dark:text-[#CBD5E1] hover:bg-slate-100 dark:hover:bg-slate-700'
                 }`
               : `p-3.5 sm:p-4 rounded-button text-xs sm:text-sm gap-3.5 border ${
                   isSelected
-                    ? 'bg-sky-600 border-[#1F5F8B] text-white font-bold shadow-md ring-2 ring-[#5FA8D3]/40'
-                    : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:border-sky-500/40 hover:bg-slate-100 dark:hover:bg-[#0a2544]'
+                    ? 'bg-[#1F5F8B] border-[#1F5F8B] text-white font-bold shadow-md ring-2 ring-[#5FA8D3]/40'
+                    : 'bg-white dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:border-[#1F5F8B]/40 hover:bg-slate-100 dark:hover:bg-[#0a2544]'
                 }`
           }`}
         >
@@ -805,7 +805,7 @@ export default function AssessmentsClient() {
               compact
                 ? `w-5 h-5 text-[11px] ${isSelected ? 'border-white bg-white/20' : 'border-slate-200/80 dark:border-slate-800'}`
                 : `w-6 h-6 text-xs ${
-                    isSelected ? 'border-white bg-white/20 text-white' : 'border-slate-200/80 dark:border-slate-800 text-sky-600 dark:text-sky-400'
+                    isSelected ? 'border-white bg-white/20 text-white' : 'border-slate-200/80 dark:border-slate-800 text-[#1F5F8B] dark:text-[#5FA8D3]'
                   }`
             }`}
           >
@@ -876,7 +876,7 @@ export default function AssessmentsClient() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
               Assessments Center
             </span>
           </div>
@@ -889,7 +889,7 @@ export default function AssessmentsClient() {
         </div>
         <Link
           href={paramCourseId ? `/learning?courseId=${paramCourseId}` : '/learning'}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-button border border-slate-200/80 dark:border-slate-800 text-sky-600 dark:text-sky-400 font-bold text-xs hover:bg-sky-500/10 transition-all"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-button border border-slate-200/80 dark:border-slate-800 text-[#1F5F8B] dark:text-[#5FA8D3] font-bold text-xs hover:bg-[#1F5F8B]/10 transition-all"
         >
           <BookOpen className="w-4 h-4" />
           <span>Back to Learning Player</span>
@@ -900,20 +900,20 @@ export default function AssessmentsClient() {
         <CardGridSkeleton numCards={6} showHeader={false} />
       ) : errorMsg ? (
         <div className="py-16 text-center rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
-          <ShieldAlert className="w-8 h-8 text-sky-500 mx-auto" />
+          <ShieldAlert className="w-8 h-8 text-[#1F5F8B] mx-auto" />
           <p className="text-lg font-bold text-slate-800 dark:text-[#CBD5E1]">Assessments Unavailable</p>
           <p className="text-sm text-slate-500 max-w-md mx-auto">{errorMsg}</p>
         </div>
       ) : grouped.length === 0 ? (
         <div className="py-16 text-center rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 p-8 space-y-3">
-          <Award className="w-8 h-8 text-sky-500 mx-auto" />
+          <Award className="w-8 h-8 text-[#1F5F8B] mx-auto" />
           <p className="text-sm font-bold text-slate-800 dark:text-[#CBD5E1]">No assessments currently assigned.</p>
         </div>
       ) : (
         grouped.map(([courseId, group]) => (
           <section key={courseId} className="space-y-3">
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+              <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-slate-200/80 dark:border-slate-800">
                 {group.courseCode}
               </span>
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">{group.courseTitle}</h2>
@@ -960,7 +960,7 @@ export default function AssessmentsClient() {
                     className={`relative rounded-card bg-white dark:bg-[#0E1B2A] border shadow-sm flex flex-col justify-between overflow-hidden transition-all ${
                       isHighlighted
                         ? 'border-slate-200/80 dark:border-slate-800 ring-2 ring-[#5FA8D3]/40'
-                        : 'border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40'
+                        : 'border-slate-200/80 dark:border-slate-800 hover:border-[#1F5F8B]/40'
                     } ${asm.isLocked ? 'opacity-70' : ''}`}
                   >
                     <div className="p-6 space-y-4">
@@ -968,8 +968,8 @@ export default function AssessmentsClient() {
                         <span
                           className={`px-2.5 py-0.5 rounded-badge font-mono font-bold text-[10px] border ${
                             isPostTest
-                              ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border-indigo-500/30'
-                              : 'bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/20'
+                              ? 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5] border-[#1F5F8B]/30'
+                              : 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border-[#1F5F8B]/20'
                           }`}
                         >
                           {isPostTest
@@ -997,7 +997,7 @@ export default function AssessmentsClient() {
                         </div>
                         <div className="flex justify-between">
                           <span>Passing Score:</span>
-                          <span className="font-bold text-sky-600 dark:text-sky-400">
+                          <span className="font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">
                             {asm.passingScore}% ({minPassQ}/{totalQ})
                           </span>
                         </div>
@@ -1074,7 +1074,7 @@ export default function AssessmentsClient() {
                       ) : (
                         <button
                           onClick={() => openExam(asm, false)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button font-bold text-xs shadow-sm transition-all cursor-pointer bg-sky-600 hover:bg-sky-500 text-white"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button font-bold text-xs shadow-sm transition-all cursor-pointer bg-[#1F5F8B] hover:bg-[#1F5F8B] text-white"
                         >
                           <span>
                             {asm.inProgressAttempt
@@ -1234,7 +1234,7 @@ export default function AssessmentsClient() {
               {!submissionResult && examSession && activeExam.questions.length > 0 && (
                 <div className="px-4 sm:px-6 py-2.5 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200/80 dark:border-slate-800 shrink-0 space-y-2">
                   <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-sky-700 dark:text-sky-400 font-bold">
+                    <span className="text-[#1F5F8B] dark:text-[#5FA8D3] font-bold">
                       Question {currentQuestionIndex + 1} of {totalQuestionsCount}
                     </span>
                     <span className="text-slate-500 dark:text-slate-400">
@@ -1245,7 +1245,7 @@ export default function AssessmentsClient() {
                   {/* Progress bar */}
                   <div className="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-sky-500 transition-all duration-300"
+                      className="h-full bg-[#1F5F8B] transition-all duration-300"
                       style={{ width: `${progressPercent}%` }}
                     />
                   </div>
@@ -1258,7 +1258,7 @@ export default function AssessmentsClient() {
 
                       let pillClass = 'bg-white dark:bg-white/5 border-slate-300 dark:border-slate-800 text-slate-600 dark:text-slate-300';
                       if (isCurrent) {
-                        pillClass = 'bg-sky-600 text-white border-[#1F5F8B] ring-2 ring-[#5FA8D3] font-bold shadow-xs';
+                        pillClass = 'bg-[#1F5F8B] text-white border-[#1F5F8B] ring-2 ring-[#5FA8D3] font-bold shadow-xs';
                       } else if (isAnswered) {
                         pillClass = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-400 font-bold';
                       }
@@ -1450,7 +1450,7 @@ export default function AssessmentsClient() {
                             ? 'Competency Standard Satisfied!'
                             : 'Below Passing Score'}
                         </h3>
-                        <div className="text-2xl font-mono font-extrabold text-sky-600 dark:text-sky-400 mt-1">
+                        <div className="text-2xl font-mono font-extrabold text-[#1F5F8B] dark:text-[#5FA8D3] mt-1">
                           Total Score: {submissionResult.correctCount ?? 0}/{submissionResult.totalQuestions ?? activeExam.questions.length} ({submissionResult.score}%)
                         </div>
                         <p className="text-xs font-mono text-slate-500 mt-0.5">
@@ -1557,7 +1557,7 @@ export default function AssessmentsClient() {
                     <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                          <HelpCircle className="w-4 h-4 text-sky-500" />
+                          <HelpCircle className="w-4 h-4 text-[#1F5F8B]" />
                           <h4 className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
                             Review of Questions & Solutions
                           </h4>
@@ -1749,7 +1749,7 @@ export default function AssessmentsClient() {
                      ======================================================== */
                   <div className="space-y-4">
                     <div className="p-3.5 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-[#CBD5E1] flex items-start gap-2">
-                      <ShieldAlert className="w-4 h-4 text-sky-500 shrink-0 mt-0.5" />
+                      <ShieldAlert className="w-4 h-4 text-[#1F5F8B] shrink-0 mt-0.5" />
                       <span>
                         Review all {activeExam.questions.length} questions before submitting. Answered: <strong>{answeredCount}</strong> of {activeExam.questions.length}.
                       </span>
@@ -1797,7 +1797,7 @@ export default function AssessmentsClient() {
                       {/* Active Question Card */}
                       <div className="p-5 sm:p-6 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
                         <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800 pb-3">
-                          <span className="font-mono text-[11px] font-bold text-sky-600 dark:text-sky-400 uppercase">
+                          <span className="font-mono text-[11px] font-bold text-[#1F5F8B] dark:text-[#5FA8D3] uppercase">
                             Question {currentQuestionIndex + 1} of {totalQuestionsCount}
                           </span>
                           <span className="font-mono text-[11px] px-2 py-0.5 rounded-badge bg-white dark:bg-white/10 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
@@ -1818,7 +1818,7 @@ export default function AssessmentsClient() {
                           type="button"
                           disabled={currentQuestionIndex === 0}
                           onClick={() => setCurrentQuestionIndex((prev) => Math.max(0, prev - 1))}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button border border-slate-300 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-[#CBD5E1] hover:bg-sky-500/10 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button border border-slate-300 dark:border-slate-800 text-xs font-bold text-slate-600 dark:text-[#CBD5E1] hover:bg-[#1F5F8B]/10 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                         >
                           <ArrowLeft className="w-3.5 h-3.5" />
                           <span>Previous</span>
@@ -1836,7 +1836,7 @@ export default function AssessmentsClient() {
                           <button
                             type="button"
                             onClick={() => setCurrentQuestionIndex((prev) => Math.min(totalQuestionsCount - 1, prev + 1))}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#1F5F8B] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
                           >
                             <span>Next Question</span>
                             <ArrowRight className="w-3.5 h-3.5" />
@@ -1845,7 +1845,7 @@ export default function AssessmentsClient() {
                           <button
                             type="button"
                             onClick={() => setShowReviewList(true)}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#1F5F8B] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
                           >
                             <ClipboardCheck className="w-3.5 h-3.5" />
                             <span>Review All &amp; Submit</span>
@@ -1876,7 +1876,7 @@ export default function AssessmentsClient() {
                     <div className="flex flex-wrap gap-2">
                       <Link
                         href="/grades"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button border border-slate-200/80 dark:border-slate-800 text-sky-600 dark:text-sky-400 font-bold text-xs hover:bg-sky-500/10 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button border border-slate-200/80 dark:border-slate-800 text-[#1F5F8B] dark:text-[#5FA8D3] font-bold text-xs hover:bg-[#1F5F8B]/10 transition-colors"
                       >
                         <Award className="w-3.5 h-3.5" />
                         <span>View Recorded Grades</span>
@@ -1892,7 +1892,7 @@ export default function AssessmentsClient() {
                       )}
                       <Link
                         href={`/learning?courseId=${activeExam.courseId}`}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button border border-slate-200/80 dark:border-slate-800 text-sky-600 dark:text-sky-400 font-bold text-xs hover:bg-sky-500/10 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button border border-slate-200/80 dark:border-slate-800 text-[#1F5F8B] dark:text-[#5FA8D3] font-bold text-xs hover:bg-[#1F5F8B]/10 transition-colors"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>Continue to Learning</span>
@@ -1909,7 +1909,7 @@ export default function AssessmentsClient() {
                         ) : (
                           <Link
                             href="/schedules"
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-bold text-xs shadow-md"
                           >
                             <Calendar className="w-3.5 h-3.5" />
                             <span>View Training Schedule</span>

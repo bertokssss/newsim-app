@@ -590,7 +590,7 @@ export default function AdminLoginClient() {
                         <button 
                           type="button" 
                           onClick={() => setShowPassword(!showPassword)}
-                          className="text-[#1F5F8B]/80 hover:text-[#1F5F8B] transition-colors focus:outline-none cursor-pointer p-1"
+                          className="text-[#0B3D91]/80 hover:text-[#0B3D91] transition-colors focus:outline-none cursor-pointer p-1"
                           aria-label={showPassword ? "Hide password" : "Show password"}
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -606,7 +606,7 @@ export default function AdminLoginClient() {
                           onChange={(e) => setRememberMe(e.target.checked)}
                           disabled={authState === "LOADING"}
                         />
-                        <label htmlFor="admin-remember" className="text-sm text-[#1F5F8B] cursor-pointer select-none font-medium">
+                        <label htmlFor="admin-remember" className="text-sm text-[#0B3D91] cursor-pointer select-none font-medium">
                           Remember me
                         </label>
                       </div>
@@ -614,7 +614,7 @@ export default function AdminLoginClient() {
                       <button 
                         type="button"
                         onClick={() => setAuthState("PASSWORD_RECOVERY")}
-                        className="font-bold text-[#1F5F8B] hover:text-[#5FA8D3] transition-colors focus:outline-none"
+                        className="font-bold text-[#0B3D91] hover:text-[#3BA7F2] transition-colors focus:outline-none"
                       >
                         Forgot password?
                       </button>
@@ -630,8 +630,8 @@ export default function AdminLoginClient() {
                       {authState === "LOADING" ? "Authenticating..." : "Sign in"}
                     </NeuralButton>
 
-                    <div className="pt-3 border-t border-[#1F5F8B]/20 flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#1F5F8B]/80">
-                      <CookiePreferencesTrigger className="text-[11px] text-[#1F5F8B]/80" />
+                    <div className="pt-3 border-t border-[#0B3D91]/20 flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#0B3D91]/80">
+                      <CookiePreferencesTrigger className="text-[11px] text-[#0B3D91]/80" />
                     </div>
                   </form>
                 </motion.div>
@@ -648,10 +648,10 @@ export default function AdminLoginClient() {
                   className="w-full space-y-4"
                 >
                   <div className="text-center">
-                    <h2 className="text-xl font-bold text-[#1F5F8B] mb-2">
+                    <h2 className="text-xl font-bold text-[#0B3D91] mb-2">
                       Two-Factor Authentication
                     </h2>
-                    <p className="text-sm text-[#1F5F8B]/80">
+                    <p className="text-sm text-[#0B3D91]/80">
                       Enter the 6-digit code from your authenticator app.
                     </p>
                   </div>
@@ -689,7 +689,7 @@ export default function AdminLoginClient() {
                     <button
                       type="button"
                       onClick={() => { setAuthState("RECOVERY_INPUT"); setError(null); }}
-                      className="text-xs text-[#1F5F8B]/70 hover:text-[#1F5F8B] transition-colors"
+                      className="text-xs text-[#0B3D91]/70 hover:text-[#0B3D91] transition-colors"
                     >
                       Lost authenticator? Use emergency recovery code
                     </button>
@@ -699,7 +699,7 @@ export default function AdminLoginClient() {
                     <button 
                       type="button"
                       onClick={() => { setAuthState("LOGIN"); setError(null); }}
-                      className="text-xs text-[#1F5F8B]/60 hover:text-[#1F5F8B] transition-colors"
+                      className="text-xs text-[#0B3D91]/60 hover:text-[#0B3D91] transition-colors"
                     >
                       Back to Sign In
                     </button>
@@ -718,8 +718,8 @@ export default function AdminLoginClient() {
                   className="w-full"
                 >
                   <div className="text-center mb-6">
-                    <h2 className="text-xl font-bold text-[#1F5F8B] mb-2">Emergency Recovery Code</h2>
-                    <p className="text-sm text-[#1F5F8B]/80">
+                    <h2 className="text-xl font-bold text-[#0B3D91] mb-2">Emergency Recovery Code</h2>
+                    <p className="text-sm text-[#0B3D91]/80">
                       Enter one of your 8-character backup recovery codes.
                     </p>
                   </div>
@@ -748,7 +748,7 @@ export default function AdminLoginClient() {
                       <button 
                         type="button"
                         onClick={() => { setAuthState("MFA_REQUIRED"); setError(null); }}
-                        className="text-xs text-[#1F5F8B]/70 hover:text-[#1F5F8B] transition-colors"
+                        className="text-xs text-[#0B3D91]/70 hover:text-[#0B3D91] transition-colors"
                       >
                         Back to Authenticator App
                       </button>
@@ -768,13 +768,13 @@ export default function AdminLoginClient() {
                   className="w-full text-center space-y-3"
                 >
                   <div>
-                    <h2 className="text-base font-semibold text-[#1F5F8B] mb-1">Set Up Two-Factor Authentication</h2>
-                    <p className="text-xs text-[#1F5F8B]/70">
+                    <h2 className="text-base font-semibold text-[#0B3D91] mb-1">Set Up Two-Factor Authentication</h2>
+                    <p className="text-xs text-[#0B3D91]/70">
                       Open Google Authenticator or Microsoft Authenticator, tap &ldquo;+&rdquo; and scan this QR code:
                     </p>
                   </div>
 
-                  <div className="bg-white p-3 rounded-card w-44 h-44 mx-auto flex items-center justify-center border border-[#1F5F8B]/20 shadow-md">
+                  <div className="bg-white p-3 rounded-card w-44 h-44 mx-auto flex items-center justify-center border border-[#0B3D91]/20 shadow-md">
                     {setupOtpAuthUri ? (
                       <QRCode 
                         value={setupOtpAuthUri} 
@@ -782,14 +782,14 @@ export default function AdminLoginClient() {
                         style={{ height: "auto", maxWidth: "100%", width: "100%" }}
                       />
                     ) : (
-                      <div className="w-full h-full bg-white/50 rounded-panel flex flex-col items-center justify-center text-[#1F5F8B] p-2">
-                        <KeyRound className="w-8 h-8 text-[#5FA8D3] mb-1" />
+                      <div className="w-full h-full bg-white/50 rounded-panel flex flex-col items-center justify-center text-[#0B3D91] p-2">
+                        <KeyRound className="w-8 h-8 text-[#3BA7F2] mb-1" />
                         <span className="text-[9px] font-mono">Scan TOTP</span>
                       </div>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between p-2 rounded-panel bg-[#EDF4FA] border border-[#1F5F8B]/20 text-xs font-mono text-[#1F5F8B]">
+                  <div className="flex items-center justify-between p-2 rounded-panel bg-[#D8EEFF] border border-[#0B3D91]/20 text-xs font-mono text-[#0B3D91]">
                     <span className="truncate mr-2 text-left">Key: <span className="font-bold select-all tracking-wider">{setupSecret}</span></span>
                     <button
                       type="button"
@@ -798,7 +798,7 @@ export default function AdminLoginClient() {
                         setCopiedSecret(true);
                         setTimeout(() => setCopiedSecret(false), 2000);
                       }}
-                      className="shrink-0 p-1 hover:bg-[#07111C]/10 rounded-button transition-colors text-[#1F5F8B] flex items-center gap-1 text-[11px] font-sans font-medium"
+                      className="shrink-0 p-1 hover:bg-[#0B3D91]/10 rounded-button transition-colors text-[#0B3D91] flex items-center gap-1 text-[11px] font-sans font-medium"
                     >
                       {copiedSecret ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                       {copiedSecret ? "Copied" : "Copy Key"}
@@ -811,7 +811,7 @@ export default function AdminLoginClient() {
                     </div>
                   )}
 
-                  <div className="text-[11px] text-[#1F5F8B]/70">
+                  <div className="text-[11px] text-[#0B3D91]/70">
                     Enter the 6-digit code from your authenticator:
                   </div>
 
@@ -843,7 +843,7 @@ export default function AdminLoginClient() {
                     <button 
                       type="button"
                       onClick={() => { setAuthState("LOGIN"); setError(null); }}
-                      className="text-xs text-[#1F5F8B]/60 hover:text-[#1F5F8B] transition-colors"
+                      className="text-xs text-[#0B3D91]/60 hover:text-[#0B3D91] transition-colors"
                     >
                       Back to Sign In
                     </button>
@@ -862,14 +862,14 @@ export default function AdminLoginClient() {
                   className="w-full space-y-3"
                 >
                   <div className="text-center">
-                    <h2 className="text-base font-semibold text-[#1F5F8B] mb-1">Save Backup Recovery Codes</h2>
-                    <p className="text-xs text-[#1F5F8B]/70">
+                    <h2 className="text-base font-semibold text-[#0B3D91] mb-1">Save Backup Recovery Codes</h2>
+                    <p className="text-xs text-[#0B3D91]/70">
                       Store these single-use codes in a secure location.
                     </p>
                   </div>
 
-                  <div className="bg-[#EDF4FA] border border-[#1F5F8B]/25 rounded-panel p-3">
-                    <div className="grid grid-cols-2 gap-1.5 text-xs font-mono text-center text-[#1F5F8B]">
+                  <div className="bg-[#D8EEFF] border border-[#7FE7D6] rounded-panel p-3">
+                    <div className="grid grid-cols-2 gap-1.5 text-xs font-mono text-center text-[#0B3D91]">
                       {setupRecoveryCodes.map((c, i) => (
                         <span key={i} className="p-1 rounded-badge bg-white/5">{c}</span>
                       ))}
@@ -924,15 +924,15 @@ export default function AdminLoginClient() {
                   className="w-full space-y-4"
                 >
                   <div className="text-center mb-6">
-                    <h2 className="text-xl font-bold text-[#1F5F8B] mb-2">Privileged Account Recovery</h2>
-                    <p className="text-sm text-[#1F5F8B]/80">
+                    <h2 className="text-xl font-bold text-[#0B3D91] mb-2">Privileged Account Recovery</h2>
+                    <p className="text-sm text-[#0B3D91]/80">
                       Enter your official email. If authorized, recovery instructions will be dispatched.
                     </p>
                   </div>
 
                   <form onSubmit={handlePasswordRecovery} className="space-y-4">
                     {error && (
-                      <div className="bg-[#EDF4FA] border border-[#1F5F8B]/25 text-[#1F5F8B]/80 p-2.5 rounded-panel text-xs text-center">
+                      <div className="bg-[#D8EEFF] border border-[#7FE7D6] text-[#0B3D91]/80 p-2.5 rounded-panel text-xs text-center">
                         {error}
                       </div>
                     )}
@@ -953,7 +953,7 @@ export default function AdminLoginClient() {
                       <button 
                         type="button"
                         onClick={() => { setAuthState("LOGIN"); setError(null); }}
-                        className="text-xs text-[#1F5F8B]/70 hover:text-[#1F5F8B] transition-colors"
+                        className="text-xs text-[#0B3D91]/70 hover:text-[#0B3D91] transition-colors"
                       >
                         Return to Sign In
                       </button>
@@ -976,8 +976,8 @@ export default function AdminLoginClient() {
                     <Lock className="text-red-400 w-7 h-7" />
                   </div>
                   <div>
-                    <h2 className="text-base font-semibold text-[#1F5F8B] mb-1">Account Temporarily Suspended</h2>
-                    <p className="text-xs text-[#1F5F8B]/80 leading-relaxed mb-3">
+                    <h2 className="text-base font-semibold text-[#0B3D91] mb-1">Account Temporarily Suspended</h2>
+                    <p className="text-xs text-[#0B3D91]/80 leading-relaxed mb-3">
                       {error || "Account temporarily suspended for 5 minutes due to 5 consecutive failed login attempts."}
                     </p>
                     {lockoutSecondsRemaining > 0 && (
@@ -1026,12 +1026,12 @@ export default function AdminLoginClient() {
                   >
                     <ShieldCheck className="text-emerald-400 w-8 h-8" />
                   </motion.div>
-                  <h2 className="text-lg font-bold text-[#1F5F8B] mb-1">Authentication Verified</h2>
-                  <p className="text-xs text-[#1F5F8B]/70">
+                  <h2 className="text-lg font-bold text-[#0B3D91] mb-1">Authentication Verified</h2>
+                  <p className="text-xs text-[#0B3D91]/70">
                     Establishing encrypted session...
                   </p>
                   
-                  <div className="w-full max-w-[180px] h-1 bg-[#EDF4FA] rounded-badge mt-6 overflow-hidden">
+                  <div className="w-full max-w-[180px] h-1 bg-[#D8EEFF] rounded-badge mt-6 overflow-hidden">
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: "100%" }}

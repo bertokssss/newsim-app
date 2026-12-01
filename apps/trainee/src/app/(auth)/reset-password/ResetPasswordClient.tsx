@@ -117,25 +117,24 @@ export default function ResetPasswordClient() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#07111C] flex items-center justify-center p-4 relative overflow-hidden">
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_rgba(31,95,139,0.32)_0%,_transparent_60%)]" />
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(216,196,165,0.08)_0%,_transparent_55%)]" />
+    <div className="min-h-screen w-full bg-slate-50 dark:bg-slate-900/60 flex items-center justify-center p-4 relative">
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_#3BA7F2_0%,_transparent_60%)] opacity-20" />
 
       <motion.div 
         initial={{ opacity: 1, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-md bg-white rounded-card overflow-hidden shadow-2xl border border-[#D8C4A5]/30 relative z-10 p-6 sm:p-10 text-center"
+        className="w-full max-w-md bg-white dark:bg-[#0c1a2c] backdrop-blur-md rounded-card overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-800 relative z-10 p-8 sm:p-12 text-center"
       >
         <AnimatePresence mode="wait">
           {status !== "SUCCESS" ? (
             <motion.div key="form" initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 1, scale: 0.95 }}>
-              <div className="w-14 h-14 bg-[#1F5F8B]/10 border border-[#1F5F8B]/20 rounded-icon flex items-center justify-center mx-auto mb-5 text-[#1F5F8B]">
-                <KeyRound className="w-7 h-7" />
+              <div className="w-16 h-16 bg-sky-500/10 border border-slate-200/80 dark:border-slate-800 rounded-icon flex items-center justify-center mx-auto mb-6 text-slate-900 dark:text-sky-400">
+                <KeyRound className="w-8 h-8" />
               </div>
 
-              <h1 className="text-2xl font-bold text-[#07111C] mb-2 font-sora">Create a New Password</h1>
-              <p className="text-[#4A5568] text-sm mb-8 leading-relaxed">
+              <h1 className="text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] mb-2 font-heading">Create a New Password</h1>
+              <p className="text-slate-600 dark:text-[#CBD5E1] text-sm mb-8 leading-relaxed">
                 Please enter your new password below to regain access to your Trainee portal.
               </p>
 
@@ -172,7 +171,7 @@ export default function ResetPasswordClient() {
                       <button 
                         type="button" 
                         onClick={() => setShowPassword(!showPassword)}
-                        className="hover:text-[#07111C] transition-colors focus:outline-none cursor-pointer"
+                        className="hover:text-slate-900 dark:hover:text-white transition-colors focus:outline-none cursor-pointer"
                         aria-label={showPassword ? "Hide password" : "Show password"}
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -195,7 +194,7 @@ export default function ResetPasswordClient() {
                       <button 
                         type="button" 
                         onClick={() => setShowConfirm(!showConfirm)}
-                        className="hover:text-[#07111C] transition-colors focus:outline-none cursor-pointer"
+                        className="hover:text-slate-900 dark:hover:text-white transition-colors focus:outline-none cursor-pointer"
                         aria-label={showConfirm ? "Hide password" : "Show password"}
                       >
                         {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -206,7 +205,7 @@ export default function ResetPasswordClient() {
                 
                 <Button 
                   type="submit" 
-                  className="w-full h-12 mt-2 bg-[#07111C] hover:bg-[#1F5F8B] text-white font-semibold border border-[#D8C4A5]/30"
+                  className="w-full h-12 mt-2 bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold shadow-md shadow-sky-500/20"
                   isLoading={status === "LOADING"}
                 >
                   {status === "LOADING" ? "Updating password..." : "Reset Password"}
@@ -215,17 +214,17 @@ export default function ResetPasswordClient() {
             </motion.div>
           ) : (
             <motion.div key="success" initial={{ opacity: 1, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
-              <div className="w-16 h-16 bg-[#1F5F8B]/10 border border-[#1F5F8B]/20 rounded-icon flex items-center justify-center mx-auto mb-6 text-[#1F5F8B]">
-                <ShieldCheck className="w-9 h-9" />
+              <div className="w-20 h-20 bg-sky-500/10 border border-sky-500/20 rounded-icon flex items-center justify-center mx-auto mb-6 text-slate-900 dark:text-sky-400">
+                <ShieldCheck className="w-10 h-10" />
               </div>
 
-              <h1 className="text-2xl font-bold text-[#07111C] mb-3 font-sora">Password Updated</h1>
-              <p className="text-[#4A5568] mb-8 leading-relaxed text-sm">
+              <h1 className="text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] mb-3 font-heading">Password Updated</h1>
+              <p className="text-slate-600 dark:text-[#CBD5E1] mb-8 leading-relaxed text-sm">
                 Your password has been successfully updated. You can now sign in with your new credentials.
               </p>
 
               <Link href="/login">
-                <Button className="w-full h-12 flex items-center justify-center gap-2 bg-[#07111C] hover:bg-[#1F5F8B] text-white font-semibold border border-[#D8C4A5]/30">
+                <Button className="w-full h-12 flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold">
                   Continue to Sign In
                   <ArrowRight className="w-4 h-4" />
                 </Button>

@@ -94,16 +94,16 @@ export default function NotificationsClient() {
   const getCategoryBadgeClass = (category?: string) => {
     switch (category) {
       case 'ENROLLMENT':
-        return 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+        return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
       case 'PAYMENT':
         return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
       case 'BATCH':
       case 'SCHEDULE':
-        return 'bg-indigo-50 text-indigo-700 dark:bg-sky-500/15 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800';
+        return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#5FA8D3]/15 dark:text-[#D8C4A5] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
       case 'ATTENDANCE':
         return 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800';
       case 'ASSESSMENT':
-        return 'bg-purple-50 text-purple-700 dark:bg-sky-500/15 dark:text-purple-300 border-purple-200 dark:border-purple-800';
+        return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#5FA8D3]/15 dark:text-[#D8C4A5] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
       case 'CERTIFICATION':
         return 'bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 border-teal-200 dark:border-teal-800';
       case 'SECURITY':
@@ -174,7 +174,7 @@ export default function NotificationsClient() {
               onClick={() => setSeverityFilter(sev)}
               className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase transition-all cursor-pointer ${
                 severityFilter === sev
-                  ? 'bg-sky-600 text-white shadow-sm'
+                  ? 'bg-[#1F5F8B] text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
               }`}
             >

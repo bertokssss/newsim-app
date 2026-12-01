@@ -272,7 +272,7 @@ export default function BatchesClient() {
 
         <button
           onClick={handleOpenCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-gradient-to-r from-teal-600 to-cyan-600 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-teal-600/20 transition-all self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-gradient-to-r from-teal-600 to-[#1F5F8B] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-teal-600/20 transition-all self-start sm:self-auto cursor-pointer"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Create New Batch</span>
@@ -313,9 +313,9 @@ export default function BatchesClient() {
         <div className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 shadow-xs space-y-1">
           <div className="text-[11px] font-mono uppercase text-slate-400 font-bold flex items-center justify-between">
             <span>Enrolled Trainees</span>
-            <Users className="w-4 h-4 text-cyan-500" />
+            <Users className="w-4 h-4 text-[#1F5F8B]" />
           </div>
-          <div className="text-2xl font-extrabold text-cyan-600 dark:text-cyan-400 font-mono">
+          <div className="text-2xl font-extrabold text-[#1F5F8B] dark:text-[#5FA8D3] font-mono">
             {stats?.totalEnrolled ?? 0}
           </div>
           <div className="text-[10px] text-slate-500 font-mono">
@@ -435,7 +435,7 @@ export default function BatchesClient() {
                                   : b.status === 'QUEUED'
                                   ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30'
                                   : b.status === 'IN_PROGRESS'
-                                  ? 'bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30'
+                                  ? 'bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/30'
                                   : 'bg-slate-500/20 text-slate-500 border border-slate-500/30'
                               }`}
                             >
@@ -498,12 +498,12 @@ export default function BatchesClient() {
                               : b.status === 'QUEUED'
                               ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20'
                               : b.status === 'IN_PROGRESS'
-                              ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20'
+                              ? 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20'
                               : b.status === 'FULL'
                               ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20'
                               : b.status === 'CLOSED'
                               ? 'bg-slate-500/15 text-slate-600 dark:text-slate-400 border border-slate-500/20'
-                              : 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20'
+                              : 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20'
                           }`}
                         >
                           {b.status}
@@ -559,7 +559,7 @@ export default function BatchesClient() {
               exit={{ opacity: 0, scale: 0.95 }}
               className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] flex flex-col bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10"
             >
-              <div className="h-1.5 bg-gradient-to-r from-teal-500 to-cyan-500 w-full shrink-0" />
+              <div className="h-1.5 bg-gradient-to-r from-teal-500 to-[#1F5F8B] w-full shrink-0" />
 
               <form onSubmit={handleCreateSubmit} className="overflow-y-auto overscroll-contain flex-1 min-h-0">
                 <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -711,7 +711,7 @@ export default function BatchesClient() {
                   <button
                     type="submit"
                     disabled={formSubmitting}
-                    className="px-5 py-2 rounded-button bg-gradient-to-r from-teal-600 to-cyan-600 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-teal-600/20 disabled:opacity-40 cursor-pointer"
+                    className="px-5 py-2 rounded-button bg-gradient-to-r from-teal-600 to-[#1F5F8B] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-teal-600/20 disabled:opacity-40 cursor-pointer"
                   >
                     {formSubmitting ? 'Creating...' : 'Create Batch'}
                   </button>
@@ -740,7 +740,7 @@ export default function BatchesClient() {
               exit={{ opacity: 0, scale: 0.95 }}
               className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] flex flex-col bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10"
             >
-              <div className="h-1.5 bg-gradient-to-r from-teal-500 to-cyan-500 w-full shrink-0" />
+              <div className="h-1.5 bg-gradient-to-r from-teal-500 to-[#1F5F8B] w-full shrink-0" />
 
               <form onSubmit={handleEditSubmit} className="overflow-y-auto overscroll-contain flex-1 min-h-0">
                 <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -915,7 +915,7 @@ export default function BatchesClient() {
                   <button
                     type="submit"
                     disabled={formSubmitting}
-                    className="px-5 py-2 rounded-button bg-gradient-to-r from-teal-600 to-cyan-600 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-teal-600/20 disabled:opacity-40 cursor-pointer"
+                    className="px-5 py-2 rounded-button bg-gradient-to-r from-teal-600 to-[#1F5F8B] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-teal-600/20 disabled:opacity-40 cursor-pointer"
                   >
                     {formSubmitting ? 'Saving...' : 'Save Configuration'}
                   </button>

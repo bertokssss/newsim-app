@@ -34,7 +34,7 @@ export function PrivacyPolicyView({
             {backLabel}
           </Link>
           <div className="flex items-center gap-3 text-xs">
-            <Link href={termsHref} className="text-sky-400 hover:text-sky-300 font-medium underline underline-offset-4">
+            <Link href={termsHref} className="text-[#D8C4A5] hover:text-[#e6d6bc] font-medium underline underline-offset-4">
               Terms and Conditions
             </Link>
             <button
@@ -80,7 +80,7 @@ export function PrivacyPolicyView({
               <a
                 key={href}
                 href={href}
-                className="rounded-button border border-white/5 bg-white/[0.02] px-3 py-2 text-slate-300 hover:border-sky-400/40 hover:text-white transition-colors"
+                className="rounded-button border border-white/5 bg-white/[0.02] px-3 py-2 text-slate-300 hover:border-[#D8C4A5]/40 hover:text-white transition-colors"
               >
                 {label}
               </a>
@@ -91,7 +91,7 @@ export function PrivacyPolicyView({
         <article className="space-y-6 rounded-card border border-white/10 bg-[#0D1A2B]/90 p-6 sm:p-10 text-sm text-slate-300 leading-relaxed shadow-xl">
           <section id="collection" className="space-y-3 scroll-mt-6">
             <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-              <Database className="w-5 h-5 text-sky-400 shrink-0" />
+              <Database className="w-5 h-5 text-[#D8C4A5] shrink-0" />
               1. Personal Information NEWSIM Collects
             </h2>
             <p>
@@ -120,7 +120,7 @@ export function PrivacyPolicyView({
 
           <section id="processing" className="space-y-3 scroll-mt-6">
             <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-              <UserCheck className="w-5 h-5 text-sky-400 shrink-0" />
+              <UserCheck className="w-5 h-5 text-[#D8C4A5] shrink-0" />
               2. How Trainee, Instructor, and Administrator Data Is Processed
             </h2>
             <ul className="list-disc pl-5 space-y-2">
@@ -140,7 +140,7 @@ export function PrivacyPolicyView({
 
           <section id="storage" className="space-y-3 scroll-mt-6">
             <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-              <Lock className="w-5 h-5 text-sky-400 shrink-0" />
+              <Lock className="w-5 h-5 text-[#D8C4A5] shrink-0" />
               3. Supabase Infrastructure, Data Security &amp; Access Restrictions
             </h2>
             <p>
@@ -185,7 +185,7 @@ export function PrivacyPolicyView({
               <button
                 type="button"
                 onClick={openCookiePreferences}
-                className="text-sky-400 hover:text-sky-300 underline underline-offset-4 font-semibold cursor-pointer"
+                className="text-[#D8C4A5] hover:text-[#e6d6bc] underline underline-offset-4 font-semibold cursor-pointer"
               >
                 Cookie Settings
               </button>{' '}
@@ -197,7 +197,7 @@ export function PrivacyPolicyView({
 
           <section id="rights" className="space-y-3 scroll-mt-6">
             <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-              <FileCheck className="w-5 h-5 text-sky-400 shrink-0" />
+              <FileCheck className="w-5 h-5 text-[#D8C4A5] shrink-0" />
               5. Your Rights Under the Data Privacy Act of 2012 (RA 10173)
             </h2>
             <p>As a data subject under Philippine law, you have the right to:</p>

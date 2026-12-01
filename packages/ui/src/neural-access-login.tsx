@@ -1,7 +1,6 @@
 'use client';
 import React, { useEffect, useId, useMemo, useRef } from 'react';
 import { createDeterministicBlobs, useLiquidCursorSync } from './liquid-cursor';
-import { NewsimBrandMark } from './brand-mark';
 
 const NeuralAccessLogin: React.FC<{ 
     children?: React.ReactNode; 
@@ -45,12 +44,11 @@ const NeuralAccessLogin: React.FC<{
         <div className="mercury-wrapper">
             <style>{`
                 :root {
-                    --bg: #07111C;
-                    --mercury: #5FA8D3;
-                    --mercury-dark: #1F5F8B;
-                    --accent: #1F5F8B;
-                    --gold: #D8C4A5;
-                    --text-dim: #4A5568;
+                    --bg: #E8F6FF;
+                    --mercury: #3BA7F2;
+                    --mercury-dark: #0B3D91;
+                    --accent: #0B3D91;
+                    --text-dim: #0B3D91;
                 }
 
                 .mercury-wrapper {
@@ -239,7 +237,7 @@ const NeuralAccessLogin: React.FC<{
 
                 .btn-base {
                     background: var(--accent);
-                    color: #FFFFFF;
+                    color: #E8F6FF;
                     border: none;
                     padding: 20px 40px;
                     font-size: 14px;
@@ -353,20 +351,17 @@ const NeuralAccessLogin: React.FC<{
                 ))}
             </div>
 
-            <main className={`auth-container !bg-white/95 !border !border-[#D8C4A5]/35 !rounded-card !shadow-[0_24px_60px_rgba(0,0,0,0.45)] text-[#07111C] ${containerClassName || ''}`}>
+            <main className={`auth-container ${containerClassName || ''}`}>
                 <header className="header">
-                    <div className="mb-4">
-                        <NewsimBrandMark
-                            size="md"
-                            surface="on-light"
-                            portalLabel="Maritime LMS"
-                            subtitle="New Simulator Center of the Philippines"
-                        />
+                    <div className="flex items-center gap-3 mb-4">
+                        <span className="font-extrabold tracking-[6px] text-[var(--accent)] text-sm font-heading">NEWSIM</span>
+                        <span className="w-1 h-1 rounded-full bg-[var(--accent)]/30" />
+                        <span className="font-mono text-xs tracking-[2px] uppercase text-[var(--accent)]/80">Maritime Training Center</span>
                     </div>
-                    <h1 className={`font-sora !text-[#07111C] tracking-tight ${(title?.length || 0) > 10 ? 'title-long' : ''}`}>
+                    <h1 className={(title?.length || 0) > 10 ? 'title-long' : undefined}>
                         {title}
                         <br />
-                        <span className="text-[#1F5F8B]">{subtitle}</span>
+                        {subtitle}
                     </h1>
                 </header>
                 {children}

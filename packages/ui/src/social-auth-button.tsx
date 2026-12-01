@@ -82,8 +82,8 @@ export function SocialAuthButton({
         className={cn(
           "group flex items-center justify-center p-3 rounded-button border transition-all duration-300 h-12 flex-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
           isDark 
-            ? "bg-white/5 text-white border-white/15 hover:bg-[#1F5F8B] hover:text-white hover:border-[#D8C4A5]/50 hover:shadow-[0_8px_24px_rgba(31,95,139,0.28)] focus:outline-none focus:ring-2 focus:ring-[#5FA8D3]/35 hover:scale-[1.02]" 
-            : "bg-[#F7F9FC] text-[#07111C] border-[#07111C]/15 hover:border-[#1F5F8B] hover:bg-[#07111C] hover:text-white hover:shadow-[0_8px_24px_rgba(7,17,28,0.18)] focus:outline-none focus:ring-2 focus:ring-[#1F5F8B]/25 hover:scale-[1.02]",
+            ? "bg-white/5 text-white border-white/10 hover:bg-[#0B3D91] hover:text-white hover:border-[#0B3D91] hover:shadow-[0_8px_25px_rgba(11,61,145,0.25)] focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 hover:scale-[1.03]" 
+            : "bg-white/90 text-black border-black/10 hover:border-[#0B3D91] hover:bg-[#0B3D91] hover:text-white hover:shadow-[0_8px_25px_rgba(11,61,145,0.25)] focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/20 hover:scale-[1.03]",
           className
         )}
       >
@@ -100,8 +100,8 @@ export function SocialAuthButton({
       className={cn(
         "group w-full flex items-center justify-center gap-3 px-4 py-3 h-12 rounded-button border transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed font-semibold",
         isDark 
-          ? "bg-white/5 text-white border-white/15 hover:bg-[#1F5F8B] hover:text-white hover:border-[#D8C4A5]/50 hover:shadow-[0_8px_24px_rgba(31,95,139,0.28)] focus:outline-none focus:ring-2 focus:ring-[#5FA8D3]/35 hover:scale-[1.01]" 
-          : "bg-[#F7F9FC] text-[#07111C] border-[#07111C]/15 hover:border-[#1F5F8B] hover:bg-[#07111C] hover:text-white hover:shadow-[0_8px_24px_rgba(7,17,28,0.18)] focus:outline-none focus:ring-2 focus:ring-[#1F5F8B]/25 hover:scale-[1.01]",
+          ? "bg-white/5 text-white border-white/10 hover:bg-[#0B3D91] hover:text-white hover:border-[#0B3D91] hover:shadow-[0_8px_25px_rgba(11,61,145,0.25)] focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 hover:scale-[1.01]" 
+          : "bg-white/90 text-black border-black/10 hover:border-[#0B3D91] hover:bg-[#0B3D91] hover:text-white hover:shadow-[0_8px_25px_rgba(11,61,145,0.25)] focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/20 hover:scale-[1.01]",
         className
       )}
     >

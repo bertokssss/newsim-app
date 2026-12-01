@@ -58,7 +58,7 @@ export function NotFoundView({ portal }: NotFoundViewProps) {
     <div className="min-h-screen bg-[#07111C] text-slate-100 flex items-center justify-center px-4 py-12 relative overflow-hidden">
       {/* Subtle Maritime Radar Rings */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
-        <div className="w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] rounded-full border border-sky-400/25" />
+        <div className="w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] rounded-full border border-[#5FA8D3]/25" />
         <div className="absolute w-[220px] h-[220px] sm:w-[360px] sm:h-[360px] rounded-full border border-[#D8C4A5]/25" />
       </div>
 
@@ -67,7 +67,7 @@ export function NotFoundView({ portal }: NotFoundViewProps) {
           <Compass className="w-8 h-8 text-[#D8C4A5]" />
         </div>
 
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-sky-400">
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#D8C4A5]">
           Navigation Alert &bull; 404
         </p>
         <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-white">

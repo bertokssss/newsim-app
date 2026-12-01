@@ -41,7 +41,7 @@ export function PortalAccessGuard({
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4">
         <div className="flex flex-col items-center gap-3 text-slate-500 dark:text-slate-400">
-          <Loader2 className="w-7 h-7 animate-spin text-sky-500" />
+          <Loader2 className="w-7 h-7 animate-spin text-[#1F5F8B] dark:text-[#D8C4A5]" />
           <p className="text-sm font-medium">Verifying module privileges...</p>
         </div>
       </div>
@@ -69,7 +69,7 @@ export function PortalAccessGuard({
           <div className="mt-6">
             <Link
               href={dashboardHref}
-              className="inline-flex items-center justify-center gap-2 rounded-button bg-slate-900 dark:bg-sky-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800 dark:hover:bg-sky-500 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-button bg-[#07111C] dark:bg-[#1F5F8B] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0E1B2A] dark:hover:bg-[#184C70] transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
               Return to Dashboard

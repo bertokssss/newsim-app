@@ -202,7 +202,7 @@ function PaymentsContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-slate-200/80 dark:border-slate-800">
               Financial Billing &amp; Receipts
             </span>
             <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
@@ -222,7 +222,7 @@ function PaymentsContent() {
             setErrorMessage('');
             setCheckoutModalOpen(true);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all self-start sm:self-auto cursor-pointer"
         >
           <CreditCard className="w-4 h-4" />
           <span>Pay Tuition via PayMongo</span>
@@ -306,7 +306,7 @@ function PaymentsContent() {
       <div className="rounded-table bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden relative">
         <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Receipt className="w-4 h-4 text-sky-500" />
+            <Receipt className="w-4 h-4 text-[#1F5F8B]" />
             <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
               Transaction History &amp; Official Receipts
             </h3>
@@ -360,22 +360,22 @@ function PaymentsContent() {
 
                   return (
                     <tr key={p.id} className="hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
-                      <td className="p-4 pl-6 font-mono font-bold text-sky-600 dark:text-sky-400">
+                      <td className="p-4 pl-6 font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">
                         {p.paymentNo || p.referenceNumber}
                       </td>
                       <td className="p-4">
                         <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{p.courseTitle}</div>
                         <div className="text-[10px] font-mono text-slate-400">SRN: {p.trainee?.srn || 'SRN-PENDING'}</div>
                       </td>
-                      <td className="p-4 font-mono font-bold text-xs text-sky-600 dark:text-sky-400">
-                        <span className="px-2 py-0.5 rounded-badge bg-sky-500/10 border border-slate-200/80 dark:border-slate-800">
+                      <td className="p-4 font-mono font-bold text-xs text-[#1F5F8B] dark:text-[#5FA8D3]">
+                        <span className="px-2 py-0.5 rounded-badge bg-[#1F5F8B]/10 border border-slate-200/80 dark:border-slate-800">
                           {p.batchCode || 'Cohort'}
                         </span>
                       </td>
                       <td className="p-4 font-mono font-bold">
                         <span className={`px-2 py-0.5 rounded-badge text-[10px] ${
                           p.method === 'GCASH'
-                            ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
+                            ? 'bg-[#007DFE]/15 text-[#007DFE] dark:text-[#4DA3FF]'
                             : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
                         }`}>
                           {p.method}
@@ -462,12 +462,12 @@ function PaymentsContent() {
         onClose={() => setCheckoutModalOpen(false)}
         disableClose={submitting}
         maxWidthClassName="max-w-md"
-        topAccentClassName="h-1.5 bg-sky-500"
+        topAccentClassName="h-1.5 bg-[#1F5F8B]"
       >
         <div className="p-4 sm:p-6 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 mb-0.5">
-              <span className="text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 px-2 py-0.2 rounded-badge">
+              <span className="text-[10px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] px-2 py-0.2 rounded-badge">
                 PayMongo Gateway
               </span>
             </div>
@@ -501,7 +501,7 @@ function PaymentsContent() {
               <Link
                 href="/enrollment"
                 onClick={() => setCheckoutModalOpen(false)}
-                className="inline-block px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm"
+                className="inline-block px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-bold text-xs shadow-sm"
               >
                 Apply for Course First →
               </Link>
@@ -530,7 +530,7 @@ function PaymentsContent() {
               <div className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 font-mono space-y-1.5">
                 <div className="flex flex-wrap justify-between items-center gap-2">
                   <span className="text-slate-400">Assigned Batch:</span>
-                  <span className="font-bold text-sky-600 dark:text-sky-400">
+                  <span className="font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">
                     {selectedEnrollment?.batchCode || 'Cohort'}
                   </span>
                 </div>
@@ -573,15 +573,15 @@ function PaymentsContent() {
                     onClick={() => setSelectedMethod('gcash')}
                     className={`p-3.5 rounded-card border transition-all cursor-pointer flex flex-col justify-between space-y-2 ${
                       selectedMethod === 'gcash'
-                        ? 'bg-blue-500/10 border-blue-500 shadow-xs'
-                        : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-blue-500/50'
+                        ? 'bg-[#007DFE]/10 border-[#007DFE] shadow-xs'
+                        : 'bg-white dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-[#007DFE]/50'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono font-extrabold text-xs text-blue-600 dark:text-blue-400">
+                      <span className="font-mono font-extrabold text-xs text-[#007DFE] dark:text-[#4DA3FF]">
                         GCash
                       </span>
-                      <Smartphone className="w-4 h-4 text-blue-500" />
+                      <Smartphone className="w-4 h-4 text-[#007DFE]" />
                     </div>
                     <span className="text-[10px] font-mono text-slate-400">
                       Instant e-wallet checkout
@@ -625,7 +625,7 @@ function PaymentsContent() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-[#1F5F8B]/20 disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <>

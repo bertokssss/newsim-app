@@ -163,7 +163,7 @@ export default function LeaveClient() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                 Instructor Availability & Leave
               </span>
             </div>
@@ -180,7 +180,7 @@ export default function LeaveClient() {
               setErrorMsg(null);
               setFileModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all active:scale-[0.98] self-start md:self-center"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all active:scale-[0.98] self-start md:self-center"
           >
             <Plus className="w-4 h-4" />
             <span>File Leave Request</span>
@@ -231,7 +231,7 @@ export default function LeaveClient() {
         </div>
 
         <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center gap-4">
-          <div className="w-10 h-10 rounded-icon bg-indigo-500/15 text-indigo-600 flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-icon bg-[#1F5F8B]/15 text-[#1F5F8B] flex items-center justify-center font-bold">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
@@ -374,7 +374,7 @@ export default function LeaveClient() {
               transition={{ duration: 0.2 }}
               className="relative w-full max-w-lg max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 rounded-modal shadow-2xl overflow-hidden z-10 flex flex-col"
             >
-              <div className="h-1.5 bg-sky-500 w-full shrink-0" />
+              <div className="h-1.5 bg-[#1F5F8B] w-full shrink-0" />
 
               <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between shrink-0">
                 <div>
@@ -471,7 +471,7 @@ export default function LeaveClient() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-5 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-md shadow-sky-500/20"
+                    className="px-5 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-bold shadow-md shadow-[#1F5F8B]/20"
                   >
                     {submitting ? 'Submitting...' : 'Submit Request'}
                   </button>

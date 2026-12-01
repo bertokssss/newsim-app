@@ -365,6 +365,7 @@ export async function GET(request: NextRequest) {
           srn: null,
           role: 'TRAINEE',
           status: 'ACTIVE',
+          mfa_enabled: false,
         },
         { onConflict: 'id' }
       )
@@ -387,6 +388,7 @@ export async function GET(request: NextRequest) {
             srn: null,
             role: 'TRAINEE',
             status: 'ACTIVE',
+            mfa_enabled: false,
           },
           { onConflict: 'id' }
         )

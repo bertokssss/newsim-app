@@ -93,7 +93,7 @@ export function TermsConditionsView({
             <ArrowLeft className="w-4 h-4" />
             {backLabel}
           </Link>
-          <Link href={privacyHref} className="text-xs text-sky-400 hover:text-sky-300 font-medium underline underline-offset-4">
+          <Link href={privacyHref} className="text-xs text-[#D8C4A5] hover:text-[#e6d6bc] font-medium underline underline-offset-4">
             Privacy Policy
           </Link>
         </div>
@@ -115,8 +115,8 @@ export function TermsConditionsView({
           </div>
         </header>
 
-        <div className="rounded-panel border border-sky-400/20 bg-sky-500/10 p-4 flex items-start gap-3 text-xs sm:text-sm text-sky-100">
-          <AlertCircle className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
+        <div className="rounded-panel border border-[#D8C4A5]/25 bg-[#1F5F8B]/15 p-4 flex items-start gap-3 text-xs sm:text-sm text-[#F7F9FC]">
+          <AlertCircle className="w-5 h-5 text-[#D8C4A5] shrink-0 mt-0.5" />
           <p>
             Acceptance of Version <strong className="font-semibold">{TERMS_VERSION}</strong> is recorded securely during trainee registration or account onboarding together with your User ID and acceptance timestamp.
           </p>

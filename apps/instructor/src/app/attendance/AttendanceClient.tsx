@@ -607,7 +607,7 @@ export default function AttendanceClient() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                 Course-Specific Quorum & Attendance
               </span>
               {isFinalized ? (
@@ -754,7 +754,7 @@ export default function AttendanceClient() {
                 <label className="block text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold">
                   3. Practical Training Date *
                 </label>
-                <span className="text-[9px] font-mono font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-1.5 py-0.5 rounded-badge border border-sky-200 dark:border-sky-800">
+                <span className="text-[9px] font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3] bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 px-1.5 py-0.5 rounded-badge border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30">
                   {practicalSessionDates.length > 0 ? `${practicalSessionDates[0].totalDays} Practical Days` : 'Full Modular (No Practical)'}
                 </span>
               </div>
@@ -762,7 +762,7 @@ export default function AttendanceClient() {
                 <select
                   value={sessionDate}
                   onChange={(e) => setSessionDate(e.target.value)}
-                  className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono font-bold cursor-pointer focus:border-sky-500"
+                  className="w-full px-3 py-2 rounded-input bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-[#F8FAFC] outline-none font-mono font-bold cursor-pointer focus:border-[#1F5F8B]"
                 >
                   {practicalSessionDates.map((p) => (
                     <option key={p.date} value={p.date}>
@@ -785,7 +785,7 @@ export default function AttendanceClient() {
                 disabled={savingAttendance || sessionLoading || isReadOnly || roster.length === 0}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-button bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-200 font-bold text-[11px] transition-all cursor-pointer disabled:opacity-50"
               >
-                <Save className="w-3.5 h-3.5 text-sky-600" />
+                <Save className="w-3.5 h-3.5 text-[#1F5F8B]" />
                 <span>{savingAttendance ? 'Saving...' : 'Save Draft'}</span>
               </button>
 
@@ -828,7 +828,7 @@ export default function AttendanceClient() {
                         onClick={() => setSessionDate(item.date)}
                         className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                           isSelected
-                            ? 'bg-sky-600 text-white shadow-xs'
+                            ? 'bg-[#1F5F8B] text-white shadow-xs'
                             : itemIsFuture
                             ? 'bg-slate-50/70 dark:bg-slate-900/40 text-slate-400 dark:text-slate-500 border border-slate-200/50 dark:border-slate-800/50 hover:text-slate-700 dark:hover:text-slate-300'
                             : 'bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:text-slate-900'
@@ -856,8 +856,8 @@ export default function AttendanceClient() {
               </span>
             </div>
           ) : (
-            <div className="p-3.5 rounded-panel bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/50 flex items-center gap-2.5 text-xs font-mono text-indigo-900 dark:text-indigo-200">
-              <AlertCircle className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <div className="p-3.5 rounded-panel bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 flex items-center gap-2.5 text-xs font-mono text-[#1F5F8B] dark:text-[#D8C4A5]">
+              <AlertCircle className="w-4 h-4 text-[#1F5F8B] dark:text-[#D8C4A5] shrink-0" />
               <span>
                 <strong>Full Modular / In-House Course — No Practical Training Date:</strong> Trainees complete modular lessons and assessments online within 3 days with no physical attendance or simulator schedule. Instructor role for this course is <strong>Academic Record Review</strong> only.
               </span>
@@ -869,7 +869,7 @@ export default function AttendanceClient() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-slate-900 dark:text-white">Recording Completion Rate:</span>
-                <span className="text-sky-600 dark:text-sky-400 font-extrabold text-sm">
+                <span className="text-[#1F5F8B] dark:text-[#5FA8D3] font-extrabold text-sm">
                   {computedStats.recordingCompletionRate}%
                 </span>
                 <span className="text-slate-400 text-[11px]">
@@ -892,7 +892,7 @@ export default function AttendanceClient() {
                   computedStats.recordingCompletionRate === 100
                     ? 'bg-emerald-500'
                     : computedStats.recordingCompletionRate > 50
-                    ? 'bg-sky-500'
+                    ? 'bg-[#1F5F8B]'
                     : 'bg-amber-500'
                 }`}
                 style={{ width: `${computedStats.recordingCompletionRate}%` }}
@@ -921,20 +921,20 @@ export default function AttendanceClient() {
                 <span className="text-base font-extrabold text-rose-700 dark:text-rose-300">{computedStats.absent}</span>
               </div>
 
-              <div className="p-2 rounded-card bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 text-center">
-                <span className="text-[10px] text-sky-600 dark:text-sky-400 uppercase block font-semibold">Excused</span>
-                <span className="text-base font-extrabold text-sky-700 dark:text-sky-300">{computedStats.excused}</span>
+              <div className="p-2 rounded-card bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 text-center">
+                <span className="text-[10px] text-[#1F5F8B] dark:text-[#5FA8D3] uppercase block font-semibold">Excused</span>
+                <span className="text-base font-extrabold text-[#1F5F8B] dark:text-[#5FA8D3]">{computedStats.excused}</span>
               </div>
 
               <div className={`p-2 rounded-card border text-center ${
                 computedStats.notMarked > 0
-                  ? 'bg-purple-50 dark:bg-sky-500/15 border-purple-200 dark:border-purple-800/60'
+                  ? 'bg-[#1F5F8B]/10 dark:bg-[#5FA8D3]/15 border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30'
                   : 'bg-slate-50 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800'
               }`}>
-                <span className={`text-[10px] uppercase block font-semibold ${computedStats.notMarked > 0 ? 'text-purple-600 dark:text-purple-400' : 'text-slate-400'}`}>
+                <span className={`text-[10px] uppercase block font-semibold ${computedStats.notMarked > 0 ? 'text-[#1F5F8B] dark:text-[#D8C4A5]' : 'text-slate-400'}`}>
                   Not Marked
                 </span>
-                <span className={`text-base font-extrabold ${computedStats.notMarked > 0 ? 'text-purple-700 dark:text-purple-300' : 'text-slate-400'}`}>
+                <span className={`text-base font-extrabold ${computedStats.notMarked > 0 ? 'text-[#1F5F8B] dark:text-[#D8C4A5]' : 'text-slate-400'}`}>
                   {computedStats.notMarked}
                 </span>
               </div>
@@ -980,7 +980,7 @@ export default function AttendanceClient() {
                 <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
                   Enrolled Course Trainees ({roster.length})
                 </h3>
-                <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 font-semibold">
+                <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 font-semibold">
                   Course Filter Applied
                 </span>
               </div>
@@ -1035,7 +1035,7 @@ export default function AttendanceClient() {
                                 name={t.name}
                                 alt={t.name || 'Trainee'}
                                 className="w-8 h-8 rounded-full"
-                                fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold"
+                                fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] text-[11px] font-bold"
                               />
                               <div className="min-w-0">
                                 <div>{t.name}</div>
@@ -1044,7 +1044,7 @@ export default function AttendanceClient() {
                             </div>
                           </td>
 
-                          <td className="py-3.5 px-4 font-mono text-sky-600 dark:text-sky-400 font-bold">
+                          <td className="py-3.5 px-4 font-mono text-[#1F5F8B] dark:text-[#5FA8D3] font-bold">
                             {t.trainee_number || 'TRN-' + t.trainee_id.slice(0, 6).toUpperCase()}
                           </td>
 
@@ -1057,7 +1057,7 @@ export default function AttendanceClient() {
                                 onClick={() => handleStatusChange(t.trainee_id, null)}
                                 className={`px-2.5 py-1.5 rounded-button text-[10px] font-extrabold transition-all cursor-pointer ${
                                   !isMarked
-                                    ? 'bg-purple-600 text-white shadow-sm ring-1 ring-purple-500'
+                                    ? 'bg-[#1F5F8B] text-white shadow-sm ring-1 ring-[#1F5F8B]'
                                     : 'text-slate-400 hover:text-slate-800 dark:hover:text-white'
                                 }`}
                                 title="Leave as Unmarked / Blank"
@@ -1072,7 +1072,7 @@ export default function AttendanceClient() {
                                 if (isSelected) {
                                   if (st === 'PRESENT') activeClass = 'bg-emerald-600 text-white shadow-sm ring-1 ring-emerald-500';
                                   else if (st === 'LATE') activeClass = 'bg-amber-600 text-white shadow-sm ring-1 ring-amber-500';
-                                  else if (st === 'EXCUSED') activeClass = 'bg-sky-600 text-white shadow-sm ring-1 ring-sky-500';
+                                  else if (st === 'EXCUSED') activeClass = 'bg-[#1F5F8B] text-white shadow-sm ring-1 ring-[#1F5F8B]';
                                   else if (st === 'ABSENT') activeClass = 'bg-rose-600 text-white shadow-sm ring-1 ring-rose-500';
                                 } else {
                                   activeClass = 'text-slate-400 hover:text-slate-800 dark:hover:text-white';
@@ -1143,7 +1143,7 @@ export default function AttendanceClient() {
                   onClick={() => setHistoryStatusFilter(st)}
                   className={`px-3 py-1.5 rounded-button font-bold uppercase transition-all cursor-pointer ${
                     historyStatusFilter === st
-                      ? 'bg-sky-600 text-white shadow-sm'
+                      ? 'bg-[#1F5F8B] text-white shadow-sm'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -1198,7 +1198,7 @@ export default function AttendanceClient() {
                       let badgeClass = '';
                       if (h.status === 'PRESENT') badgeClass = 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30';
                       else if (h.status === 'LATE') badgeClass = 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30';
-                      else if (h.status === 'EXCUSED') badgeClass = 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30';
+                      else if (h.status === 'EXCUSED') badgeClass = 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border-[#1F5F8B]/30';
                       else if (h.status === 'ABSENT') badgeClass = 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30';
 
                       return (
@@ -1216,7 +1216,7 @@ export default function AttendanceClient() {
                                 name={h.traineeName}
                                 alt={h.traineeName || 'Trainee'}
                                 className="w-7 h-7 rounded-full"
-                                fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
+                                fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] text-[10px] font-bold"
                               />
                               <span>{h.traineeName}</span>
                             </div>

@@ -50,7 +50,7 @@ function SuccessContent() {
 
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3 p-4 text-center">
-      <Loader2 className="w-7 h-7 text-sky-500 animate-spin" />
+      <Loader2 className="w-7 h-7 text-[#1F5F8B] animate-spin" />
       <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
         Confirming payment and returning to Payments...
       </p>

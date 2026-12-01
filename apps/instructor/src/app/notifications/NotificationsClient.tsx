@@ -92,14 +92,14 @@ export default function NotificationsClient() {
     switch (category) {
       case 'SCHEDULE':
       case 'BATCH':
-        return 'bg-indigo-50 text-indigo-700 dark:bg-sky-500/15 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800';
+        return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#5FA8D3]/15 dark:text-[#D8C4A5] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
       case 'ATTENDANCE':
         return 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800';
       case 'ASSESSMENT':
       case 'PRACTICAL':
-        return 'bg-purple-50 text-purple-700 dark:bg-sky-500/15 dark:text-purple-300 border-purple-200 dark:border-purple-800';
+        return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#5FA8D3]/15 dark:text-[#D8C4A5] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
       case 'PROGRESS':
-        return 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+        return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
       case 'CERTIFICATION':
         return 'bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 border-teal-200 dark:border-teal-800';
       case 'SECURITY':
@@ -117,7 +117,7 @@ export default function NotificationsClient() {
     if (priority === 'MEDIUM' || severity === 'WARNING') {
       return 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800';
     }
-    return 'bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300 border-sky-200 dark:border-sky-800';
+    return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
   };
 
   return (
@@ -132,7 +132,7 @@ export default function NotificationsClient() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+              <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                 Instruction Dispatch
               </span>
             </div>
@@ -147,7 +147,7 @@ export default function NotificationsClient() {
           {unreadCount > 0 && (
             <button
               onClick={handleMarkAllRead}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-sky-500/20 transition-all active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all active:scale-[0.98] cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Mark All as Read ({unreadCount})</span>
@@ -165,7 +165,7 @@ export default function NotificationsClient() {
               onClick={() => setSeverityFilter(sev)}
               className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase transition-all cursor-pointer ${
                 severityFilter === sev
-                  ? 'bg-sky-600 text-white shadow-sm'
+                  ? 'bg-[#1F5F8B] text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -222,7 +222,7 @@ export default function NotificationsClient() {
               className={`p-5 rounded-card border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                 n.isRead
                   ? 'bg-white/60 dark:bg-[#0E1B2A] border-slate-200/80 dark:border-slate-800 opacity-80'
-                  : 'bg-white dark:bg-[#0E1B2A] border-sky-500/20 shadow-sm ring-1 ring-sky-500/10'
+                  : 'bg-white dark:bg-[#0E1B2A] border-[#1F5F8B]/20 shadow-sm ring-1 ring-[#1F5F8B]/10'
               }`}
             >
               <div className="flex items-start gap-4 flex-1 min-w-0">
@@ -232,7 +232,7 @@ export default function NotificationsClient() {
                       ? 'bg-gradient-to-br from-rose-500 to-red-600'
                       : n.severity === 'WARNING' || n.priority === 'MEDIUM'
                       ? 'bg-gradient-to-br from-amber-500 to-orange-600'
-                      : 'bg-sky-600'
+                      : 'bg-[#1F5F8B]'
                   }`}
                 >
                   <Bell className="w-5 h-5" />
@@ -253,7 +253,7 @@ export default function NotificationsClient() {
                       </span>
                     )}
                     {!n.isRead && (
-                      <span className="w-2 h-2 rounded-full bg-sky-600 animate-pulse" title="Unread" />
+                      <span className="w-2 h-2 rounded-full bg-[#1F5F8B] animate-pulse" title="Unread" />
                     )}
                   </div>
                   <p className="text-xs text-slate-600 dark:text-[#CBD5E1] mt-1 max-w-2xl leading-relaxed">
@@ -269,7 +269,7 @@ export default function NotificationsClient() {
                 {n.link && (
                   <Link
                     href={n.link}
-                    className="px-3 py-1.5 rounded-button bg-slate-100 dark:bg-slate-800 hover:bg-sky-600 hover:text-white text-xs font-mono font-bold transition-colors inline-flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-button bg-slate-100 dark:bg-slate-800 hover:bg-[#1F5F8B] hover:text-white text-xs font-mono font-bold transition-colors inline-flex items-center gap-1.5"
                   >
                     <span>Open</span>
                     <ExternalLink className="w-3.5 h-3.5" />

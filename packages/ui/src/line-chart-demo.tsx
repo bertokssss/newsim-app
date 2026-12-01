@@ -30,11 +30,11 @@ const chartData = [
 const chartConfig = {
   desktop: {
     label: "Desktop",
-    color: "#0ea5e9",
+    color: "#1F5F8B",
   },
   mobile: {
     label: "Mobile",
-    color: "#38bdf8",
+    color: "#5FA8D3",
   },
 } satisfies ChartConfig;
 
@@ -79,7 +79,7 @@ export default function GlowingLineChart() {
             <Line
               dataKey="desktop"
               type="bump"
-              stroke="#0ea5e9"
+              stroke="#1F5F8B"
               dot={false}
               strokeWidth={3}
               filter="url(#rainbow-line-glow)"
@@ -87,7 +87,7 @@ export default function GlowingLineChart() {
             <Line
               dataKey="mobile"
               type="bump"
-              stroke="#38bdf8"
+              stroke="#5FA8D3"
               dot={false}
               strokeWidth={3}
               filter="url(#rainbow-line-glow)"

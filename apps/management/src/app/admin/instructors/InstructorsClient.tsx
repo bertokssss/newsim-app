@@ -137,7 +137,7 @@ export default function InstructorsClient() {
                       lastName={ins.lastName}
                       alt={`${ins.firstName || ''} ${ins.lastName || ''}`.trim() || 'Instructor'}
                       className="w-12 h-12 rounded-full shadow-md shadow-emerald-500/25 shrink-0"
-                      fallbackClassName="bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 text-white font-bold font-mono text-sm"
+                      fallbackClassName="bg-gradient-to-br from-emerald-500 via-teal-500 to-[#1F5F8B] text-white font-bold font-mono text-sm"
                     />
                     <div>
                       <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-[#F8FAFC] font-heading">

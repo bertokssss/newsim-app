@@ -400,7 +400,7 @@ export function OtpInput({
                     : success
                       ? "border-emerald-500 bg-white dark:border-emerald-400 dark:bg-slate-900"
                       : active
-                        ? "border-sky-500 bg-white dark:border-sky-400 dark:bg-slate-900"
+                        ? "border-[#1F5F8B] bg-white dark:border-[#D8C4A5] dark:bg-[#0E1B2A]"
                         : char
                           ? "border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900"
                           : "border-slate-200 bg-slate-50 shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)] dark:border-slate-800 dark:bg-slate-900/60 dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.45)]"

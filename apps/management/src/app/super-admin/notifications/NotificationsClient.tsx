@@ -79,7 +79,7 @@ export default function NotificationsClient() {
       case 'ACCOUNT':
         return 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800';
       case 'SYSTEM':
-        return 'bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300 border-sky-200 dark:border-sky-800';
+        return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
       default:
         return 'bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700';
     }
@@ -98,7 +98,7 @@ export default function NotificationsClient() {
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
             <span>Executive System Notifications</span>
-            <span className="inline-block px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80">
+            <span className="inline-block px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-[#1F5F8B]/10 text-[#1F5F8B] border border-[#1F5F8B]/20 dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] dark:border-[#5FA8D3]/30">
               DISPATCH
             </span>
           </h1>
@@ -133,7 +133,7 @@ export default function NotificationsClient() {
       >
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1">
-            <Filter className="w-3.5 h-3.5 text-sky-500" /> Filters:
+            <Filter className="w-3.5 h-3.5 text-[#1F5F8B]" /> Filters:
           </span>
           <select
             value={severityFilter}
@@ -141,7 +141,7 @@ export default function NotificationsClient() {
               setSeverityFilter(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-1.5 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            className="px-3 py-1.5 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-[#1F5F8B] font-mono cursor-pointer"
           >
             <option value="ALL">All Severities</option>
             <option value="CRITICAL">CRITICAL</option>
@@ -155,7 +155,7 @@ export default function NotificationsClient() {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-1.5 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            className="px-3 py-1.5 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-[#1F5F8B] font-mono cursor-pointer"
           >
             <option value="ALL">All Status</option>
             <option value="UNREAD">Unread Only</option>
@@ -168,7 +168,7 @@ export default function NotificationsClient() {
               setCategoryFilter(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-1.5 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-sky-500 font-mono cursor-pointer"
+            className="px-3 py-1.5 text-xs rounded-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 outline-none focus:border-[#1F5F8B] font-mono cursor-pointer"
           >
             <option value="ALL">All Categories</option>
             <option value="SECURITY">Security</option>
@@ -177,7 +177,7 @@ export default function NotificationsClient() {
           </select>
         </div>
 
-        <div className="text-xs font-mono text-sky-600 dark:text-sky-400 font-semibold">
+        <div className="text-xs font-mono text-[#1F5F8B] dark:text-[#5FA8D3] font-semibold">
           {unreadCount} unread / {notifications.length} total
         </div>
       </motion.div>
@@ -211,7 +211,7 @@ export default function NotificationsClient() {
               transition={{ duration: 0.3, delay: idx * 0.04, ease: easeCurve }}
               className={`p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
                 !n.isRead
-                  ? 'bg-sky-50/40 dark:bg-sky-950/20 hover:bg-sky-50/60 dark:hover:bg-sky-950/30'
+                  ? 'bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 hover:bg-[#1F5F8B]/10 dark:hover:bg-[#1F5F8B]/20'
                   : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40'
               }`}
             >
@@ -222,7 +222,7 @@ export default function NotificationsClient() {
                       ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 border border-rose-200 dark:border-rose-900/80'
                       : n.severity === 'WARNING'
                       ? 'bg-amber-50 text-amber-600 dark:bg-amber-950/40 dark:text-amber-400 border border-amber-200 dark:border-amber-800/80'
-                      : 'bg-sky-50 text-sky-600 dark:bg-sky-950/40 dark:text-sky-400 border border-sky-200 dark:border-sky-800/80'
+                      : 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30'
                   }`}
                 >
                   {n.severity === 'CRITICAL' && <AlertTriangle className="w-4 h-4" />}
@@ -244,13 +244,13 @@ export default function NotificationsClient() {
                           ? 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-900/80'
                           : n.severity === 'WARNING'
                           ? 'bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800/80'
-                          : 'bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80'
+                          : 'bg-[#1F5F8B]/10 text-[#1F5F8B] border border-[#1F5F8B]/20 dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] dark:border-[#5FA8D3]/30'
                       }`}
                     >
                       {n.priority || n.severity}
                     </span>
                     {!n.isRead && (
-                      <span className="w-2 h-2 rounded-full bg-sky-500" title="Unread" />
+                      <span className="w-2 h-2 rounded-full bg-[#1F5F8B]" title="Unread" />
                     )}
                   </div>
 
@@ -267,7 +267,7 @@ export default function NotificationsClient() {
                 {n.link && (
                   <Link href={n.link}>
                     <Button variant="secondary" size="sm" className="h-8 text-xs cursor-pointer border-slate-200 dark:border-slate-800">
-                      <ExternalLink className="w-3.5 h-3.5 mr-1 text-sky-500" />
+                      <ExternalLink className="w-3.5 h-3.5 mr-1 text-[#1F5F8B]" />
                       Investigate
                     </Button>
                   </Link>

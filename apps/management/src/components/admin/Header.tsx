@@ -161,7 +161,7 @@ export function Header({
     : 'AD';
 
   return (
-    <header className="sticky top-0 z-30 h-16 pt-[env(safe-area-inset-top,0px)] bg-white/90 dark:bg-[#07111C]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1C3147] px-3 sm:px-6 flex items-center justify-between transition-colors duration-200 shadow-xs relative select-none">
+    <header className="sticky top-0 z-30 h-16 pt-[env(safe-area-inset-top,0px)] bg-white/95 dark:bg-[#07111C]/95 backdrop-blur-md border-b border-[#07111C]/10 dark:border-white/[0.08] before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:bg-gradient-to-r before:from-[#07111C] before:via-[#1F5F8B] before:to-[#D8C4A5] px-3 sm:px-6 flex items-center justify-between transition-colors duration-200 shadow-xs relative select-none">
       {/* Left: Mobile Toggle, Brand & Quick Search */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
@@ -179,7 +179,7 @@ export function Header({
         {/* Global Search Trigger Bar */}
         <button
           onClick={onOpenSearch}
-          className="flex items-center gap-2 px-3 py-2 rounded-search bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600 transition-all w-auto sm:w-72 md:w-80 text-left group shadow-xs min-h-[38px] cursor-pointer"
+          className="flex items-center gap-2 px-3 py-2 rounded-search bg-[#F7F9FC] dark:bg-[#0E1B2A] border border-[#D9E2EC] dark:border-white/[0.1] text-xs text-[#4A5568] dark:text-[#B8C4CF] hover:text-[#07111C] dark:hover:text-white hover:border-[#1F5F8B]/50 dark:hover:border-[#D8C4A5]/40 transition-all w-auto sm:w-72 md:w-80 text-left group shadow-xs min-h-[38px] cursor-pointer"
         >
           <Search className="w-4 h-4 text-slate-400 group-hover:text-[#1F5F8B] dark:group-hover:text-[#D8C4A5] transition-colors shrink-0" />
           <span className="hidden sm:inline truncate">Search trainees, courses, schedules...</span>

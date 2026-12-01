@@ -305,7 +305,7 @@ export default function TraineesClient() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-badge text-xs font-mono font-medium bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/80">
+              <span className="px-2.5 py-0.5 rounded-badge text-xs font-mono font-medium bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30">
                 Seafarer Database
               </span>
             </div>
@@ -320,7 +320,7 @@ export default function TraineesClient() {
           <div className="flex items-center gap-3">
             <button
               onClick={openCreateModal}
-              className="h-9 px-4 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+              className="h-9 px-4 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>Create Trainee Account</span>
@@ -342,7 +342,7 @@ export default function TraineesClient() {
               setPagination((prev) => ({ ...prev, page: 1 }));
             }}
             placeholder="Search by name, SRN, email, rank..."
-            className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-2xs transition-colors"
+            className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-[#1F5F8B] focus:ring-2 focus:ring-[#1F5F8B]/20 shadow-2xs transition-colors"
           />
         </div>
 
@@ -357,7 +357,7 @@ export default function TraineesClient() {
               }}
               className={`px-3 py-1.5 rounded-button text-xs font-mono font-medium uppercase whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === status
-                  ? 'bg-sky-600 text-white shadow-2xs font-semibold'
+                  ? 'bg-[#1F5F8B] text-white shadow-2xs font-semibold'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -415,8 +415,8 @@ export default function TraineesClient() {
                           firstName={trainee.firstName}
                           lastName={trainee.lastName}
                           alt={`${trainee.firstName || ''} ${trainee.lastName || ''}`.trim() || 'Trainee'}
-                          className="w-8 h-8 rounded-full border border-sky-200 dark:border-sky-800/80 shadow-2xs"
-                          fallbackClassName="bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 font-semibold text-xs font-mono"
+                          className="w-8 h-8 rounded-full border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 shadow-2xs"
+                          fallbackClassName="bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] font-semibold text-xs font-mono"
                         />
                         <div>
                           <div className="font-semibold text-slate-900 dark:text-white">
@@ -582,7 +582,7 @@ export default function TraineesClient() {
                     lastName={selectedTrainee.lastName}
                     alt={`${selectedTrainee.firstName || ''} ${selectedTrainee.lastName || ''}`.trim() || 'Trainee'}
                     className="w-10 h-10 rounded-full shadow-md"
-                    fallbackClassName="bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-mono font-bold"
+                    fallbackClassName="bg-gradient-to-br from-[#1F5F8B] to-[#5FA8D3] text-white font-mono font-bold"
                   />
                   <div>
                     <h2 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">
@@ -614,7 +614,7 @@ export default function TraineesClient() {
                     onClick={() => setActiveTab(tab.id as any)}
                     className={`py-3 border-b-2 font-bold transition-all ${
                       activeTab === tab.id
-                        ? 'border-sky-500 text-sky-600 dark:text-sky-400'
+                        ? 'border-[#1F5F8B] text-[#1F5F8B] dark:text-[#5FA8D3]'
                         : 'border-transparent text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
                     }`}
                   >
@@ -631,25 +631,25 @@ export default function TraineesClient() {
                       <div>
                         <span className="text-[10px] font-mono uppercase text-slate-400">Email</span>
                         <div className="font-semibold text-slate-900 dark:text-[#F8FAFC] flex items-center gap-1 mt-0.5">
-                          <Mail className="w-3.5 h-3.5 text-sky-500" /> {selectedTrainee.email}
+                          <Mail className="w-3.5 h-3.5 text-[#1F5F8B]" /> {selectedTrainee.email}
                         </div>
                       </div>
                       <div>
                         <span className="text-[10px] font-mono uppercase text-slate-400">Phone</span>
                         <div className="font-semibold text-slate-900 dark:text-[#F8FAFC] flex items-center gap-1 mt-0.5">
-                          <Phone className="w-3.5 h-3.5 text-sky-500" /> {selectedTrainee.phone}
+                          <Phone className="w-3.5 h-3.5 text-[#1F5F8B]" /> {selectedTrainee.phone}
                         </div>
                       </div>
                       <div>
                         <span className="text-[10px] font-mono uppercase text-slate-400">Vessel Type</span>
                         <div className="font-semibold text-slate-900 dark:text-[#F8FAFC] flex items-center gap-1 mt-0.5">
-                          <Ship className="w-3.5 h-3.5 text-indigo-500" /> {selectedTrainee.vesselType}
+                          <Ship className="w-3.5 h-3.5 text-[#1F5F8B]" /> {selectedTrainee.vesselType}
                         </div>
                       </div>
                       <div>
                         <span className="text-[10px] font-mono uppercase text-slate-400">Primary Campus</span>
                         <div className="font-semibold text-slate-900 dark:text-[#F8FAFC] flex items-center gap-1 mt-0.5">
-                          <MapPin className="w-3.5 h-3.5 text-indigo-500" /> {selectedTrainee.centerName}
+                          <MapPin className="w-3.5 h-3.5 text-[#1F5F8B]" /> {selectedTrainee.centerName}
                         </div>
                       </div>
                     </div>
@@ -664,7 +664,7 @@ export default function TraineesClient() {
                               setSrnInputValue(selectedTrainee.srn || '');
                               setEditingSrn(true);
                             }}
-                            className="text-[10px] font-mono font-bold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer"
+                            className="text-[10px] font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3] hover:underline cursor-pointer"
                           >
                             Edit SRN
                           </button>
@@ -678,7 +678,7 @@ export default function TraineesClient() {
                             value={srnInputValue}
                             onChange={(e) => setSrnInputValue(e.target.value)}
                             placeholder="Enter 10-digit SRN"
-                            className="flex-1 px-2.5 py-1.5 rounded-input bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs text-slate-900 dark:text-white outline-none focus:border-sky-500"
+                            className="flex-1 px-2.5 py-1.5 rounded-input bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-xs text-slate-900 dark:text-white outline-none focus:border-[#1F5F8B]"
                           />
                           <button
                             type="button"
@@ -706,7 +706,7 @@ export default function TraineesClient() {
                                 setSavingAdminSrn(false);
                               }
                             }}
-                            className="px-3 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-mono font-bold text-xs disabled:opacity-50 cursor-pointer"
+                            className="px-3 py-1.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-mono font-bold text-xs disabled:opacity-50 cursor-pointer"
                           >
                             {savingAdminSrn ? 'Saving...' : 'Save'}
                           </button>
@@ -721,7 +721,7 @@ export default function TraineesClient() {
                         </div>
                       ) : (
                         <div className="font-semibold text-slate-900 dark:text-[#F8FAFC] font-mono text-xs flex items-center gap-1.5 mt-0.5">
-                          <span className="px-2 py-0.5 rounded-badge bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                          <span className="px-2 py-0.5 rounded-badge bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                             {selectedTrainee.srn || 'SRN Not Assigned'}
                           </span>
                         </div>
@@ -737,7 +737,7 @@ export default function TraineesClient() {
                             onClick={() => handleStatusChange(selectedTrainee.id, st)}
                             className={`px-3 py-1.5 rounded-button font-mono text-[11px] font-bold ${
                               selectedTrainee.status === st
-                                ? 'bg-gradient-to-r from-sky-500 to-indigo-500 text-white shadow-sm'
+                                ? 'bg-gradient-to-r from-[#1F5F8B] to-[#5FA8D3] text-white shadow-sm'
                                 : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1]'
                             }`}
                           >
@@ -826,14 +826,14 @@ export default function TraineesClient() {
                         <div key={e.id} className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 space-y-1.5">
                           <div className="flex items-center justify-between gap-2">
                             <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{e.courseTitle}</div>
-                            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/15 text-sky-600 border border-sky-500/30">
+                            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-[#1F5F8B]/15 text-[#1F5F8B] border border-[#1F5F8B]/30">
                               {e.status}
                             </span>
                           </div>
                           <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-slate-500">
                             <span>{e.enrollmentNo}</span>
                             <span>•</span>
-                            <span className="px-1.5 py-0.5 rounded-badge bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold">
+                            <span className="px-1.5 py-0.5 rounded-badge bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] font-bold">
                               {e.courseCategory || 'MODULAR + PRACTICAL'}
                             </span>
                             <span>•</span>
@@ -894,7 +894,7 @@ export default function TraineesClient() {
                                 Theory: {g.moduleScore}% • Practical: {g.practicalScore}% • Attendance: {g.attendanceScore}%
                               </div>
                             </div>
-                            <span className="px-2.5 py-1 rounded-badge text-[10px] font-mono font-bold bg-sky-500/15 text-sky-600 border border-sky-500/30">
+                            <span className="px-2.5 py-1 rounded-badge text-[10px] font-mono font-bold bg-[#1F5F8B]/15 text-[#1F5F8B] border border-[#1F5F8B]/30">
                               Final: {g.finalScore}% ({g.status})
                             </span>
                           </div>
@@ -915,7 +915,7 @@ export default function TraineesClient() {
                             <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{a.courseTitle}</div>
                             <div className="text-[11px] text-slate-400 font-mono">{a.date} • {a.sessionCode} ({a.room})</div>
                           </div>
-                          <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold ${a.status === 'PRESENT' ? 'bg-sky-500/15 text-sky-600' : 'bg-amber-500/15 text-amber-600'}`}>
+                          <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold ${a.status === 'PRESENT' ? 'bg-[#1F5F8B]/15 text-[#1F5F8B]' : 'bg-amber-500/15 text-amber-600'}`}>
                             {a.status}
                           </span>
                         </div>
@@ -938,7 +938,7 @@ export default function TraineesClient() {
                             ? 'bg-amber-500/15 text-amber-600 border-amber-500/30'
                             : vStatus === 'EXPIRED'
                             ? 'bg-rose-500/15 text-rose-600 border-rose-500/30'
-                            : 'bg-sky-500/15 text-sky-600 border-sky-500/30';
+                            : 'bg-[#1F5F8B]/15 text-[#1F5F8B] border-[#1F5F8B]/30';
                         return (
                           <div key={c.id} className="p-3.5 rounded-card bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between">
                             <div>
@@ -989,13 +989,13 @@ export default function TraineesClient() {
 
               {/* Step indicator */}
               <div className="shrink-0 flex items-center gap-2 mb-8 mt-10 pr-12 sm:pr-14">
-                <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'form' ? 'text-sky-600 dark:text-sky-400' : 'text-slate-400'}`}>
-                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'form' ? 'bg-sky-500 text-white' : createStep === 'review' || createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>1</span>
+                <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'form' ? 'text-[#1F5F8B] dark:text-[#5FA8D3]' : 'text-slate-400'}`}>
+                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'form' ? 'bg-[#1F5F8B] text-white' : createStep === 'review' || createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>1</span>
                   Information
                 </div>
                 <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
-                <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'review' ? 'text-sky-600 dark:text-sky-400' : createStep === 'success' ? 'text-emerald-500' : 'text-slate-400'}`}>
-                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'review' ? 'bg-sky-500 text-white' : createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>2</span>
+                <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'review' ? 'text-[#1F5F8B] dark:text-[#5FA8D3]' : createStep === 'success' ? 'text-emerald-500' : 'text-slate-400'}`}>
+                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'review' ? 'bg-[#1F5F8B] text-white' : createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>2</span>
                   Review
                 </div>
                 <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
@@ -1010,7 +1010,7 @@ export default function TraineesClient() {
                 <form onSubmit={handleContinueToReview} className="flex flex-col flex-1 overflow-hidden">
                   <div ref={formScrollRef} className="flex-1 overflow-y-auto pr-1 space-y-5">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-icon bg-sky-500/10 dark:bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
+                      <div className="w-10 h-10 rounded-icon bg-[#1F5F8B]/10 dark:bg-[#5FA8D3]/20 border border-[#5FA8D3]/30 flex items-center justify-center text-[#1F5F8B] dark:text-[#5FA8D3] shrink-0">
                         <UserPlus className="w-5 h-5" />
                       </div>
                       <div>
@@ -1071,7 +1071,7 @@ export default function TraineesClient() {
                           required
                           autoComplete="new-password"
                           rightAction={
-                            <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-slate-400 hover:text-sky-500 cursor-pointer mr-2">
+                            <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-slate-400 hover:text-[#1F5F8B] cursor-pointer mr-2">
                               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                             </button>
                           }
@@ -1092,7 +1092,7 @@ export default function TraineesClient() {
                           required
                           autoComplete="new-password"
                           rightAction={
-                            <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="text-slate-400 hover:text-sky-500 cursor-pointer mr-2">
+                            <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="text-slate-400 hover:text-[#1F5F8B] cursor-pointer mr-2">
                               {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                             </button>
                           }
@@ -1139,7 +1139,7 @@ export default function TraineesClient() {
                 <div className="flex flex-col flex-1 overflow-hidden">
                   <div className="flex-1 overflow-y-auto pr-1 space-y-4">
                     <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-icon bg-indigo-500/10 dark:bg-sky-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
+                      <div className="w-10 h-10 rounded-icon bg-[#1F5F8B]/10 dark:bg-[#5FA8D3]/15 border border-[#5FA8D3]/30 flex items-center justify-center text-[#1F5F8B] dark:text-[#D8C4A5] shrink-0">
                         <Shield className="w-5 h-5" />
                       </div>
                       <div>
@@ -1166,7 +1166,7 @@ export default function TraineesClient() {
                         <div key={label} className="flex justify-between items-center px-4 py-3">
                           <span className="text-[11px] text-slate-500 dark:text-[#CBD5E1] font-mono uppercase">{label}</span>
                           <span className={`text-sm font-bold ${
-                            label === 'Role' ? 'text-sky-600 dark:text-sky-400' :
+                            label === 'Role' ? 'text-[#1F5F8B] dark:text-[#5FA8D3]' :
                             label === 'Initial Status' ? 'text-amber-600 dark:text-amber-400' :
                             'text-slate-900 dark:text-[#F7F9FC]'
                           }`}>{value}</span>
@@ -1174,7 +1174,7 @@ export default function TraineesClient() {
                       ))}
                     </div>
 
-                    <div className="p-3 rounded-panel bg-sky-500/10 border border-sky-400/30 text-sky-700 dark:text-sky-300 text-xs">
+                    <div className="p-3 rounded-panel bg-[#1F5F8B]/10 border border-[#5FA8D3]/30 text-[#1F5F8B] dark:text-[#5FA8D3] text-xs">
                       <Mail className="w-3.5 h-3.5 inline mr-1.5" />
                       An invitation email with a <strong>"Confirm Account"</strong> button will be sent to <strong>{formData.email}</strong>. The account will automatically activate once the email is verified.
                     </div>

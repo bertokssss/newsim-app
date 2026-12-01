@@ -96,7 +96,7 @@ export default function MyCoursesClient() {
       >
         <div className="relative z-10 space-y-2 max-w-2xl">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
               Curriculum & Roster
             </span>
           </div>
@@ -119,7 +119,7 @@ export default function MyCoursesClient() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by course code, title, category..."
-              className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-sky-500 transition-colors"
+              className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-[#1F5F8B] transition-colors"
             />
           </div>
 
@@ -130,7 +130,7 @@ export default function MyCoursesClient() {
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
                   statusFilter === st
-                    ? 'bg-sky-600 text-white shadow-sm'
+                    ? 'bg-[#1F5F8B] text-white shadow-sm'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -153,7 +153,7 @@ export default function MyCoursesClient() {
               onClick={() => setCategoryFilter(cat.id)}
               className={`px-3 py-1 rounded-button text-[11px] font-semibold transition-all ${
                 categoryFilter === cat.id
-                  ? 'bg-slate-900 text-white dark:bg-sky-600'
+                  ? 'bg-slate-900 text-white dark:bg-[#1F5F8B]'
                   : 'bg-slate-100 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'
               }`}
             >
@@ -182,11 +182,11 @@ export default function MyCoursesClient() {
               viewport={{ once: true }}
               transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.04 }}
               whileHover={{ y: -2 }}
-              className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
+              className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-[#1F5F8B]/20 transition-all flex flex-col justify-between relative overflow-hidden"
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                  <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                     {c.code}
                   </span>
                   <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
@@ -225,7 +225,7 @@ export default function MyCoursesClient() {
                   </span>
                   <span className={`inline-block w-fit px-2 py-0.5 rounded-badge text-[9px] font-mono font-bold border ${
                     String(c.category || '').toLowerCase().includes('in-house')
-                      ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20'
+                      ? 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border-[#1F5F8B]/20'
                       : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                   }`}>
                     {String(c.category || '').toLowerCase().includes('in-house')
@@ -235,7 +235,7 @@ export default function MyCoursesClient() {
                 </div>
                 <button
                   onClick={() => handleOpenDetails(c)}
-                  className="px-3 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-mono text-[11px] font-bold shadow-md shadow-sky-500/20 transition-all"
+                  className="px-3 py-1.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-mono text-[11px] font-bold shadow-md shadow-[#1F5F8B]/20 transition-all"
                 >
                   Inspect Syllabus →
                 </button>
@@ -271,7 +271,7 @@ export default function MyCoursesClient() {
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                    <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3]">
                       {selectedCourse.code}
                     </span>
                     <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">
@@ -341,7 +341,7 @@ export default function MyCoursesClient() {
                         <div key={mod.id || mIdx} className="p-3 rounded-panel bg-slate-50 dark:bg-slate-800 border border-slate-200/50 dark:border-slate-800 flex items-start justify-between gap-3">
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                              <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3]">
                                 Module {mod.sort_order || mIdx + 1}
                               </span>
                               <h4 className="font-bold text-xs text-slate-900 dark:text-[#F8FAFC]">{mod.title}</h4>
@@ -370,7 +370,7 @@ export default function MyCoursesClient() {
                             <div className="font-bold text-slate-900 dark:text-[#F8FAFC]">{m.title}</div>
                             <div className="text-[10px] text-slate-400 font-mono">{m.moduleName} • {m.fileSize}</div>
                           </div>
-                          <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                          <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3]">
                             {m.fileType}
                           </span>
                         </div>

@@ -343,14 +343,14 @@ export function GlobalSearchModal({
               {/* Instructors Section (Supabase) */}
               {results.instructors.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[10px] font-mono uppercase font-bold text-cyan-600 dark:text-cyan-400 px-2 flex items-center gap-1.5">
+                  <div className="text-[10px] font-mono uppercase font-bold text-[#1F5F8B] dark:text-[#5FA8D3] px-2 flex items-center gap-1.5">
                     <UserCheck className="w-3.5 h-3.5" /> Instructors ({results.instructors.length})
                   </div>
                   {results.instructors.map((i) => (
                     <div
                       key={i.id}
                       onClick={() => handleNavigate(i.link)}
-                      className="p-2.5 rounded-navigation hover:bg-slate-50 dark:hover:bg-white/5 flex items-center justify-between cursor-pointer text-xs group transition-colors border border-transparent hover:border-cyan-500/30"
+                      className="p-2.5 rounded-navigation hover:bg-slate-50 dark:hover:bg-white/5 flex items-center justify-between cursor-pointer text-xs group transition-colors border border-transparent hover:border-[#1F5F8B]/30"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <UserAvatar
@@ -358,10 +358,10 @@ export function GlobalSearchModal({
                           name={i.title}
                           alt={i.title || 'Instructor'}
                           className="w-8 h-8 rounded-full"
-                          fallbackClassName="bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 text-[10px] font-bold"
+                          fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] text-[10px] font-bold"
                         />
                         <div className="min-w-0">
-                          <div className="font-bold text-slate-900 dark:text-[#F8FAFC] group-hover:text-cyan-500 transition-colors truncate">
+                          <div className="font-bold text-slate-900 dark:text-[#F8FAFC] group-hover:text-[#1F5F8B] transition-colors truncate">
                             {i.title}
                           </div>
                           <div className="text-[11px] text-slate-400 font-mono truncate">{i.subtitle}</div>
@@ -376,17 +376,17 @@ export function GlobalSearchModal({
               {/* Schedules Section (Supabase) */}
               {results.schedules.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[10px] font-mono uppercase font-bold text-indigo-600 dark:text-indigo-400 px-2 flex items-center gap-1.5">
+                  <div className="text-[10px] font-mono uppercase font-bold text-[#1F5F8B] dark:text-[#D8C4A5] px-2 flex items-center gap-1.5">
                     <CalendarDays className="w-3.5 h-3.5" /> Class Schedules ({results.schedules.length})
                   </div>
                   {results.schedules.map((s) => (
                     <div
                       key={s.id}
                       onClick={() => handleNavigate(s.link)}
-                      className="p-2.5 rounded-navigation hover:bg-slate-50 dark:hover:bg-white/5 flex items-center justify-between cursor-pointer text-xs group transition-colors border border-transparent hover:border-indigo-500/30"
+                      className="p-2.5 rounded-navigation hover:bg-slate-50 dark:hover:bg-white/5 flex items-center justify-between cursor-pointer text-xs group transition-colors border border-transparent hover:border-[#1F5F8B]/30"
                     >
                       <div>
-                        <div className="font-bold text-slate-900 dark:text-[#F8FAFC] group-hover:text-indigo-500 transition-colors">
+                        <div className="font-bold text-slate-900 dark:text-[#F8FAFC] group-hover:text-[#1F5F8B] transition-colors">
                           {s.title}
                         </div>
                         <div className="text-[11px] text-slate-400 font-mono">{s.subtitle}</div>

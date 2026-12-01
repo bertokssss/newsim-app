@@ -114,7 +114,7 @@ export default function SchedulesClient() {
       >
         <div className="relative z-10 space-y-2 max-w-2xl">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
               Timetable & Rooms
             </span>
           </div>
@@ -136,7 +136,7 @@ export default function SchedulesClient() {
               onClick={() => setFilterMode('UPCOMING')}
               className={`px-3 py-1.5 rounded-button transition-all cursor-pointer ${
                 filterMode === 'UPCOMING'
-                  ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#0E1B2A] text-[#1F5F8B] dark:text-[#5FA8D3] shadow-xs'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -168,7 +168,7 @@ export default function SchedulesClient() {
                 onClick={() => setViewMode(mode.id as any)}
                 className={`px-3 py-1.5 rounded-button font-semibold uppercase transition-all cursor-pointer ${
                   viewMode === mode.id
-                    ? 'bg-sky-600 text-white shadow-xs'
+                    ? 'bg-[#1F5F8B] text-white shadow-xs'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -207,7 +207,7 @@ export default function SchedulesClient() {
             {filterMode === 'UPCOMING' && schedules.length > 0 && (
               <button
                 onClick={() => setFilterMode('ALL')}
-                className="px-3 py-1.5 rounded-button bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 font-bold border border-sky-500/30 hover:bg-sky-600 hover:text-white transition-all cursor-pointer"
+                className="px-3 py-1.5 rounded-button bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] font-bold border border-[#1F5F8B]/30 hover:bg-[#1F5F8B] hover:text-white transition-all cursor-pointer"
               >
                 View Full Historical Schedule ({schedules.length}) →
               </button>
@@ -226,18 +226,18 @@ export default function SchedulesClient() {
                 key={s.id}
                 variants={cascadeItem}
                 whileHover={{ y: -3, transition: { duration: 0.2, ease: easeOutCurve } }}
-                className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
+                className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-[#1F5F8B]/20 transition-all flex flex-col justify-between relative overflow-hidden"
               >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                  <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                     {s.sessionCode}
                   </span>
                   <span className={`px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold ${
                     s.status === 'ONGOING'
-                      ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 border border-sky-500/20'
+                      ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 border border-[#1F5F8B]/20'
                       : s.status === 'SCHEDULED'
-                      ? 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20'
+                      ? 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20'
                       : 'bg-slate-500/15 text-slate-400'
                   }`}>
                     {s.status}
@@ -250,11 +250,11 @@ export default function SchedulesClient() {
 
                 <div className="mt-4 grid grid-cols-2 gap-2 text-xs font-mono">
                   {s.isFullModular ? (
-                    <div className="p-2.5 rounded-panel bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-800/60 flex flex-col justify-between">
+                    <div className="p-2.5 rounded-panel bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-[10px] text-indigo-600 dark:text-indigo-400 uppercase font-bold">Modular Window</span>
-                          <span className="text-[9px] px-1.5 py-0.5 rounded-badge font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                          <span className="text-[10px] text-[#1F5F8B] dark:text-[#D8C4A5] uppercase font-bold">Modular Window</span>
+                          <span className="text-[9px] px-1.5 py-0.5 rounded-badge font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20">
                             Max {s.theoryDays || 3} Days
                           </span>
                         </div>
@@ -267,13 +267,13 @@ export default function SchedulesClient() {
                           </div>
                           <div>
                             <span className="text-[9px] text-slate-400 uppercase block font-semibold">Practical Date</span>
-                            <div className="font-bold text-indigo-600 dark:text-indigo-400 text-[11px] leading-tight">
+                            <div className="font-bold text-[#1F5F8B] dark:text-[#D8C4A5] text-[11px] leading-tight">
                               No Practical Date Required
                             </div>
                           </div>
                         </div>
                       </div>
-                      <div className="pt-1.5 mt-1 border-t border-indigo-200/50 dark:border-indigo-800/50 text-[10px] text-slate-500 flex items-center justify-between">
+                      <div className="pt-1.5 mt-1 border-t border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 text-[10px] text-slate-500 flex items-center justify-between">
                         <span>Role:</span>
                         <span className="font-semibold text-slate-700 dark:text-slate-300">Academic Record Review</span>
                       </div>
@@ -283,7 +283,7 @@ export default function SchedulesClient() {
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
                           <span className="text-[10px] text-slate-400 uppercase font-bold">Schedule Period</span>
-                          <span className="text-[9px] px-1.5 py-0.5 rounded-badge font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                          <span className="text-[9px] px-1.5 py-0.5 rounded-badge font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                             {s.totalDays || 1} Day{(s.totalDays || 1) > 1 ? 's' : ''}
                           </span>
                         </div>
@@ -296,7 +296,7 @@ export default function SchedulesClient() {
                           </div>
                           <div>
                             <span className="text-[9px] text-slate-400 uppercase block font-semibold">Date End</span>
-                            <div className="font-bold text-sky-600 dark:text-sky-400 text-[11px] leading-tight">
+                            <div className="font-bold text-[#1F5F8B] dark:text-[#5FA8D3] text-[11px] leading-tight">
                               {s.endDate || s.date}
                             </div>
                           </div>
@@ -338,7 +338,7 @@ export default function SchedulesClient() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-400">Training Campus:</span>
-                    <span className="font-semibold text-sky-600 dark:text-sky-400">{s.centerName}</span>
+                    <span className="font-semibold text-[#1F5F8B] dark:text-[#5FA8D3]">{s.centerName}</span>
                   </div>
                 </div>
               </div>

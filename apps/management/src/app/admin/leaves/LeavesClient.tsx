@@ -187,7 +187,7 @@ export default function LeavesClient() {
 
           <Link
             href="/admin/schedules"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all self-start md:self-center"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs shadow-md shadow-emerald-500/25 transition-all self-start md:self-center"
           >
             <CalendarDays className="w-4 h-4" />
             <span>Go to Schedules &amp; Substitutes</span>
@@ -305,7 +305,7 @@ export default function LeavesClient() {
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
                 statusFilter === st
-                  ? 'bg-sky-600 text-white shadow-sm'
+                  ? 'bg-[#1F5F8B] text-white shadow-sm'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -565,7 +565,7 @@ export default function LeavesClient() {
                     disabled={submitting}
                     className={`px-5 py-2 rounded-button font-bold text-white shadow-md transition-all ${
                       reviewAction === 'APPROVE'
-                        ? 'bg-sky-600 hover:bg-sky-700 shadow-emerald-500/25'
+                        ? 'bg-[#1F5F8B] hover:bg-[#184C70] shadow-emerald-500/25'
                         : 'bg-rose-600 hover:bg-rose-500 shadow-rose-500/25'
                     }`}
                   >

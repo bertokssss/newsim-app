@@ -119,7 +119,7 @@ export default function AttendanceClient() {
         );
       case 'EXCUSED':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-badge text-[11px] font-mono font-bold bg-blue-500/15 text-blue-700 dark:text-blue-400 border border-blue-500/30">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-badge text-[11px] font-mono font-bold bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30">
             <ShieldCheck className="w-3 h-3" />
             EXCUSED
           </span>
@@ -145,7 +145,7 @@ export default function AttendanceClient() {
       >
         <div className="relative z-10 space-y-2 max-w-3xl">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-slate-200/80 dark:border-slate-800">
               STCW Contact-Hour Audit
             </span>
             <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
@@ -167,10 +167,10 @@ export default function AttendanceClient() {
         {/* Attendance Rate */}
         <div className="col-span-2 sm:col-span-1 p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3]">
               Attendance Rate
             </span>
-            <CalendarCheck2 className="w-4 h-4 text-sky-500" />
+            <CalendarCheck2 className="w-4 h-4 text-[#1F5F8B]" />
           </div>
           <div className="text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">
             {summary ? summary.attendanceRate : '--'}
@@ -221,12 +221,12 @@ export default function AttendanceClient() {
         </div>
 
         {/* Excused Sessions */}
-        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-blue-200/70 dark:border-blue-900/50 shadow-sm relative overflow-hidden">
+        <div className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between mb-2">
-            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-blue-500/10 text-blue-700 dark:text-blue-300">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3]">
               Excused
             </span>
-            <ShieldCheck className="w-4 h-4 text-blue-600" />
+            <ShieldCheck className="w-4 h-4 text-[#1F5F8B]" />
           </div>
           <div className="text-2xl font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">
             {summary ? summary.excusedCount : 0}
@@ -255,7 +255,7 @@ export default function AttendanceClient() {
 
       {/* Compliance Information Alert */}
       <div className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-[#CBD5E1] flex items-start gap-3">
-        <Info className="w-5 h-5 text-sky-500 shrink-0 mt-0.5" />
+        <Info className="w-5 h-5 text-[#1F5F8B] shrink-0 mt-0.5" />
         <div className="space-y-1">
           <p className="font-bold text-slate-900 dark:text-[#F8FAFC]">
             Maritime Institutional Policy on Course Attendance & Contact Hours
@@ -367,7 +367,7 @@ export default function AttendanceClient() {
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-bold text-sky-600 dark:text-sky-400">
+                      <div className="font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">
                         {r.sessionCode}
                       </div>
                       <div className="text-[10px] text-slate-400">

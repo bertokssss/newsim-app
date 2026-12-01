@@ -114,7 +114,7 @@ const LiveClock = React.memo(function LiveClock() {
   if (!currentTime) return null;
 
   return (
-    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
+    <span className="font-space-grotesk text-[10px] uppercase tracking-[0.14em] text-[#D8C4A5]/85">
       {currentTime}
     </span>
   );
@@ -262,9 +262,9 @@ export default function DashboardClient() {
           {label}
         </div>
         {traineeItem && (
-          <div className="flex items-center justify-between gap-3 text-sky-600 dark:text-sky-400 font-semibold font-mono">
+          <div className="flex items-center justify-between gap-3 text-[#1F5F8B] dark:text-[#5FA8D3] font-semibold font-mono">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-sky-500" />
+              <span className="w-2 h-2 rounded-full bg-[#1F5F8B]" />
               Seafarers:
             </span>
             <span>{Number(traineeItem.value || 0).toLocaleString()} Registered</span>
@@ -292,31 +292,32 @@ export default function DashboardClient() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.4, ease: easeCurve }}
-        className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all"
+        className="p-6 sm:p-8 rounded-card bg-gradient-to-br from-[#07111C] via-[#0E1B2A] to-[#12263A] border border-[#D8C4A5]/25 shadow-[0_16px_40px_rgba(7,17,28,0.22)] relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-5 transition-all text-white"
       >
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-[#5FA8D3]/15 via-[#D8C4A5]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded-badge text-xs font-mono font-medium bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/80">
+          <div className="flex items-center gap-2 mb-2 flex-wrap">
+            <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-space-grotesk font-semibold uppercase tracking-[0.14em] bg-[#D8C4A5]/15 text-[#D8C4A5] border border-[#D8C4A5]/30">
               Executive Governance
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2.5">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-sora flex items-center gap-2.5 flex-wrap">
             <span>Executive Command & Analytics</span>
-            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-space-grotesk font-semibold bg-white/[0.08] text-[#D8C4A5] border border-white/15">
               ENTERPRISE
             </span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-3xl">
+          <p className="text-xs sm:text-sm text-[#B8C4CF] mt-1 max-w-3xl">
             Real-time platform oversight for NEWSIM Talisay Training Center, simulation throughput, financial revenue, and enterprise security.
           </p>
-          <div className="pt-1">
+          <div className="pt-1.5">
             <LiveClock />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 relative z-10 shrink-0 w-full lg:w-auto">
           {/* Time range selector */}
-          <div className="flex w-full sm:w-auto justify-between sm:justify-start bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 p-1 rounded-panel">
+          <div className="flex w-full sm:w-auto justify-between sm:justify-start bg-white/[0.06] border border-white/10 p-1 rounded-panel">
             {[
               { label: '7D', value: '7d' },
               { label: '30D', value: '30d' },
@@ -326,10 +327,10 @@ export default function DashboardClient() {
               <button
                 key={item.value}
                 onClick={() => setTimeRange(item.value)}
-                className={`flex-1 sm:flex-initial text-center px-3.5 py-1 text-xs font-mono rounded-button font-medium transition-all cursor-pointer ${
+                className={`flex-1 sm:flex-initial text-center px-3.5 py-1 text-xs font-space-grotesk rounded-button font-medium transition-all cursor-pointer ${
                   timeRange === item.value
-                    ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs font-semibold'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-[#D8C4A5] text-[#07111C] shadow-2xs font-bold'
+                    : 'text-[#B8C4CF] hover:text-white'
                 }`}
               >
                 {item.label}
@@ -339,14 +340,14 @@ export default function DashboardClient() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center gap-2 w-full lg:w-auto">
             <Link href="/super-admin/admins" className="w-full lg:w-auto">
-              <button className="w-full justify-center h-9 px-3.5 rounded-button bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer">
-                <PlusCircle className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+              <button className="w-full justify-center h-9 px-3.5 rounded-button bg-white/[0.06] border border-white/15 hover:bg-white/[0.12] text-xs font-semibold text-white transition-all flex items-center gap-1.5 shadow-xs cursor-pointer backdrop-blur-md">
+                <PlusCircle className="w-3.5 h-3.5 text-[#D8C4A5]" />
                 <span>Provision Admin</span>
               </button>
             </Link>
 
             <Link href="/super-admin/reports" className="w-full lg:w-auto">
-              <button className="w-full justify-center h-9 px-3.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-all flex items-center gap-1.5 shadow-xs cursor-pointer">
+              <button className="w-full justify-center h-9 px-3.5 rounded-button bg-[#D8C4A5] hover:bg-[#cbb48e] text-[#07111C] font-semibold text-xs transition-all flex items-center gap-1.5 shadow-[0_4px_14px_rgba(216,196,165,0.28)] cursor-pointer">
                 <Download className="w-3.5 h-3.5" />
                 <span>Export Reports</span>
               </button>
@@ -378,7 +379,7 @@ export default function DashboardClient() {
                     onClick={() => setPrimaryGraphType('line')}
                     className={`px-2 py-0.5 rounded-button transition-all cursor-pointer flex items-center gap-1 ${
                       primaryGraphType === 'line'
-                        ? 'bg-white dark:bg-slate-700 font-bold text-sky-600 dark:text-sky-400 shadow-2xs'
+                        ? 'bg-white dark:bg-slate-700 font-bold text-[#1F5F8B] dark:text-[#5FA8D3] shadow-2xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                     }`}
                     title="Line Graph"
@@ -391,7 +392,7 @@ export default function DashboardClient() {
                     onClick={() => setPrimaryGraphType('bar')}
                     className={`px-2 py-0.5 rounded-button transition-all cursor-pointer flex items-center gap-1 ${
                       primaryGraphType === 'bar'
-                        ? 'bg-white dark:bg-slate-700 font-bold text-sky-600 dark:text-sky-400 shadow-2xs'
+                        ? 'bg-white dark:bg-slate-700 font-bold text-[#1F5F8B] dark:text-[#5FA8D3] shadow-2xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                     }`}
                     title="Bar Graph"
@@ -588,7 +589,7 @@ export default function DashboardClient() {
           <div>
             <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-heading flex items-center gap-2.5">
               <span>Platform Cohort & Enrollment Trajectory</span>
-              <span className="px-2 py-0.5 rounded-badge bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 text-[10px] font-mono border border-sky-200 dark:border-sky-800/60 font-semibold">
+              <span className="px-2 py-0.5 rounded-badge bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] text-[10px] font-mono border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 font-semibold">
                 RECORDED LIVE
               </span>
             </h3>
@@ -617,7 +618,7 @@ export default function DashboardClient() {
                 onClick={() => setChartMode('TRAINEES')}
                 className={`px-3 py-1 rounded-button transition-all cursor-pointer ${
                   chartMode === 'TRAINEES'
-                    ? 'bg-white dark:bg-slate-700 font-bold text-sky-600 dark:text-sky-400 shadow-xs'
+                    ? 'bg-white dark:bg-slate-700 font-bold text-[#1F5F8B] dark:text-[#5FA8D3] shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -648,7 +649,7 @@ export default function DashboardClient() {
                 }`}
                 title="Line Graph"
               >
-                <LucideLineChart className="w-3.5 h-3.5 text-sky-500" />
+                <LucideLineChart className="w-3.5 h-3.5 text-[#1F5F8B]" />
                 <span>Line</span>
               </button>
               <button
@@ -661,7 +662,7 @@ export default function DashboardClient() {
                 }`}
                 title="Bar Graph"
               >
-                <BarChart3 className="w-3.5 h-3.5 text-indigo-500" />
+                <BarChart3 className="w-3.5 h-3.5 text-[#1F5F8B]" />
                 <span>Bar</span>
               </button>
             </div>
@@ -675,11 +676,11 @@ export default function DashboardClient() {
                   onClick={() => setChartMode(chartMode === 'TRAINEES' ? 'COMBINED' : 'TRAINEES')}
                   className={`flex items-center gap-1.5 px-2.5 py-1 rounded-button border transition-all cursor-pointer ${
                     chartMode === 'TRAINEES'
-                      ? 'bg-sky-500/15 border-sky-500/40 text-sky-600 dark:text-sky-400 font-bold'
+                      ? 'bg-[#1F5F8B]/15 border-[#1F5F8B]/40 text-[#1F5F8B] dark:text-[#5FA8D3] font-bold'
                       : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/80'
                   }`}
                 >
-                  <span className="w-2.5 h-2.5 rounded-full bg-sky-500" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#1F5F8B]" />
                   <span className="text-slate-700 dark:text-slate-300 font-medium">Registered Seafarers</span>
                 </button>
               )}
@@ -923,7 +924,7 @@ export default function DashboardClient() {
                   onClick={() => setCampusGraphType('list')}
                   className={`px-2 py-0.5 rounded-button transition-all cursor-pointer flex items-center gap-1 ${
                     campusGraphType === 'list'
-                      ? 'bg-white dark:bg-slate-700 font-bold text-sky-600 dark:text-sky-400 shadow-2xs'
+                      ? 'bg-white dark:bg-slate-700 font-bold text-[#1F5F8B] dark:text-[#5FA8D3] shadow-2xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                   title="List View"
@@ -936,7 +937,7 @@ export default function DashboardClient() {
                   onClick={() => setCampusGraphType('bar')}
                   className={`px-2 py-0.5 rounded-button transition-all cursor-pointer flex items-center gap-1 ${
                     campusGraphType === 'bar'
-                      ? 'bg-white dark:bg-slate-700 font-bold text-sky-600 dark:text-sky-400 shadow-2xs'
+                      ? 'bg-white dark:bg-slate-700 font-bold text-[#1F5F8B] dark:text-[#5FA8D3] shadow-2xs'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                   title="Bar Telemetry"
@@ -945,7 +946,7 @@ export default function DashboardClient() {
                   <span>Bar</span>
                 </button>
               </div>
-              <Building2 className="w-4 h-4 text-sky-500 shrink-0" />
+              <Building2 className="w-4 h-4 text-[#1F5F8B] shrink-0" />
             </div>
           </div>
 
@@ -1025,7 +1026,7 @@ export default function DashboardClient() {
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="px-1.5 py-0.5 rounded-badge text-[10px] bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 border border-sky-200 dark:border-sky-800/60 font-bold font-mono">
+                            <span className="px-1.5 py-0.5 rounded-badge text-[10px] bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 font-bold font-mono">
                               {c.code}
                             </span>
                             <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
@@ -1037,7 +1038,7 @@ export default function DashboardClient() {
                           </div>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs font-mono font-bold text-sky-600 dark:text-sky-400">
+                          <span className="text-xs font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">
                             {c.traineesCount ?? 0} Seafarers
                           </span>
                           <span className="block text-[10px] font-mono text-emerald-600 dark:text-emerald-400">
@@ -1074,7 +1075,7 @@ export default function DashboardClient() {
               <span className="px-2.5 py-0.5 rounded-badge bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-semibold border border-emerald-200 dark:border-emerald-800/80 uppercase">
                 {securityOverview.status || 'OPERATIONAL'}
               </span>
-              <ShieldCheck className="w-4 h-4 text-sky-500 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#1F5F8B] shrink-0" />
             </div>
           </div>
 
@@ -1085,7 +1086,7 @@ export default function DashboardClient() {
                   <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
                     MFA Coverage
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-badge bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/60 font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-badge bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 font-semibold">
                     TOTP
                   </span>
                 </div>
@@ -1123,7 +1124,7 @@ export default function DashboardClient() {
                   <span className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">
                     Audit Events
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-badge bg-purple-50 dark:bg-sky-500/15 text-purple-700 dark:text-purple-400 border border-purple-200 dark:border-purple-800/60 font-semibold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-badge bg-[#1F5F8B]/10 dark:bg-[#5FA8D3]/15 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 font-semibold">
                     Immutable
                   </span>
                 </div>
@@ -1172,14 +1173,14 @@ export default function DashboardClient() {
         >
           <div className="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800">
             <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Trainee Conversion Funnel</h3>
-            <span className="text-xs font-mono text-sky-600 dark:text-sky-400 font-semibold">{pipeline.conversionRate || '0.0%'} Conversion Rate</span>
+            <span className="text-xs font-mono text-[#1F5F8B] dark:text-[#5FA8D3] font-semibold">{pipeline.conversionRate || '0.0%'} Conversion Rate</span>
           </div>
 
           <div className="space-y-3 pt-1">
             {[
               { stage: '1. Applications Submitted', count: pipeline.applications || 0, pct: pipeline.applicationsPct || '0%', color: 'bg-slate-400', desc: 'Initial trainee applications' },
-              { stage: '2. Approved by Operations', count: pipeline.approved || 0, pct: pipeline.approvedPct || '0%', color: 'bg-sky-500', desc: 'Verified credentials & SRN' },
-              { stage: '3. Payment Verified', count: pipeline.paid || 0, pct: pipeline.paidPct || '0%', color: 'bg-blue-600', desc: 'Settled tuition via QR Ph' },
+              { stage: '2. Approved by Operations', count: pipeline.approved || 0, pct: pipeline.approvedPct || '0%', color: 'bg-[#1F5F8B]', desc: 'Verified credentials & SRN' },
+              { stage: '3. Payment Verified', count: pipeline.paid || 0, pct: pipeline.paidPct || '0%', color: 'bg-[#1F5F8B]', desc: 'Settled tuition via QR Ph' },
               { stage: '4. Cohort Enrolled', count: pipeline.enrolled || 0, pct: pipeline.enrolledPct || '0%', color: 'bg-teal-500', desc: 'Assigned to active batch' },
               { stage: '5. Certified Seafarers', count: pipeline.completed || 0, pct: pipeline.completedPct || '0%', color: 'bg-emerald-500', desc: 'Graduated & MARINA certified' },
             ].map((step, idx) => {
@@ -1198,7 +1199,7 @@ export default function DashboardClient() {
                     <div className="flex items-center gap-2">
                       <span className="text-slate-700 dark:text-slate-200 font-semibold">{step.stage}</span>
                       {isHovered && (
-                        <span className="text-[10px] text-sky-600 dark:text-sky-400 font-normal hidden sm:inline">
+                        <span className="text-[10px] text-[#1F5F8B] dark:text-[#5FA8D3] font-normal hidden sm:inline">
                           • {step.desc}
                         </span>
                       )}
@@ -1275,7 +1276,7 @@ export default function DashboardClient() {
 
           <Link href="/super-admin/security">
             <button className="w-full py-2.5 px-3 rounded-button bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-all flex items-center justify-center gap-1.5 mt-3 shadow-2xs cursor-pointer">
-              <ShieldCheck className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+              <ShieldCheck className="w-4 h-4 text-[#1F5F8B] dark:text-[#5FA8D3]" />
               <span>Inspect Security Center</span>
             </button>
           </Link>
@@ -1298,7 +1299,7 @@ export default function DashboardClient() {
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Real-time authentication, account provisioning, and access records.</p>
           </div>
-          <Link href="/super-admin/audit-logs" className="text-xs text-sky-600 dark:text-sky-400 hover:underline font-semibold transition-colors flex items-center gap-1">
+          <Link href="/super-admin/audit-logs" className="text-xs text-[#1F5F8B] dark:text-[#5FA8D3] hover:underline font-semibold transition-colors flex items-center gap-1">
             <span>View All Audit Logs</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -1352,8 +1353,8 @@ export default function DashboardClient() {
                           name={act.actor}
                           fallback="A"
                           alt={act.actor || 'Actor'}
-                          className="w-8 h-8 rounded-full border border-sky-200 dark:border-sky-800/80 shrink-0"
-                          fallbackClassName="bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 font-bold text-xs font-mono"
+                          className="w-8 h-8 rounded-full border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 shrink-0"
+                          fallbackClassName="bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] font-bold text-xs font-mono"
                         />
                         <div className="min-w-0">
                           <div className="font-semibold text-slate-900 dark:text-white truncate">{act.actor}</div>

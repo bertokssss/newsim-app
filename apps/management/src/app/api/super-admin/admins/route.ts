@@ -177,6 +177,7 @@ export async function POST(req: NextRequest) {
       username: cleanUsername,
       role: 'ADMIN',
       status: 'PENDING',
+      mfa_enabled: false,
       phone: phone || null,
       first_name: firstName.trim(),
       last_name: lastName.trim(),

@@ -433,6 +433,7 @@ export async function POST(req: NextRequest) {
               phone: mobile,
               srn: cleanSrn,
               status: 'ACTIVE',
+              mfa_enabled: false,
             },
             { onConflict: 'id' }
           );
@@ -453,6 +454,7 @@ export async function POST(req: NextRequest) {
                   phone: mobile,
                   srn: cleanSrn,
                   status: 'ACTIVE',
+                  mfa_enabled: false,
                 },
                 { onConflict: 'id' }
               );

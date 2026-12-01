@@ -200,6 +200,7 @@ export async function ensureSeedManagementUser(email: string, password: string, 
           first_name: firstName,
           last_name: lastName,
           status: 'active',
+          mfa_enabled: false,
         });
 
       }
@@ -227,6 +228,7 @@ export async function ensureSeedManagementUser(email: string, password: string, 
         first_name: firstName,
         last_name: lastName,
         status: 'active',
+        mfa_enabled: false,
       });
 
       // Sign in with new credentials
@@ -275,6 +277,7 @@ export async function ensureSeedTraineeUser(
           first_name: firstName,
           last_name: lastName,
           status: 'ACTIVE',
+          mfa_enabled: false,
         });
       }
       return signData;
@@ -301,6 +304,7 @@ export async function ensureSeedTraineeUser(
         first_name: firstName,
         last_name: lastName,
         status: 'ACTIVE',
+        mfa_enabled: false,
       });
 
       const { data: newSignData } = await authClient.auth.signInWithPassword({

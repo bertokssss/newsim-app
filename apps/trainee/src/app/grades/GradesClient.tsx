@@ -262,7 +262,7 @@ export default function GradesClient() {
       >
         <div className="relative z-10 space-y-2 max-w-3xl">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-slate-200/80 dark:border-slate-800">
               STCW Reg. I/12 Academic Performance
             </span>
             <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
@@ -294,13 +294,13 @@ export default function GradesClient() {
         <motion.div
           variants={cascadeItem}
           whileHover={{ y: -2, transition: { duration: 0.2, ease: easeOutCurve } }}
-          className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-blue-200/70 dark:border-blue-900/50 shadow-sm relative overflow-hidden"
+          className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 shadow-sm relative overflow-hidden"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
               {allFullModular ? 'Modular Quizzes' : 'Modular Theory'}
             </span>
-            <div className="w-8 h-8 rounded-icon bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
@@ -341,13 +341,13 @@ export default function GradesClient() {
           <motion.div
             variants={cascadeItem}
             whileHover={{ y: -2, transition: { duration: 0.2, ease: easeOutCurve } }}
-            className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-purple-200/70 dark:border-purple-900/50 shadow-sm relative overflow-hidden"
+            className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 shadow-sm relative overflow-hidden"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
+              <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20">
                 Contact Attendance
               </span>
-              <div className="w-8 h-8 rounded-icon bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] flex items-center justify-center">
                 <CalendarCheck2 className="w-4 h-4" />
               </div>
             </div>
@@ -365,13 +365,13 @@ export default function GradesClient() {
           <motion.div
             variants={cascadeItem}
             whileHover={{ y: -2, transition: { duration: 0.2, ease: easeOutCurve } }}
-            className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-indigo-200/70 dark:border-indigo-900/50 shadow-sm relative overflow-hidden"
+            className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 shadow-sm relative overflow-hidden"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+              <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20">
                 Grading Mode
               </span>
-              <div className="w-8 h-8 rounded-icon bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] flex items-center justify-center">
                 <FileCheck className="w-4 h-4" />
               </div>
             </div>
@@ -391,14 +391,14 @@ export default function GradesClient() {
           className="p-4 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-slate-200/80 dark:border-slate-800">
               Qualification Status
             </span>
-            <div className="w-8 h-8 rounded-icon bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] flex items-center justify-center">
               <ShieldCheck className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-xl font-extrabold text-sky-600 dark:text-sky-400 font-heading">
+          <div className="text-xl font-extrabold text-[#1F5F8B] dark:text-[#5FA8D3] font-heading">
             {allFullModular
               ? summary.isOverallQualified
                 ? 'QUALIFIED'
@@ -460,7 +460,7 @@ export default function GradesClient() {
                 weight: perQuizWeight,
                 contribution: Number(((Number(q.score) || 0) / quizDetails.length).toFixed(2)),
                 benchmark: q.passingScoreRequired || 75,
-                color: q.passed ? '#0284c7' : '#f59e0b',
+                color: q.passed ? '#1F5F8B' : '#f59e0b',
               });
             });
           } else {
@@ -472,7 +472,7 @@ export default function GradesClient() {
               weight: 100,
               contribution: primaryCourse?.components?.moduleQuiz?.weightedContribution ?? modAvg,
               benchmark: 70,
-              color: '#0284c7',
+              color: '#1F5F8B',
             });
           }
         } else {
@@ -484,7 +484,7 @@ export default function GradesClient() {
               weight: primaryWeights.attendance,
               contribution: primaryCourse.components.attendance.weightedContribution ?? 0,
               benchmark: primaryCourse.minAttendancePct || 80,
-              color: '#a855f7',
+              color: '#D8C4A5',
             });
           }
           if (primaryWeights.practical > 0) {
@@ -510,7 +510,7 @@ export default function GradesClient() {
                 primaryCourse?.components?.moduleQuiz?.weightedContribution ??
                 (summary.modularAverage ? (summary.modularAverage * primaryWeights.moduleQuiz) / 100 : 0),
               benchmark: 75,
-              color: '#0284c7',
+              color: '#1F5F8B',
             });
           }
         }
@@ -529,7 +529,7 @@ export default function GradesClient() {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <Award className="w-4 h-4 text-sky-500" />
+                  <Award className="w-4 h-4 text-[#1F5F8B]" />
                   <h3 className="font-extrabold text-base text-slate-900 dark:text-[#F8FAFC] font-heading">
                     {isPrimaryFullModular
                       ? `Modular Quiz Performance Distribution${primaryCourse ? ` (${primaryCourse.courseCode})` : ''}`
@@ -572,7 +572,7 @@ export default function GradesClient() {
                     onClick={() => setChartMetric('RAW_SCORE')}
                     className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                       chartMetricKey === 'RAW_SCORE'
-                        ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-sm'
+                        ? 'bg-white dark:bg-[#0E1B2A] text-[#1F5F8B] dark:text-[#5FA8D3] shadow-sm'
                         : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                     }`}
                   >
@@ -582,7 +582,7 @@ export default function GradesClient() {
                     onClick={() => setChartMetric('CONTRIBUTION')}
                     className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                       chartMetricKey === 'CONTRIBUTION'
-                        ? 'bg-white dark:bg-[#0E1B2A] text-sky-600 dark:text-sky-400 shadow-sm'
+                        ? 'bg-white dark:bg-[#0E1B2A] text-[#1F5F8B] dark:text-[#5FA8D3] shadow-sm'
                         : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                     }`}
                   >
@@ -630,7 +630,7 @@ export default function GradesClient() {
                             const item = payload[0].payload;
                             return (
                               <div className="p-3 rounded-tooltip bg-slate-900/95 text-white border border-slate-700 shadow-xl text-xs space-y-1 font-mono">
-                                <div className="font-bold text-sky-400">{item.fullName}</div>
+                                <div className="font-bold text-[#5FA8D3]">{item.fullName}</div>
                                 <div className="flex justify-between gap-4">
                                   <span className="text-slate-400">Weight Share:</span>
                                   <span className="font-bold text-slate-200">{item.weight}% Total</span>
@@ -641,7 +641,7 @@ export default function GradesClient() {
                                 </div>
                                 <div className="flex justify-between gap-4 pt-1 border-t border-slate-800">
                                   <span className="text-slate-400">Points Contribution:</span>
-                                  <span className="font-bold text-sky-300">+{Number(item.contribution).toFixed(2)} pts</span>
+                                  <span className="font-bold text-[#D8C4A5]">+{Number(item.contribution).toFixed(2)} pts</span>
                                 </div>
                                 <div className="flex justify-between gap-4 text-[10px] text-amber-400">
                                   <span>Benchmark:</span>
@@ -676,7 +676,7 @@ export default function GradesClient() {
                 {isPrimaryFullModular ? (
                   <>
                     <span className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-sky-600 inline-block" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#1F5F8B] inline-block" />
                       <span>Passed Quiz (≥75%)</span>
                     </span>
                     <span className="flex items-center gap-1.5">
@@ -688,7 +688,7 @@ export default function GradesClient() {
                   <>
                     {primaryWeights.attendance > 0 && (
                       <span className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#1F5F8B] inline-block" />
                         <span>Attendance ({primaryWeights.attendance}% Weight)</span>
                       </span>
                     )}
@@ -697,7 +697,7 @@ export default function GradesClient() {
                       <span>Practical Simulator ({primaryWeights.practical}% Weight)</span>
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#1F5F8B] inline-block" />
                       <span>Theory Quizzes ({primaryWeights.moduleQuiz}% Weight)</span>
                     </span>
                   </>
@@ -716,7 +716,7 @@ export default function GradesClient() {
       {/* SECTION 1: COURSE-LEVEL TRANSPARENT WEIGHTED BREAKDOWNS */}
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <Layers className="w-5 h-5 text-sky-500" />
+          <Layers className="w-5 h-5 text-[#1F5F8B]" />
           <h2 className="text-lg font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading">
             Course Grade Calculations & Weighting Breakdowns
           </h2>
@@ -763,11 +763,11 @@ export default function GradesClient() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                      <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3]">
                         {cb.courseCode}
                       </span>
                       {isFullModular && (
-                        <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
+                        <span className="px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20">
                           Full Modular • 100% Quizzes
                         </span>
                       )}
@@ -803,7 +803,7 @@ export default function GradesClient() {
                             ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30'
                             : isFailedStatus
                             ? 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30'
-                            : 'bg-blue-500/15 text-blue-700 dark:text-blue-400 border border-blue-500/30'
+                            : 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30'
                         }`}
                       >
                         {cbStatus === 'PASSED' && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -840,12 +840,12 @@ export default function GradesClient() {
                 >
                   {/* Attendance Component (Never shown for Full Modular courses) */}
                   {hasAtt && cb.components.attendance && (
-                    <div className="p-4 rounded-card bg-purple-50/50 dark:bg-sky-500/15 border border-purple-200/60 dark:border-purple-900/40 space-y-2">
+                    <div className="p-4 rounded-card bg-[#1F5F8B]/10 dark:bg-[#5FA8D3]/15 border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 space-y-2">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-purple-900 dark:text-purple-300">
+                        <span className="font-bold text-[#1F5F8B] dark:text-[#D8C4A5]">
                           1. Attendance Record
                         </span>
-                        <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold bg-purple-200/50 dark:bg-sky-500/15 text-purple-800 dark:text-purple-300">
+                        <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold bg-[#1F5F8B]/10 dark:bg-[#5FA8D3]/15 text-[#1F5F8B] dark:text-[#D8C4A5]">
                           Weight: {weights.attendance}%
                         </span>
                       </div>
@@ -859,13 +859,13 @@ export default function GradesClient() {
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="text-sm font-extrabold text-purple-700 dark:text-purple-300">
+                          <div className="text-sm font-extrabold text-[#1F5F8B] dark:text-[#D8C4A5]">
                             +{fmtPts(cb.components.attendance.weightedContribution)} pts
                           </div>
                           <div className="text-[10px] text-slate-400">Contribution</div>
                         </div>
                       </div>
-                      <div className="pt-2 border-t border-purple-200/40 dark:border-purple-900/40 flex items-center justify-between text-[10px]">
+                      <div className="pt-2 border-t border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 flex items-center justify-between text-[10px]">
                         <span className="text-slate-500">Min. Required: {cb.components.attendance.minRequired ?? 80}%</span>
                         <span className={`font-bold ${cb.components.attendance.meetsRequirement ? 'text-emerald-600' : 'text-rose-600'}`}>
                           {cb.components.attendance.meetsRequirement ? 'Satisfied' : `Below ${cb.components.attendance.minRequired ?? 80}%`}
@@ -914,12 +914,12 @@ export default function GradesClient() {
 
                   {/* Modular Quizzes Component */}
                   {hasMod && (
-                    <div className="p-4 rounded-card bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40 space-y-3">
+                    <div className="p-4 rounded-card bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 space-y-3">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-blue-900 dark:text-blue-300">
+                        <span className="font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">
                           {isFullModular ? 'Modular Quizzes & Assessments' : `${hasAtt ? '3. ' : '2. '}Modular Theory Quizzes`}
                         </span>
-                        <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold bg-blue-200/50 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300">
+                        <span className="px-2 py-0.5 rounded-badge text-[10px] font-bold bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3]">
                           Weight: {weights.moduleQuiz}%
                         </span>
                       </div>
@@ -935,7 +935,7 @@ export default function GradesClient() {
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="text-sm font-extrabold text-blue-700 dark:text-blue-300">
+                          <div className="text-sm font-extrabold text-[#1F5F8B] dark:text-[#5FA8D3]">
                             +{fmtPts(cb.components.moduleQuiz.weightedContribution)} pts
                           </div>
                           <div className="text-[10px] text-slate-400">Contribution</div>
@@ -943,7 +943,7 @@ export default function GradesClient() {
                       </div>
 
                       {isFullModular && quizDetails.length > 0 && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-blue-200/40 dark:border-blue-900/40">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30">
                           {quizDetails.map((qd, qIdx) => {
                             const label = qd.title.toLowerCase().includes('post')
                               ? 'Course Post-Assessment'
@@ -970,9 +970,9 @@ export default function GradesClient() {
                         </div>
                       )}
 
-                      <div className="pt-2 border-t border-blue-200/40 dark:border-blue-900/40 flex items-center justify-between text-[10px]">
+                      <div className="pt-2 border-t border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 flex items-center justify-between text-[10px]">
                         <span className="text-slate-500">Knowledge Benchmark</span>
-                        <span className="font-bold text-blue-600">Min. 75% per Quiz</span>
+                        <span className="font-bold text-[#1F5F8B]">Min. 75% per Quiz</span>
                       </div>
                     </div>
                   )}
@@ -981,7 +981,7 @@ export default function GradesClient() {
                 {/* Grade Calculation Transparency Explainer */}
                 <div className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-1.5">
-                    <Info className="w-3.5 h-3.5 text-sky-500" />
+                    <Info className="w-3.5 h-3.5 text-[#1F5F8B]" />
                     <span>
                       {isFullModular
                         ? 'Formula: Final Grade = Modular Quizzes × 100% (No Practical Training or Physical Attendance)'
@@ -1189,7 +1189,7 @@ export default function GradesClient() {
         {/* Filter Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm">
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-sky-500" />
+            <Layers className="w-4 h-4 text-[#1F5F8B]" />
             <span className="text-xs font-mono font-bold uppercase text-slate-500 dark:text-slate-300">
               Granular Assessments Filter:
             </span>
@@ -1212,7 +1212,7 @@ export default function GradesClient() {
                   onClick={() => setFilterMode('PRE_TEST')}
                   className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                     filterMode === 'PRE_TEST'
-                      ? 'bg-blue-600 text-white shadow-sm'
+                      ? 'bg-[#1F5F8B] text-white shadow-sm'
                       : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -1222,7 +1222,7 @@ export default function GradesClient() {
                   onClick={() => setFilterMode('POST_TEST')}
                   className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                     filterMode === 'POST_TEST'
-                      ? 'bg-indigo-600 text-white shadow-sm'
+                      ? 'bg-[#1F5F8B] text-white shadow-sm'
                       : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -1235,7 +1235,7 @@ export default function GradesClient() {
                   onClick={() => setFilterMode('MODULAR')}
                   className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all ${
                     filterMode === 'MODULAR'
-                      ? 'bg-blue-600 text-white shadow-sm'
+                      ? 'bg-[#1F5F8B] text-white shadow-sm'
                       : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -1293,7 +1293,7 @@ export default function GradesClient() {
                         <div className="font-bold text-slate-900 dark:text-[#F8FAFC] font-sans">
                           {g.assessmentTitle}
                         </div>
-                        <div className="text-[10px] text-blue-600 dark:text-blue-400">
+                        <div className="text-[10px] text-[#1F5F8B] dark:text-[#5FA8D3]">
                           {g.assessmentCode}
                         </div>
                       </td>
@@ -1303,7 +1303,7 @@ export default function GradesClient() {
                       <td className="p-4">
                         <span className={`px-2 py-0.5 rounded-badge text-[10px] font-bold ${
                           g.category === 'MODULAR'
-                            ? 'bg-blue-500/10 text-blue-700 dark:text-blue-300'
+                            ? 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3]'
                             : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                         }`}>
                           {g.type || g.category}

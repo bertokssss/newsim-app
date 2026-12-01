@@ -12,7 +12,7 @@ export default function SuperAdminReportsPage() {
     <Suspense
       fallback={
         <div className="p-8 flex items-center justify-center min-h-[400px]">
-          <div className="w-8 h-8 rounded-full border-2 border-sky-600 border-t-transparent animate-spin" />
+          <div className="w-8 h-8 rounded-full border-2 border-[#1F5F8B] border-t-transparent animate-spin" />
         </div>
       }
     >

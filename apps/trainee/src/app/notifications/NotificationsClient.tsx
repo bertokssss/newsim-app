@@ -89,17 +89,17 @@ export default function NotificationsClient() {
   const getCategoryBadgeClass = (category?: string) => {
     switch (category) {
       case 'ENROLLMENT':
-        return 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+        return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
       case 'PAYMENT':
         return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
       case 'SCHEDULE':
       case 'BATCH':
-        return 'bg-indigo-50 text-indigo-700 dark:bg-sky-500/15 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800';
+        return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#5FA8D3]/15 dark:text-[#D8C4A5] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
       case 'ATTENDANCE':
         return 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800';
       case 'ASSESSMENT':
       case 'PRACTICAL':
-        return 'bg-purple-50 text-purple-700 dark:bg-sky-500/15 dark:text-purple-300 border-purple-200 dark:border-purple-800';
+        return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#5FA8D3]/15 dark:text-[#D8C4A5] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
       case 'CERTIFICATION':
         return 'bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 border-teal-200 dark:border-teal-800';
       case 'SECURITY':
@@ -117,7 +117,7 @@ export default function NotificationsClient() {
     if (priority === 'MEDIUM' || severity === 'WARNING') {
       return 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-200 dark:border-amber-800';
     }
-    return 'bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300 border-sky-200 dark:border-sky-800';
+    return 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30';
   };
 
   return (
@@ -126,7 +126,7 @@ export default function NotificationsClient() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-slate-200/80 dark:border-slate-800">
               Dispatch Alerts & Notices
             </span>
           </div>
@@ -141,9 +141,9 @@ export default function NotificationsClient() {
         {unreadCount > 0 && (
           <button
             onClick={handleMarkAllRead}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 hover:border-sky-500/40 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all self-start sm:self-auto shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 hover:border-[#1F5F8B]/40 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all self-start sm:self-auto shadow-xs cursor-pointer"
           >
-            <CheckCheck className="w-4 h-4 text-sky-500" />
+            <CheckCheck className="w-4 h-4 text-[#1F5F8B]" />
             <span>Mark All as Read ({unreadCount})</span>
           </button>
         )}
@@ -162,7 +162,7 @@ export default function NotificationsClient() {
               onClick={() => setFilter(tab.id as any)}
               className={`px-3 py-1.5 rounded-button text-xs font-mono font-bold transition-all cursor-pointer ${
                 filter === tab.id
-                  ? 'bg-sky-600 hover:bg-sky-700 text-white shadow-sm'
+                  ? 'bg-[#1F5F8B] hover:bg-[#184C70] text-white shadow-sm'
                   : 'bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700'
               }`}
             >
@@ -220,7 +220,7 @@ export default function NotificationsClient() {
                         ? 'bg-rose-500 shadow-rose-500/25'
                         : n.severity === 'WARNING' || n.priority === 'MEDIUM'
                         ? 'bg-amber-500 shadow-amber-500/25'
-                        : 'bg-sky-600 hover:bg-sky-700 shadow-sky-500/20'
+                        : 'bg-[#1F5F8B] hover:bg-[#184C70] shadow-[#1F5F8B]/20'
                     }`}
                   >
                     <Bell className="w-4 h-4" />
@@ -242,7 +242,7 @@ export default function NotificationsClient() {
                         </span>
                       )}
                       {!n.isRead && (
-                        <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" title="Unread" />
+                        <span className="w-2 h-2 rounded-full bg-[#1F5F8B] animate-pulse" title="Unread" />
                       )}
                     </div>
 
@@ -260,7 +260,7 @@ export default function NotificationsClient() {
                   {n.link && (
                     <Link
                       href={n.link}
-                      className="px-3 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-90 text-white text-xs font-mono font-bold shadow-xs inline-flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] hover:opacity-90 text-white text-xs font-mono font-bold shadow-xs inline-flex items-center gap-1.5"
                     >
                       <span>Open</span>
                       <span aria-hidden="true">→</span>

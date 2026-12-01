@@ -389,12 +389,12 @@ export default function CoursesClient() {
       return { label: ext, color: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30' };
     }
     if (['DOC', 'DOCX'].includes(ext)) {
-      return { label: ext, color: 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30' };
+      return { label: ext, color: 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border-[#1F5F8B]/30' };
     }
     if (['XLS', 'XLSX'].includes(ext)) {
       return { label: ext, color: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30' };
     }
-    return { label: ext, color: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30' };
+    return { label: ext, color: 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5] border-[#1F5F8B]/30' };
   };
 
   const handleAddSyllabusFiles = (incomingFiles: File[]) => {
@@ -1260,7 +1260,7 @@ export default function CoursesClient() {
                 setCourseSearchInModal('');
                 setCreatePackageModal(true);
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-blue-900/20 transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all active:scale-[0.98]"
             >
               <Package className="w-4 h-4" />
               <span>New Course Package</span>
@@ -1276,7 +1276,7 @@ export default function CoursesClient() {
             onClick={() => setActiveTab('COURSES')}
             className={`flex items-center gap-2.5 px-4 py-2.5 rounded-button font-bold text-xs transition-all relative ${
               activeTab === 'COURSES'
-                ? 'bg-sky-600 text-white shadow-sm shadow-blue-900/20'
+                ? 'bg-[#1F5F8B] text-white shadow-sm shadow-[#1F5F8B]/20'
                 : 'text-slate-600 dark:text-[#CBD5E1] hover:bg-slate-100 dark:hover:bg-[#102A3F]'
             }`}
           >
@@ -1293,7 +1293,7 @@ export default function CoursesClient() {
             onClick={() => setActiveTab('PACKAGES')}
             className={`flex items-center gap-2.5 px-4 py-2.5 rounded-button font-bold text-xs transition-all relative ${
               activeTab === 'PACKAGES'
-                ? 'bg-sky-600 text-white shadow-sm shadow-blue-900/20'
+                ? 'bg-[#1F5F8B] text-white shadow-sm shadow-[#1F5F8B]/20'
                 : 'text-slate-600 dark:text-[#CBD5E1] hover:bg-slate-100 dark:hover:bg-[#102A3F]'
             }`}
           >
@@ -1347,7 +1347,7 @@ export default function CoursesClient() {
                       courseStatusFilter === st
                         ? st === 'DISABLED'
                           ? 'bg-amber-500 text-white shadow-xs'
-                          : 'bg-sky-600 text-white shadow-xs'
+                          : 'bg-[#1F5F8B] text-white shadow-xs'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
@@ -1371,7 +1371,7 @@ export default function CoursesClient() {
                       packageStatusFilter === status
                         ? status === 'DISABLED'
                           ? 'bg-amber-500 text-white shadow-xs'
-                          : 'bg-sky-600 text-white shadow-xs'
+                          : 'bg-[#1F5F8B] text-white shadow-xs'
                         : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
@@ -1403,7 +1403,7 @@ export default function CoursesClient() {
                   onClick={() => setCategoryFilter(cat.id)}
                   className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-button text-xs font-semibold transition-all ${
                     isActive
-                      ? 'bg-slate-900 text-white dark:bg-sky-600 dark:text-white shadow-xs'
+                      ? 'bg-slate-900 text-white dark:bg-[#1F5F8B] dark:text-white shadow-xs'
                       : 'bg-slate-100 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-800'
                   }`}
                 >
@@ -1413,7 +1413,7 @@ export default function CoursesClient() {
                       isActive
                         ? 'bg-white/20 text-white'
                         : cat.id === 'In-House Courses'
-                        ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400'
+                        ? 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5]'
                         : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
                     }`}>
                       {cat.badge}
@@ -1513,11 +1513,11 @@ export default function CoursesClient() {
                           <span>{c.category || 'Safety and Other STCW Courses'}</span>
                         </div>
                         {String(c.category || '').toLowerCase().includes('in-house') ? (
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20">
                             Full Modular-Based
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                             Modular + Practical
                           </span>
                         )}
@@ -1557,7 +1557,7 @@ export default function CoursesClient() {
 
                         {/* Capacity Card */}
                         <div className="p-2.5 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2.5">
-                          <div className="p-1.5 rounded-icon bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
+                          <div className="p-1.5 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] shrink-0">
                             <Users className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
@@ -1653,7 +1653,7 @@ export default function CoursesClient() {
                   setCourseSearchInModal('');
                   setCreatePackageModal(true);
                 }}
-                className="mt-4 px-4 py-2 rounded-button bg-sky-600 text-white text-xs font-semibold shadow-md shadow-blue-900/20"
+                className="mt-4 px-4 py-2 rounded-button bg-[#1F5F8B] text-white text-xs font-semibold shadow-md shadow-[#1F5F8B]/20"
               >
                 Create Course Package
               </button>
@@ -1684,7 +1684,7 @@ export default function CoursesClient() {
                     {/* Header & Badges */}
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="px-2.5 py-1 rounded-badge font-mono font-bold text-xs bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                        <span className="px-2.5 py-1 rounded-badge font-mono font-bold text-xs bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                           {pkg.package_code}
                         </span>
                         <span
@@ -1704,12 +1704,12 @@ export default function CoursesClient() {
                       </div>
 
                       {/* Package Tag */}
-                      <div className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                      <div className="text-[11px] font-semibold text-[#1F5F8B] dark:text-[#5FA8D3] uppercase tracking-wider mb-1 flex items-center gap-1.5">
                         <Layers className="w-3.5 h-3.5" />
                         <span>{items.length} Accredited Courses Bundled</span>
                       </div>
 
-                      <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading leading-snug line-clamp-2 min-h-[2.75rem] flex items-center group-hover:text-blue-600 transition-colors">
+                      <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading leading-snug line-clamp-2 min-h-[2.75rem] flex items-center group-hover:text-[#1F5F8B] transition-colors">
                         {pkg.name}
                       </h3>
 
@@ -1742,7 +1742,7 @@ export default function CoursesClient() {
                       <div className="grid grid-cols-2 gap-2.5">
                         {/* Duration Card */}
                         <div className="p-2.5 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2.5">
-                          <div className="p-1.5 rounded-icon bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
+                          <div className="p-1.5 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] shrink-0">
                             <Clock className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
@@ -1788,7 +1788,7 @@ export default function CoursesClient() {
                           <div className="text-[9px] font-mono uppercase text-slate-400 tracking-wider font-semibold">
                             Package Fee
                           </div>
-                          <div className="text-base font-extrabold text-slate-900 dark:text-sky-400 font-mono">
+                          <div className="text-base font-extrabold text-slate-900 dark:text-[#5FA8D3] font-mono">
                             ₱{Number(pkg.package_price).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                           </div>
                         </div>
@@ -1817,7 +1817,7 @@ export default function CoursesClient() {
                               setViewPackage(pkg);
                               setActivePackageTab('SYLLABUS');
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-button bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-300 dark:hover:bg-blue-900/50 font-semibold text-xs transition-all shadow-xs active:scale-95"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-button bg-[#1F5F8B]/10 text-[#1F5F8B] hover:bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] dark:hover:bg-[#1F5F8B]/20 font-semibold text-xs transition-all shadow-xs active:scale-95"
                             title="Manage Package Curriculum"
                           >
                             <BookOpen className="w-3.5 h-3.5" />
@@ -1929,7 +1929,7 @@ export default function CoursesClient() {
 
                   <div className="p-3.5 rounded-icon bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
                     <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-mono mb-1">
-                      <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#1F5F8B]" />
                       <span>Status</span>
                     </div>
                     <div className={`font-bold font-mono text-xs ${
@@ -1955,7 +1955,7 @@ export default function CoursesClient() {
                 {/* Dedicated Capacity Card */}
                 <div className="p-4 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-icon bg-blue-500/10 text-blue-600 dark:text-blue-400 shrink-0">
+                    <div className="p-2 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] shrink-0">
                       <Users className="w-4 h-4" />
                     </div>
                     <div>
@@ -1969,7 +1969,7 @@ export default function CoursesClient() {
                   </div>
 
                   <div className="text-right">
-                    <div className="text-base font-extrabold font-mono text-blue-600 dark:text-blue-400">
+                    <div className="text-base font-extrabold font-mono text-[#1F5F8B] dark:text-[#5FA8D3]">
                       {viewCourse.capacity ?? 24} Pax
                     </div>
                     <div className="text-[10px] font-mono text-slate-400">
@@ -1986,7 +1986,7 @@ export default function CoursesClient() {
                     </span>
                     <button
                       onClick={() => window.location.href = `/admin/courses/${viewCourse.id}`}
-                      className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+                      className="text-[10px] font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3] hover:underline flex items-center gap-1"
                     >
                       <span>Open Full Editor</span>
                       <ChevronRight className="w-3 h-3" />
@@ -1995,7 +1995,7 @@ export default function CoursesClient() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div className="p-2.5 rounded-icon bg-white dark:bg-black/40 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2">
-                      <div className="p-1.5 rounded-icon bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                      <div className="p-1.5 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5]">
                         <FileText className="w-3.5 h-3.5" />
                       </div>
                       <div className="truncate">
@@ -2005,7 +2005,7 @@ export default function CoursesClient() {
                     </div>
 
                     <div className="p-2.5 rounded-icon bg-white dark:bg-black/40 border border-slate-200/60 dark:border-slate-800 flex items-center gap-2">
-                      <div className="p-1.5 rounded-icon bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                      <div className="p-1.5 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5]">
                         <Compass className="w-3.5 h-3.5" />
                       </div>
                       <div className="truncate">
@@ -2031,7 +2031,7 @@ export default function CoursesClient() {
               <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-end gap-2.5 shrink-0">
                 <button
                   onClick={() => window.location.href = `/admin/courses/${viewCourse.id}`}
-                  className="px-3.5 py-2 rounded-button bg-blue-50 text-blue-600 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-400 dark:hover:bg-blue-900/50 font-semibold text-xs transition-colors"
+                  className="px-3.5 py-2 rounded-button bg-[#1F5F8B]/10 text-[#1F5F8B] hover:bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] dark:hover:bg-[#1F5F8B]/20 font-semibold text-xs transition-colors"
                 >
                   Manage Curriculum
                 </button>
@@ -2104,7 +2104,7 @@ export default function CoursesClient() {
               {/* Modal Header */}
               <div className="flex items-start justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-icon bg-sky-600 text-white shadow-md shadow-blue-900/20">
+                  <div className="p-2.5 rounded-icon bg-[#1F5F8B] text-white shadow-md shadow-[#1F5F8B]/20">
                     <Package className="w-5 h-5" />
                   </div>
                   <div>
@@ -2203,7 +2203,7 @@ export default function CoursesClient() {
                   <div className="flex items-center justify-between">
                     <div>
                       <label className="text-xs font-bold text-slate-900 dark:text-white uppercase font-heading flex items-center gap-1.5">
-                        <Layers className="w-4 h-4 text-blue-600" />
+                        <Layers className="w-4 h-4 text-[#1F5F8B]" />
                         <span>Select Included Courses ({selectedCourses.length} Selected)</span>
                       </label>
                       <p className="text-[11px] text-slate-400">
@@ -2236,13 +2236,13 @@ export default function CoursesClient() {
 
                   {/* Selected courses preview chips */}
                   {selectedCourses.length > 0 && (
-                    <div className="flex flex-wrap gap-2 p-2.5 rounded-panel bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40">
+                    <div className="flex flex-wrap gap-2 p-2.5 rounded-panel bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30">
                       {selectedCourses.map((c) => (
                         <span
                           key={c.id}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-badge bg-white dark:bg-[#0E1B2A] text-slate-800 dark:text-slate-200 border border-blue-200 dark:border-blue-900 text-xs shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-badge bg-white dark:bg-[#0E1B2A] text-slate-800 dark:text-slate-200 border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 text-xs shadow-xs"
                         >
-                          <span className="font-mono font-bold text-blue-600 dark:text-blue-400">{c.code}</span>
+                          <span className="font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">{c.code}</span>
                           <span className="max-w-[140px] truncate">{c.title || c.name}</span>
                           <button
                             type="button"
@@ -2274,7 +2274,7 @@ export default function CoursesClient() {
                             onClick={() => toggleCourseSelection(c)}
                             className={`p-3 flex items-center justify-between gap-3 cursor-pointer transition-colors ${
                               isSelected
-                                ? 'bg-blue-50/70 dark:bg-blue-950/40'
+                                ? 'bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20'
                                 : 'hover:bg-slate-50 dark:hover:bg-[#0D2438]'
                             }`}
                           >
@@ -2339,10 +2339,10 @@ export default function CoursesClient() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                       <div className="p-3 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/70 dark:border-slate-800 space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase">
+                          <span className="text-[10px] font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3] uppercase">
                             1. Merged Syllabus
                           </span>
-                          <BookOpen className="w-3.5 h-3.5 text-blue-500" />
+                          <BookOpen className="w-3.5 h-3.5 text-[#1F5F8B]" />
                         </div>
                         <div className="text-xs font-bold text-slate-900 dark:text-white">
                           {selectedCourses.length} Syllabus Modules
@@ -2369,10 +2369,10 @@ export default function CoursesClient() {
 
                       <div className="p-3 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/70 dark:border-slate-800 space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase">
+                          <span className="text-[10px] font-mono font-bold text-[#1F5F8B] dark:text-[#D8C4A5] uppercase">
                             3. Merged Assessments
                           </span>
-                          <Award className="w-3.5 h-3.5 text-indigo-500" />
+                          <Award className="w-3.5 h-3.5 text-[#1F5F8B]" />
                         </div>
                         <div className="text-xs font-bold text-slate-900 dark:text-white">
                           {selectedCourses.length} Competency Exams
@@ -2422,7 +2422,7 @@ export default function CoursesClient() {
                       <label className="block text-[10px] font-mono text-slate-400 uppercase mb-1 font-semibold">
                         Final Package Price
                       </label>
-                      <div className="font-mono font-extrabold text-lg text-slate-900 dark:text-sky-400">
+                      <div className="font-mono font-extrabold text-lg text-slate-900 dark:text-[#5FA8D3]">
                         ₱{pkgFinalPrice.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                       </div>
                       {pkgDiscount > 0 && (
@@ -2446,7 +2446,7 @@ export default function CoursesClient() {
                   <button
                     type="submit"
                     disabled={isSubmittingPackage || selectedCourses.length === 0}
-                    className="px-6 py-2.5 rounded-button bg-sky-600 hover:bg-blue-900 text-white font-semibold text-xs shadow-md shadow-blue-900/20 transition-all disabled:opacity-50 flex items-center gap-2"
+                    className="px-6 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#0E1B2A] text-white font-semibold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all disabled:opacity-50 flex items-center gap-2"
                   >
                     {isSubmittingPackage ? (
                       <>
@@ -2488,7 +2488,7 @@ export default function CoursesClient() {
               <div className="flex items-start justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-badge font-mono font-bold text-xs bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                    <span className="px-2.5 py-0.5 rounded-badge font-mono font-bold text-xs bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                       {viewPackage.package_code}
                     </span>
                     {(() => {
@@ -2535,7 +2535,7 @@ export default function CoursesClient() {
                       onClick={() => setActivePackageTab(tab.id as any)}
                       className={`flex items-center gap-2 px-3.5 py-1.5 rounded-button text-xs font-semibold whitespace-nowrap transition-all ${
                         activePackageTab === tab.id
-                          ? 'bg-sky-600 text-white shadow-xs'
+                          ? 'bg-[#1F5F8B] text-white shadow-xs'
                           : 'bg-slate-100 dark:bg-slate-900/60 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -2558,7 +2558,7 @@ export default function CoursesClient() {
 
                 {loadingPackageCurriculum ? (
                   <div className="py-12 text-center text-slate-400 font-mono text-xs flex flex-col items-center justify-center gap-2">
-                    <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-6 h-6 border-2 border-[#1F5F8B] border-t-transparent rounded-full animate-spin" />
                     <span>Loading merged package curriculum...</span>
                   </div>
                 ) : activePackageTab === 'COURSES' ? (
@@ -2572,10 +2572,10 @@ export default function CoursesClient() {
                         return (
                           <div
                             key={c?.id || item.id}
-                            className="p-3.5 rounded-panel border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex items-center justify-between gap-3 hover:border-blue-500/40 transition-colors"
+                            className="p-3.5 rounded-panel border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex items-center justify-between gap-3 hover:border-[#1F5F8B]/40 transition-colors"
                           >
                             <div className="flex items-center gap-3 min-w-0">
-                              <span className="w-6 h-6 rounded-icon bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                              <span className="w-6 h-6 rounded-icon bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] font-mono text-xs font-bold flex items-center justify-center shrink-0">
                                 {idx + 1}
                               </span>
                               <div className="min-w-0">
@@ -2627,7 +2627,7 @@ export default function CoursesClient() {
                             Valid for {viewPackage.validity_days || 365} days from enrollment
                           </span>
                         </div>
-                        <span className="text-2xl font-extrabold text-slate-900 dark:text-sky-400 font-mono">
+                        <span className="text-2xl font-extrabold text-slate-900 dark:text-[#5FA8D3] font-mono">
                           ₱{Number(viewPackage.package_price).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                         </span>
                       </div>
@@ -2637,9 +2637,9 @@ export default function CoursesClient() {
                   /* TAB 2: MERGED SYLLABUS & MATERIALS */
                   <div className="space-y-4">
                     {/* Live Aggregation Header Banner */}
-                    <div className="p-3.5 rounded-icon bg-gradient-to-r from-blue-500/10 via-sky-500/5 to-emerald-500/10 border border-blue-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="p-3.5 rounded-icon bg-gradient-to-r from-[#1F5F8B]/10 via-[#1F5F8B]/5 to-emerald-500/10 border border-[#1F5F8B]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-start sm:items-center gap-3">
-                        <div className="p-2.5 rounded-icon bg-blue-600 text-white shrink-0 shadow-sm">
+                        <div className="p-2.5 rounded-icon bg-[#1F5F8B] text-white shrink-0 shadow-sm">
                           <BookOpen className="w-5 h-5" />
                         </div>
                         <div>
@@ -2666,7 +2666,7 @@ export default function CoursesClient() {
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs transition-colors cursor-pointer"
                           title="Refresh syllabus directly from courses"
                         >
-                          <RotateCw className={`w-3.5 h-3.5 ${loadingPackageCurriculum ? 'animate-spin text-blue-600' : ''}`} />
+                          <RotateCw className={`w-3.5 h-3.5 ${loadingPackageCurriculum ? 'animate-spin text-[#1F5F8B]' : ''}`} />
                           <span>Live Sync</span>
                         </button>
                         <button
@@ -2682,7 +2682,7 @@ export default function CoursesClient() {
                             setPkgMaterialFile(null);
                             setPkgMaterialModalOpen(true);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs active:scale-95 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs transition-colors shadow-xs active:scale-95 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add Material</span>
@@ -2697,7 +2697,7 @@ export default function CoursesClient() {
                         onClick={() => setPackageCourseContentFilter('ALL')}
                         className={`px-3 py-1.5 rounded-button font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                           packageCourseContentFilter === 'ALL'
-                            ? 'bg-sky-600 text-white shadow-xs'
+                            ? 'bg-[#1F5F8B] text-white shadow-xs'
                             : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                         }`}
                       >
@@ -2721,7 +2721,7 @@ export default function CoursesClient() {
                             onClick={() => setPackageCourseContentFilter(c.code)}
                             className={`px-3 py-1.5 rounded-button font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                               isSelected
-                                ? 'bg-sky-600 text-white shadow-xs'
+                                ? 'bg-[#1F5F8B] text-white shadow-xs'
                                 : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                             }`}
                           >
@@ -2747,7 +2747,7 @@ export default function CoursesClient() {
                             onClick={() => setPackageCourseContentFilter('PACKAGE')}
                             className={`px-3 py-1.5 rounded-button font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                               isSelected
-                                ? 'bg-sky-600 text-white shadow-xs'
+                                ? 'bg-[#1F5F8B] text-white shadow-xs'
                                 : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                             }`}
                           >
@@ -2776,7 +2776,7 @@ export default function CoursesClient() {
                             setPkgMaterialFile(null);
                             setPkgMaterialModalOpen(true);
                           }}
-                          className="mt-1 text-xs text-blue-600 font-semibold hover:underline cursor-pointer"
+                          className="mt-1 text-xs text-[#1F5F8B] font-semibold hover:underline cursor-pointer"
                         >
                           + Upload First Material
                         </button>
@@ -2808,7 +2808,7 @@ export default function CoursesClient() {
                                 {/* Course Header in Package Syllabus */}
                                 <div className="flex items-center justify-between flex-wrap gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
                                   <div className="flex items-center gap-2.5 min-w-0">
-                                    <span className="px-2.5 py-1 rounded-badge text-xs font-mono font-bold bg-sky-600 text-white shadow-xs shrink-0">
+                                    <span className="px-2.5 py-1 rounded-badge text-xs font-mono font-bold bg-[#1F5F8B] text-white shadow-xs shrink-0">
                                       {c.code}
                                     </span>
                                     <div className="min-w-0">
@@ -2827,7 +2827,7 @@ export default function CoursesClient() {
                                   <Link
                                     href={`/admin/courses/${c.id}`}
                                     target="_blank"
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-xs font-semibold text-blue-600 dark:text-sky-400 bg-blue-50/80 hover:bg-blue-100 dark:bg-blue-950/40 dark:hover:bg-blue-900/60 transition-colors shrink-0"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-xs font-semibold text-[#1F5F8B] dark:text-[#5FA8D3] bg-[#1F5F8B]/10 hover:bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 dark:hover:bg-[#1F5F8B]/20 transition-colors shrink-0"
                                     title={`Open ${c.code} course details page to add or manage syllabus`}
                                   >
                                     <span>Manage Course Syllabus</span>
@@ -2842,7 +2842,7 @@ export default function CoursesClient() {
                                     <Link
                                       href={`/admin/courses/${c.id}`}
                                       target="_blank"
-                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-xs font-semibold text-blue-600 dark:text-sky-400 bg-blue-50/80 hover:bg-blue-100 dark:bg-blue-950/40 dark:hover:bg-blue-900/60 transition-colors shrink-0"
+                                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-xs font-semibold text-[#1F5F8B] dark:text-[#5FA8D3] bg-[#1F5F8B]/10 hover:bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 dark:hover:bg-[#1F5F8B]/20 transition-colors shrink-0"
                                     >
                                       <Plus className="w-3.5 h-3.5" />
                                       <span>Upload Files to {c.code}</span>
@@ -2860,7 +2860,7 @@ export default function CoursesClient() {
                                       return (
                                         <div
                                           key={`${mat.id || 'mat'}-${mat.sourceCourseCode || c.code}-${mIdx}`}
-                                          className="p-3.5 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-blue-500/40 transition-colors group"
+                                          className="p-3.5 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-[#1F5F8B]/40 transition-colors group"
                                         >
                                           <div className="flex items-start gap-3">
                                             <div
@@ -2868,10 +2868,10 @@ export default function CoursesClient() {
                                                 isPres
                                                   ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
                                                   : isVid
-                                                  ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
+                                                  ? 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20'
                                                   : isSyllabus
                                                   ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
-                                                  : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
+                                                  : 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20'
                                               }`}
                                             >
                                               {isPres ? (
@@ -2896,14 +2896,14 @@ export default function CoursesClient() {
                                                         : isSyllabus
                                                         ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                                                         : isVid
-                                                        ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300'
-                                                        : 'bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                                                        ? 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5]'
+                                                        : 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3]'
                                                     }`}
                                                   >
                                                     {mat.materialType || 'SYLLABUS'}
                                                   </span>
                                                   {isOutline && (
-                                                    <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                                                    <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                                                       STCW Outline
                                                     </span>
                                                   )}
@@ -2912,7 +2912,7 @@ export default function CoursesClient() {
                                                 <Link
                                                   href={`/admin/courses/${c.id}`}
                                                   target="_blank"
-                                                  className="p-1 rounded-button text-slate-400 hover:text-blue-600 dark:hover:text-sky-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors opacity-70 group-hover:opacity-100"
+                                                  className="p-1 rounded-button text-slate-400 hover:text-[#1F5F8B] dark:hover:text-[#5FA8D3] hover:bg-[#1F5F8B]/10 dark:hover:bg-[#1F5F8B]/20 transition-colors opacity-70 group-hover:opacity-100"
                                                   title={`Open ${c.code} in Course Editor`}
                                                 >
                                                   <ExternalLink className="w-3.5 h-3.5" />
@@ -2968,7 +2968,7 @@ export default function CoursesClient() {
                                                   href={mat.externalUrl}
                                                   target="_blank"
                                                   rel="noreferrer"
-                                                  className="px-2.5 py-1 rounded-button bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                                  className="px-2.5 py-1 rounded-button bg-[#1F5F8B]/10 hover:bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
                                                 >
                                                   <ExternalLink className="w-3 h-3" />
                                                   <span>Open Resource</span>
@@ -3012,10 +3012,10 @@ export default function CoursesClient() {
                           }
 
                           return (
-                            <div className="p-4 rounded-panel border border-purple-500/20 bg-purple-50/30 dark:bg-sky-500/15 shadow-xs space-y-3">
-                              <div className="flex items-center justify-between flex-wrap gap-2 pb-2.5 border-b border-purple-200/50 dark:border-purple-800/30">
+                            <div className="p-4 rounded-panel border border-[#1F5F8B]/20 bg-[#1F5F8B]/10 dark:bg-[#5FA8D3]/15 shadow-xs space-y-3">
+                              <div className="flex items-center justify-between flex-wrap gap-2 pb-2.5 border-b border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30">
                                 <div className="flex items-center gap-2">
-                                  <span className="px-2.5 py-1 rounded-badge text-xs font-mono font-bold bg-purple-600 text-white shadow-xs">
+                                  <span className="px-2.5 py-1 rounded-badge text-xs font-mono font-bold bg-[#1F5F8B] text-white shadow-xs">
                                     PACKAGE LEVEL
                                   </span>
                                   <div>
@@ -3038,17 +3038,17 @@ export default function CoursesClient() {
                                   {pkgMaterials.map((mat: any, pIdx: number) => (
                                     <div
                                       key={mat.id || pIdx}
-                                      className="p-3.5 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-purple-500/40 transition-colors group"
+                                      className="p-3.5 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3 hover:border-[#1F5F8B]/40 transition-colors group"
                                     >
                                       <div className="flex items-start gap-3">
-                                        <div className="p-2.5 rounded-icon shrink-0 mt-0.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                                        <div className="p-2.5 rounded-icon shrink-0 mt-0.5 bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20">
                                           <FileText className="w-4 h-4" />
                                         </div>
 
                                         <div className="min-w-0 flex-1">
                                           <div className="flex items-center justify-between gap-1.5">
                                             <div className="flex items-center gap-1.5 flex-wrap">
-                                              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-500/15 text-purple-700 dark:text-purple-300">
+                                              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5]">
                                                 PACKAGE
                                               </span>
                                               <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-emerald-500/10 text-emerald-600">
@@ -3111,7 +3111,7 @@ export default function CoursesClient() {
                                               href={mat.externalUrl}
                                               target="_blank"
                                               rel="noreferrer"
-                                              className="px-2.5 py-1 rounded-button bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                              className="px-2.5 py-1 rounded-button bg-[#1F5F8B]/10 hover:bg-[#1F5F8B]/10 text-[#1F5F8B] dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] font-semibold text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
                                             >
                                               <ExternalLink className="w-3 h-3" />
                                               <span>Open Resource</span>
@@ -3163,7 +3163,7 @@ export default function CoursesClient() {
                             });
                             setPkgProcedureModalOpen(true);
                           }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs active:scale-95"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs transition-colors shadow-xs active:scale-95"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Add Procedure Step</span>
@@ -3177,7 +3177,7 @@ export default function CoursesClient() {
                         <span>No procedural steps recorded for this package.</span>
                         <button
                           onClick={handleResetPkgCurriculum}
-                          className="mt-1 text-xs text-blue-600 font-semibold hover:underline"
+                          className="mt-1 text-xs text-[#1F5F8B] font-semibold hover:underline"
                         >
                           Generate from Bundled Courses
                         </button>
@@ -3189,17 +3189,17 @@ export default function CoursesClient() {
                             proc.phase === 'PREREQUISITE'
                               ? 'bg-amber-500/10 text-amber-600 border-amber-500/20'
                               : proc.phase === 'THEORY'
-                              ? 'bg-blue-500/10 text-blue-600 border-blue-500/20'
+                              ? 'bg-[#1F5F8B]/10 text-[#1F5F8B] border-[#1F5F8B]/20'
                               : proc.phase === 'SIMULATOR'
                               ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20'
                               : proc.phase === 'ASSESSMENT'
-                              ? 'bg-purple-500/10 text-purple-600 border-purple-500/20'
+                              ? 'bg-[#1F5F8B]/10 text-[#1F5F8B] border-[#1F5F8B]/20'
                               : 'bg-teal-500/10 text-teal-600 border-teal-500/20';
 
                           return (
                             <div
                               key={proc.id || idx}
-                              className="p-3.5 rounded-panel bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-start gap-3 hover:border-blue-500/40 transition-colors group"
+                              className="p-3.5 rounded-panel bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-start gap-3 hover:border-[#1F5F8B]/40 transition-colors group"
                             >
                               <span className="w-7 h-7 rounded-badge bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                                 {proc.stepNumber || idx + 1}
@@ -3249,7 +3249,7 @@ export default function CoursesClient() {
                                       setPkgProcedureForm({ ...proc });
                                       setPkgProcedureModalOpen(true);
                                     }}
-                                    className="p-1 rounded-button text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
+                                    className="p-1 rounded-button text-slate-400 hover:text-[#1F5F8B] hover:bg-[#1F5F8B]/10 dark:hover:bg-[#1F5F8B]/20 transition-colors"
                                     title="Edit Procedure Step"
                                   >
                                     <Edit3 className="w-3.5 h-3.5" />
@@ -3293,7 +3293,7 @@ export default function CoursesClient() {
                           });
                           setPkgAssessmentModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors shadow-xs active:scale-95"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs transition-colors shadow-xs active:scale-95"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add Assessment</span>
@@ -3317,7 +3317,7 @@ export default function CoursesClient() {
                             });
                             setPkgAssessmentModalOpen(true);
                           }}
-                          className="mt-1 text-xs text-blue-600 font-semibold hover:underline"
+                          className="mt-1 text-xs text-[#1F5F8B] font-semibold hover:underline"
                         >
                           + Add Competency Exam
                         </button>
@@ -3327,10 +3327,10 @@ export default function CoursesClient() {
                         {packageCurriculum.assessments.map((a: any, idx: number) => (
                           <div
                             key={a.id || idx}
-                            className="p-3.5 rounded-panel bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2 hover:border-blue-500/40 transition-colors group"
+                            className="p-3.5 rounded-panel bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 space-y-2 hover:border-[#1F5F8B]/40 transition-colors group"
                           >
                             <div className="flex items-center justify-between">
-                              <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-blue-500/10 text-blue-600 border border-blue-500/20">
+                              <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] border border-[#1F5F8B]/20">
                                 {a.courseCode || 'PACKAGE'}
                               </span>
                               <div className="flex items-center gap-2">
@@ -3351,7 +3351,7 @@ export default function CoursesClient() {
                                       });
                                       setPkgAssessmentModalOpen(true);
                                     }}
-                                    className="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
+                                    className="p-1 rounded text-slate-400 hover:text-[#1F5F8B] hover:bg-[#1F5F8B]/10 dark:hover:bg-[#1F5F8B]/20 transition-colors"
                                     title="Edit Assessment"
                                   >
                                     <Edit3 className="w-3 h-3" />
@@ -3444,7 +3444,7 @@ export default function CoursesClient() {
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-icon bg-blue-500/10 text-blue-600">
+                  <div className="p-2 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B]">
                     <FileText className="w-4 h-4" />
                   </div>
                   <div>
@@ -3475,7 +3475,7 @@ export default function CoursesClient() {
                     value={pkgMaterialForm.title}
                     onChange={(e) => setPkgMaterialForm({ ...pkgMaterialForm, title: e.target.value })}
                     placeholder="e.g. Master Bridge Resource Management Handbook"
-                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B]"
                   />
                 </div>
 
@@ -3487,7 +3487,7 @@ export default function CoursesClient() {
                     <select
                       value={pkgMaterialForm.materialType}
                       onChange={(e) => setPkgMaterialForm({ ...pkgMaterialForm, materialType: e.target.value as any })}
-                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B]"
                     >
                       <option value="SYLLABUS">Syllabus Outline</option>
                       <option value="PRESENTATION">Presentation / Slides</option>
@@ -3503,7 +3503,7 @@ export default function CoursesClient() {
                     <select
                       value={pkgMaterialForm.sourceCourseCode}
                       onChange={(e) => setPkgMaterialForm({ ...pkgMaterialForm, sourceCourseCode: e.target.value })}
-                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B]"
                     >
                       <option value="PACKAGE">All Courses (Package Level)</option>
                       {viewPackage.items?.map((it: any) => (
@@ -3524,7 +3524,7 @@ export default function CoursesClient() {
                     value={pkgMaterialForm.description}
                     onChange={(e) => setPkgMaterialForm({ ...pkgMaterialForm, description: e.target.value })}
                     placeholder="Overview of learning objectives covered in this handout..."
-                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B] resize-none"
                   />
                 </div>
 
@@ -3545,10 +3545,10 @@ export default function CoursesClient() {
                   />
                   <div
                     onClick={() => pkgMaterialFileInputRef.current?.click()}
-                    className="p-3.5 rounded-panel border-2 border-dashed border-slate-200 dark:border-slate-800 hover:border-blue-500/60 dark:hover:border-blue-500/60 bg-slate-50/50 dark:bg-slate-900/60 cursor-pointer flex items-center justify-between gap-3 transition-colors"
+                    className="p-3.5 rounded-panel border-2 border-dashed border-slate-200 dark:border-slate-800 hover:border-[#1F5F8B]/60 dark:hover:border-[#5FA8D3]/60 bg-slate-50/50 dark:bg-slate-900/60 cursor-pointer flex items-center justify-between gap-3 transition-colors"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="p-2 rounded-icon bg-blue-500/10 text-blue-600 shrink-0">
+                      <div className="p-2 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B] shrink-0">
                         <Upload className="w-4 h-4" />
                       </div>
                       <div className="truncate">
@@ -3584,7 +3584,7 @@ export default function CoursesClient() {
                     value={pkgMaterialForm.externalUrl}
                     onChange={(e) => setPkgMaterialForm({ ...pkgMaterialForm, externalUrl: e.target.value })}
                     placeholder="https://drive.google.com/... or https://youtube.com/..."
-                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B]"
                   />
                 </div>
 
@@ -3600,7 +3600,7 @@ export default function CoursesClient() {
                   <button
                     type="submit"
                     disabled={isUploadingPkgMaterial || (!pkgMaterialFile && !pkgMaterialForm.externalUrl && !pkgMaterialForm.title)}
-                    className="px-4 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     {isUploadingPkgMaterial ? (
                       <>
@@ -3669,7 +3669,7 @@ export default function CoursesClient() {
                     <select
                       value={pkgProcedureForm.phase}
                       onChange={(e) => setPkgProcedureForm({ ...pkgProcedureForm, phase: e.target.value as any })}
-                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B]"
                     >
                       <option value="PREREQUISITE">Prerequisite & Admission</option>
                       <option value="THEORY">Classroom Theory</option>
@@ -3690,7 +3690,7 @@ export default function CoursesClient() {
                       required
                       value={pkgProcedureForm.hours}
                       onChange={(e) => setPkgProcedureForm({ ...pkgProcedureForm, hours: parseInt(e.target.value, 10) || 1 })}
-                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 font-mono"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B] font-mono"
                     />
                   </div>
                 </div>
@@ -3705,7 +3705,7 @@ export default function CoursesClient() {
                     value={pkgProcedureForm.title}
                     onChange={(e) => setPkgProcedureForm({ ...pkgProcedureForm, title: e.target.value })}
                     placeholder="e.g. Engine Room Simulator Operational Drills"
-                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B]"
                   />
                 </div>
 
@@ -3718,7 +3718,7 @@ export default function CoursesClient() {
                     value={pkgProcedureForm.description}
                     onChange={(e) => setPkgProcedureForm({ ...pkgProcedureForm, description: e.target.value })}
                     placeholder="Describe what the trainee must undergo during this phase..."
-                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B] resize-none"
                   />
                 </div>
 
@@ -3728,7 +3728,7 @@ export default function CoursesClient() {
                     id="pkgStepMandatory"
                     checked={pkgProcedureForm.mandatory}
                     onChange={(e) => setPkgProcedureForm({ ...pkgProcedureForm, mandatory: e.target.checked })}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300"
+                    className="w-4 h-4 rounded text-[#1F5F8B] focus:ring-[#1F5F8B] border-slate-300"
                   />
                   <label htmlFor="pkgStepMandatory" className="text-xs text-slate-700 dark:text-slate-300 font-medium cursor-pointer">
                     Mandatory step (trainee cannot complete package without passing this phase)
@@ -3747,7 +3747,7 @@ export default function CoursesClient() {
                   <button
                     type="submit"
                     disabled={isCurriculumSaving || !pkgProcedureForm.title.trim()}
-                    className="px-4 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     {isCurriculumSaving ? (
                       <>
@@ -3787,7 +3787,7 @@ export default function CoursesClient() {
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-icon bg-indigo-500/10 text-indigo-600">
+                  <div className="p-2 rounded-icon bg-[#1F5F8B]/10 text-[#1F5F8B]">
                     <Award className="w-4 h-4" />
                   </div>
                   <div>
@@ -3818,7 +3818,7 @@ export default function CoursesClient() {
                     value={pkgAssessmentForm.title}
                     onChange={(e) => setPkgAssessmentForm({ ...pkgAssessmentForm, title: e.target.value })}
                     placeholder="e.g. Combined Radar & ECDIS Navigation Exam"
-                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                    className="w-full px-3.5 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B]"
                   />
                 </div>
 
@@ -3830,7 +3830,7 @@ export default function CoursesClient() {
                     <select
                       value={pkgAssessmentForm.assessmentType}
                       onChange={(e) => setPkgAssessmentForm({ ...pkgAssessmentForm, assessmentType: e.target.value })}
-                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B]"
                     >
                       <option value="WRITTEN">Written Exam (Theoretical)</option>
                       <option value="PRACTICAL">Practical Demonstration</option>
@@ -3845,7 +3845,7 @@ export default function CoursesClient() {
                     <select
                       value={pkgAssessmentForm.courseCode}
                       onChange={(e) => setPkgAssessmentForm({ ...pkgAssessmentForm, courseCode: e.target.value })}
-                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B]"
                     >
                       <option value="PACKAGE">Package Comprehensive</option>
                       {viewPackage.items?.map((it: any) => (
@@ -3869,7 +3869,7 @@ export default function CoursesClient() {
                       required
                       value={pkgAssessmentForm.passingScore}
                       onChange={(e) => setPkgAssessmentForm({ ...pkgAssessmentForm, passingScore: parseInt(e.target.value, 10) || 75 })}
-                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 font-mono"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B] font-mono"
                     />
                   </div>
 
@@ -3884,7 +3884,7 @@ export default function CoursesClient() {
                       required
                       value={pkgAssessmentForm.durationMinutes}
                       onChange={(e) => setPkgAssessmentForm({ ...pkgAssessmentForm, durationMinutes: parseInt(e.target.value, 10) || 60 })}
-                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500 font-mono"
+                      className="w-full px-3 py-2 rounded-input border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-[#1F5F8B] font-mono"
                     />
                   </div>
                 </div>
@@ -3901,7 +3901,7 @@ export default function CoursesClient() {
                   <button
                     type="submit"
                     disabled={isCurriculumSaving || !pkgAssessmentForm.title.trim()}
-                    className="px-4 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
                   >
                     {isCurriculumSaving ? (
                       <>
@@ -3946,7 +3946,7 @@ export default function CoursesClient() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded font-mono text-xs font-bold bg-sky-600 text-white">
+                      <span className="px-2 py-0.5 rounded font-mono text-xs font-bold bg-[#1F5F8B] text-white">
                         {viewingSyllabusOutline.sourceCourseCode}
                       </span>
                       <h4 className="text-sm font-bold text-slate-900 dark:text-white font-heading">
@@ -3975,7 +3975,7 @@ export default function CoursesClient() {
                   <Link
                     href={`/admin/courses/${viewingSyllabusOutline.sourceCourseId}`}
                     target="_blank"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F5F8B] dark:text-[#5FA8D3] hover:underline"
                   >
                     <span>Open in Course Editor</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -4024,14 +4024,14 @@ export default function CoursesClient() {
                       <motion.div
                         animate={{ scale: [1, 1.45, 1], opacity: [0.15, 0.5, 0.15] }}
                         transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                        className="absolute -inset-4 rounded-full bg-purple-500/20 blur-xl"
+                        className="absolute -inset-4 rounded-full bg-[#1F5F8B]/20 blur-xl"
                       />
                       <motion.div
                         animate={{ scale: [1, 1.25, 1], opacity: [0.25, 0.65, 0.25] }}
                         transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-                        className="absolute -inset-2 rounded-full border-2 border-purple-500/30"
+                        className="absolute -inset-2 rounded-full border-2 border-[#1F5F8B]/30"
                       />
-                      <div className="w-24 h-24 rounded-full bg-sky-600 flex items-center justify-center text-white shadow-2xl shadow-purple-500/30 relative">
+                      <div className="w-24 h-24 rounded-full bg-[#1F5F8B] flex items-center justify-center text-white shadow-2xl shadow-[#1F5F8B]/20 relative">
                         {uploadProgress === 100 ? (
                           <motion.div
                             initial={{ scale: 0, rotate: -45 }}
@@ -4055,14 +4055,14 @@ export default function CoursesClient() {
                             <motion.div
                               animate={{ y: [4, -28], opacity: [0, 1, 0] }}
                               transition={{ duration: 1.1, repeat: Infinity, delay: 0.1 }}
-                              className="absolute top-1 left-2 text-purple-200"
+                              className="absolute top-1 left-2 text-[#D8C4A5]"
                             >
                               <ArrowUp className="w-4 h-4 stroke-[3]" />
                             </motion.div>
                             <motion.div
                               animate={{ y: [4, -30], opacity: [0, 1, 0] }}
                               transition={{ duration: 1.3, repeat: Infinity, delay: 0.5 }}
-                              className="absolute top-2 right-2 text-indigo-200"
+                              className="absolute top-2 right-2 text-[#D8C4A5]"
                             >
                               <ArrowUp className="w-3.5 h-3.5 stroke-[3]" />
                             </motion.div>
@@ -4080,7 +4080,7 @@ export default function CoursesClient() {
                         key={uploadPhaseText}
                         initial={{ opacity: 0, y: 4 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-xs text-purple-600 dark:text-purple-300 font-semibold"
+                        className="text-xs text-[#1F5F8B] dark:text-[#D8C4A5] font-semibold"
                       >
                         {uploadPhaseText}
                       </motion.p>
@@ -4094,7 +4094,7 @@ export default function CoursesClient() {
                             ? `${courseForm.syllabusFiles.length} file${courseForm.syllabusFiles.length > 1 ? 's' : ''} (${formatFileSize(courseForm.syllabusFiles.reduce((acc, f) => acc + f.size, 0))})`
                             : 'Course Curriculum Assets'}
                         </span>
-                        <span className="font-extrabold text-purple-600 dark:text-purple-400">
+                        <span className="font-extrabold text-[#1F5F8B] dark:text-[#D8C4A5]">
                           {uploadProgress}%
                         </span>
                       </div>
@@ -4103,7 +4103,7 @@ export default function CoursesClient() {
                         <motion.div
                           animate={{ width: `${uploadProgress}%` }}
                           transition={{ ease: 'easeOut', duration: 0.25 }}
-                          className="h-full rounded-full bg-sky-500 relative overflow-hidden"
+                          className="h-full rounded-full bg-[#1F5F8B] relative overflow-hidden"
                         >
                           <motion.div
                             animate={{ x: ['-100%', '200%'] }}
@@ -4150,7 +4150,7 @@ export default function CoursesClient() {
                     </div>
 
                     <div className="mt-4 flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
-                      <Loader2 className={`w-3.5 h-3.5 ${uploadProgress === 100 ? 'hidden' : 'animate-spin text-purple-500'}`} />
+                      <Loader2 className={`w-3.5 h-3.5 ${uploadProgress === 100 ? 'hidden' : 'animate-spin text-[#1F5F8B]'}`} />
                       <span>{uploadProgress === 100 ? 'Finalizing registry...' : 'Syncing assets with database & cloud...'}</span>
                     </div>
                   </motion.div>
@@ -4188,7 +4188,7 @@ export default function CoursesClient() {
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                  <BookOpen className="w-3.5 h-3.5 text-[#1F5F8B] shrink-0" />
                   <span className="truncate">1. Course Info</span>
                   {courseForm.code && courseForm.title && (
                     <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0 ml-auto" />
@@ -4204,10 +4204,10 @@ export default function CoursesClient() {
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  <FileText className="w-3.5 h-3.5 text-purple-500 shrink-0" />
+                  <FileText className="w-3.5 h-3.5 text-[#1F5F8B] shrink-0" />
                   <span className="truncate">2. Syllabus</span>
                   {courseForm.syllabusFiles.length > 0 ? (
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 font-bold shrink-0 ml-auto">
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] font-bold shrink-0 ml-auto">
                       {courseForm.syllabusFiles.length}
                     </span>
                   ) : courseForm.syllabusOutline.trim() ? (
@@ -4224,9 +4224,9 @@ export default function CoursesClient() {
                       : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  <Compass className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                  <Compass className="w-3.5 h-3.5 text-[#1F5F8B] shrink-0" />
                   <span className="truncate">3. Procedures</span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold shrink-0 ml-auto">
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5] font-bold shrink-0 ml-auto">
                     {courseForm.procedureSteps.length}
                   </span>
                 </button>
@@ -4362,9 +4362,9 @@ export default function CoursesClient() {
                       </div>
 
                       {/* STCW Regulation Note */}
-                      <div className="p-3 rounded-icon bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-800/30 flex items-start gap-2.5">
-                        <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
-                        <div className="text-[11px] text-blue-900 dark:text-blue-200 leading-relaxed">
+                      <div className="p-3 rounded-icon bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 flex items-start gap-2.5">
+                        <ShieldCheck className="w-4 h-4 text-[#1F5F8B] dark:text-[#5FA8D3] shrink-0 mt-0.5" />
+                        <div className="text-[11px] text-[#1F5F8B] dark:text-[#5FA8D3] leading-relaxed">
                           <span className="font-bold">STCW Maritime Regulation:</span> Courses enforce a maximum of 24 trainees per class batch and include integrated syllabus content, procedural pipeline, and competency assessments.
                         </div>
                       </div>
@@ -4374,8 +4374,8 @@ export default function CoursesClient() {
                   {/* ================= TAB 2: SYLLABUS & DOCUMENTS ================= */}
                   {createCourseTab === 'SYLLABUS' && (
                     <div className="space-y-4">
-                      <div className="p-3.5 rounded-icon bg-purple-500/10 border border-purple-500/20 flex items-start gap-3">
-                        <FileText className="w-5 h-5 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
+                      <div className="p-3.5 rounded-icon bg-[#1F5F8B]/10 border border-[#1F5F8B]/20 flex items-start gap-3">
+                        <FileText className="w-5 h-5 text-[#1F5F8B] dark:text-[#D8C4A5] shrink-0 mt-0.5" />
                         <div>
                           <h4 className="text-xs font-bold text-slate-900 dark:text-white">
                             Course Syllabus Curriculum & Document Attachment
@@ -4408,7 +4408,7 @@ export default function CoursesClient() {
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
                           <label className="text-[10px] font-mono text-slate-500 uppercase font-semibold flex items-center gap-1.5">
-                            <FileUp className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                            <FileUp className="w-3.5 h-3.5 text-[#1F5F8B] dark:text-[#D8C4A5]" />
                             <span>Attach Syllabus Files (Drag & Drop or Ctrl+V)</span>
                           </label>
                           <span className="text-[10px] font-mono text-slate-400">
@@ -4469,10 +4469,10 @@ export default function CoursesClient() {
                               syllabusFileInputRef.current?.click();
                             }
                           }}
-                          className={`relative border-2 border-dashed rounded-panel p-6 text-center cursor-pointer transition-all duration-200 select-none outline-none focus:ring-2 focus:ring-purple-500/50 overflow-hidden ${
+                          className={`relative border-2 border-dashed rounded-panel p-6 text-center cursor-pointer transition-all duration-200 select-none outline-none focus:ring-2 focus:ring-[#1F5F8B]/50 overflow-hidden ${
                             isDraggingSyllabus
-                              ? 'border-purple-500 bg-purple-500/15 shadow-xl shadow-purple-500/15'
-                              : 'border-slate-300 dark:border-slate-800 bg-slate-50/60 dark:bg-black/40 hover:border-purple-500/60 hover:bg-purple-500/5'
+                              ? 'border-[#1F5F8B] bg-[#1F5F8B]/15 shadow-xl shadow-[#1F5F8B]/20'
+                              : 'border-slate-300 dark:border-slate-800 bg-slate-50/60 dark:bg-black/40 hover:border-[#1F5F8B]/60 hover:bg-[#1F5F8B]/5'
                           }`}
                         >
                           {/* Radiating drag-active aura */}
@@ -4481,7 +4481,7 @@ export default function CoursesClient() {
                               initial={{ opacity: 0 }}
                               animate={{ opacity: [0.15, 0.35, 0.15] }}
                               transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
-                              className="absolute inset-0 bg-purple-500/20 blur-md pointer-events-none"
+                              className="absolute inset-0 bg-[#1F5F8B]/20 blur-md pointer-events-none"
                             />
                           )}
 
@@ -4491,8 +4491,8 @@ export default function CoursesClient() {
                               transition={{ duration: 0.9, repeat: isDraggingSyllabus ? Infinity : 0, ease: 'easeInOut' }}
                               className={`p-3 rounded-panel transition-colors ${
                                 isDraggingSyllabus
-                                  ? 'bg-purple-600 text-white shadow-lg shadow-purple-500/30'
-                                  : 'bg-purple-500/10 text-purple-600 dark:text-purple-400'
+                                  ? 'bg-[#1F5F8B] text-white shadow-lg shadow-[#1F5F8B]/20'
+                                  : 'bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#D8C4A5]'
                               }`}
                             >
                               <CloudUpload className="w-6 h-6" />
@@ -4506,7 +4506,7 @@ export default function CoursesClient() {
                               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                                 Supports multiple PDF, PPT, PPTX, DOC, DOCX, TXT files • Max combined 50 MB
                               </p>
-                              <div className="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-panel bg-purple-600 text-white text-[11px] font-semibold shadow-sm hover:bg-purple-700 transition-colors">
+                              <div className="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-panel bg-[#1F5F8B] text-white text-[11px] font-semibold shadow-sm hover:bg-[#184C70] transition-colors">
                                 <Upload className="w-3.5 h-3.5" />
                                 <span>Browse Files</span>
                               </div>
@@ -4550,7 +4550,7 @@ export default function CoursesClient() {
                                     ? 'text-rose-600 dark:text-rose-400'
                                     : isNearLimit
                                     ? 'text-amber-600 dark:text-amber-400'
-                                    : 'text-purple-600 dark:text-purple-400'
+                                    : 'text-[#1F5F8B] dark:text-[#D8C4A5]'
                                 }`}>
                                   {formatFileSize(totalBytes)} / 50.0 MB
                                   <span className="text-slate-400 font-normal ml-1">
@@ -4569,7 +4569,7 @@ export default function CoursesClient() {
                                       ? 'bg-rose-500'
                                       : isNearLimit
                                       ? 'bg-amber-500'
-                                      : 'bg-sky-600'
+                                      : 'bg-[#1F5F8B]'
                                   }`}
                                 />
                               </div>
@@ -4605,7 +4605,7 @@ export default function CoursesClient() {
                                       animate={{ opacity: 1, y: 0, scale: 1 }}
                                       exit={{ opacity: 0, x: -20, scale: 0.95 }}
                                       transition={{ duration: 0.22, ease: 'easeOut' }}
-                                      className="p-2.5 rounded-panel bg-purple-500/10 border border-purple-500/20 flex flex-col gap-1.5 overflow-hidden"
+                                      className="p-2.5 rounded-panel bg-[#1F5F8B]/10 border border-[#1F5F8B]/20 flex flex-col gap-1.5 overflow-hidden"
                                     >
                                       <div className="flex items-center justify-between gap-3">
                                         <div className="flex items-center gap-2.5 min-w-0">
@@ -4616,7 +4616,7 @@ export default function CoursesClient() {
                                             <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
                                               {file.name}
                                             </div>
-                                            <div className="text-[10px] font-mono text-purple-700 dark:text-purple-300 flex items-center gap-1.5">
+                                            <div className="text-[10px] font-mono text-[#1F5F8B] dark:text-[#D8C4A5] flex items-center gap-1.5">
                                               <span>{formatFileSize(file.size)}</span>
                                               <span>•</span>
                                               <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-0.5">
@@ -4637,12 +4637,12 @@ export default function CoursesClient() {
                                       </div>
 
                                       {/* Animated Staging Verification Shimmer Bar */}
-                                      <div className="w-full bg-purple-500/20 rounded-full h-1 overflow-hidden">
+                                      <div className="w-full bg-[#1F5F8B]/20 rounded-full h-1 overflow-hidden">
                                         <motion.div
                                           initial={{ width: '0%' }}
                                           animate={{ width: '100%' }}
                                           transition={{ duration: 0.4, ease: 'easeOut' }}
-                                          className="h-full bg-sky-500 rounded-full"
+                                          className="h-full bg-[#1F5F8B] rounded-full"
                                         />
                                       </div>
                                     </motion.div>
@@ -4659,9 +4659,9 @@ export default function CoursesClient() {
                   {/* ================= TAB 3: PROCEDURES WORKFLOW ================= */}
                   {createCourseTab === 'PROCEDURES' && (
                     <div className="space-y-4">
-                      <div className="p-3.5 rounded-icon bg-indigo-500/10 border border-indigo-500/20 flex items-start justify-between gap-3">
+                      <div className="p-3.5 rounded-icon bg-[#1F5F8B]/10 border border-[#1F5F8B]/20 flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3">
-                          <Compass className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                          <Compass className="w-5 h-5 text-[#1F5F8B] dark:text-[#D8C4A5] shrink-0 mt-0.5" />
                           <div>
                             <h4 className="text-xs font-bold text-slate-900 dark:text-white">
                               Procedural Roadmap: What Trainee Must Undergo
@@ -4674,7 +4674,7 @@ export default function CoursesClient() {
                         <button
                           type="button"
                           onClick={resetToDefaultProcedures}
-                          className="px-2.5 py-1 rounded-button text-[10px] font-mono font-bold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 shrink-0 transition-colors"
+                          className="px-2.5 py-1 rounded-button text-[10px] font-mono font-bold bg-[#1F5F8B]/10 hover:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/20 shrink-0 transition-colors"
                         >
                           Reset Standard STCW
                         </button>
@@ -4701,7 +4701,7 @@ export default function CoursesClient() {
                           <button
                             type="button"
                             onClick={addProcedureStep}
-                            className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                            className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#1F5F8B] dark:text-[#D8C4A5] hover:underline"
                           >
                             <Plus className="w-3 h-3" />
                             <span>Add Custom Step</span>
@@ -4715,7 +4715,7 @@ export default function CoursesClient() {
                               className="p-3 rounded-panel bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2"
                             >
                               <div className="flex items-center gap-2">
-                                <span className="w-6 h-6 rounded-badge bg-indigo-600 text-white font-extrabold text-[10px] flex items-center justify-center shrink-0">
+                                <span className="w-6 h-6 rounded-badge bg-[#1F5F8B] text-white font-extrabold text-[10px] flex items-center justify-center shrink-0">
                                   {idx + 1}
                                 </span>
                                 <select
@@ -4751,7 +4751,7 @@ export default function CoursesClient() {
                                     type="checkbox"
                                     checked={step.mandatory}
                                     onChange={(e) => updateProcedureStep(idx, { mandatory: e.target.checked })}
-                                    className="rounded text-indigo-600 focus:ring-0 w-3.5 h-3.5"
+                                    className="rounded text-[#1F5F8B] focus:ring-0 w-3.5 h-3.5"
                                   />
                                   <span className="hidden sm:inline">Mandatory</span>
                                 </label>
@@ -4777,7 +4777,7 @@ export default function CoursesClient() {
 
                         <div className="p-2.5 rounded-panel bg-slate-100 dark:bg-white/5 flex items-center justify-between text-[11px] font-mono">
                           <span className="text-slate-500">Cumulative Procedural Duration:</span>
-                          <span className="font-bold text-indigo-600 dark:text-indigo-400">
+                          <span className="font-bold text-[#1F5F8B] dark:text-[#D8C4A5]">
                             {courseForm.procedureSteps.reduce((acc, curr) => acc + (Number(curr.hours) || 0), 0)} Hours / {courseForm.durationHours || 40} Course Hours
                           </span>
                         </div>
@@ -4930,7 +4930,7 @@ export default function CoursesClient() {
                           else if (createCourseTab === 'SYLLABUS') setCreateCourseTab('PROCEDURES');
                           else if (createCourseTab === 'PROCEDURES') setCreateCourseTab('ASSESSMENT');
                         }}
-                        className="px-4 py-2 rounded-button bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm transition-colors flex items-center gap-1.5"
+                        className="px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs shadow-sm transition-colors flex items-center gap-1.5"
                       >
                         <span>Next: {createCourseTab === 'INFO' ? 'Syllabus' : createCourseTab === 'SYLLABUS' ? 'Procedures' : 'Assessment'}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -4940,7 +4940,7 @@ export default function CoursesClient() {
                     <button
                       type="submit"
                       disabled={isSubmittingCourse}
-                      className="px-5 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs shadow-md shadow-emerald-500/20 disabled:opacity-50 flex items-center gap-1.5 transition-all"
+                      className="px-5 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs shadow-md shadow-emerald-500/20 disabled:opacity-50 flex items-center gap-1.5 transition-all"
                     >
                       {isSubmittingCourse ? (
                         <>

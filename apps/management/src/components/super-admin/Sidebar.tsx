@@ -229,14 +229,15 @@ export function Sidebar({
         onMouseEnter={() => setIsExpanded(true)}
         onMouseLeave={() => setIsExpanded(false)}
         className={cn(
-          "fixed top-0 bottom-0 left-0 z-40 bg-white/95 dark:bg-[#07111C]/95 border-r border-slate-200/80 dark:border-[#1C3147] hidden lg:flex lg:flex-col overflow-hidden shadow-sm dark:shadow-lg transition-colors duration-200 select-none"
+          "fixed top-0 bottom-0 left-0 z-40 bg-[#07111C] text-white border-r border-white/[0.08] hidden lg:flex lg:flex-col overflow-hidden shadow-2xl transition-colors duration-200 select-none"
         )}
       >
         {/* Brand Banner */}
-        <div className="h-16 px-4 flex items-center border-b border-slate-200/80 dark:border-[#1C3147] bg-[#F7F9FC] dark:bg-[#07111C] shrink-0 backdrop-blur-md">
+        <div className="h-16 px-4 flex items-center border-b border-white/[0.08] bg-[#07111C] shrink-0 backdrop-blur-md">
           <Link href="/super-admin/dashboard" className="flex items-center min-w-0">
             <NewsimBrandMark
               size="md"
+              surface="on-dark"
               portalLabel="PRO"
               subtitle="Super Admin Console"
               collapsed={!isExpanded}
@@ -258,7 +259,7 @@ export function Sidebar({
                     type="button"
                     onClick={() => toggleGroup(group.group)}
                     aria-expanded={!isGroupCollapsed}
-                    className="w-full flex items-center justify-between px-3 py-1 mb-0.5 rounded-navigation text-[10px] font-bold tracking-widest uppercase text-[#1F5F8B] dark:text-[#D8C4A5] font-space-grotesk whitespace-nowrap hover:bg-slate-100/80 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between px-3 py-1 mb-0.5 rounded-navigation text-[10px] font-bold tracking-[0.14em] uppercase text-[#D8C4A5]/85 font-space-grotesk whitespace-nowrap hover:bg-white/[0.05] transition-colors cursor-pointer"
                   >
                     <span>{group.group}</span>
                     <ChevronDown
@@ -272,13 +273,13 @@ export function Sidebar({
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="px-3 mb-1 text-[10px] font-bold tracking-widest uppercase text-[#1F5F8B] dark:text-[#D8C4A5] font-space-grotesk whitespace-nowrap"
+                    className="px-3 mb-1 text-[10px] font-bold tracking-[0.14em] uppercase text-[#D8C4A5]/85 font-space-grotesk whitespace-nowrap"
                   >
                     {group.group}
                   </motion.div>
                 )
               ) : (
-                <div className="h-[1px] bg-slate-200 dark:bg-white/5 my-2 mx-1" />
+                <div className="h-[1px] bg-white/[0.08] my-2 mx-1" />
               )}
 
               {(!isExpanded || !isGroupCollapsed) && (
@@ -295,14 +296,14 @@ export function Sidebar({
                         className={cn(
                           "flex items-center gap-3 px-3 py-2 rounded-navigation text-xs font-semibold transition-all group relative",
                           isActive
-                            ? "bg-[#1F5F8B]/10 dark:bg-[#D8C4A5]/12 text-[#07111C] dark:text-[#D8C4A5] border border-[#1F5F8B]/25 dark:border-[#D8C4A5]/35 shadow-xs font-bold"
-                            : "text-[#4A5568] dark:text-[#B8C4CF] hover:text-[#07111C] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5"
+                            ? "bg-[#D8C4A5]/14 text-[#D8C4A5] border border-[#D8C4A5]/30 shadow-xs font-bold"
+                            : "text-[#B8C4CF] hover:text-white hover:bg-white/[0.06]"
                         )}
                       >
                         <Icon
                           className={cn(
                             "w-5 h-5 shrink-0 transition-colors",
-                            isActive ? "text-[#1F5F8B] dark:text-[#D8C4A5]" : "text-slate-400 group-hover:text-[#07111C] dark:group-hover:text-white"
+                            isActive ? "text-[#D8C4A5]" : "text-[#7C92A8] group-hover:text-white"
                           )}
                         />
 
@@ -328,8 +329,8 @@ export function Sidebar({
                             className={cn(
                               "px-2 py-0.5 rounded-badge text-[10px] font-space-grotesk font-bold shrink-0",
                               isActive
-                                ? "bg-[#1F5F8B] dark:bg-[#D8C4A5] text-white dark:text-[#07111C]"
-                                : "bg-slate-100 dark:bg-white/10 text-[#4A5568] dark:text-white border border-slate-200 dark:border-white/20"
+                                ? "bg-[#D8C4A5] text-[#07111C]"
+                                : "bg-white/10 text-white border border-white/15"
                             )}
                           >
                             {item.badge}
@@ -347,8 +348,8 @@ export function Sidebar({
         </div>
 
         {/* Super Admin Privileged Footer */}
-        <div className="p-3 border-t border-slate-200/80 dark:border-[#1C3147] bg-[#F7F9FC] dark:bg-[#07111C] shrink-0">
-          <div className="p-2 rounded-panel bg-white dark:bg-[#0E1B2A] border border-slate-200 dark:border-[#1C3147] flex items-center justify-between shadow-xs">
+        <div className="p-3 border-t border-white/[0.08] bg-[#07111C] shrink-0">
+          <div className="p-2 rounded-panel bg-[#0E1B2A] border border-white/[0.08] flex items-center justify-between shadow-xs">
             <div className="flex items-center gap-2.5 min-w-0">
               <UserAvatar
                 src={currentUser?.avatarUrl}
@@ -360,8 +361,8 @@ export function Sidebar({
                     ? `${currentUser.firstName || ''} ${currentUser.lastName || ''}`.trim() || 'Super Admin'
                     : 'Super Admin'
                 }
-                className="w-8 h-8 rounded-full border border-[#1F5F8B]/30 dark:border-[#D8C4A5]/35 shadow-xs shrink-0"
-                fallbackClassName="bg-[#1F5F8B]/10 dark:bg-[#D8C4A5]/15 text-[#1F5F8B] dark:text-[#D8C4A5] font-bold text-xs"
+                className="w-8 h-8 rounded-full border border-[#D8C4A5]/35 shadow-xs shrink-0"
+                fallbackClassName="bg-[#D8C4A5]/15 text-[#D8C4A5] font-bold text-xs"
               />
               {isExpanded && (
                 <motion.div
@@ -369,17 +370,17 @@ export function Sidebar({
                   animate={{ opacity: 1 }}
                   className="truncate"
                 >
-                  <div className="text-xs font-bold text-[#07111C] dark:text-white truncate">
+                  <div className="text-xs font-bold text-white truncate">
                     {currentUser
                       ? `${currentUser.firstName || ''} ${currentUser.lastName || ''}`.trim() || 'Super Admin'
                       : 'Super Admin'}
                   </div>
-                  <div className="text-[10px] text-[#1F5F8B] dark:text-[#D8C4A5] font-space-grotesk font-semibold">Master Governance</div>
+                  <div className="text-[10px] text-[#D8C4A5] font-space-grotesk font-semibold">Master Governance</div>
                 </motion.div>
               )}
             </div>
             {isExpanded && (
-              <span className="w-2.5 h-2.5 rounded-full bg-[#1F5F8B] dark:bg-[#D8C4A5] shadow-[0_0_8px_rgba(216,196,165,0.65)] shrink-0" title="Full Governance Privileges Active" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#D8C4A5] shadow-[0_0_8px_rgba(216,196,165,0.65)] shrink-0" title="Full Governance Privileges Active" />
             )}
           </div>
         </div>
@@ -403,12 +404,12 @@ export function Sidebar({
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed top-0 bottom-0 left-0 z-50 h-[100dvh] w-72 max-w-[85vw] bg-white/95 dark:bg-[#07111C]/95 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between pt-[max(1rem,env(safe-area-inset-top,1rem))] pb-[max(1.5rem,env(safe-area-inset-bottom,1.5rem))] px-4 text-slate-900 dark:text-white shadow-2xl"
+              className="fixed top-0 bottom-0 left-0 z-50 h-[100dvh] w-72 max-w-[85vw] bg-[#07111C] border-r border-white/[0.08] flex flex-col justify-between pt-[max(1rem,env(safe-area-inset-top,1rem))] pb-[max(1.5rem,env(safe-area-inset-bottom,1.5rem))] px-4 text-white shadow-2xl"
             >
               <div className="flex flex-col h-full overflow-hidden">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-[#1C3147] shrink-0">
-                  <NewsimBrandMark size="sm" portalLabel="PRO" subtitle="Super Admin Console" />
-                  <button onClick={onMobileClose} className="p-2 rounded-button text-slate-500 hover:text-slate-900 dark:text-[#B8C4CF] dark:hover:text-white" aria-label="Close sidebar">
+                <div className="flex items-center justify-between pb-4 border-b border-white/[0.08] shrink-0">
+                  <NewsimBrandMark size="sm" surface="on-dark" portalLabel="PRO" subtitle="Super Admin Console" />
+                  <button onClick={onMobileClose} className="p-2 rounded-button text-[#B8C4CF] hover:text-white hover:bg-white/[0.08]" aria-label="Close sidebar">
                     <X className="w-5 h-5" />
                   </button>
                 </div>
@@ -425,7 +426,7 @@ export function Sidebar({
                           type="button"
                           onClick={() => toggleGroup(group.group)}
                           aria-expanded={!isGroupCollapsed}
-                          className="w-full flex items-center justify-between rounded-navigation text-[10px] font-bold text-[#1F5F8B] dark:text-[#D8C4A5] uppercase font-space-grotesk mb-2 px-2 py-1 hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer"
+                          className="w-full flex items-center justify-between rounded-navigation text-[10px] font-bold text-[#D8C4A5]/85 uppercase font-space-grotesk tracking-[0.14em] mb-2 px-2 py-1 hover:bg-white/[0.05] cursor-pointer"
                         >
                           <span>{group.group}</span>
                           <ChevronDown
@@ -436,7 +437,7 @@ export function Sidebar({
                           />
                         </button>
                       ) : (
-                        <div className="text-[10px] font-bold text-[#1F5F8B] dark:text-[#D8C4A5] uppercase font-space-grotesk mb-2 px-2">
+                        <div className="text-[10px] font-bold text-[#D8C4A5]/85 uppercase font-space-grotesk tracking-[0.14em] mb-2 px-2">
                           {group.group}
                         </div>
                       )}
@@ -452,7 +453,9 @@ export function Sidebar({
                                 onClick={onMobileClose}
                                 className={cn(
                                   "flex items-center justify-between px-3 py-2 rounded-navigation text-xs font-semibold min-h-[44px]",
-                                  isActive ? "bg-[#07111C] dark:bg-[#D8C4A5] text-white dark:text-[#07111C] font-bold" : "text-[#4A5568] dark:text-[#B8C4CF] hover:bg-slate-100 dark:hover:bg-white/5"
+                                  isActive
+                                    ? "bg-[#D8C4A5]/14 text-[#D8C4A5] border border-[#D8C4A5]/30 font-bold"
+                                    : "text-[#B8C4CF] hover:text-white hover:bg-white/[0.06]"
                                 )}
                               >
                                 <div className="flex items-center gap-2.5">
@@ -460,7 +463,10 @@ export function Sidebar({
                                   <span>{item.name}</span>
                                 </div>
                                 {item.badge && (
-                                  <span className="px-1.5 py-0.5 rounded-badge bg-slate-200 dark:bg-white/20 text-[10px] font-mono">
+                                  <span className={cn(
+                                    "px-1.5 py-0.5 rounded-badge text-[10px] font-space-grotesk font-bold",
+                                    isActive ? "bg-[#D8C4A5] text-[#07111C]" : "bg-white/10 text-white border border-white/15"
+                                  )}>
                                     {item.badge}
                                   </span>
                                 )}
@@ -475,8 +481,8 @@ export function Sidebar({
                   })}
                 </div>
 
-                <div className="pt-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 shrink-0">
-                  Logged in as <strong className="text-slate-900 dark:text-white">Super Admin</strong>
+                <div className="pt-3 border-t border-white/[0.08] text-xs text-[#B8C4CF] shrink-0">
+                  Logged in as <strong className="text-white">Super Admin</strong>
                 </div>
               </div>
             </motion.div>

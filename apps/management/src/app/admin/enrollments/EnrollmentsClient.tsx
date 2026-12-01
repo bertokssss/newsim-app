@@ -49,18 +49,18 @@ const getStatusBadge = (status: string) => {
   switch (norm) {
     case 'PENDING_REVIEW':
     case 'UNDER_REVIEW':
-      return 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30';
+      return 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30';
     case 'PAYMENT_PENDING':
     case 'NEW':
       return 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30';
     case 'QUALIFICATION_CHECK':
-      return 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30';
+      return 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/30';
     case 'APPROVED':
     case 'ENROLLED':
     case 'ACTIVE':
       return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30';
     case 'COMPLETED':
-      return 'bg-blue-600/15 text-blue-600 dark:text-blue-400 border border-blue-600/30';
+      return 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30';
     case 'REJECTED':
     case 'CANCELLED':
       return 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30';
@@ -389,7 +389,7 @@ export default function EnrollmentsClient() {
                           )}
 
                           {isAwaitingReview && (
-                            <span className="text-[10px] font-mono text-sky-600 dark:text-sky-400 font-semibold flex items-center gap-1">
+                            <span className="text-[10px] font-mono text-[#1F5F8B] dark:text-[#5FA8D3] font-semibold flex items-center gap-1">
                               <Clock className="w-3 h-3" /> Awaiting Payment Approval
                             </span>
                           )}

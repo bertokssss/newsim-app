@@ -211,7 +211,7 @@ export default function AnalyticsClient() {
   const chartConfig = {
     trainees: {
       label: "Registered Seafarers",
-      color: "#0ea5e9",
+      color: "#1F5F8B",
     },
     enrollments: {
       label: "Course Enrollments",
@@ -226,7 +226,7 @@ export default function AnalyticsClient() {
         <div className="relative z-10">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight font-heading flex items-center gap-2">
             <span>Global System Analytics</span>
-            <span className="inline-block px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800/80">
+            <span className="inline-block px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-semibold bg-[#1F5F8B]/10 text-[#1F5F8B] border border-[#1F5F8B]/20 dark:bg-[#1F5F8B]/20 dark:text-[#5FA8D3] dark:border-[#5FA8D3]/30">
               TELEMETRY
             </span>
           </h1>
@@ -253,7 +253,7 @@ export default function AnalyticsClient() {
                 onClick={() => setTimeRange(item.value)}
                 className={`px-3 py-1 text-xs font-mono rounded-button transition-all cursor-pointer ${
                   timeRange === item.value
-                    ? 'bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-400 shadow-xs font-bold'
+                    ? 'bg-white dark:bg-slate-800 text-[#1F5F8B] dark:text-[#5FA8D3] shadow-xs font-bold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
                 }`}
               >
@@ -285,7 +285,7 @@ export default function AnalyticsClient() {
               onClick={() => setActiveTab(tab.id as any)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-button text-xs font-semibold whitespace-nowrap transition-all cursor-pointer relative ${
                 isActive
-                  ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 font-bold shadow-xs'
+                  ? 'bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 font-bold shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/50'
               }`}
             >
@@ -294,7 +294,7 @@ export default function AnalyticsClient() {
               {isActive && (
                 <motion.div
                   layoutId="activeTabIndicator"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-sky-600 dark:bg-sky-400 rounded-badge"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1F5F8B] dark:bg-[#D8C4A5] rounded-badge"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
@@ -324,7 +324,7 @@ export default function AnalyticsClient() {
             >
               {[
                 { label: 'Total System Accounts', value: userOverview.totalAccounts ? userOverview.totalAccounts.toLocaleString() : '0', delta: 'Live Database Records', deltaColor: 'text-emerald-600 dark:text-emerald-400', valueColor: 'text-slate-900 dark:text-white' },
-                { label: 'Active Seafarer Trainees', value: userOverview.activeTrainees ? userOverview.activeTrainees.toLocaleString() : '0', delta: 'Registered Trainees', deltaColor: 'text-slate-500 dark:text-slate-400', valueColor: 'text-sky-600 dark:text-sky-400' },
+                { label: 'Active Seafarer Trainees', value: userOverview.activeTrainees ? userOverview.activeTrainees.toLocaleString() : '0', delta: 'Registered Trainees', deltaColor: 'text-slate-500 dark:text-slate-400', valueColor: 'text-[#1F5F8B] dark:text-[#5FA8D3]' },
                 { label: 'Faculty Instructors', value: instructorMetrics.totalInstructors ? instructorMetrics.totalInstructors.toLocaleString() : '0', delta: 'Assigned Faculty', deltaColor: 'text-slate-500 dark:text-slate-400', valueColor: 'text-slate-900 dark:text-white' },
                 { label: 'Operational Admins', value: userOverview.admins ? userOverview.admins.toLocaleString() : '0', delta: 'Center Administrators', deltaColor: 'text-slate-500 dark:text-slate-400', valueColor: 'text-slate-900 dark:text-white' },
               ].map((kpi) => (
@@ -381,7 +381,7 @@ export default function AnalyticsClient() {
                           onClick={() => setAnalyticsSeriesMode(mode.id)}
                           className={`px-2.5 py-1 rounded-button transition-all cursor-pointer ${
                             analyticsSeriesMode === mode.id
-                              ? 'bg-white dark:bg-slate-700 font-bold text-sky-600 dark:text-sky-400 shadow-2xs'
+                              ? 'bg-white dark:bg-slate-700 font-bold text-[#1F5F8B] dark:text-[#5FA8D3] shadow-2xs'
                               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                           }`}
                         >
@@ -438,8 +438,8 @@ export default function AnalyticsClient() {
                       >
                         <defs>
                           <linearGradient id="analyticsTraineesGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#0ea5e9" stopOpacity={0.38} />
-                            <stop offset="100%" stopColor="#0ea5e9" stopOpacity={0.02} />
+                            <stop offset="0%" stopColor="#1F5F8B" stopOpacity={0.38} />
+                            <stop offset="100%" stopColor="#1F5F8B" stopOpacity={0.02} />
                           </linearGradient>
                           <linearGradient id="analyticsEnrollmentsGrad" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stopColor="#0d9488" stopOpacity={0.35} />
@@ -462,7 +462,7 @@ export default function AnalyticsClient() {
                           className="text-xs text-slate-500 font-mono"
                         />
                         <ChartTooltip
-                          cursor={{ stroke: '#0ea5e9', strokeWidth: 1.5, strokeDasharray: '4 4' }}
+                          cursor={{ stroke: '#5FA8D3', strokeWidth: 1.5, strokeDasharray: '4 4' }}
                           content={<ChartTooltipContent />}
                         />
                         {(analyticsSeriesMode === 'BOTH' || analyticsSeriesMode === 'TRAINEES') && (
@@ -470,13 +470,13 @@ export default function AnalyticsClient() {
                             dataKey="trainees"
                             name="Registered Seafarers"
                             type="monotone"
-                            stroke="#0ea5e9"
+                            stroke="#5FA8D3"
                             fill="url(#analyticsTraineesGrad)"
                             fillOpacity={1}
                             strokeWidth={2.5}
                             strokeLinecap="round"
                             strokeLinejoin="round"
-                            activeDot={{ r: 6, fill: '#0ea5e9', strokeWidth: 2.5, stroke: '#ffffff' }}
+                            activeDot={{ r: 6, fill: '#1F5F8B', strokeWidth: 2.5, stroke: '#ffffff' }}
                             isAnimationActive={true} animationBegin={0} animationDuration={1850} animationEasing="ease-out"
                           />
                         )}
@@ -518,7 +518,7 @@ export default function AnalyticsClient() {
                           className="text-xs text-slate-500 font-mono"
                         />
                         <ChartTooltip
-                          cursor={{ stroke: '#0ea5e9', strokeWidth: 1.5, strokeDasharray: '4 4' }}
+                          cursor={{ stroke: '#5FA8D3', strokeWidth: 1.5, strokeDasharray: '4 4' }}
                           content={<ChartTooltipContent />}
                         />
                         {(analyticsSeriesMode === 'BOTH' || analyticsSeriesMode === 'TRAINEES') && (
@@ -526,9 +526,9 @@ export default function AnalyticsClient() {
                             dataKey="trainees"
                             name="Registered Seafarers"
                             type="monotone"
-                            stroke="#0ea5e9"
-                            dot={{ r: 4, fill: '#0ea5e9', strokeWidth: 2, stroke: '#ffffff' }}
-                            activeDot={{ r: 6, fill: '#0ea5e9', strokeWidth: 2.5, stroke: '#ffffff' }}
+                            stroke="#5FA8D3"
+                            dot={{ r: 4, fill: '#1F5F8B', strokeWidth: 2, stroke: '#ffffff' }}
+                            activeDot={{ r: 6, fill: '#1F5F8B', strokeWidth: 2.5, stroke: '#ffffff' }}
                             strokeWidth={2.5}
                             isAnimationActive={true} animationBegin={0} animationDuration={1850} animationEasing="ease-out"
                           />
@@ -575,7 +575,7 @@ export default function AnalyticsClient() {
                           <Bar
                             dataKey="trainees"
                             name="Registered Seafarers"
-                            fill="#0ea5e9"
+                            fill="#1F5F8B"
                             radius={[5, 5, 0, 0]}
                             maxBarSize={32}
                             isAnimationActive={true} animationBegin={0} animationDuration={1750} animationEasing="ease-out"
@@ -647,7 +647,7 @@ export default function AnalyticsClient() {
             >
               <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/50">
                 <div className="flex items-center gap-2">
-                  <BarChart3 className="w-4 h-4 text-sky-500" />
+                  <BarChart3 className="w-4 h-4 text-[#1F5F8B]" />
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white font-heading">High-Volume Maritime Course Metrics & Enrollment Volume</h3>
                 </div>
                 <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">Ranked by Enrollment</span>
@@ -683,7 +683,7 @@ export default function AnalyticsClient() {
                             return (
                               <div className="rounded-tooltip bg-white/95 dark:bg-[#0E1B2A]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3 shadow-xl text-xs font-mono space-y-1">
                                 <div className="font-bold text-slate-900 dark:text-white">{item.code}: {item.name || item.title}</div>
-                                <div className="text-sky-600 dark:text-sky-400 font-bold">{(item.trainees || 0).toLocaleString()} Trainees Enrolled</div>
+                                <div className="text-[#1F5F8B] dark:text-[#5FA8D3] font-bold">{(item.trainees || 0).toLocaleString()} Trainees Enrolled</div>
                                 <div className="text-emerald-600 dark:text-emerald-400 font-bold">{item.completionRate || 'N/A'} Completion Rate</div>
                               </div>
                             );
@@ -692,7 +692,7 @@ export default function AnalyticsClient() {
                         <Bar
                           dataKey="trainees"
                           name="Enrolled Trainees"
-                          fill="#0ea5e9"
+                          fill="#1F5F8B"
                           radius={[5, 5, 0, 0]}
                           maxBarSize={36}
                           isAnimationActive={true}
@@ -726,7 +726,7 @@ export default function AnalyticsClient() {
                         className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
                       >
                         <td className="py-3.5 px-4">
-                          <span className="font-mono text-sky-600 dark:text-sky-400 font-bold mr-2">{c.code}</span>
+                          <span className="font-mono text-[#1F5F8B] dark:text-[#5FA8D3] font-bold mr-2">{c.code}</span>
                           <span className="text-slate-900 dark:text-white font-semibold">{c.name || c.title}</span>
                         </td>
                         <td className="py-3.5 px-4 font-mono font-medium">{(c.trainees || 0).toLocaleString()}</td>
@@ -770,10 +770,10 @@ export default function AnalyticsClient() {
               <div className="space-y-3">
                 {[
                   { stage: '1. Applications Submitted', count: pipeline.applications !== undefined ? pipeline.applications : 0, pct: pipeline.applicationsPct || '0%', color: 'bg-slate-400 dark:bg-slate-500' },
-                  { stage: '2. Approved by Admin Operations', count: pipeline.approved !== undefined ? pipeline.approved : 0, pct: pipeline.approvedPct || '0%', color: 'bg-sky-500' },
-                  { stage: '3. Pre-Requisites & Eligibility Verified', count: pipeline.enrolled !== undefined ? pipeline.enrolled : 0, pct: pipeline.enrolledPct || '0%', color: 'bg-indigo-500' },
+                  { stage: '2. Approved by Admin Operations', count: pipeline.approved !== undefined ? pipeline.approved : 0, pct: pipeline.approvedPct || '0%', color: 'bg-[#1F5F8B]' },
+                  { stage: '3. Pre-Requisites & Eligibility Verified', count: pipeline.enrolled !== undefined ? pipeline.enrolled : 0, pct: pipeline.enrolledPct || '0%', color: 'bg-[#1F5F8B]' },
                   { stage: '4. Officially Enrolled in Cohort', count: pipeline.enrolled !== undefined ? pipeline.enrolled : 0, pct: pipeline.enrolledPct || '0%', color: 'bg-teal-500' },
-                  { stage: '5. Training in Progress', count: pipeline.inTraining !== undefined ? pipeline.inTraining : 0, pct: pipeline.inTrainingPct || '0%', color: 'bg-blue-600' },
+                  { stage: '5. Training in Progress', count: pipeline.inTraining !== undefined ? pipeline.inTraining : 0, pct: pipeline.inTrainingPct || '0%', color: 'bg-[#1F5F8B]' },
                   { stage: '6. Completed & Certified', count: pipeline.completed !== undefined ? pipeline.completed : 0, pct: pipeline.completedPct || '0%', color: 'bg-emerald-500' },
                 ].map((step, idx) => {
                   const isHovered = hoveredPipelineStep === idx;
@@ -821,7 +821,7 @@ export default function AnalyticsClient() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
                 { label: 'Admin-Provisioned Accounts', value: accountLifecycle.createdByAdmin !== undefined ? accountLifecycle.createdByAdmin.toLocaleString() : 0, delta: 'Managed Provisioning', color: 'text-slate-900 dark:text-white' },
-                { label: 'Self-Registered Trainees', value: accountLifecycle.selfRegistered !== undefined ? accountLifecycle.selfRegistered.toLocaleString() : 0, delta: 'Portal Registrations', color: 'text-sky-600 dark:text-sky-400' },
+                { label: 'Self-Registered Trainees', value: accountLifecycle.selfRegistered !== undefined ? accountLifecycle.selfRegistered.toLocaleString() : 0, delta: 'Portal Registrations', color: 'text-[#1F5F8B] dark:text-[#5FA8D3]' },
                 { label: 'MFA Security Adoption', value: accountLifecycle.mfaCoverage || '0%', delta: 'TOTP Enforced', color: 'text-emerald-600 dark:text-emerald-400' },
                 { label: 'Restricted / Locked Accounts', value: accountLifecycle.lockedAccounts !== undefined ? accountLifecycle.lockedAccounts : 0, delta: 'Security Policies Enforced', color: 'text-amber-600 dark:text-amber-400' },
               ].map((item, idx) => (
@@ -857,7 +857,7 @@ export default function AnalyticsClient() {
               {[
                 { label: 'Total Instructors', value: instructorMetrics.totalInstructors !== undefined ? instructorMetrics.totalInstructors : 0, sub: 'All verified Master/Engineers', color: 'text-slate-900 dark:text-white' },
                 { label: 'Active Simulator Instructors', value: instructorMetrics.activeTeaching !== undefined ? instructorMetrics.activeTeaching : 0, sub: 'Currently conducting classes', color: 'text-teal-600 dark:text-teal-400' },
-                { label: 'Sessions Handled (Month)', value: instructorMetrics.sessionsConductedMonth !== undefined ? instructorMetrics.sessionsConductedMonth : 0, sub: 'Full mission simulations', color: 'text-indigo-600 dark:text-indigo-400' },
+                { label: 'Sessions Handled (Month)', value: instructorMetrics.sessionsConductedMonth !== undefined ? instructorMetrics.sessionsConductedMonth : 0, sub: 'Full mission simulations', color: 'text-[#1F5F8B] dark:text-[#D8C4A5]' },
                 { label: 'Average Trainee Rating', value: instructorMetrics.avgStudentRating || 'N/A', sub: instructorMetrics.avgStudentRating ? 'Verified trainee feedback' : 'No evaluation survey table yet', color: 'text-amber-600 dark:text-amber-400' },
               ].map((item, idx) => (
                 <motion.div
@@ -886,7 +886,7 @@ export default function AnalyticsClient() {
             >
               <div className="flex justify-between items-center pb-2 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <BarChart3 className="w-4 h-4 text-indigo-500" />
+                  <BarChart3 className="w-4 h-4 text-[#1F5F8B]" />
                   <h3 className="text-base font-bold text-slate-900 dark:text-white font-heading">Faculty Distribution by Maritime Discipline</h3>
                 </div>
                 <span className="text-xs font-mono text-slate-400">Certified Faculty</span>
@@ -922,7 +922,7 @@ export default function AnalyticsClient() {
                             return (
                               <div className="rounded-tooltip bg-white/95 dark:bg-[#0E1B2A]/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 p-3 shadow-xl text-xs font-mono space-y-1">
                                 <div className="font-bold text-slate-900 dark:text-white">{item.name}</div>
-                                <div className="text-indigo-600 dark:text-indigo-400 font-bold">{item.count} Certified Instructors</div>
+                                <div className="text-[#1F5F8B] dark:text-[#D8C4A5] font-bold">{item.count} Certified Instructors</div>
                               </div>
                             );
                           }}
@@ -930,7 +930,7 @@ export default function AnalyticsClient() {
                         <Bar
                           dataKey="count"
                           name="Instructors"
-                          fill="#6366f1"
+                          fill="#D8C4A5"
                           radius={[5, 5, 0, 0]}
                           maxBarSize={36}
                           isAnimationActive={true}
@@ -955,7 +955,7 @@ export default function AnalyticsClient() {
                     className="p-4 rounded-card bg-slate-50/70 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-800"
                   >
                     <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">{spec.name}</div>
-                    <div className="text-xl font-bold text-sky-600 dark:text-sky-400 mt-1 font-heading">{spec.count}</div>
+                    <div className="text-xl font-bold text-[#1F5F8B] dark:text-[#5FA8D3] mt-1 font-heading">{spec.count}</div>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Certified Instructors</span>
                   </motion.div>
                 ))}

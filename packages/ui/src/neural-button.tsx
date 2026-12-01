@@ -13,7 +13,7 @@ export const NeuralButton = React.forwardRef<HTMLButtonElement, NeuralButtonProp
         <button
           ref={ref}
           className={cn(
-            "relative z-10 w-full bg-[#07111C] hover:bg-[#1F5F8B] text-white border border-[#D8C4A5]/30 hover:border-[#D8C4A5]/60 rounded-button py-3.5 px-8 text-[13px] font-sora font-semibold uppercase tracking-[1.5px] cursor-pointer transition-all duration-300 hover:tracking-[2.5px] shadow-[0_6px_20px_rgba(7,17,28,0.22)] hover:shadow-[0_10px_28px_rgba(31,95,139,0.28)] flex justify-center items-center",
+            "relative z-10 w-full bg-[#0B3D91] hover:bg-white text-white hover:text-[#0B3D91] rounded-button border border-transparent hover:border-[#0B3D91]/20 py-4 px-10 text-[14px] font-[800] uppercase tracking-[2px] cursor-pointer transition-all duration-300 hover:tracking-[4px] hover:shadow-[0_8px_25px_rgba(11,61,145,0.2)] flex justify-center items-center",
             (disabled || isLoading) && "opacity-80 cursor-not-allowed hover:shadow-none hover:tracking-[2px]",
             className
           )}

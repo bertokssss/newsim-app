@@ -172,6 +172,7 @@ export async function POST(req: NextRequest) {
         recovery_codes: typeof setupRecoveryCodes === 'string' ? setupRecoveryCodes : JSON.stringify(setupRecoveryCodes),
         mfa_enabled: true,
         last_login_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
         failed_login_attempts: 0,
         lockout_until: null,
       };
@@ -180,10 +181,17 @@ export async function POST(req: NextRequest) {
         .from('profiles')
         .update(updatePayload)
         .eq('id', profile.id)
-        .neq('mfa_enabled', true);
+        .or('mfa_enabled.is.null,mfa_enabled.eq.false')
+        .select('id, mfa_enabled');
       if (updateRes.error) {
         console.error("MFA Setup DB Update Error:", updateRes.error);
         return NextResponse.json({ success: false, error: 'DB Error: ' + updateRes.error.message }, { status: 500 });
+      }
+      if (!updateRes.data || updateRes.data.length === 0) {
+        return NextResponse.json(
+          { success: false, error: 'MFA setup could not be saved because MFA is already enabled or profile could not be updated. Please sign in again.' },
+          { status: 409 }
+        );
       }
 
       userRecord.mfaEnabled = true;

@@ -300,7 +300,7 @@ export default function InstructorsClient() {
       >
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="px-2.5 py-0.5 rounded-badge text-xs font-mono font-medium bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/80">
+            <span className="px-2.5 py-0.5 rounded-badge text-xs font-mono font-medium bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30">
               Faculty Staff
             </span>
           </div>
@@ -315,7 +315,7 @@ export default function InstructorsClient() {
         <div className="relative z-10">
           <button
             onClick={() => { setIsCreateOpen(true); resetCreateForm(); }}
-            className="h-9 px-4 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
+            className="h-9 px-4 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Create Instructor Account</span>
@@ -368,7 +368,7 @@ export default function InstructorsClient() {
               setSearch(e.target.value);
               setPagination((prev) => ({ ...prev, page: 1 }));
             }}
-            className="w-full pl-9 pr-4 py-2 text-xs rounded-search bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-2xs"
+            className="w-full pl-9 pr-4 py-2 text-xs rounded-search bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-[#1F5F8B] focus:ring-2 focus:ring-[#1F5F8B]/20 shadow-2xs"
           />
         </div>
 
@@ -382,7 +382,7 @@ export default function InstructorsClient() {
               }}
               className={`px-3 py-1.5 rounded-button text-xs font-mono font-medium uppercase whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === status
-                  ? 'bg-sky-600 text-white shadow-2xs font-semibold'
+                  ? 'bg-[#1F5F8B] text-white shadow-2xs font-semibold'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -444,8 +444,8 @@ export default function InstructorsClient() {
                           firstName={adm.firstName}
                           lastName={adm.lastName}
                           alt={`${adm.firstName || ''} ${adm.lastName || ''}`.trim() || 'Instructor'}
-                          className="w-8 h-8 rounded-full border border-sky-200 dark:border-sky-800/80 shadow-2xs"
-                          fallbackClassName="bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 font-semibold text-xs font-mono"
+                          className="w-8 h-8 rounded-full border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 shadow-2xs"
+                          fallbackClassName="bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 text-[#1F5F8B] dark:text-[#5FA8D3] font-semibold text-xs font-mono"
                         />
                         <div>
                           <div className="font-semibold text-slate-900 dark:text-white">
@@ -609,13 +609,13 @@ export default function InstructorsClient() {
 
               {/* Step indicator */}
               <div className="flex items-center gap-2 mb-8 mt-10 pr-12 sm:pr-14">
-                <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'form' ? 'text-sky-600 dark:text-sky-400' : 'text-slate-400'}`}>
-                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'form' ? 'bg-sky-500 text-white' : createStep === 'review' || createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>1</span>
+                <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'form' ? 'text-[#1F5F8B] dark:text-[#5FA8D3]' : 'text-slate-400'}`}>
+                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'form' ? 'bg-[#1F5F8B] text-white' : createStep === 'review' || createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>1</span>
                   Information
                 </div>
                 <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
-                <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'review' ? 'text-sky-600 dark:text-sky-400' : createStep === 'success' ? 'text-emerald-500' : 'text-slate-400'}`}>
-                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'review' ? 'bg-sky-500 text-white' : createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>2</span>
+                <div className={`flex items-center gap-1.5 text-xs font-bold ${createStep === 'review' ? 'text-[#1F5F8B] dark:text-[#5FA8D3]' : createStep === 'success' ? 'text-emerald-500' : 'text-slate-400'}`}>
+                  <span className={`w-6 h-6 rounded-icon flex items-center justify-center text-[10px] font-mono ${createStep === 'review' ? 'bg-[#1F5F8B] text-white' : createStep === 'success' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>2</span>
                   Review
                 </div>
                 <div className="flex-1 h-px bg-slate-200 dark:bg-slate-800" />
@@ -630,7 +630,7 @@ export default function InstructorsClient() {
                 <form onSubmit={handleContinueToReview} className="flex flex-col flex-1 overflow-hidden">
                   <div ref={formScrollRef} className="flex-1 overflow-y-auto pr-1 space-y-5">
                   <div className="flex items-center gap-3 mb-8">
-                    <div className="w-10 h-10 rounded-icon bg-sky-500/10 dark:bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-600 dark:text-sky-400">
+                    <div className="w-10 h-10 rounded-icon bg-[#1F5F8B]/10 dark:bg-[#5FA8D3]/20 border border-[#5FA8D3]/30 flex items-center justify-center text-[#1F5F8B] dark:text-[#5FA8D3]">
                       <UserPlus className="w-5 h-5" />
                     </div>
                     <div>
@@ -730,7 +730,7 @@ export default function InstructorsClient() {
                         onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
                         required
                         rightAction={
-                          <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-slate-400 hover:text-sky-500 cursor-pointer mr-2">
+                          <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-slate-400 hover:text-[#1F5F8B] cursor-pointer mr-2">
                             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                           </button>
                         }
@@ -750,7 +750,7 @@ export default function InstructorsClient() {
                         onChange={(e) => setCreateForm({ ...createForm, confirmPassword: e.target.value })}
                         required
                         rightAction={
-                          <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="text-slate-400 hover:text-sky-500 cursor-pointer mr-2">
+                          <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="text-slate-400 hover:text-[#1F5F8B] cursor-pointer mr-2">
                             {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                           </button>
                         }
@@ -795,7 +795,7 @@ export default function InstructorsClient() {
               {createStep === 'review' && (
                 <div className="space-y-4">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-icon bg-indigo-500/10 dark:bg-sky-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                    <div className="w-10 h-10 rounded-icon bg-[#1F5F8B]/10 dark:bg-[#5FA8D3]/15 border border-[#5FA8D3]/30 flex items-center justify-center text-[#1F5F8B] dark:text-[#D8C4A5]">
                       <Shield className="w-5 h-5" />
                     </div>
                     <div>
@@ -823,7 +823,7 @@ export default function InstructorsClient() {
                       <div key={label} className="flex justify-between items-center px-4 py-3">
                         <span className="text-[11px] text-slate-500 dark:text-[#CBD5E1] font-mono uppercase">{label}</span>
                         <span className={`text-sm font-bold ${
-                          label === 'Role' ? 'text-sky-600 dark:text-sky-400' :
+                          label === 'Role' ? 'text-[#1F5F8B] dark:text-[#5FA8D3]' :
                           label === 'Initial Status' ? 'text-amber-600 dark:text-amber-400' :
                           'text-slate-900 dark:text-[#F7F9FC]'
                         }`}>{value}</span>
@@ -831,7 +831,7 @@ export default function InstructorsClient() {
                     ))}
                   </div>
 
-                  <div className="p-3 rounded-panel bg-sky-500/10 border border-sky-400/30 text-sky-700 dark:text-sky-300 text-xs">
+                  <div className="p-3 rounded-panel bg-[#1F5F8B]/10 border border-[#5FA8D3]/30 text-[#1F5F8B] dark:text-[#5FA8D3] text-xs">
                     <Mail className="w-3.5 h-3.5 inline mr-1.5" />
                     A confirmation email with a <strong>"Confirm Account"</strong> button will be sent to <strong>{createForm.email}</strong>. The account will automatically activate once the email is verified.
                   </div>
@@ -885,8 +885,8 @@ export default function InstructorsClient() {
                       firstName={selectedAdmin.firstName}
                       lastName={selectedAdmin.lastName}
                       alt={`${selectedAdmin.firstName || ''} ${selectedAdmin.lastName || ''}`.trim() || 'Instructor'}
-                      className="w-10 h-10 rounded-full border border-sky-400/40 shadow-sm"
-                      fallbackClassName="bg-gradient-to-br from-sky-500/20 to-indigo-500/20 text-sky-600 dark:text-sky-400 font-bold text-sm font-mono"
+                      className="w-10 h-10 rounded-full border border-[#5FA8D3]/40 shadow-sm"
+                      fallbackClassName="bg-gradient-to-br from-[#1F5F8B]/20 to-[#5FA8D3]/20 text-[#1F5F8B] dark:text-[#5FA8D3] font-bold text-sm font-mono"
                     />
                     <div>
                       <h3 className="text-lg font-bold text-slate-900 dark:text-[#F7F9FC]">{selectedAdmin.firstName} {selectedAdmin.lastName}</h3>

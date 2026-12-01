@@ -315,7 +315,7 @@ export default function ProfileClient() {
       {/* Header */}
       <div>
         <div className="flex items-center gap-2 mb-1">
-          <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-slate-200/80 dark:border-slate-800">
+          <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-slate-200/80 dark:border-slate-800">
             Seafarer Account Settings
           </span>
         </div>
@@ -334,18 +334,18 @@ export default function ProfileClient() {
             <span className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
               Profile Completion Status
             </span>
-            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
               {loading ? '...' : `${completionPct}% Done`}
             </span>
           </div>
-          <span className="text-xs font-mono text-sky-500 font-semibold">
+          <span className="text-xs font-mono text-[#1F5F8B] font-semibold">
             {profile?.srn ? 'Verified Maritime Trainee' : 'Verification Pending'}
           </span>
         </div>
 
         <div className="w-full h-3 rounded-full bg-slate-50 dark:bg-slate-900/60 overflow-hidden">
           <div
-            className="h-full bg-sky-500 rounded-full"
+            className="h-full bg-[#1F5F8B] rounded-full"
             style={{ width: `${completionPct}%`, transition: 'width 0.5s ease' }}
           />
         </div>
@@ -362,7 +362,7 @@ export default function ProfileClient() {
       <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden space-y-4">
         <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <Camera className="w-4 h-4 text-sky-500" />
+            <Camera className="w-4 h-4 text-[#1F5F8B]" />
             <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading tracking-wide uppercase">
               PROFILE PICTURE
             </h3>
@@ -389,7 +389,7 @@ export default function ProfileClient() {
         <div className="flex flex-col sm:flex-row items-center gap-6 pt-2">
           {/* Avatar Preview */}
           <div className="relative group shrink-0">
-            <div className="w-24 h-24 rounded-full overflow-hidden bg-sky-500/10 border-2 border-sky-500/30 flex items-center justify-center shadow-md">
+            <div className="w-24 h-24 rounded-full overflow-hidden bg-[#1F5F8B]/10 border-2 border-[#1F5F8B]/30 flex items-center justify-center shadow-md">
               {avatarUrl ? (
                 <img
                   src={avatarUrl}
@@ -397,7 +397,7 @@ export default function ProfileClient() {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="text-2xl font-mono font-bold text-sky-600 dark:text-sky-400">
+                <span className="text-2xl font-mono font-bold text-[#1F5F8B] dark:text-[#5FA8D3]">
                   {profile?.firstName ? `${profile.firstName[0]}${profile.lastName ? profile.lastName[0] : ''}`.toUpperCase() : 'TR'}
                 </span>
               )}
@@ -407,7 +407,7 @@ export default function ProfileClient() {
               onClick={() => fileInputRef.current?.click()}
               disabled={avatarLoading}
               title="Change Photo"
-              className="absolute -bottom-2 -right-2 p-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white shadow-lg cursor-pointer transition-all hover:scale-105 disabled:opacity-50"
+              className="absolute -bottom-2 -right-2 p-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white shadow-lg cursor-pointer transition-all hover:scale-105 disabled:opacity-50"
             >
               <Camera className="w-4 h-4" />
             </button>
@@ -436,7 +436,7 @@ export default function ProfileClient() {
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={avatarLoading}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-md shadow-sky-500/20 cursor-pointer transition-all disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-bold text-xs shadow-md shadow-[#1F5F8B]/20 cursor-pointer transition-all disabled:opacity-50"
               >
                 <Upload className="w-3.5 h-3.5" />
                 <span>{avatarLoading ? 'Processing...' : 'Upload Photo'}</span>
@@ -465,7 +465,7 @@ export default function ProfileClient() {
       <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden">
         <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <Anchor className="w-4 h-4 text-sky-500" />
+            <Anchor className="w-4 h-4 text-[#1F5F8B]" />
             <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading tracking-wide uppercase">
               SEAFARER INFORMATION
             </h3>
@@ -501,7 +501,7 @@ export default function ProfileClient() {
               <label className="font-bold text-slate-800 dark:text-[#CBD5E1] uppercase text-[10px]">
                 Seafarer's Registration Number (SRN)
               </label>
-              <span className="text-[10px] font-mono text-sky-600 dark:text-sky-400 font-semibold">
+              <span className="text-[10px] font-mono text-[#1F5F8B] dark:text-[#5FA8D3] font-semibold">
                 Editable Official Credential
               </span>
             </div>
@@ -511,7 +511,7 @@ export default function ProfileClient() {
               value={inputSrn}
               onChange={(e) => setInputSrn(e.target.value)}
               disabled={savingSrn}
-              className="w-full px-3 py-2.5 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] font-mono outline-none focus:border-sky-500 disabled:bg-slate-50 disabled:dark:bg-slate-900/60 disabled:text-slate-500 transition-colors"
+              className="w-full px-3 py-2.5 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] font-mono outline-none focus:border-[#1F5F8B] disabled:bg-slate-50 disabled:dark:bg-slate-900/60 disabled:text-slate-500 transition-colors"
             />
             <p className="text-[10px] text-slate-500 font-sans">
               Your verified Seafarer Registration Number (SRN) issued by MARINA. Required for STCW course admissions, assessments, and maritime endorsements. You can edit and update this number whenever needed.
@@ -522,7 +522,7 @@ export default function ProfileClient() {
             <button
               type="submit"
               disabled={savingSrn || !inputSrn.trim() || inputSrn.trim() === (profile?.srn || '').trim()}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all disabled:opacity-50 cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>{savingSrn ? 'SAVING SRN...' : profile?.srn ? 'UPDATE SRN' : 'SAVE SRN'}</span>
@@ -550,7 +550,7 @@ export default function ProfileClient() {
         {/* Personal Details Form */}
         <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden">
           <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-            <User className="w-4 h-4 text-sky-500" />
+            <User className="w-4 h-4 text-[#1F5F8B]" />
             <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
               Personal Information
             </h3>
@@ -572,7 +572,7 @@ export default function ProfileClient() {
                   type="text"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-sky-500"
+                  className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-[#1F5F8B]"
                 />
               </div>
               <div className="space-y-1">
@@ -583,7 +583,7 @@ export default function ProfileClient() {
                   type="text"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-sky-500"
+                  className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-[#1F5F8B]"
                 />
               </div>
             </div>
@@ -608,7 +608,7 @@ export default function ProfileClient() {
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-sky-500"
+                className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-[#1F5F8B]"
               />
             </div>
 
@@ -617,21 +617,21 @@ export default function ProfileClient() {
                 <label className="font-bold text-slate-800 dark:text-[#CBD5E1] uppercase text-[10px]">
                   Seafarer Registration Number (SRN)
                 </label>
-                <span className="text-[10px] text-sky-600 dark:text-sky-400 font-mono">Editable</span>
+                <span className="text-[10px] text-[#1F5F8B] dark:text-[#5FA8D3] font-mono">Editable</span>
               </div>
               <input
                 type="text"
                 value={inputSrn}
                 onChange={(e) => setInputSrn(e.target.value)}
                 placeholder="Enter official 10-digit SRN"
-                className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] font-mono outline-none focus:border-sky-500"
+                className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] font-mono outline-none focus:border-[#1F5F8B]"
               />
             </div>
 
             <button
               type="submit"
               disabled={savingProfile}
-              className="w-full py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all"
+              className="w-full py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all"
             >
               {savingProfile ? 'Saving...' : 'Save Profile Changes'}
             </button>
@@ -643,7 +643,7 @@ export default function ProfileClient() {
           {/* Password Change Card */}
           <div className="p-6 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4 relative overflow-hidden">
             <div className="flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-              <KeyRound className="w-4 h-4 text-sky-500" />
+              <KeyRound className="w-4 h-4 text-[#1F5F8B]" />
               <h3 className="font-extrabold text-sm text-slate-900 dark:text-[#F8FAFC] font-heading">
                 Change Password
               </h3>
@@ -671,7 +671,7 @@ export default function ProfileClient() {
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-sky-500"
+                  className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-[#1F5F8B]"
                 />
               </div>
 
@@ -685,7 +685,7 @@ export default function ProfileClient() {
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Minimum 12 characters (strong)"
                   required
-                  className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-sky-500"
+                  className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-[#1F5F8B]"
                 />
               </div>
 
@@ -699,14 +699,14 @@ export default function ProfileClient() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-type new password"
                   required
-                  className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-sky-500"
+                  className="w-full px-3 py-2 rounded-input bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-black dark:text-[#F8FAFC] outline-none focus:border-[#1F5F8B]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={changingPass}
-                className="w-full py-2.5 rounded-button bg-sky-600 hover:bg-sky-700 hover:opacity-95 text-white font-bold text-xs shadow-md shadow-sky-500/20 transition-all"
+                className="w-full py-2.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-[#1F5F8B]/20 transition-all"
               >
                 {changingPass ? 'Updating...' : 'Update Password'}
               </button>

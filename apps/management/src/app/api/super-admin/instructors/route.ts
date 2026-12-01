@@ -334,6 +334,7 @@ export async function POST(req: NextRequest) {
       // IMPORTANT:
       // Keep status consistent with your database.
       status: 'PENDING',
+      mfa_enabled: false,
 
       phone: phone?.trim() || null,
       first_name: firstName.trim(),

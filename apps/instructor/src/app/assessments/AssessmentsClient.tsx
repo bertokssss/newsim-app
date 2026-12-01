@@ -432,7 +432,7 @@ export default function AssessmentsClient() {
       >
         <div className="relative z-10 space-y-2 max-w-3xl">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
+            <span className="px-2.5 py-0.5 rounded-badge text-[11px] font-mono font-bold uppercase tracking-wider bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
               STCW Practical Rubrics & Testing
             </span>
           </div>
@@ -500,7 +500,7 @@ export default function AssessmentsClient() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search assessment code, title, course..."
-                  className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-sky-500 transition-colors"
+                  className="w-full pl-9 pr-4 py-2 rounded-search bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-900 dark:text-[#F8FAFC] placeholder:text-slate-400 outline-none focus:border-[#1F5F8B] transition-colors"
                 />
               </div>
 
@@ -534,7 +534,7 @@ export default function AssessmentsClient() {
                   onClick={() => setTypeFilter(type)}
                   className={`px-3 py-1.5 rounded-button text-xs font-mono font-semibold uppercase whitespace-nowrap transition-all ${
                     typeFilter === type
-                      ? 'bg-sky-600 text-white shadow-sm'
+                      ? 'bg-[#1F5F8B] text-white shadow-sm'
                       : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-[#CBD5E1] hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -569,17 +569,17 @@ export default function AssessmentsClient() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.35, ease: easeCurve, delay: idx * 0.04 }}
                     whileHover={{ y: -2 }}
-                    className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-sky-500/20 transition-all flex flex-col justify-between relative overflow-hidden"
+                    className="p-5 rounded-card bg-white dark:bg-[#0E1B2A] border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-[#1F5F8B]/20 transition-all flex flex-col justify-between relative overflow-hidden"
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                        <span className="px-2 py-0.5 rounded-badge font-mono font-bold text-xs bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/20">
                           {a.code}
                         </span>
                         <span
                           className={`px-2.5 py-0.5 rounded-badge text-[10px] font-mono font-bold uppercase tracking-wider ${
                             isModular
-                              ? 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30'
+                              ? 'bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] border border-[#1F5F8B]/30'
                               : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
                           }`}
                         >
@@ -614,7 +614,7 @@ export default function AssessmentsClient() {
                       <div
                         className={`mt-3 p-3.5 rounded-panel border text-xs font-mono space-y-2 ${
                           isModular
-                            ? 'bg-blue-50/40 dark:bg-blue-950/20 border-blue-200/60 dark:border-blue-900/40'
+                            ? 'bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30'
                             : 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200/60 dark:border-emerald-900/40'
                         }`}
                       >
@@ -694,7 +694,7 @@ export default function AssessmentsClient() {
                       ) : (
                         <Link
                           href="/grades"
-                          className="text-[11px] font-mono text-sky-600 dark:text-sky-400 font-bold hover:underline"
+                          className="text-[11px] font-mono text-[#1F5F8B] dark:text-[#5FA8D3] font-bold hover:underline"
                         >
                           View in Matrix →
                         </Link>
@@ -702,7 +702,7 @@ export default function AssessmentsClient() {
 
                       <button
                         onClick={() => handleOpenSubmissions(a)}
-                        className="px-3.5 py-1.5 rounded-button bg-sky-600 hover:bg-sky-700 text-white font-mono text-[11px] font-bold shadow-md shadow-sky-500/20 transition-all flex items-center gap-1.5"
+                        className="px-3.5 py-1.5 rounded-button bg-[#1F5F8B] hover:bg-[#184C70] text-white font-mono text-[11px] font-bold shadow-md shadow-[#1F5F8B]/20 transition-all flex items-center gap-1.5"
                       >
                         <span>Submissions</span>
                         <span className="px-1.5 py-0.2 rounded-badge text-[9px] bg-white/20">
@@ -812,13 +812,13 @@ export default function AssessmentsClient() {
           </div>
 
           {isSelectedCourseFullModular && (
-            <div className="p-6 rounded-card bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60 shadow-sm space-y-3 font-mono text-xs">
+            <div className="p-6 rounded-card bg-[#1F5F8B]/10 dark:bg-[#1F5F8B]/20 border border-[#1F5F8B]/20 dark:border-[#5FA8D3]/30 shadow-sm space-y-3 font-mono text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-indigo-800 dark:text-indigo-200 font-bold text-sm font-heading">
-                  <ShieldCheck className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                <div className="flex items-center gap-2 text-[#1F5F8B] dark:text-[#D8C4A5] font-bold text-sm font-heading">
+                  <ShieldCheck className="w-5 h-5 text-[#1F5F8B] dark:text-[#D8C4A5]" />
                   <span>Full Modular / In-House Course — No Practical Rubrics Required</span>
                 </div>
-                <span className="px-2.5 py-1 rounded-badge bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 text-[10px] font-bold uppercase">
+                <span className="px-2.5 py-1 rounded-badge bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#D8C4A5] border border-[#1F5F8B]/30 text-[10px] font-bold uppercase">
                   100% Modular Theory • 0 Practical Days
                 </span>
               </div>
@@ -828,7 +828,7 @@ export default function AssessmentsClient() {
               <div className="pt-1 flex flex-wrap items-center gap-3">
                 <Link
                   href="/grades"
-                  className="px-4 py-2 rounded-button bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-sm transition-all inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-button bg-[#1F5F8B] hover:bg-[#1F5F8B] text-white font-bold text-xs shadow-sm transition-all inline-flex items-center gap-1.5"
                 >
                   <GraduationCap className="w-4 h-4" />
                   <span>Open Modular Gradebook &amp; Record Review →</span>
@@ -836,7 +836,7 @@ export default function AssessmentsClient() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('ASSESSMENTS')}
-                  className="px-4 py-2 rounded-button bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs hover:border-indigo-500 transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-button bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs hover:border-[#1F5F8B] transition-all cursor-pointer"
                 >
                   View 10-Question Modular Quizzes
                 </button>
@@ -987,7 +987,7 @@ export default function AssessmentsClient() {
                                 name={t.traineeName}
                                 alt={t.traineeName || 'Trainee'}
                                 className="w-8 h-8 rounded-full"
-                                fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[11px] font-bold"
+                                fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] text-[11px] font-bold"
                               />
                               <div className="min-w-0">
                                 <div className="font-sans font-bold text-slate-900 dark:text-[#F8FAFC]">
@@ -1120,7 +1120,7 @@ export default function AssessmentsClient() {
                         name={evaluatingTrainee.traineeName}
                         alt={evaluatingTrainee.traineeName || 'Trainee'}
                         className="w-6 h-6 rounded-full"
-                        fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[9px] font-bold"
+                        fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] text-[9px] font-bold"
                       />
                       <span className="text-xs font-mono text-slate-400">
                         Candidate: <strong className="text-slate-900 dark:text-white">{evaluatingTrainee.traineeName}</strong> ({evaluatingTrainee.srn})
@@ -1255,7 +1255,7 @@ export default function AssessmentsClient() {
                                 }}
                                 className={`px-2.5 py-1 rounded-button border font-bold transition-all ${
                                   isSelected
-                                    ? 'bg-sky-600 dark:bg-sky-600 text-white border-transparent shadow-sm'
+                                    ? 'bg-[#1F5F8B] dark:bg-[#1F5F8B] text-white border-transparent shadow-sm'
                                     : 'bg-white dark:bg-white/5 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100'
                                 }`}
                               >
@@ -1423,7 +1423,7 @@ export default function AssessmentsClient() {
             >
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                 <div>
-                  <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                  <span className="px-2 py-0.5 rounded-badge text-[10px] font-mono font-bold bg-[#1F5F8B]/10 text-[#1F5F8B] dark:text-[#5FA8D3]">
                     {selectedAssessment.code}
                   </span>
                   <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F8FAFC] font-heading mt-1">
@@ -1441,7 +1441,7 @@ export default function AssessmentsClient() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs font-mono text-slate-400">
                   <span>Course: {selectedAssessment.courseTitle}</span>
-                  <Link href="/grades" className="text-sky-600 dark:text-sky-400 font-bold hover:underline">
+                  <Link href="/grades" className="text-[#1F5F8B] dark:text-[#5FA8D3] font-bold hover:underline">
                     Open Gradebook Matrix →
                   </Link>
                 </div>
@@ -1465,7 +1465,7 @@ export default function AssessmentsClient() {
                             name={sub.traineeName}
                             alt={sub.traineeName || 'Trainee'}
                             className="w-8 h-8 rounded-full mt-0.5"
-                            fallbackClassName="bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-bold"
+                            fallbackClassName="bg-[#1F5F8B]/15 text-[#1F5F8B] dark:text-[#5FA8D3] text-[10px] font-bold"
                           />
                           <div className="space-y-0.5">
                             <div className="font-bold text-slate-900 dark:text-[#F8FAFC] font-sans">
